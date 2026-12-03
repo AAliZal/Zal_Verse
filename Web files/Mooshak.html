@@ -75,13 +75,9 @@
     display:grid;place-items:center;font-size:23px;background:rgba(0,0,0,.28);
     transition:box-shadow .15s;
   }
-  .thumb img{width:100%;height:100%;object-fit:cover}
   .meta{min-width:0;flex:1}
   .name{font-size:12.5px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tag{font-size:10px;opacity:.55}
-  .up{position:relative;cursor:pointer;font-size:15px;opacity:.55;padding:5px;border-radius:8px}
-  .up:hover{opacity:1;background:rgba(255,255,255,.1)}
-  .up input{display:none}
 
   /* ---- آمار ---- */
   .stat{display:flex;justify-content:space-between;font-size:12px;margin:8px 0 4px;opacity:.9}
@@ -220,7 +216,6 @@ const ITEMS = {
   mentos:  { label:'منتوس',               icon:'⚪', kind:'solid',  color:'#ededed', gas:1.5 },
   baking:  { label:'جوش شیرین (پودر)',    icon:'🧂', kind:'solid',  color:'#f5f5f5', gas:2.2 },
 };
-for (const k in ITEMS) ITEMS[k].img = null;
 
 /* =========================================================
    وضعیت بازی
@@ -281,30 +276,10 @@ for (const [id, it] of Object.entries(ITEMS)){
       <div class="name">${it.label}</div>
       <div class="tag">${it.kind === 'liquid' ? 'مایع' : 'جامد'} · انتخاب کن</div>
     </div>
-    <label class="up" title="گذاشتن عکس">🖼<input type="file" accept="image/*"></label>
   `;
 
-  const upLabel = card.querySelector('.up');
-  const inp = card.querySelector('input');
-
-  upLabel.addEventListener('pointerdown', e => e.stopPropagation());
-  upLabel.addEventListener('click', e => e.stopPropagation());
-  inp.addEventListener('change', e => {
-    const f = e.target.files && e.target.files[0];
-    if (!f) return;
-    const rd = new FileReader();
-    rd.onload = () => {
-      it.img = rd.result;
-      card.querySelector('.thumb').innerHTML = `<img src="${it.img}" alt="">`;
-      toast('عکس «' + it.label + '» ثبت شد ✔');
-    };
-    rd.readAsDataURL(f);
-  });
-
   /* انتخاب آیتم با کلیک */
-  card.addEventListener('click', e => {
-    if (e.target.closest('.up')) return;
-    // deselect others
+  card.addEventListener('click', () => {
     document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
     if (selectedItem === id){
       selectedItem = null;

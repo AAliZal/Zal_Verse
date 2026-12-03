@@ -2,7 +2,7 @@
 
 **Don't just read science. Discover it.**
 
-ZalVerse (زال‌ورس) is an interactive science learning platform. It lets students explore biology, chemistry, physics, and Earth & space through hands-on simulations, virtual experiments, a Persian periodic-table atlas, and a library of educational articles.
+ZalVerse is an interactive science learning platform. It lets students explore biology, chemistry, physics, and Earth & space through hands-on simulations, virtual experiments, a Persian periodic-table atlas, and a library of educational articles.
 
 Open `index.html` in a browser and start exploring. No install step is required.
 
@@ -31,4 +31,4 @@ No Node.js or Python install is needed. `Web files/Mohasebe.py` is only a local 
 
 ## Author
 
-Amirali Zal (امیرعلی زال)
+Amirali Zal 
