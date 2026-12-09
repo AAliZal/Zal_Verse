@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZalVerse | زال‌ورس</title>
+  <link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07080e;
+      --blue: #35c1ff;
+      --red: #ff4968;
+      --gold: #ffe082;
+      --green: #45e0a1;
+      --panel: rgba(16, 18, 29, .93);
+      --line: rgba(255, 255, 255, .1);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background:
+        radial-gradient(680px 360px at 50% 35%, rgba(130, 22, 44, .24), transparent 65%),
+        radial-gradient(360px 260px at 20% 65%, rgba(25, 120, 170, .1), transparent 70%),
+        var(--bg);
+      color: #fff;
+      font-family: Vazirmatn, Tahoma, sans-serif;
+      overflow: hidden;
+    }
+    button { font-family: inherit; }
+    button:focus-visible, a:focus-visible { outline: 2px solid #8cddff; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+
+    .topbar {
+      position: fixed; top: 13px; right: 15px; left: 15px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      z-index: 30; pointer-events: none;
+    }
+    .title { pointer-events: none; min-width: 0; }
+    .title b { display: block; font-size: 16px; font-weight: 800; }
+    .title span { display: block; margin-top: 2px; color: #9aa6b9; font-size: 11.5px; }
+    .home-btn {
+      pointer-events: auto; flex: 0 0 auto;
+      padding: 10px 15px;
+      background: linear-gradient(135deg, #00a5d4, #1d62ed);
+      color: #fff; text-decoration: none; font-weight: 700; font-size: 12.5px;
+      border-radius: 12px; border: 1px solid rgba(129, 208, 255, .35);
+      box-shadow: 0 8px 20px rgba(0, 112, 235, .25);
+    }
+
+    .stage {
+      height: 100%;
+      padding: 60px 10px 138px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    body.auto-active .stage { padding-bottom: 180px; }
+    #mainSvg {
+      width: min(930px, 100%); height: 100%;
+      overflow: visible; user-select: none;
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, .35));
+    }
+    #mainSvg text { font-family: Vazirmatn, Tahoma, sans-serif; pointer-events: none; }
+
+    /* Vessels */
+    .tube-casing { fill: none; stroke: #080b13; stroke-linecap: round; stroke-linejoin: round; }
+    .tube-wall { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .tube-wall.blue { stroke: #1b5578; }
+    .tube-wall.red { stroke: #7d243a; }
+    .tube-lumen { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .tube-lumen.blue { stroke: url(#blueTube); }
+    .tube-lumen.red { stroke: url(#redTube); }
+    .tube-shine { fill: none; stroke: rgba(255,255,255,.15); stroke-width: 2; stroke-linecap: round; }
+    .flow-dash {
+      fill: none; stroke-width: 3.2; stroke-linecap: round;
+      stroke-dasharray: 3 13; opacity: .12; transition: opacity .18s;
+      animation: flowMove .8s linear infinite; pointer-events: none;
+    }
+    .flow-dash.blue { stroke: #8ee2ff; }
+    .flow-dash.red { stroke: #ff9cb0; }
+    .flow-dash.mix { stroke: #e5dcff; stroke-width: 2.4; opacity: .45; }
+    .flow-dash.on { opacity: .95; filter: drop-shadow(0 0 4px currentColor); }
+    body.paused .flow-dash { animation-play-state: paused; }
+    @keyframes flowMove { to { stroke-dashoffset: -32; } }
+    .flow-arrow { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .3; }
+    .flow-arrow.blue { stroke: #9be5ff; }
+    .flow-arrow.red { stroke: #ffa4b6; }
+    .flow-arrow.on { opacity: .95; }
+
+    /* Heart */
+    .heart-muscle { transform-origin: 322px 495px; }
+    .chamber-empty.blue { fill: #0b2638; }
+    .chamber-empty.red { fill: #39121f; }
+    .chamber-rim { fill: none; stroke: #8a3142; stroke-width: 4; stroke-linejoin: round; }
+    .chamber-shine { fill: none; stroke: rgba(255, 210, 218, .13); stroke-width: 1.2; }
+    .chamber-name { font-size: 16px; fill: rgba(255,255,255,.92); font-weight: 800; text-anchor: middle; }
+    .chamber-sub { font-size: 11px; fill: rgba(255,255,255,.52); font-weight: 600; text-anchor: middle; }
+    .readout-bg { fill: rgba(5, 8, 14, .58); stroke: rgba(255,255,255,.1); }
+
+    /* Valves */
+    .annulus { fill: none; stroke: #bd9140; stroke-width: 3; stroke-linecap: round; }
+    .leaflet {
+      fill: none; stroke: var(--gold); stroke-width: 4.2; stroke-linecap: round;
+      transition: d .16s ease, stroke .16s;
+      filter: drop-shadow(0 0 4px rgba(255, 224, 130, .45));
+    }
+    .valve-group.open .leaflet { stroke: #fff0b0; }
+    .valve-ring { fill: none; stroke: #ff8ca0; stroke-width: 1.3; stroke-dasharray: 3 3; opacity: .35; }
+    .valve-group.open .valve-ring { stroke: var(--green); stroke-dasharray: none; opacity: .65; }
+    .valve-group.snap .valve-ring { stroke: #fff4bd; stroke-width: 2.5; opacity: 1; stroke-dasharray: none; filter: drop-shadow(0 0 6px #ffe082); }
+    .chorda { stroke: #f3d994; stroke-width: 1.1; opacity: .32; }
+    .papillary { fill: #a44353; stroke: #d47886; stroke-width: 1; }
+
+    /* Lungs and labels */
+    .lung-halo { fill: rgba(85, 135, 175, .06); stroke: rgba(155, 198, 232, .13); }
+    .lung-lobe { fill: url(#lungFill); stroke: rgba(169, 210, 240, .35); stroke-width: 1.5; }
+    .bronchus { fill: none; stroke: rgba(194, 220, 240, .32); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alveolus { fill: rgba(170, 220, 255, .04); stroke: rgba(185, 225, 255, .24); }
+    .label-box { fill: rgba(6, 8, 14, .88); stroke: rgba(255,255,255,.16); stroke-width: 1; }
+    .label-box.blue { stroke: rgba(53,193,255,.42); }
+    .label-box.red { stroke: rgba(255,73,104,.42); }
+    .label-box.gold { fill: rgba(24, 19, 8, .9); stroke: rgba(255,224,130,.45); }
+    .label-text { font-size: 13.5px; fill: #eef3fa; font-weight: 700; text-anchor: middle; }
+    .label-sub { font-size: 10.5px; fill: #98a7bc; font-weight: 500; text-anchor: middle; }
+    .valve-text { font-size: 11px; fill: #ffe9a3; font-weight: 800; text-anchor: middle; }
+    .leader { fill: none; stroke: rgba(190, 205, 225, .35); stroke-width: 1; stroke-dasharray: 3 3; }
+    .legend-text { font-size: 10.5px; fill: #aebacd; font-weight: 600; }
+    .blood-dot { pointer-events: none; }
+
+    /* Bottom dock: ECG strip + original controls */
+    .dock {
+      position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%);
+      width: min(900px, calc(100% - 20px));
+      background: var(--panel); border: 1px solid var(--line); border-radius: 17px;
+      padding: 9px 11px 10px;
+      box-shadow: 0 16px 42px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.04);
+      backdrop-filter: blur(12px); z-index: 30;
+    }
+    .pulse-bar {
+      display: grid; grid-template-columns: minmax(220px, .95fr) minmax(190px, 1.35fr) auto;
+      align-items: center; gap: 10px;
+      padding: 0 2px 8px; margin-bottom: 8px; border-bottom: 1px solid var(--line);
+    }
+    .phase-copy { min-width: 0; display: flex; align-items: center; gap: 8px; }
+    .phase-badge {
+      width: 27px; height: 27px; flex: 0 0 auto; border-radius: 9px;
+      display: grid; place-items: center; font-size: 11px; font-weight: 800;
+      color: #ffe9a6; background: rgba(255,224,130,.1); border: 1px solid rgba(255,224,130,.3);
+    }
+    .phase-copy b { display: block; font-size: 11.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .phase-copy small { display: block; margin-top: 1px; color: #9eabc0; font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ecg-wrap { position: relative; height: 36px; min-width: 0; border-radius: 9px; background: rgba(3, 12, 15, .62); border: 1px solid rgba(69,224,161,.14); overflow: hidden; }
+    #ecgSvg { width: 100%; height: 100%; display: block; }
+    .sound-pop {
+      position: absolute; top: 4px; left: 6px; padding: 1px 6px; border-radius: 6px;
+      color: #fff0b5; background: rgba(255,224,130,.14); border: 1px solid rgba(255,224,130,.3);
+      font-size: 9px; font-weight: 800; opacity: 0; transform: translateY(-2px); transition: .15s;
+    }
+    .sound-pop.show { opacity: 1; transform: none; }
+    .valve-summary { display: grid; gap: 4px; }
+    .valve-pill {
+      height: 18px; padding: 0 7px; border-radius: 999px; display: flex; align-items: center; gap: 5px;
+      font-size: 9px; font-weight: 700; white-space: nowrap; color: #ffb3c1;
+      background: rgba(255,73,104,.08); border: 1px solid rgba(255,73,104,.22);
+    }
+    .valve-pill i { width: 6px; height: 6px; border-radius: 50%; background: #ff7d94; }
+    .valve-pill.open { color: #a3f3ce; background: rgba(69,224,161,.08); border-color: rgba(69,224,161,.25); }
+    .valve-pill.open i { background: var(--green); box-shadow: 0 0 7px rgba(69,224,161,.6); }
+
+    .dock-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      height: 40px; padding: 0 15px; border-radius: 11px; font-size: 13px; font-weight: 700;
+      color: #fff; cursor: pointer; background: #1b2030; border: 1px solid #343c52;
+      transition: border-color .15s, filter .15s;
+    }
+    .btn:hover:not(:disabled) { border-color: #6c7894; filter: brightness(1.06); }
+    .btn.primary { background: linear-gradient(180deg, #a71c37, #741127); border-color: #cf3e59; box-shadow: 0 6px 16px rgba(170,25,55,.22); }
+    .btn.auto.on { background: linear-gradient(180deg, #0f7353, #0b503b); border-color: #26bc84; }
+    .btn.stop { background: #2b141c; border-color: #7c283d; color: #ffb8c5; }
+    .btn.slow { padding: 0 11px; color: #bfeaff; border-color: rgba(53,193,255,.3); background: rgba(53,193,255,.07); font-size: 11px; }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .stat {
+      min-width: 142px; height: 40px; border-radius: 11px;
+      background: #0f131e; border: 1px solid #2a3246;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 11px; gap: 9px;
+    }
+    .stat small { color: #9aa6b9; font-size: 10px; }
+    .stat b { font-size: 18px; color: #ff91a6; }
+    .stat b.word { font-size: 12px; }
+    .stat em { font-style: normal; font-size: 10px; color: #cbd4e1; }
+
+    .activities {
+      display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line);
+      gap: 6px; flex-wrap: wrap;
+    }
+    .activities.show { display: flex; }
+    .chip {
+      height: 32px; padding: 0 11px; border-radius: 999px; cursor: pointer; color: #d7e0ed;
+      background: #141925; border: 1px solid #2b3448; font-size: 11.5px; font-weight: 600;
+    }
+    .chip span { color: #8694aa; font-weight: 500; margin-right: 5px; font-size: 10px; }
+    .chip.active { background: rgba(53,193,255,.13); border-color: #35aef0; color: #effaff; }
+    .chip.active span { color: #9fdcff; }
+
+    @media (max-width: 720px) {
+      #mainSvg .label-text { font-size: 13.5px; }
+      #mainSvg .label-sub { font-size: 10.8px; }
+      #mainSvg .chamber-name { font-size: 16.5px; }
+      #mainSvg .chamber-sub { font-size: 11px; }
+      #mainSvg .valve-text { font-size: 11.5px; }
+      .title b { font-size: 14px; }
+      .title span { font-size: 10px; max-width: 210px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .home-btn { padding: 9px 11px; font-size: 11.5px; }
+      .stage { padding: 58px 3px 206px; }
+      body.auto-active .stage { padding-bottom: 246px; }
+      .pulse-bar { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+      .ecg-wrap { grid-column: 1 / -1; grid-row: 2; height: 31px; }
+      .phase-copy small { max-width: 185px; }
+      .stat { min-width: 132px; }
+    }
+    @media (max-width: 460px) {
+      .topbar { top: 9px; right: 10px; left: 10px; }
+      .title span { display: none; }
+      .dock { bottom: 8px; width: calc(100% - 14px); padding: 8px; }
+      .btn { height: 36px; padding: 0 7px; font-size: 10.8px; white-space: nowrap; }
+      .dock-row { gap: 6px; }
+      .actions { width: 100%; flex-wrap: nowrap; gap: 4px; }
+      .actions .btn { flex: 1 1 auto; min-width: 0; }
+      .stat { width: 100%; height: 32px; }
+      .activities.show { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+      .activities::-webkit-scrollbar { display: none; }
+      .chip { flex: 0 0 auto; height: 29px; padding: 0 9px; font-size: 10.5px; }
+    }
+    @media (max-height: 620px) and (min-width: 721px) {
+      .topbar { top: 8px; }
+      .title span { display: none; }
+      .stage { padding-top: 44px; padding-bottom: 126px; }
+      body.auto-active .stage { padding-bottom: 166px; }
+      .dock { bottom: 7px; padding: 7px 9px; }
+      .pulse-bar { padding-bottom: 5px; margin-bottom: 6px; }
+      .ecg-wrap { height: 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flow-dash { animation: none; }
+    }
+  </style>
+</head>
+<body class="paused">
+  <header class="topbar">
+    <div class="title">
+      <b>شبیه‌ساز گردش خون</b>
+      <span>مسیر خون آبی و قرمز و کار دریچه‌ها را دنبال کن</span>
+    </div>
+    <a href="../index.html" class="home-btn">بازگشت به صفحه اصلی</a>
+  </header>
+
+  <main class="stage">
+    <svg viewBox="0 0 640 780" id="mainSvg" role="img" aria-labelledby="svgTitle svgDesc">
+      <title id="svgTitle">قلب چهارحفره‌ای، چهار دریچه و شش‌های جفت کنار هم</title>
+      <desc id="svgDesc">نمای قدامیِ شماتیک: بزرگ‌سیاهرگ‌ها وارد دهلیز راست، سرخرگ ششی از بطن راست به دو شش، سیاهرگ‌های ششی وارد دهلیز چپ و آئورت از بطن چپ به بدن می‌رود.</desc>
+      <defs>
+        <radialGradient id="heartGradient" cx="40%" cy="30%" r="74%">
+          <stop offset="0%" stop-color="#b83d52"/>
+          <stop offset="52%" stop-color="#7c2134"/>
+          <stop offset="86%" stop-color="#491120"/>
+          <stop offset="100%" stop-color="#290914"/>
+        </radialGradient>
+        <linearGradient id="septumFill" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#6d1e2e"/><stop offset="50%" stop-color="#b44a5b"/><stop offset="100%" stop-color="#641a2a"/>
+        </linearGradient>
+        <linearGradient id="blueTube" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#174664"/><stop offset="48%" stop-color="#2f87b3"/><stop offset="100%" stop-color="#153f5a"/>
+        </linearGradient>
+        <linearGradient id="redTube" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#701c30"/><stop offset="48%" stop-color="#c23f59"/><stop offset="100%" stop-color="#6d1b2e"/>
+        </linearGradient>
+        <linearGradient id="blueBlood" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#45caff" stop-opacity=".82"/><stop offset="100%" stop-color="#14618e" stop-opacity=".88"/>
+        </linearGradient>
+        <linearGradient id="redBlood" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff6b86" stop-opacity=".84"/><stop offset="100%" stop-color="#9e203b" stop-opacity=".9"/>
+        </linearGradient>
+        <linearGradient id="lungFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(139,190,228,.22)"/><stop offset="100%" stop-color="rgba(85,125,165,.07)"/>
+        </linearGradient>
+        <linearGradient id="lungExchangeR" gradientUnits="userSpaceOnUse" x1="275" y1="204" x2="212" y2="232">
+          <stop offset="0%" stop-color="#2eaae4"/><stop offset="52%" stop-color="#8b73c7"/><stop offset="100%" stop-color="#f05574"/>
+        </linearGradient>
+        <linearGradient id="lungExchangeL" gradientUnits="userSpaceOnUse" x1="366" y1="204" x2="428" y2="232">
+          <stop offset="0%" stop-color="#2eaae4"/><stop offset="52%" stop-color="#8b73c7"/><stop offset="100%" stop-color="#f05574"/>
+        </linearGradient>
+        <linearGradient id="bodyExchange" gradientUnits="userSpaceOnUse" x1="515" y1="738" x2="135" y2="738">
+          <stop offset="0%" stop-color="#be3d57"/><stop offset="50%" stop-color="#84558e"/><stop offset="100%" stop-color="#287fa9"/>
+        </linearGradient>
+        <filter id="organShadow" x="-30%" y="-25%" width="160%" height="165%">
+          <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#000" flood-opacity=".5"/>
+          <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#ad2a44" flood-opacity=".18"/>
+        </filter>
+
+        <clipPath id="clipRA"><path d="M292 335C268 316 231 319 213 342C199 362 202 402 214 427C228 443 258 446 289 433C294 402 297 363 292 335Z"/></clipPath>
+        <clipPath id="clipLA"><path d="M352 335C374 318 407 320 426 342C442 363 443 400 431 425C417 442 385 445 354 432C349 400 348 362 352 335Z"/></clipPath>
+        <clipPath id="clipRV"><path d="M211 475C232 461 268 461 294 474C304 530 322 612 350 684C318 666 280 636 253 600C228 565 205 516 211 475Z"/></clipPath>
+        <clipPath id="clipLV"><path d="M350 474C373 461 405 463 424 479C436 520 428 571 411 612C396 644 372 672 352 688C339 645 336 585 340 530C342 505 345 486 350 474Z"/></clipPath>
+      </defs>
+
+      <!-- Top orientation and color key -->
+      <text x="130" y="25" class="label-sub" text-anchor="middle">نمای قدامی: راستِ بدن در چپِ تصویر است</text>
+      <text x="130" y="39" class="label-sub" text-anchor="middle">رنگ آبی فقط نماد آموزشی خون کم‌اکسیژن است</text>
+      <g transform="translate(425 13)">
+        <rect width="200" height="28" rx="14" fill="rgba(9,12,20,.82)" stroke="rgba(255,255,255,.1)"/>
+        <circle cx="184" cy="14" r="4.5" fill="#35c1ff"/><text x="150" y="18.5" class="legend-text" text-anchor="middle">کم‌اکسیژن</text>
+        <circle cx="102" cy="14" r="4.5" fill="#ff4968"/><text x="68" y="18.5" class="legend-text" text-anchor="middle">پراکسیژن</text>
+      </g>
+
+      <!-- Systemic capillary bed -->
+      <path d="M515 738C420 752 230 752 135 738" fill="none" stroke="#0d121e" stroke-width="17" stroke-linecap="round"/>
+      <path id="bodyCapVisible" d="M515 738C420 752 230 752 135 738" fill="none" stroke="url(#bodyExchange)" stroke-width="10" stroke-linecap="round"/>
+      <text x="325" y="770" class="label-text">بافت‌های بدن: دادن O₂ و گرفتن CO₂</text>
+
+      <!-- Posterior vessels -->
+      <g id="vesselsBack">
+        <!-- Right-lung and left-lung pulmonary veins: both enter LA only -->
+        <path class="tube-casing" stroke-width="21" d="M246 232C258 270 305 292 352 342"/>
+        <path class="tube-wall red" stroke-width="16" d="M246 232C258 270 305 292 352 342"/>
+        <path class="tube-lumen red" stroke-width="10" d="M246 232C258 270 305 292 352 342"/>
+
+        <path class="tube-casing" stroke-width="21" d="M396 232C418 265 428 304 424 346"/>
+        <path class="tube-wall red" stroke-width="16" d="M396 232C418 265 428 304 424 346"/>
+        <path class="tube-lumen red" stroke-width="10" d="M396 232C418 265 428 304 424 346"/>
+
+        <!-- IVC runs outside the right ventricle and enters the floor of RA -->
+        <path class="tube-casing" stroke-width="28" d="M135 738C145 640 160 540 178 452C188 432 210 430 232 434"/>
+        <path class="tube-wall blue" stroke-width="22" d="M135 738C145 640 160 540 178 452C188 432 210 430 232 434"/>
+        <path class="tube-lumen blue" stroke-width="15" d="M135 738C145 640 160 540 178 452C188 432 210 430 232 434"/>
+
+        <!-- SVC enters the roof of RA -->
+        <path class="tube-casing" stroke-width="28" d="M130 68C130 158 166 230 214 274L242 344"/>
+        <path class="tube-wall blue" stroke-width="22" d="M130 68C130 158 166 230 214 274L242 344"/>
+        <path class="tube-lumen blue" stroke-width="15" d="M130 68C130 158 166 230 214 274L242 344"/>
+      </g>
+
+      <!-- Paired lungs: one adjacent pair sharing the central airway/mediastinum -->
+      <g id="lungs">
+        <rect x="158" y="60" width="324" height="194" rx="68" class="lung-halo"/>
+        <path class="lung-lobe" d="M296 72C245 62 190 92 174 145C160 192 180 236 222 246C254 253 294 235 311 205L314 96C310 82 304 75 296 72Z"/>
+        <path class="lung-lobe" d="M344 72C395 62 450 92 466 145C480 192 460 236 418 246C386 253 346 235 329 205L326 96C330 82 336 75 344 72Z"/>
+        <path class="bronchus" d="M320 43L320 91M320 82L281 127M320 82L359 127"/>
+        <path d="M316 96L313 205M324 96L327 205" stroke="rgba(215,232,246,.18)" stroke-width="2"/>
+
+        <text x="238" y="113" class="chamber-name">شش راست</text>
+        <text x="402" y="113" class="chamber-name">شش چپ</text>
+        <text x="240" y="161" class="label-sub">CO₂ ↑  •  O₂ ↓</text>
+        <text x="400" y="161" class="label-sub">CO₂ ↑  •  O₂ ↓</text>
+
+        <path d="M275 204C240 182 205 198 208 220C215 235 230 238 246 232" fill="none" stroke="#111a29" stroke-width="12" stroke-linecap="round"/>
+        <path id="lungCap1" d="M275 204C240 182 205 198 208 220C215 235 230 238 246 232" fill="none" stroke="url(#lungExchangeR)" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="M366 204C400 182 435 198 432 220C425 235 410 238 396 232" fill="none" stroke="#111a29" stroke-width="12" stroke-linecap="round"/>
+        <path id="lungCap2" d="M366 204C400 182 435 198 432 220C425 235 410 238 396 232" fill="none" stroke="url(#lungExchangeL)" stroke-width="7.5" stroke-linecap="round"/>
+        <g>
+          <circle class="alveolus" cx="213" cy="203" r="8"/><circle class="alveolus" cx="208" cy="220" r="8"/><circle class="alveolus" cx="225" cy="234" r="7"/>
+          <circle class="alveolus" cx="427" cy="203" r="8"/><circle class="alveolus" cx="432" cy="220" r="8"/><circle class="alveolus" cx="415" cy="234" r="7"/>
+        </g>
+      </g>
+
+      <!-- Heart wall, septa and four distinct cavities -->
+      <g class="heart-muscle" id="heart">
+        <path d="M320 302C280 278 226 288 202 326C184 355 190 400 194 438C198 505 224 580 270 638C296 671 326 698 350 710C378 686 412 642 432 586C453 527 460 460 452 400C449 355 432 316 402 298C374 283 344 289 320 302Z" fill="url(#heartGradient)" stroke="#a94053" stroke-width="2" filter="url(#organShadow)"/>
+        <path d="M416 310C442 352 449 422 443 490C436 575 400 652 353 700" fill="none" stroke="#d66d7d" stroke-width="10" stroke-linecap="round" opacity=".28"/>
+        <path id="squeezeGlow" d="M203 472C208 550 263 642 345 700M434 474C439 550 400 650 355 700" fill="none" stroke="#ff91a4" stroke-width="5" stroke-linecap="round" opacity="0"/>
+
+        <path d="M322 310L322 448" fill="none" stroke="url(#septumFill)" stroke-width="18" stroke-linecap="round"/>
+        <path d="M321 465C323 535 335 615 350 688" fill="none" stroke="url(#septumFill)" stroke-width="20" stroke-linecap="round"/>
+
+        <path class="chamber-empty blue" d="M292 335C268 316 231 319 213 342C199 362 202 402 214 427C228 443 258 446 289 433C294 402 297 363 292 335Z"/>
+        <path class="chamber-empty red" d="M352 335C374 318 407 320 426 342C442 363 443 400 431 425C417 442 385 445 354 432C349 400 348 362 352 335Z"/>
+        <path class="chamber-empty blue" d="M211 475C232 461 268 461 294 474C304 530 322 612 350 684C318 666 280 636 253 600C228 565 205 516 211 475Z"/>
+        <path class="chamber-empty red" d="M350 474C373 461 405 463 424 479C436 520 428 571 411 612C396 644 372 672 352 688C339 645 336 585 340 530C342 505 345 486 350 474Z"/>
+
+        <g clip-path="url(#clipRA)"><path id="fillRA" fill="url(#blueBlood)"/></g>
+        <g clip-path="url(#clipLA)"><path id="fillLA" fill="url(#redBlood)"/></g>
+        <g clip-path="url(#clipRV)"><path id="fillRV" fill="url(#blueBlood)"/></g>
+        <g clip-path="url(#clipLV)"><path id="fillLV" fill="url(#redBlood)"/></g>
+      </g>
+
+      <!-- Visible venous entry ports make RA connections unmistakable -->
+      <g id="venousPorts">
+        <path class="tube-casing" stroke-width="27" d="M214 274L242 344"/>
+        <path class="tube-wall blue" stroke-width="21" d="M214 274L242 344"/>
+        <path class="tube-lumen blue" stroke-width="14" d="M214 274L242 344"/>
+
+        <path class="tube-casing" stroke-width="27" d="M178 452C188 432 210 430 232 434"/>
+        <path class="tube-wall blue" stroke-width="21" d="M178 452C188 432 210 430 232 434"/>
+        <path class="tube-lumen blue" stroke-width="14" d="M178 452C188 432 210 430 232 434"/>
+      </g>
+
+      <!-- Outflow tracts rise from their own ventricles through the central arterial corridor -->
+      <g id="vesselsFront">
+        <!-- LV -> aortic valve -> arch and descending aorta -->
+        <path class="tube-casing" stroke-width="26" d="M365 522C352 488 341 454 336 424C335 388 336 352 338 330C348 298 395 292 432 312C458 328 468 365 470 415L474 585C477 655 492 705 515 738"/>
+        <path class="tube-wall red" stroke-width="20" d="M365 522C352 488 341 454 336 424C335 388 336 352 338 330C348 298 395 292 432 312C458 328 468 365 470 415L474 585C477 655 492 705 515 738"/>
+        <path id="aortaTube" class="tube-lumen red" stroke-width="13.5" d="M365 522C352 488 341 454 336 424C335 388 336 352 338 330C348 298 395 292 432 312C458 328 468 365 470 415L474 585C477 655 492 705 515 738"/>
+        <path class="tube-wall red" stroke-width="9" d="M360 305L356 281M379 303L384 280"/>
+        <path class="tube-lumen red" stroke-width="5.5" d="M360 305L356 281M379 303L384 280"/>
+
+        <!-- RV -> pulmonary valve -> bifurcation to both adjacent lungs -->
+        <path class="tube-casing" stroke-width="25" d="M286 522C298 490 308 455 313 424C315 390 314 352 314 322"/>
+        <path class="tube-wall blue" stroke-width="19" d="M286 522C298 490 308 455 313 424C315 390 314 352 314 322"/>
+        <path id="paTube" class="tube-lumen blue" stroke-width="13" d="M286 522C298 490 308 455 313 424C315 390 314 352 314 322"/>
+
+        <path class="tube-casing" stroke-width="21" d="M314 322C304 282 288 245 275 204"/>
+        <path class="tube-wall blue" stroke-width="16" d="M314 322C304 282 288 245 275 204"/>
+        <path class="tube-lumen blue" stroke-width="10.5" d="M314 322C304 282 288 245 275 204"/>
+
+        <path class="tube-casing" stroke-width="21" d="M314 322C329 282 350 245 366 204"/>
+        <path class="tube-wall blue" stroke-width="16" d="M314 322C329 282 350 245 366 204"/>
+        <path class="tube-lumen blue" stroke-width="10.5" d="M314 322C329 282 350 245 366 204"/>
+      </g>
+
+      <!-- Cavity rims -->
+      <g pointer-events="none">
+        <path id="rimRA" class="chamber-rim" d="M292 335C268 316 231 319 213 342C199 362 202 402 214 427C228 443 258 446 289 433C294 402 297 363 292 335Z"/>
+        <path id="rimLA" class="chamber-rim" d="M352 335C374 318 407 320 426 342C442 363 443 400 431 425C417 442 385 445 354 432C349 400 348 362 352 335Z"/>
+        <path class="chamber-rim" d="M211 475C232 461 268 461 294 474C304 530 322 612 350 684C318 666 280 636 253 600C228 565 205 516 211 475Z"/>
+        <path class="chamber-rim" d="M350 474C373 461 405 463 424 479C436 520 428 571 411 612C396 644 372 672 352 688C339 645 336 585 340 530C342 505 345 486 350 474Z"/>
+      </g>
+
+      <g id="flowLayer"></g>
+
+      <!-- Four valves at their actual chamber boundaries / ventricular outlets -->
+      <g id="valves">
+        <ellipse class="papillary" cx="235" cy="520" rx="5" ry="10"/><ellipse class="papillary" cx="276" cy="522" rx="5" ry="10"/>
+        <ellipse class="papillary" cx="367" cy="522" rx="5" ry="10"/><ellipse class="papillary" cx="408" cy="522" rx="5" ry="10"/>
+
+        <g class="valve-group open" id="vTri">
+          <ellipse class="valve-ring" cx="256" cy="456" rx="35" ry="15"/>
+          <line class="chorda" id="triCL"/><line class="chorda" id="triCR"/>
+          <path class="annulus" d="M225 451L287 451"/>
+          <path class="leaflet" id="tri1"/><path class="leaflet" id="tri2"/>
+        </g>
+        <g class="valve-group open" id="vMit">
+          <ellipse class="valve-ring" cx="389" cy="456" rx="36" ry="15"/>
+          <line class="chorda" id="mitCL"/><line class="chorda" id="mitCR"/>
+          <path class="annulus" d="M357 451L421 451"/>
+          <path class="leaflet" id="mit1"/><path class="leaflet" id="mit2"/>
+        </g>
+        <g class="valve-group" id="vPul">
+          <ellipse class="valve-ring" cx="313" cy="424" rx="15" ry="13"/>
+          <path class="annulus" d="M304 424L322 424"/>
+          <path class="leaflet" id="pul1"/><path class="leaflet" id="pul2"/>
+        </g>
+        <g class="valve-group" id="vAo">
+          <ellipse class="valve-ring" cx="336" cy="424" rx="15" ry="13"/>
+          <path class="annulus" d="M327 424L345 424"/>
+          <path class="leaflet" id="ao1"/><path class="leaflet" id="ao2"/>
+        </g>
+      </g>
+
+      <g id="bloodLayer"></g>
+
+      <!-- Chamber readouts sit clear of all valves -->
+      <g id="chamberLabels">
+        <g transform="translate(206 354)"><rect width="84" height="40" rx="9" class="readout-bg"/><text x="42" y="18" class="chamber-name">دهلیز راست</text><text x="42" y="33" class="chamber-sub">از بدن</text></g>
+        <g transform="translate(352 354)"><rect width="84" height="40" rx="9" class="readout-bg"/><text x="42" y="18" class="chamber-name">دهلیز چپ</text><text x="42" y="33" class="chamber-sub">از شش‌ها</text></g>
+        <g transform="translate(214 540)"><rect width="84" height="40" rx="9" class="readout-bg"/><text x="42" y="18" class="chamber-name">بطن راست</text><text x="42" y="33" class="chamber-sub">به شش‌ها</text></g>
+        <g transform="translate(352 540)"><rect width="84" height="40" rx="9" class="readout-bg"/><text x="42" y="18" class="chamber-name">بطن چپ</text><text x="42" y="33" class="chamber-sub">به بدن</text></g>
+      </g>
+
+      <!-- Direct, non-overlapping part labels -->
+      <g id="labels">
+        <path class="leader" d="M130 145L143 148"/>
+        <rect x="8" y="124" width="122" height="39" rx="9" class="label-box blue"/>
+        <text x="69" y="141" class="label-text">بزرگ‌سیاهرگ بالایی</text><text x="69" y="155" class="label-sub">ورودی به دهلیز راست</text>
+
+        <path class="leader" d="M136 568L165 555"/>
+        <rect x="10" y="550" width="126" height="39" rx="9" class="label-box blue"/>
+        <text x="73" y="567" class="label-text">بزرگ‌سیاهرگ زیرین</text><text x="73" y="581" class="label-sub">ورودی به دهلیز راست</text>
+
+        <rect x="319" y="247" width="99" height="24" rx="8" class="label-box blue"/>
+        <text x="368.5" y="264" class="label-text">سرخرگ ششی</text>
+
+        <path class="leader" d="M496 240L424 278"/>
+        <rect x="496" y="207" width="134" height="39" rx="9" class="label-box red"/>
+        <text x="563" y="224" class="label-text">سیاهرگ‌های ششی</text><text x="563" y="238" class="label-sub">از شش‌ها به دهلیز چپ</text>
+
+        <path class="leader" d="M496 518L474 518"/>
+        <rect x="496" y="499" width="130" height="39" rx="9" class="label-box red"/>
+        <text x="561" y="516" class="label-text">سرخرگ آئورت</text><text x="561" y="530" class="label-sub">از بطن چپ به بدن</text>
+
+        <path class="leader" d="M496 454L445 462"/>
+        <rect x="496" y="437" width="118" height="36" rx="9" class="label-box red"/>
+        <text x="555" y="452" class="label-sub" style="fill:#ffc2ce;font-weight:700">دیوارهٔ ضخیم‌تر</text><text x="555" y="466" class="label-sub">بطن چپ</text>
+
+        <!-- Valve labels -->
+        <path class="leader" d="M300 416L304 421"/>
+        <rect x="265" y="405" width="35" height="19" rx="6" class="label-box gold"/><text x="282.5" y="418.5" class="valve-text">ششی</text>
+        <path class="leader" d="M345 421L346 416"/>
+        <rect x="346" y="405" width="42" height="19" rx="6" class="label-box gold"/><text x="367" y="418.5" class="valve-text">آئورت</text>
+
+        <path class="leader" d="M241 483L242 464"/>
+        <rect x="203" y="483" width="58" height="21" rx="6" class="label-box gold"/><text x="232" y="497.5" class="valve-text">سه‌لختی</text>
+        <path class="leader" d="M402 483L402 464"/>
+        <rect x="385" y="483" width="53" height="21" rx="6" class="label-box gold"/><text x="411.5" y="497.5" class="valve-text">میترال</text>
+      </g>
+    </svg>
+  </main>
+
+  <section class="dock" aria-label="کنترل ضربان قلب">
+    <!-- Slim heartbeat / ECG strip and plain-language valve state -->
+    <div class="pulse-bar">
+      <div class="phase-copy" aria-live="polite">
+        <span class="phase-badge" id="phaseBadge">♥</span>
+        <div style="min-width:0">
+          <b id="phaseTitle">آماده برای ضربان</b>
+          <small id="phaseHint">با «ضربان دستی» یک چرخه را آهسته ببین</small>
+        </div>
+      </div>
+      <div class="ecg-wrap">
+        <svg id="ecgSvg" viewBox="0 0 320 38" preserveAspectRatio="none" aria-label="نوار ضربان قلب">
+          <defs>
+            <pattern id="ecgGrid" width="12" height="10" patternUnits="userSpaceOnUse">
+              <path d="M12 0H0V10" fill="none" stroke="rgba(80,190,145,.08)" stroke-width=".7"/>
+            </pattern>
+          </defs>
+          <rect width="320" height="38" fill="url(#ecgGrid)"/>
+          <path id="ecgBase" fill="none" stroke="rgba(69,224,161,.25)" stroke-width="1.3"/>
+          <path id="ecgLive" fill="none" stroke="#58e3a6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle id="ecgDot" r="3" fill="#effff7" stroke="#45e0a1" stroke-width="1.4"/>
+          <text x="144" y="9" fill="#76a78f" font-size="7">P</text>
+          <text x="175" y="9" fill="#76a78f" font-size="7">QRS</text>
+          <text x="246" y="12" fill="#76a78f" font-size="7">T</text>
+        </svg>
+        <span class="sound-pop" id="soundPop">لُب</span>
+      </div>
+      <div class="valve-summary">
+        <span class="valve-pill open" id="avPill"><i></i><span>سه‌لختی و میترال: باز</span></span>
+        <span class="valve-pill" id="slPill"><i></i><span>ششی و آئورت: بسته</span></span>
+      </div>
+    </div>
+
+    <div class="dock-row">
+      <div class="actions">
+        <button type="button" class="btn primary" id="manualBtn" onclick="sendBloodPulse()">ضربان دستی</button>
+        <button type="button" class="btn auto" id="autoBtn" onclick="toggleAuto()">حالت خودکار</button>
+        <button type="button" class="btn stop" id="stopBtn" onclick="stopAuto()" hidden>خاموش کردن</button>
+        <button type="button" class="btn slow" id="slowBtn" title="تغییر بین نمایش آهسته برای یادگیری و ضربان واقعی" hidden>نمایش آهسته</button>
+      </div>
+      <div class="stat">
+        <small id="modeLabel">دستی</small>
+        <b id="bpmLabel">۷۲</b>
+        <em>ضربان</em>
+      </div>
+    </div>
+
+    <div class="activities" id="autoPanel">
+      <button type="button" class="chip" data-mode="sleep" data-bpm="55">خواب <span>۵۵</span></button>
+      <button type="button" class="chip active" data-mode="rest" data-bpm="72">استراحت <span>۷۲</span></button>
+      <button type="button" class="chip" data-mode="walk" data-bpm="95">راه‌رفتن <span>۹۵</span></button>
+      <button type="button" class="chip" data-mode="run" data-bpm="135">دویدن <span>۱۳۵</span></button>
+      <button type="button" class="chip" data-mode="sport" data-bpm="170">ورزش شدید <span>۱۷۰</span></button>
+      <button type="button" class="chip" data-mode="stress" data-bpm="110">استرس <span>۱۱۰</span></button>
+      <button type="button" class="chip" data-mode="fear" data-bpm="145">ترس <span>۱۴۵</span></button>
+    </div>
+  </section>
+
+  <script>
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const $ = (id) => document.getElementById(id);
+    const fa = new Intl.NumberFormat("fa-IR");
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const ease = (t) => t * t * (3 - 2 * t);
+    const rand = (a, b) => a + Math.random() * (b - a);
+
+    function svgEl(tag, attrs = {}) {
+      const el = document.createElementNS(SVG_NS, tag);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+      return el;
+    }
+    function setText(el, text) {
+      if (el.textContent !== text) el.textContent = text;
+    }
+
+    /* One clock drives chambers, all four valves, ECG and blood cells. */
+    let autoOn = false;
+    let manualPlaying = false;
+    let playing = false;
+    let slowMode = true;
+    let bpm = 72;
+    let phase = 0.18;
+    let lastPhaseKey = "";
+    let lastFrame = performance.now();
+
+    function bpmToMs(value) { return 60000 / value; }
+    function cycleMs() {
+      if (manualPlaying || !autoOn) return 4400;
+      const real = bpmToMs(bpm);
+      return slowMode ? clamp(real * 3, 1250, 3600) : real;
+    }
+
+    // Geometry is shared by visible flow guides and moving red/blue blood cells.
+    const FLOW_PATHS = {
+      svc:   { d: "M130 68C130 158 166 230 214 274L242 344C244 362 248 380 252 396", tone: "blue", group: "venous", arrows: [.35, .78] },
+      ivc:   { d: "M135 738C145 640 160 540 178 452C188 432 210 430 232 434C240 423 247 409 252 396", tone: "blue", group: "venous", arrows: [.3, .72] },
+      tri:   { d: "M252 396C254 418 256 438 256 456C258 480 270 502 286 522", tone: "blue", group: "av", arrows: [.55] },
+      paR:   { d: "M286 522C298 490 308 455 313 424C315 390 314 352 314 322C304 282 288 245 275 204", tone: "blue", group: "sl", arrows: [.27, .76] },
+      paL:   { d: "M286 522C298 490 308 455 313 424C315 390 314 352 314 322C329 282 350 245 366 204", tone: "blue", group: "sl", arrows: [.78] },
+      cap1:  { d: "M275 204C240 182 205 198 208 220C215 235 230 238 246 232", tone: "mix", group: "exchange", arrows: [] },
+      cap2:  { d: "M366 204C400 182 435 198 432 220C425 235 410 238 396 232", tone: "mix", group: "exchange", arrows: [] },
+      pv:    { d: "M246 232C258 270 305 292 352 342C362 360 378 378 388 396", tone: "red", group: "pulmVein", arrows: [.38, .8] },
+      pv2:   { d: "M396 232C418 265 428 304 424 346C414 365 400 380 388 396", tone: "red", group: "pulmVein", arrows: [.42] },
+      mit:   { d: "M388 396C389 418 389 438 389 456C385 482 376 503 365 522", tone: "red", group: "av", arrows: [.55] },
+      aorta: { d: "M365 522C352 488 341 454 336 424C335 388 336 352 338 330C348 298 395 292 432 312C458 328 468 365 470 415L474 585C477 655 492 705 515 738", tone: "red", group: "sl", arrows: [.22, .55, .82] },
+      body:  { d: "M515 738C420 752 230 752 135 738", tone: "mix", group: "exchange", arrows: [] }
+    };
+    const geometry = {};
+    const groupEls = {};
+
+    function buildFlowGuides() {
+      const measureGroup = svgEl("g", { visibility: "hidden" });
+      $("mainSvg").appendChild(measureGroup);
+      Object.entries(FLOW_PATHS).forEach(([key, item]) => {
+        const dash = svgEl("path", {
+          d: item.d,
+          class: `flow-dash ${item.tone}${item.group === "exchange" ? " on" : ""}`
+        });
+        $("flowLayer").appendChild(dash);
+        (groupEls[item.group] ||= []).push(dash);
+
+        const p = svgEl("path", { d: item.d, fill: "none" });
+        measureGroup.appendChild(p);
+        const len = p.getTotalLength() || 1;
+        geometry[key] = { path: p, len };
+
+        item.arrows.forEach((f) => {
+          const at = len * f;
+          const p0 = p.getPointAtLength(Math.max(0, at - 2));
+          const p1 = p.getPointAtLength(Math.min(len, at + 2));
+          const pt = p.getPointAtLength(at);
+          const angle = Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180 / Math.PI;
+          const arrow = svgEl("path", {
+            d: "M-5 -3.5L0 0L-5 3.5",
+            transform: `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)}) rotate(${angle.toFixed(1)})`,
+            class: `flow-arrow ${item.tone}${item.group === "venous" || item.group === "pulmVein" || item.group === "av" ? " on" : ""}`
+          });
+          $("flowLayer").appendChild(arrow);
+          if (item.group !== "exchange") (groupEls[item.group] ||= []).push(arrow);
+        });
+      });
+    }
+
+    function phaseInfo(p) {
+      if (p < 0.38) return { key: "fill", badge: "۱", title: "پرشدن بطن‌ها", hint: "سه‌لختی و میترال بازند؛ خون از دهلیز به بطن می‌رود", av: true, sl: false };
+      if (p < 0.50) return { key: "atria", badge: "۱", title: "انقباض کوتاه دهلیزها", hint: "رانش دهلیزها، پرشدن بطن‌ها را کامل می‌کند", av: true, sl: false };
+      if (p < 0.58) return { key: "s1", badge: "۲", title: "صدای اول: «لُب»", hint: "ورودی‌ها بسته شدند؛ فشار بطن بالا می‌رود", av: false, sl: false, sound: "لُب", snap: ["vTri", "vMit"] };
+      if (p < 0.88) return { key: "eject", badge: "۳", title: "تخلیهٔ بطن‌ها", hint: "بطن راست به شش‌ها و بطن چپ به آئورت؛ دهلیزها پر می‌شوند", av: false, sl: true };
+      return { key: "s2", badge: "۴", title: "صدای دوم: «داب»", hint: "دریچه‌های ششی و آئورت بسته می‌شوند تا خون برنگردد", av: false, sl: false, sound: "داب", snap: ["vPul", "vAo"] };
+    }
+
+    /* Valve leaflets */
+    const valveOpen = { av: 1, sl: 0 };
+    function mixPt(a, b, t) { return { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t) }; }
+    function curve(h, tip, bendX, bendY) {
+      const cx = (h.x + tip.x) / 2 + bendX;
+      const cy = (h.y + tip.y) / 2 + bendY;
+      return `M${h.x} ${h.y}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${tip.x.toFixed(1)} ${tip.y.toFixed(1)}`;
+    }
+    function drawAV(prefix, hL, hR, meetX, openLX, openRX, papLX, papRX, open) {
+      const tipL = mixPt({ x: meetX - 1, y: 458 }, { x: openLX, y: 480 }, open);
+      const tipR = mixPt({ x: meetX + 1, y: 458 }, { x: openRX, y: 480 }, open);
+      const bend = lerp(5.5, -2, open);
+      $(prefix + "1").setAttribute("d", curve({ x: hL, y: 451 }, tipL, 3, bend));
+      $(prefix + "2").setAttribute("d", curve({ x: hR, y: 451 }, tipR, -3, bend));
+      const cL = $(prefix + "CL"), cR = $(prefix + "CR");
+      cL.setAttribute("x1", tipL.x); cL.setAttribute("y1", tipL.y); cL.setAttribute("x2", papLX); cL.setAttribute("y2", 514);
+      cR.setAttribute("x1", tipR.x); cR.setAttribute("y1", tipR.y); cR.setAttribute("x2", papRX); cR.setAttribute("y2", 516);
+      cL.style.opacity = cR.style.opacity = lerp(.55, .2, open);
+    }
+    function drawSL(prefix, cx, open) {
+      const tipL = mixPt({ x: cx - .8, y: 428.5 }, { x: cx - 7, y: 416 }, open);
+      const tipR = mixPt({ x: cx + .8, y: 428.5 }, { x: cx + 7, y: 416 }, open);
+      const bend = lerp(4.5, -2.5, open);
+      $(prefix + "1").setAttribute("d", curve({ x: cx - 9, y: 424 }, tipL, 2.6, bend));
+      $(prefix + "2").setAttribute("d", curve({ x: cx + 9, y: 424 }, tipR, -2.6, bend));
+    }
+    function updateValves(info, dt) {
+      const avTarget = info.av ? 1 : 0;
+      const slTarget = info.sl ? 1 : 0;
+      const k = playing ? 1 - Math.exp(-(dt / 1000) * 20) : 1;
+      valveOpen.av += (avTarget - valveOpen.av) * k;
+      valveOpen.sl += (slTarget - valveOpen.sl) * k;
+      drawAV("tri", 226, 286, 256, 232, 280, 235, 276, valveOpen.av);
+      drawAV("mit", 358, 420, 389, 364, 414, 367, 408, valveOpen.av);
+      drawSL("pul", 313, valveOpen.sl);
+      drawSL("ao", 336, valveOpen.sl);
+
+      const map = [["vTri", info.av], ["vMit", info.av], ["vPul", info.sl], ["vAo", info.sl]];
+      map.forEach(([id, open]) => {
+        const el = $(id);
+        el.classList.toggle("open", open);
+        el.classList.toggle("snap", Boolean(info.snap && info.snap.includes(id)));
+      });
+    }
+
+    /* Filling/ejection volumes inside the cutaway chambers */
+    function volumes(p) {
+      if (p < 0.38) return { a: lerp(.78, .52, p / .38), v: lerp(.36, .78, ease(p / .38)) };
+      if (p < 0.50) return { a: lerp(.52, .22, ease((p - .38) / .12)), v: lerp(.78, 1, ease((p - .38) / .12)) };
+      if (p < 0.58) return { a: lerp(.22, .30, (p - .50) / .08), v: 1 };
+      if (p < 0.88) return { a: lerp(.30, .74, ease((p - .58) / .30)), v: lerp(1, .36, ease((p - .58) / .30)) };
+      return { a: lerp(.74, .79, (p - .88) / .12), v: .36 };
+    }
+    const fluidBounds = {
+      RA: [198, 298, 325, 442], LA: [346, 444, 325, 442],
+      RV: [204, 350, 468, 686], LV: [334, 436, 468, 690]
+    };
+    function setFluid(id, vol, now) {
+      const [x0, x1, top, bottom] = fluidBounds[id];
+      const y = bottom - clamp(vol, .05, 1) * (bottom - top);
+      const w = playing ? Math.sin(now * .004 + (id === "LA" || id === "LV" ? 1.5 : 0)) * 1.8 : 0;
+      const mid = (x0 + x1) / 2;
+      $( "fill" + id).setAttribute("d", `M${x0} ${y.toFixed(1)}Q${mid - 22} ${(y - 2 + w).toFixed(1)} ${mid} ${y.toFixed(1)}T${x1} ${y.toFixed(1)}L${x1} ${bottom + 6}L${x0} ${bottom + 6}Z`);
+    }
+    function updateHeart(now) {
+      const v = volumes(phase);
+      setFluid("RA", v.a, now); setFluid("LA", v.a, now + 60);
+      setFluid("RV", v.v, now + 20); setFluid("LV", v.v, now + 90);
+
+      const atrialKick = phase >= .38 && phase < .50 ? Math.sin((phase - .38) / .12 * Math.PI) : 0;
+      const squeeze = phase >= .50 && phase < .58 ? ease((phase - .50) / .08) * .7
+        : phase >= .58 && phase < .88 ? .7 + .3 * Math.sin((phase - .58) / .30 * Math.PI)
+        : phase >= .88 ? (1 - (phase - .88) / .12) * .3 : 0;
+      const s = 1 - squeeze * .014;
+      $("heart").setAttribute("transform", `translate(322 495) scale(${s.toFixed(4)}) translate(-322 -495)`);
+      $("squeezeGlow").style.opacity = (squeeze * .4).toFixed(2);
+      ["rimRA", "rimLA"].forEach((id) => {
+        $(id).style.stroke = atrialKick > .05 ? `rgba(238,205,255,${(.45 + atrialKick * .4).toFixed(2)})` : "";
+        $(id).style.strokeWidth = atrialKick > .05 ? (4 + atrialKick * 2).toFixed(1) : "";
+      });
+    }
+
+    /* Small blood cells: no cell is emitted across a closed valve. */
+    const cells = [];
+    const spawnAcc = {};
+    const emitters = [
+      { key: "svc", group: "venous", color: [65, 196, 255], rate: 4.2 },
+      { key: "ivc", group: "venous", color: [65, 196, 255], rate: 3.8 },
+      { key: "tri", group: "av", color: [65, 196, 255], rate: 8.5, valve: true },
+      { key: "paR", group: "sl", color: [65, 196, 255], rate: 7.5, valve: true },
+      { key: "paL", group: "sl", color: [65, 196, 255], rate: 4.5, valve: true },
+      { key: "cap1", group: "exchange", color: "up", rate: 2.2 },
+      { key: "cap2", group: "exchange", color: "up", rate: 2.2 },
+      { key: "pv", group: "pulmVein", color: [255, 82, 112], rate: 4.2 },
+      { key: "pv2", group: "pulmVein", color: [255, 82, 112], rate: 2.2 },
+      { key: "mit", group: "av", color: [255, 82, 112], rate: 8.5, valve: true },
+      { key: "aorta", group: "sl", color: [255, 82, 112], rate: 9, valve: true },
+      { key: "body", group: "exchange", color: "down", rate: 2.5 }
+    ];
+    function groupActive(group, info) {
+      if (group === "av") return info.av;
+      if (group === "sl") return info.sl;
+      return true;
+    }
+    function cellColor(c, t) {
+      if (Array.isArray(c)) return `rgb(${c[0]},${c[1]},${c[2]})`;
+      const blue = [65, 196, 255], red = [255, 82, 112];
+      const m = ease(clamp((t - .1) / .8, 0, 1));
+      const a = c === "up" ? blue : red, b = c === "up" ? red : blue;
+      return `rgb(${Math.round(lerp(a[0], b[0], m))},${Math.round(lerp(a[1], b[1], m))},${Math.round(lerp(a[2], b[2], m))})`;
+    }
+    function addCell(em, t, life) {
+      if (cells.length >= 75) return;
+      const color = Array.isArray(em.color) ? cellColor(em.color, 0) : "#9d8edc";
+      const el = svgEl("circle", { r: em.valve ? 3.6 : 3.3, fill: color, stroke: "#fff", "stroke-width": .6, "stroke-opacity": .55, class: "blood-dot" });
+      $("bloodLayer").appendChild(el);
+      const cell = { em, el, t, life, jitter: rand(-3, 3) };
+      cells.push(cell);
+      placeCell(cell);
+    }
+    function placeCell(cell) {
+      const g = geometry[cell.em.key];
+      if (!g) return;
+      const at = clamp(cell.t, 0, 1) * g.len;
+      const p = g.path.getPointAtLength(at);
+      const p0 = g.path.getPointAtLength(Math.max(0, at - 2));
+      const p1 = g.path.getPointAtLength(Math.min(g.len, at + 2));
+      const dx = p1.x - p0.x, dy = p1.y - p0.y, m = Math.hypot(dx, dy) || 1;
+      cell.el.setAttribute("cx", (p.x - dy / m * cell.jitter).toFixed(1));
+      cell.el.setAttribute("cy", (p.y + dx / m * cell.jitter).toFixed(1));
+      const fade = clamp(Math.min(cell.t / .08, (1 - cell.t) / .09), 0, 1);
+      cell.el.setAttribute("opacity", (.95 * fade).toFixed(2));
+      if (!Array.isArray(cell.em.color)) cell.el.setAttribute("fill", cellColor(cell.em.color, cell.t));
+    }
+    function clearCells() {
+      while (cells.length) cells.pop().el.remove();
+    }
+    function seedStillCells(info) {
+      clearCells();
+      emitters.forEach((em) => {
+        if (!groupActive(em.group, info)) return;
+        const n = em.valve ? 3 : 2;
+        for (let i = 0; i < n; i++) addCell(em, (i + 1) / (n + 1), Infinity);
+      });
+    }
+    function updateCells(dt, info) {
+      for (let i = cells.length - 1; i >= 0; i--) {
+        const c = cells[i];
+        if (!playing) break;
+        c.t += dt / c.life;
+        if (c.t >= 1) { c.el.remove(); cells.splice(i, 1); }
+        else placeCell(c);
+      }
+      if (!playing) return;
+      const dur = cycleMs();
+      const hr = clamp(Math.sqrt(bpm / 72), .85, 1.45);
+      const phaseEnd = info.key === "fill" || info.key === "atria" ? .50 : info.key === "eject" ? .88 : phase + .05;
+      const remain = Math.max(45, (phaseEnd - phase) * dur);
+      emitters.forEach((em) => {
+        if (!groupActive(em.group, info)) { spawnAcc[em.key] = 0; return; }
+        if (em.valve && remain < 90) return;
+        const kick = em.key === "tri" || em.key === "mit" ? (info.key === "atria" ? 1.35 : 1) : 1;
+        spawnAcc[em.key] = (spawnAcc[em.key] || 0) + dt / 1000 * em.rate * hr * kick;
+        while (spawnAcc[em.key] >= 1) {
+          spawnAcc[em.key] -= 1;
+          const life = em.valve ? clamp(remain * rand(.5, .84), 80, 2200)
+            : em.group === "exchange" ? clamp(dur * rand(.16, .25), 360, 1400)
+            : clamp(dur * rand(.22, .34), 240, 1900);
+          addCell(em, 0, life);
+          if (cells.length >= 75) { spawnAcc[em.key] = 0; break; }
+        }
+      });
+    }
+
+    /* Slim ECG bar */
+    function ecgY(p) {
+      const g = (x, mu, s) => Math.exp(-.5 * ((x - mu) / s) ** 2);
+      return 23 - 4.5 * g(p, .35, .018) + 3 * g(p, .475, .005) - 15 * g(p, .486, .006) + 6 * g(p, .498, .006) - 5.5 * g(p, .73, .035);
+    }
+    let ecgFull = "";
+    function buildECG() {
+      let d = "";
+      for (let i = 0; i <= 220; i++) {
+        const p = i / 220;
+        d += (i ? "L" : "M") + (5 + p * 310).toFixed(1) + " " + ecgY(p).toFixed(1);
+      }
+      ecgFull = d;
+      $("ecgBase").setAttribute("d", d);
+    }
+    function updateECG() {
+      const count = Math.max(1, Math.floor(phase * 220));
+      let d = "";
+      for (let i = 0; i <= count; i++) {
+        const p = i / 220;
+        d += (i ? "L" : "M") + (5 + p * 310).toFixed(1) + " " + ecgY(p).toFixed(1);
+      }
+      $("ecgLive").setAttribute("d", d);
+      $("ecgLive").style.opacity = playing ? "1" : ".45";
+      $("ecgDot").setAttribute("cx", (5 + phase * 310).toFixed(1));
+      $("ecgDot").setAttribute("cy", ecgY(phase).toFixed(1));
+    }
+
+    function updateUI(info) {
+      if (!playing && !autoOn && !manualPlaying) {
+        setText($("phaseBadge"), "♥");
+        setText($("phaseTitle"), "آماده برای ضربان");
+        setText($("phaseHint"), "با «ضربان دستی» یک چرخه را آهسته ببین");
+      } else {
+        setText($("phaseBadge"), fa.format(Number(info.badge) || info.badge));
+        setText($("phaseTitle"), info.title);
+        setText($("phaseHint"), info.hint);
+      }
+      const idleOpen = !playing && !autoOn && !manualPlaying ? true : info.av;
+      $("avPill").classList.toggle("open", idleOpen);
+      $("slPill").classList.toggle("open", info.sl);
+      setText($("avPill").lastElementChild, `سه‌لختی و میترال: ${idleOpen ? "باز" : "بسته"}`);
+      setText($("slPill").lastElementChild, `ششی و آئورت: ${info.sl ? "باز" : "بسته"}`);
+
+      const activeGroups = { venous: true, pulmVein: true, exchange: true, av: info.av, sl: info.sl };
+      Object.entries(groupEls).forEach(([group, els]) => els.forEach((el) => el.classList.toggle("on", activeGroups[group])));
+
+      if (info.key !== lastPhaseKey) {
+        const pop = $("soundPop");
+        if (playing && info.sound) {
+          pop.textContent = info.sound;
+          pop.classList.add("show");
+        } else {
+          pop.classList.remove("show");
+        }
+        lastPhaseKey = info.key;
+      }
+      document.body.classList.toggle("paused", !playing);
+    }
+
+    function renderBpm() {
+      const bpmEl = $("bpmLabel");
+      bpmEl.textContent = autoOn ? fa.format(bpm) : (manualPlaying ? "آهسته" : "—");
+      bpmEl.classList.toggle("word", !autoOn && manualPlaying);
+      $("modeLabel").textContent = autoOn ? (slowMode ? "خودکار · آهسته‌نما" : "خودکار · واقعی") : "دستی";
+      $("slowBtn").textContent = slowMode ? "آهسته‌نما" : "واقعی ۱×";
+    }
+
+    function sendBloodPulse() {
+      if (manualPlaying) return;
+      autoOn = false;
+      manualPlaying = true;
+      playing = true;
+      phase = 0;
+      lastPhaseKey = "";
+      clearCells();
+      document.body.classList.remove("auto-active");
+      $("autoPanel").classList.remove("show");
+      $("manualBtn").disabled = true;
+      $("manualBtn").textContent = "در حال ضربان…";
+      $("autoBtn").classList.remove("on");
+      $("autoBtn").textContent = "حالت خودکار";
+      $("stopBtn").hidden = true;
+      $("slowBtn").hidden = true;
+      renderBpm();
+      fitStageToDock();
+    }
+
+    function startAuto() {
+      autoOn = true;
+      manualPlaying = false;
+      playing = true;
+      phase = 0;
+      lastPhaseKey = "";
+      clearCells();
+      document.body.classList.add("auto-active");
+      $("autoPanel").classList.add("show");
+      $("manualBtn").disabled = true;
+      $("manualBtn").textContent = "ضربان دستی";
+      $("autoBtn").classList.add("on");
+      $("autoBtn").textContent = "خودکار روشن است";
+      $("stopBtn").hidden = false;
+      $("slowBtn").hidden = false;
+      renderBpm();
+      fitStageToDock();
+    }
+    function toggleAuto() {
+      if (autoOn) stopAuto();
+      else startAuto();
+    }
+    function stopAuto() {
+      autoOn = false;
+      manualPlaying = false;
+      playing = false;
+      phase = .18;
+      lastPhaseKey = "";
+      document.body.classList.remove("auto-active");
+      $("autoPanel").classList.remove("show");
+      $("manualBtn").disabled = false;
+      $("manualBtn").textContent = "ضربان دستی";
+      $("autoBtn").classList.remove("on");
+      $("autoBtn").textContent = "حالت خودکار";
+      $("stopBtn").hidden = true;
+      $("slowBtn").hidden = true;
+      $("soundPop").classList.remove("show");
+      renderBpm();
+      fitStageToDock();
+      const info = phaseInfo(phase);
+      updateValves(info, 16);
+      updateHeart(performance.now());
+      updateUI(info);
+      updateECG();
+      seedStillCells(info);
+    }
+    function setActivity(button) {
+      document.querySelectorAll(".chip").forEach((chip) => chip.classList.remove("active"));
+      button.classList.add("active");
+      bpm = Number(button.dataset.bpm);
+      renderBpm();
+    }
+
+    document.querySelectorAll(".chip").forEach((chip) => chip.addEventListener("click", () => setActivity(chip)));
+    $("slowBtn").addEventListener("click", () => { slowMode = !slowMode; renderBpm(); });
+    document.addEventListener("visibilitychange", () => { lastFrame = performance.now(); });
+    window.sendBloodPulse = sendBloodPulse;
+    window.toggleAuto = toggleAuto;
+    window.stopAuto = stopAuto;
+
+    function frame(now) {
+      const rawDt = Math.max(0, now - lastFrame);
+      const clockDt = clamp(rawDt, 0, 250);
+      const visualDt = clamp(rawDt, 0, 50);
+      lastFrame = now;
+
+      if (playing) {
+        phase += clockDt / cycleMs();
+        if (phase >= 1) {
+          if (autoOn) {
+            phase %= 1;
+          } else {
+            manualPlaying = false;
+            playing = false;
+            phase = .18;
+            $("manualBtn").disabled = false;
+            $("manualBtn").textContent = "ضربان دستی";
+            renderBpm();
+            seedStillCells(phaseInfo(phase));
+          }
+        }
+      }
+
+      const info = phaseInfo(phase);
+      updateValves(info, visualDt);
+      updateHeart(now);
+      updateUI(info);
+      updateECG();
+      updateCells(visualDt, info);
+      requestAnimationFrame(frame);
+    }
+
+    const dockEl = document.querySelector(".dock");
+    const stageEl = document.querySelector(".stage");
+    function fitStageToDock() {
+      const gap = window.innerWidth <= 460 ? 26 : 28;
+      stageEl.style.paddingBottom = `${Math.ceil(dockEl.getBoundingClientRect().height + gap)}px`;
+    }
+    if ("ResizeObserver" in window) new ResizeObserver(fitStageToDock).observe(dockEl);
+    window.addEventListener("resize", fitStageToDock);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitStageToDock);
+
+    buildFlowGuides();
+    buildECG();
+    stopAuto();
+    fitStageToDock();
+    requestAnimationFrame(frame);
+  </script>
+  <script src="MusicPlayer.js" onerror="this.remove()"></script>
+</body>
+</html>

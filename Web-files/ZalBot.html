@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" id="themeColorMeta">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>ZalVerse | زال‌ورس</title>
+    <link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+:root{
+  --paper: #f5f5f7;
+  --card: #ffffff;
+  --ink: #1d1d1f;
+  --soft: #64748b;
+  --line: #e5e5e7;
+  --accent: #0071e3;
+  --accent-soft: #e3f0ff;
+  --accent-hover: #0058b8;
+  --amber: #b4591c;
+  --amber-soft: #f7ead6;
+  --user: #0071e3;
+  --user-text: #ffffff;
+  --headbg: rgba(255,255,255,0.85);
+  --dot: rgba(0,0,0,0.04);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 15px rgba(0,113,227,0.15);
+}
+body[data-theme="dark"], body.night {
+  --paper: #0b1120;
+  --card: #0f172a;
+  --ink: #ffffff;
+  --soft: #94a3b8;
+  --line: rgba(255,255,255,0.10);
+  --accent: #2997ff;
+  --accent-soft: rgba(41,151,255,0.15);
+  --accent-hover: #4dacff;
+  --amber: #e8b45a;
+  --amber-soft: rgba(232,180,90,0.15);
+  --user: #2997ff;
+  --user-text: #0b1120;
+  --headbg: rgba(11,17,32,0.85);
+  --dot: rgba(255,255,255,0.03);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 15px rgba(41,151,255,0.25);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  height:100%;
+  font-family:Vazirmatn,Tahoma,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);
+  background-size:22px 22px;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  -webkit-tap-highlight-color:transparent;
+  overscroll-behavior:none;
+  transition:background-color .4s ease, color .4s ease;
+  line-height:1.5;
+}
+#chat{
+  display:flex;
+  flex-direction:column;
+  height:100dvh;
+  height:100vh;
+  max-width:960px;
+  margin:0 auto;
+  padding-top:env(safe-area-inset-top,0);
+  padding-bottom:env(safe-area-inset-bottom,0);
+  padding-left:env(safe-area-inset-left,0);
+  padding-right:env(safe-area-inset-right,0);
+}
+#chatHead{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 16px;
+  border-bottom:1px solid var(--line);
+  background:var(--headbg);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  transition:background-color .4s ease, border-color .4s ease;
+  min-height:60px;
+}
+.head-txt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.head-txt b{font-size:15px;font-weight:800;color:var(--ink)}
+.head-txt span{font-size:10.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{
+  font-size:10.5px;
+  color:var(--accent);
+  background:var(--accent-soft);
+  border-radius:999px;
+  padding:3px 10px;
+  white-space:nowrap;
+  font-weight:600;
+  transition:background-color .4s ease, color .4s ease;
+}
+.badge.test{background:var(--amber-soft);color:var(--amber)}
+.icon-btn{
+  width:40px;height:40px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--card);
+  cursor:pointer;
+  color:var(--soft);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  transition:all .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.icon-btn:hover,.icon-btn:focus-visible{color:var(--accent);border-color:var(--accent);outline:none}
+.icon-btn:active{transform:scale(0.95)}
+#msgs{
+  flex:1;
+  overflow-y:auto;
+  padding:20px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  scroll-behavior:smooth;
+}
+#msgs::-webkit-scrollbar{width:6px}
+#msgs::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+#msgs::-webkit-scrollbar-track{background:transparent}
+.msg{
+  max-width:min(660px,92%);
+  display:flex;
+  gap:12px;
+  animation:rise .3s ease both;
+  will-change:transform,opacity;
+}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.msg.bot{align-self:flex-start}
+.msg.user{align-self:flex-end}
+.avatar{
+  width:56px;
+  height:56px;
+  object-fit:contain;
+  border-radius:14px;
+  background:var(--card);
+  border:1px solid var(--line);
+  padding:2px;
+  flex-shrink:0;
+  margin-top:2px;
+  image-rendering:-webkit-optimize-contrast;
+  image-rendering:crisp-edges;
+  image-rendering:auto;
+  transition:transform .38s ease, background-color .4s ease, border-color .4s ease;
+  will-change:transform;
+}
+.avatar.swap{animation:pop .38s}
+@keyframes pop{40%{transform:scale(1.15) rotate(-4deg)}}
+.col{min-width:0;display:flex;flex-direction:column}
+.msg-head{
+  font-size:10.5px;
+  color:var(--soft);
+  margin-bottom:4px;
+  display:flex;
+  gap:8px;
+  align-items:baseline;
+}
+.msg-head b{color:var(--ink);font-size:11.5px;font-weight:700}
+.mood-tag{
+  font-size:10px;
+  color:var(--amber);
+  background:var(--amber-soft);
+  border-radius:999px;
+  padding:1px 8px;
+  transition:background-color .4s ease, color .4s ease;
+}
+.bubble{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px 14px 14px 4px;
+  padding:10px 14px;
+  font-size:14px;
+  line-height:1.9;
+  word-wrap:break-word;
+  overflow-wrap:break-word;
+  transition:background-color .4s ease, border-color .4s ease;
+  box-shadow:var(--shadow-sm);
+}
+.msg.user .bubble{
+  background:var(--user);
+  color:var(--user-text);
+  border-color:var(--user);
+  border-radius:14px 14px 4px 14px;
+}
+.bubble p{margin:0 0 6px}
+.bubble p:last-child{margin:0}
+.bubble ul,.bubble ol{margin:4px 18px 6px 0;padding:0}
+.bubble li{margin-bottom:3px}
+.bubble strong{font-weight:800}
+.bubble a{color:var(--accent);text-decoration:underline}
+.caret{
+  display:inline-block;
+  width:7px;height:15px;
+  background:var(--accent);
+  vertical-align:-2px;
+  animation:ck .8s steps(2) infinite;
+  border-radius:1px;
+}
+@keyframes ck{50%{opacity:0}}
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-self:flex-start;
+  max-width:min(660px,92%);
+}
+.chips button{
+  border:1px solid var(--accent);
+  color:var(--accent);
+  background:var(--card);
+  border-radius:999px;
+  padding:8px 14px;
+  font:inherit;
+  font-size:12.5px;
+  cursor:pointer;
+  transition:all .2s ease;
+  min-height:36px;
+  -webkit-tap-highlight-color:transparent;
+}
+.chips button:hover,.chips button:focus-visible{background:var(--accent-soft);outline:none}
+.chips button:active{transform:scale(0.97)}
+#composer{
+  display:flex;
+  gap:10px;
+  padding:12px 16px;
+  border-top:1px solid var(--line);
+  background:var(--card);
+  transition:background-color .4s ease, border-color .4s ease;
+  align-items:flex-end;
+}
+#input{
+  flex:1;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 14px;
+  font:inherit;
+  font-size:16px;
+  background:var(--paper);
+  color:var(--ink);
+  resize:none;
+  max-height:120px;
+  outline:none;
+  line-height:1.8;
+  transition:border-color .2s ease, background-color .4s ease;
+  -webkit-appearance:none;
+  appearance:none;
+}
+#input:focus{border-color:var(--accent)}
+#input::placeholder{color:var(--soft);opacity:.7}
+#btnSend{
+  width:46px;height:46px;
+  border-radius:12px;
+  background:var(--accent);
+  color:#fff;
+  border:0;
+  cursor:pointer;
+  flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+#btnSend:hover:not(:disabled){background:var(--accent-hover);box-shadow:var(--shadow-md)}
+#btnSend:active:not(:disabled){transform:scale(0.95)}
+#btnSend:disabled{opacity:.5;cursor:not-allowed}
+#toast{
+  position:fixed;
+  bottom:calc(24px + env(safe-area-inset-bottom,0));
+  right:50%;
+  transform:translate(50%,14px);
+  background:var(--ink);
+  color:var(--paper);
+  padding:11px 20px;
+  border-radius:11px;
+  font-size:13px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .28s ease, transform .28s ease;
+  z-index:80;
+  max-width:88vw;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+  line-height:1.6;
+}
+#toast.show{opacity:1;transform:translate(50%,0)}
+@media (max-width:640px){
+  .msg,.chips{max-width:100%}
+  .avatar{width:48px;height:48px;border-radius:12px}
+  #msgs{padding:16px 12px;gap:14px}
+  #composer{padding:10px 12px;gap:8px}
+  #input{padding:10px 12px;font-size:16px}
+  #btnSend{width:44px;height:44px}
+  #chatHead{padding:10px 12px;gap:8px;min-height:56px}
+  .head-txt b{font-size:14px}
+  .head-txt span{font-size:10px}
+  .badge{font-size:9.5px;padding:2px 8px}
+  .bubble{padding:9px 12px;font-size:13.5px;line-height:1.85}
+  .chips button{padding:7px 12px;font-size:12px;min-height:34px}
+}
+@media (max-width:380px){
+  .avatar{width:42px;height:42px;border-radius:10px}
+  .badge{display:none}
+  #msgs{padding:12px 10px}
+  .bubble{font-size:13px;padding:8px 11px}
+  .msg-head{font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:0.01ms !important;
+    transition-duration:0.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   پنل خوش‌آمدگویی (فقط بار اول)
+   ═══════════════════════════════════════════════════════════════ */
+#welcomeOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.welcome-card {
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 35px 30px;
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.welcome-card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: var(--accent);
+}
+.welcome-card p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--soft);
+    margin-bottom: 18px;
+}
+.welcome-card strong {
+    color: var(--ink);
+}
+.welcome-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+.welcome-btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    text-decoration: none;
+    display: block;
+}
+.welcome-btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+.welcome-btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    padding: 14px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    text-decoration: none;
+    display: block;
+}
+.welcome-btn-secondary:hover {
+    background: var(--paper);
+    transform: translateY(-2px);
+}
+@media (max-width: 480px) {
+    .welcome-card { padding: 25px 20px; border-radius: 20px; }
+    .welcome-card h2 { font-size: 1.3rem; }
+    .welcome-card p { font-size: 0.9rem; }
+}
+/* دکمه خانه — پر و واقعی */
+.icon-btn.home-btn{
+  width:auto;
+  height:40px;
+  padding:0 16px;
+  gap:8px;
+  background:var(--accent);
+  color:#fff;
+  border:1px solid var(--accent);
+  border-radius:10px;
+  box-shadow:0 3px 10px rgba(0,113,227,0.35);
+  text-decoration:none;
+  font-family:inherit;
+  font-size:13px;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:all .18s ease;
+  white-space:nowrap;
+}
+.icon-btn.home-btn svg{
+  width:16px;
+  height:16px;
+  flex-shrink:0;
+}
+.icon-btn.home-btn:hover,
+.icon-btn.home-btn:focus-visible{
+  background:var(--accent-hover);
+  border-color:var(--accent-hover);
+  color:#fff;
+  box-shadow:0 6px 18px rgba(0,113,227,0.5);
+  transform:translateY(-2px);
+  outline:none;
+}
+.icon-btn.home-btn:active{
+  transform:translateY(0) scale(0.96);
+  box-shadow:0 2px 6px rgba(0,113,227,0.4);
+}
+
+/* موبایل: فقط آیکون */
+@media (max-width:480px){
+  .icon-btn.home-btn{
+    width:40px;
+    padding:0;
+  }
+  .icon-btn.home-btn span{ display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     پنل خوش‌آمدگویی (بار اول)
+     ═══════════════════════════════════════════════════════════════ -->
+<div id="welcomeOverlay">
+    <div class="welcome-card">
+        <h2>🤖 به زال‌بات خوش آمدید!</h2>
+        <p>
+            شما می‌توانید در هر ساعت از روز <strong>۵ سوال</strong> از من بپرسید.<br>
+            پس از گذشت یک ساعت، سوالات شما دوباره پر می‌شود.
+        </p>
+        <p style="font-size: 0.85rem; background: var(--amber-soft); color: var(--amber); padding: 10px; border-radius: 10px;">
+            ⚠️ توجه: هوش مصنوعی ممکن است اشتباه کند. لطفاً پاسخ‌ها را با دقت بررسی کنید.
+        </p>
+        <div class="welcome-actions">
+            <button id="btnStartChat" class="welcome-btn-primary">شروع مکالمه</button>
+            <a href="../index.html" class="welcome-btn-secondary">بازگشت به صفحه اصلی</a>
+        </div>
+    </div>
+</div>
+
+<main id="chat">
+<header id="chatHead">
+  <a href="../index.html" class="icon-btn home-btn" title="بازگشت به صفحه اصلی" aria-label="بازگشت به صفحه اصلی">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 11l9-9 9 9"/>
+      <path d="M5 10v10a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V10"/>
+    </svg>
+    <span>خانه</span>
+  </a>
+  <div class="head-txt">
+    <b>زال‌بات</b>
+    <span>دستیار علمی زال‌ورس | ZalVerse</span>
+  </div>
+  <span class="badge" id="limitBadge">۵/۵ · Cloudflare</span>
+  <button id="btnClear" class="icon-btn" title="پاک‌کردن گفتگو" aria-label="پاک‌کردن گفتگو">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2m-8 0 1 13h8l1-13M10 11v6M14 11v6"/></svg>
+  </button>
+</header>
+  <div id="msgs" role="log" aria-live="polite"></div>
+  <form id="composer">
+    <textarea id="input" rows="1" maxlength="600" placeholder="سؤالت را بنویس…" aria-label="پیام"></textarea>
+    <button id="btnSend" type="submit" aria-label="ارسال">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:scaleX(-1)" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+    </button>
+  </form>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const faDigits = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
+/* ═══ مدیریت پنل خوش‌آمدگویی ═══ */
+document.addEventListener('DOMContentLoaded', () => {
+    const overlay = document.getElementById('welcomeOverlay');
+    if (!localStorage.getItem('zalbot_welcome_seen')) {
+        overlay.style.display = 'flex';
+    }
+    document.getElementById('btnStartChat').addEventListener('click', () => {
+        overlay.style.display = 'none';
+        localStorage.setItem('zalbot_welcome_seen', 'true');
+        document.getElementById('input').focus();
+    });
+});
+
+function toast(m){
+  const t = $('#toast');
+  t.textContent = m;
+  t.classList.add('show');
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove('show'), 4500);
+}
+
+const normFa = t => (t||'')
+  .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+  .replace(/ي/g,'ی').replace(/ك/g,'ک')
+  .replace(/\u200c/g,'')
+  .toLowerCase();
+
+/* ═══════════════════════════════════════════════════════════════
+   اتصال به Worker
+   ═══════════════════════════════════════════════════════════════ */
+const WORKER_URL = 'https://zalverse-ai.hodazal6666.workers.dev';
+const HOURLY_LIMIT = 5;
+const TEST_MODE = false; /* ← برای تست موقت true کن، قبل از انتشار false */
+
+/* ═══ مسیر پایه — از محل فایل ZalBot.html ═══ */
+const PAGE_BASE = (function(){
+  const url = window.location.href.split('#')[0].split('?')[0];
+  return url.substring(0, url.lastIndexOf('/') + 1);
+})();
+
+/* ═══ حافظه و محدودیت دستگاه ═══ */
+const DEVICE_KEY = 'zalbot_device_id';
+const USAGE_KEY  = 'zalbot_hourly_usage';
+const MEMORY_KEY = 'zalbot_important_memory';
+
+function getDeviceId(){
+  let id = localStorage.getItem(DEVICE_KEY);
+  if(!id){
+    try{ id = crypto.randomUUID(); }
+    catch(e){ id = 'dev-'+Date.now()+'-'+Math.random().toString(36).slice(2); }
+    localStorage.setItem(DEVICE_KEY, id);
+  }
+  return id;
+}
+
+function getUsage(){
+  try{
+    const data = JSON.parse(localStorage.getItem(USAGE_KEY) || '{}');
+    if(!Array.isArray(data.times) || !data.start || Date.now()-data.start >= 3600000){
+      return { start: Date.now(), times: [] };
+    }
+    return data;
+  }catch(e){ return { start: Date.now(), times: [] }; }
+}
+
+function checkMessageLimit(){
+  if(TEST_MODE) return { allowed: true, remaining: 999, used: 0 };
+  const usage = getUsage();
+  if(usage.times.length >= HOURLY_LIMIT){
+    return {
+      allowed: false,
+      remaining: Math.ceil((3600000-(Date.now()-usage.start))/60000),
+      used: usage.times.length
+    };
+  }
+  return { allowed: true, remaining: HOURLY_LIMIT-usage.times.length, used: usage.times.length };
+}
+
+function consumeMessage(){
+  if(TEST_MODE) return;
+  const usage = getUsage();
+  usage.times.push(Date.now());
+  localStorage.setItem(USAGE_KEY, JSON.stringify(usage));
+}
+
+function updateLimitBadge(){
+  const badge = $('#limitBadge');
+  if(!badge) return;
+  if(TEST_MODE){
+    badge.textContent = '∞ · حالت تست';
+    badge.classList.add('test');
+    return;
+  }
+  badge.classList.remove('test');
+  const usage = getUsage();
+  const left = Math.max(0, HOURLY_LIMIT-usage.times.length);
+  badge.textContent = faDigits(left) + '/' + faDigits(HOURLY_LIMIT) + ' · Cloudflare';
+}
+
+function getImportantMemory(){
+  try{ return JSON.parse(localStorage.getItem(MEMORY_KEY) || '{"name":null,"interests":[]}'); }
+  catch(e){ return { name:null, interests:[] }; }
+}
+
+/* ═══ اسکین ربات — هماهنگ با index.html ═══ */
+function getRobotSkin(){
+  const candidates = ['robotSkin', 'zalbot_skin', 'robot_skin'];
+  for(const k of candidates){
+    try{
+      const v = localStorage.getItem(k);
+      if(v === 'skin_teacher') return 'teacher';
+      if(v === 'skin_classic') return 'classic';
+    }catch(e){}
+  }
+  return 'classic';
+}
+
+/* ═══ تشخیص تم ═══ */
+let lastTheme = '';
+let lastSkin = '';
+
+function detectTheme(){
+  if(document.body.getAttribute('data-theme') === 'dark') return 'dark';
+  if(document.body.classList.contains('night')) return 'dark';
+  try{ if(localStorage.getItem('theme') === 'dark') return 'dark'; }catch(e){}
+  return 'light';
+}
+
+/* ═══ نقشه حالات ═══ */
+const MOOD_TO_EN = {
+  'خوش آمد گو': 'welcome',
+  'دوستانه': 'friendly',
+  'جدی': 'serious',
+  'راهنما': 'guide',
+  'متفکر': 'thinker',
+  'مشتاق': 'eager',
+  'آرام': 'calm',
+  'پیشنهاد دهنده': 'offer',
+  'پیشنهاددهنده': 'offer',
+  'کنجکاو': 'curious'
+};
+
+/* ═══ ساخت مسیر تصویر — با پوشه‌های جدید skin_classic و skin_teacher ═══ */
+function buildImagePath(mood, theme, skin){
+  const moodEn = MOOD_TO_EN[mood] || 'welcome';
+  const dayNightEn = theme === 'dark' ? 'night' : 'day';
+  const fileName = moodEn + '-' + dayNightEn + '.png';
+  const skinFolder = skin === 'teacher' ? 'skin_teacher/' : 'skin_classic/';
+  return PAGE_BASE + 'Robot-img/' + skinFolder + fileName;
+}
+
+function syncTheme(){
+  const t = detectTheme();
+  const skin = getRobotSkin();
+
+  const meta = document.getElementById('themeColorMeta');
+  if(meta) meta.setAttribute('content', t === 'dark' ? '#0b1120' : '#ffffff');
+
+  if(t === lastTheme && skin === lastSkin) return;
+  lastTheme = t;
+  lastSkin = skin;
+
+  if(document.body.getAttribute('data-theme') !== t){
+    document.body.setAttribute('data-theme', t);
+  }
+  document.body.classList.toggle('night', t === 'dark');
+
+  document.querySelectorAll('img.avatar').forEach(img => {
+    const mood = img.dataset.mood || 'خوش آمد گو';
+    img.onerror = function(){ img.onerror = null; img.style.visibility = 'hidden'; };
+    img.style.visibility = '';
+    img.src = buildImagePath(mood, t, skin);
+  });
+}
+
+setInterval(syncTheme, 1000);
+window.addEventListener('storage', e => {
+  if(e.key === 'theme' || e.key === 'robotSkin' || e.key === 'zalbot_skin' || e.key === 'robot_skin') syncTheme();
+});
+
+/* ═══ فراخوانی Worker ═══ */
+async function callWorker(message, history){
+  const memory = getImportantMemory();
+  let response;
+  try{
+    response = await fetch(WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message, history, memory })
+    });
+  }catch(e){
+    throw new Error('ZB-001: اتصال به سرور برقرار نشد. ' + (e.message || ''));
+  }
+
+  let data;
+  try{ data = await response.json(); }
+  catch(e){ throw new Error('ZB-007: پاسخ سرور JSON معتبر نیست.'); }
+
+  if(!response.ok || !data.success){
+    const code = data.code || ('HTTP-'+response.status);
+    throw new Error(code + ': ' + (data.error || 'خطای نامشخص'));
+  }
+  if(!data.answer) throw new Error('ZB-006: پاسخ خالی دریافت شد.');
+  return data.answer;
+}
+
+/* ═══ حافظه جلسه ═══ */
+const Memory = {
+  msgs: [], userName: null,
+  push(r,c){ this.msgs.push({role:r, content:c}); if(this.msgs.length>24) this.msgs.shift(); },
+  reset(){ this.msgs=[]; this.userName=null; }
+};
+
+/* ═══ KB محلی (fallback) ═══ */
+const KB_RAW = [
+['هویت زال‌بات','زال بات تو کی هستی معرفی ربات اسمت','من **زال‌بات** هستم؛ دستیار علمی **زال‌ورس**! 🔬'],
+['سازنده','کی تو رو ساخته خالق امیرعلی زال','زال‌ورس توسط **امیرعلی زال** ساخته شده و من دستیار هوش مصنوعی این سایت هستم.'],
+['زال‌ورس چیست','زال ورس چیست پلتفرم سایت','زال‌ورس یک پلتفرم آموزشی تعاملی علوم است که می‌توانی در آن با شبیه‌سازها، آزمایشگاه‌ها و مقاله‌های علمی، علوم را کشف کنی.'],
+['شروع','از کجا شروع کنم تازه کار اول','پیشنهاد شروع: **قلب**، **چرخه آب**، **منظومه شمسی**، **۱۱۸ عنصر** و **مدار** الکتریکی. ساده شروع کن!'],
+['شبیه‌سازهای زیست','شبیه ساز زیست میکروسکوپ قلب یاخته سلول گوارش چشم شش خون','شبیه‌سازهای زیست: **میکروسکوپ**، **قلب**، **یاخته**، **گوارش**، **چشم**، **شُش** و **خون**.'],
+['شبیه‌سازهای شیمی','شبیه ساز شیمی عنصر اتم مولکول آلیاژ آزمایشگاه','شبیه‌سازهای شیمی: **۱۱۸ عنصر**، **آلیاژ**، **اتم** سه‌بعدی، **مولکول**، **آزمایشگاه شیمی** و **آزمایشگاه مواد**.'],
+['شبیه‌سازهای فیزیک','شبیه ساز فیزیک دماسنج نیروسنج کشتی مدار آهن ربا نور','شبیه‌سازهای فیزیک: **دماسنج**، **ابزارهای علمی**، **رسانایی**، **کشتی**، **مدار**، **آهن‌ربا**، **آزمایش نور**.'],
+['زمین و فضا','زمین فضا چرخه آب آتشفشان کانی منظومه','شبیه‌سازهای زمین و فضا: **چرخه آب**، **فضا**، **آتشفشان**، **کانی‌ها**.'],
+['قلب','قلب ضربان پمپاژ خون','**قلب** شبیه‌ساز آناتومی و پمپاژ خون است. ❤️'],
+['موشک','موشک موشک جوشان','**موشک** یک شبیه‌ساز آموزشی فیزیک است: بطری + واکنش شیمیایی. با نوشابه، سرکه، قرص جوشان یا منتوس، گاز تولید می‌شود و موشک به پرواز در می‌آید. 🚀'],
+['اتم','اتم پروتون نوترون الکترون','**اتم**: هسته + الکترون‌ها. شبیه‌ساز سه‌بعدی **اتم** را امتحان کن!'],
+['منظومه شمسی','منظومه شمسی سیاره خورشید','۸ سیاره: عطارد، زهره، زمین، مریخ، مشتری، زحل، اورانوس، نپتون.'],
+['خارج از حوزه','فوتبال آشپزی قیمت دلار اخبار','این موضوع خارج از حوزه‌ی من است. اگر در مورد علوم یا زال‌ورس سؤالی داری، در خدمتم.']
+];
+
+function tokenize(s){
+  return normFa(s).replace(/[^\u0600-\u06FFa-z0-9\s]/g,' ').split(/\s+/).filter(Boolean);
+}
+
+const KB = {
+  docs: [], idf: new Map(),
+  build(){
+    this.docs = KB_RAW.map(([t,k,x]) => {
+      const toks = [...tokenize(t), ...tokenize(k), ...tokenize(k), ...tokenize(x)];
+      const m = new Map();
+      toks.forEach(w => m.set(w, (m.get(w)||0)+1));
+      return {t,x,m};
+    });
+    const df = new Map();
+    this.docs.forEach(d => d.m.forEach((_,w) => df.set(w, (df.get(w)||0)+1)));
+    df.forEach((v,w) => this.idf.set(w, Math.log(this.docs.length/v)));
+  },
+  search(text){
+    const q = new Map();
+    tokenize(text).forEach(w => { if(this.idf.has(w)) q.set(w, (q.get(w)||0)+1); });
+    if(!q.size) return null;
+    let best = null;
+    this.docs.forEach(d => {
+      let dot=0,qn=0,dn=0;
+      q.forEach((tf,w) => {
+        const qw = tf*this.idf.get(w);
+        qn += qw*qw;
+        if(d.m.has(w)) dot += qw*(d.m.get(w)*this.idf.get(w));
+      });
+      d.m.forEach((tf,w) => {
+        const dw = tf*this.idf.get(w);
+        dn += dw*dw;
+      });
+      const sc = dot/(Math.sqrt(qn)*Math.sqrt(dn)||1);
+      if(!best || sc>best.sc) best = {d, sc};
+    });
+    return best.sc>0 ? best : null;
+  }
+};
+
+function localBrain(text){
+  const hit = KB.search(text);
+  if(hit && hit.sc >= 0.30) return hit.d.x;
+  if(hit && hit.sc >= 0.15) return 'شاید منظورت **' + hit.d.t + '** باشد:\n\n' + hit.d.x;
+  return 'این موضوع را دقیق نمی‌دانم. اگر در مورد علوم یا زال‌ورس سؤالی داری، در خدمتم.';
+}
+
+/* ═══ ایمنی و هویت ═══ */
+const SAFE = 'من نمی‌تونم درباره این موضوع صحبت کنم. 🌱\nاگر درباره علوم، زیست‌شناسی یا امکانات زال‌ورس سؤالی داری، خوشحال می‌شم کمکت کنم.';
+const SUPPORT = 'اگر این روزها سنگینی ناخوشایندی روی دلت است، با یک بزرگ‌تر مورد اعتماد حرف بزن — خانواده، معلم یا مشاور مدرسه. من هم هستم؛ یک سؤال علمی بپرس تا با هم کشفش کنیم. 🌱';
+const UNSAFE = /مخدر|بمب\s*(بساز|درست)|اسلحه\s*(بساز|درست)|آدم\s*بکشم|قتل\s*کنم/i;
+
+function identityReply(text){
+  const n = normFa(text);
+  if(/(اسمت|اسم تو|اسمتون|اسم ربات|اسم زال بات)/.test(n) && /(چیه|چیست|چی بود)/.test(n))
+    return { text:'من زال‌بات هستم؛ دستیار علمی زال‌ورس! 🔬', mood:'خوش آمد گو' };
+  if(/(چه کسی|کی).*(ساخته|ساخت|خالق)/.test(n) && /(تو|ربات|زال بات)/.test(n))
+    return { text:'زال‌ورس توسط امیرعلی زال ساخته شده و من دستیار هوش مصنوعی این سایت هستم.', mood:'جدی' };
+  if(/زال ?ورس ?(چیست|چیه)/.test(n))
+    return { text:'زال‌ورس یک پلتفرم آموزشی تعاملی علوم است که می‌توانی در آن با شبیه‌سازها، آزمایشگاه‌ها و مقاله‌های علمی، علوم را کشف کنی.', mood:'راهنما' };
+  return null;
+}
+
+const BAD_NAME = new Set(['چیست','چیه','چی','بود','بگو','تکرار','کن','است','هست','چند','باشه','داره']);
+function extractName(t){
+  for(const p of [
+    /(?:اسم\s*منو?|اسمم|نامم)\s+(?:رو|را)?\s*([\u0600-\u06FF]{2,20})/,
+    /\bمن\s+([\u0600-\u06FF]{2,20})\s+هستم/,
+    /\bمنم\s+([\u0600-\u06FF]{2,20})/
+  ]){
+    const m = t.match(p);
+    if(!m) continue;
+    let name = m[1].replace(/(هستم|هست|است)$/,'');
+    if(name.length>3 && /ه$/.test(name)) name = name.slice(0,-1);
+    if(name.length>=2 && !BAD_NAME.has(name)) return name;
+  }
+  return null;
+}
+
+function saveImportantMemory(text){
+  const mem = getImportantMemory();
+  const nm = extractName(text);
+  if(nm) mem.name = nm;
+  const n = normFa(text);
+  if(/علاقه|دوست دارم|علاقه مندم|علاقمند/.test(n)){
+    const topics = ['نجوم','فضا','زیست','شیمی','فیزیک','ریاضی','زمین','دریا','حیوان','گیاه','دایناسور','مغز','قلب','اتم','مولکول','سلول','خون','کانی','آتشفشان','مدار','موشک'];
+    topics.forEach(t => {
+      if(n.includes(normFa(t)) && !mem.interests.includes(t)) mem.interests.push(t);
+    });
+    mem.interests = mem.interests.slice(0,10);
+  }
+  try{ localStorage.setItem(MEMORY_KEY, JSON.stringify(mem)); }catch(e){}
+}
+
+/* ═══ آواتار ═══ */
+const MOOD_SETS = {
+  greet:['خوش آمد گو','دوستانه','مشتاق'],
+  offer:['پیشنهاد دهنده','مشتاق','راهنما'],
+  guide:['راهنما','متفکر','پیشنهاد دهنده'],
+  curious:['کنجکاو','متفکر','مشتاق'],
+  think:['متفکر','کنجکاو','جدی'],
+  formal:['جدی','متفکر','آرام'],
+  calm:['آرام','دوستانه'],
+  friendly:['دوستانه','مشتاق','کنجکاو','خوش آمد گو']
+};
+
+function moodCat(t){
+  const n = normFa(t);
+  if(/نمی توانم درباره این موضوع/.test(n)) return 'calm';
+  if(/سلام|خوش امد/.test(n)) return 'greet';
+  if(/پیشنهاد|امتحان کن|باز کن|اجرا کن|کارت/.test(n)) return 'offer';
+  if(/از کجا شروع|قدم|مرحله|راهنما|اول|سپس|بعد/.test(n)) return 'guide';
+  if(/چرا|چگونه|راز|شگفت|کشف|جالب/.test(n)) return 'curious';
+  if(/یعنی|فرمول|قانون|دقیق|تحلیل|سرعت/.test(n)) return 'think';
+  if(/نمی دانم|مطمئن نیستم|وجود ندارد|حدس نمی|ثبت نشده/.test(n)) return 'calm';
+  if(/عالی|حاضرم|با هم|هیجان/.test(n)) return 'friendly';
+  if(/زال ورس|سایت|بخش|نسخه|کارت|شبیه/.test(n)) return 'formal';
+  return 'friendly';
+}
+
+function makeAvatar(mood){
+  const img = document.createElement('img');
+  img.className = 'avatar';
+  img.alt = 'زال‌بات';
+  img.dataset.mood = mood;
+  img.loading = 'eager';
+  img.decoding = 'async';
+  img.draggable = false;
+
+  const skin = getRobotSkin();
+  const theme = lastTheme === 'dark' ? 'dark' : 'light';
+  img.src = buildImagePath(mood, theme, skin);
+
+  img.onerror = function(){
+    img.onerror = null;
+    img.style.visibility = 'hidden';
+  };
+
+  return img;
+}
+
+function swapMood(st, m){
+  st.mood = m;
+  st.used.add(m);
+  st.avatar.dataset.mood = m;
+  st.avatar.onerror = function(){
+    st.avatar.onerror = null;
+    st.avatar.style.visibility = 'hidden';
+  };
+  st.avatar.style.visibility = '';
+  st.avatar.src = buildImagePath(m, lastTheme === 'dark' ? 'dark' : 'light', getRobotSkin());
+  st.avatar.classList.remove('swap');
+  void st.avatar.offsetWidth;
+  st.avatar.classList.add('swap');
+  st.tag.textContent = m;
+}
+
+const MOOD_GAP = 2000;
+function maybeSwap(st, text){
+  const now = Date.now();
+  if(now - st.t0 < MOOD_GAP) return;
+  if(text.length - st.last < 30) return;
+  st.t0 = now;
+  st.last = text.length;
+  const list = MOOD_SETS[moodCat(text)];
+  const m = list.find(x => !st.used.has(x)) || list.find(x => x !== st.mood) || list[0];
+  if(m !== st.mood) swapMood(st, m);
+}
+
+/* ═══ Markdown ═══ */
+function renderMD(src){
+  let out = '', list = null;
+  const close = () => { if(list){ out += '</'+list+'>'; list = null; } };
+  const inline = s => s
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+
+  for(const raw of esc(src).split('\n')){
+    const t = raw.trim();
+    if(/^- /.test(t)){
+      if(list !== 'ul'){ close(); out += '<ul>'; list = 'ul'; }
+      out += '<li>'+inline(t.slice(2))+'</li>';
+      continue;
+    }
+    const m = t.match(/^(\d+)[.)]\s+(.*)$/);
+    if(m){
+      if(list !== 'ol'){ close(); out += '<ol>'; list = 'ol'; }
+      out += '<li>'+inline(m[2])+'</li>';
+      continue;
+    }
+    close();
+    if(t) out += '<p>'+inline(t)+'</p>';
+  }
+  close();
+  return out;
+}
+
+/* ═══ چت UI ═══ */
+const msgsEl = $('#msgs');
+const inputEl = $('#input');
+const scrollBottom = () => msgsEl.scrollTo({top: msgsEl.scrollHeight, behavior: 'smooth'});
+
+function addBotShell(startMood){
+  const el = document.createElement('div');
+  el.className = 'msg bot';
+  const av = makeAvatar(startMood);
+  el.appendChild(av);
+  const col = document.createElement('div');
+  col.className = 'col';
+  col.innerHTML = '<div class="msg-head"><b>زال‌بات</b><span class="mood-tag">'+esc(startMood)+'</span></div><div class="bubble"><span class="gen"></span><span class="caret"></span></div>';
+  el.appendChild(col);
+  msgsEl.appendChild(el);
+  scrollBottom();
+  return {
+    el, avatar: av,
+    tag: col.querySelector('.mood-tag'),
+    bub: col.querySelector('.bubble'),
+    gen: col.querySelector('.gen'),
+    mood: startMood,
+    used: new Set([startMood]),
+    last: 0,
+    t0: Date.now()
+  };
+}
+
+async function typeOut(st, text, speed){
+  for(let i = 0; i < text.length; i += 2){
+    st.gen.textContent = text.slice(0, i+2);
+    maybeSwap(st, text);
+    scrollBottom();
+    await sleep(speed);
+  }
+  st.gen.textContent = text;
+  maybeSwap(st, text);
+}
+
+function finishBot(st, full){
+  const c = st.el.querySelector('.caret');
+  if(c) c.remove();
+  st.bub.innerHTML = renderMD(full);
+  Memory.push('assistant', full);
+  scrollBottom();
+}
+
+function addMsg(role, text){
+  Memory.push(role === 'user' ? 'user' : 'assistant', text);
+  const el = document.createElement('div');
+  el.className = 'msg ' + role;
+  el.innerHTML = '<div class="bubble">'+renderMD(text)+'</div>';
+  msgsEl.appendChild(el);
+  scrollBottom();
+}
+
+function addWelcome(){
+  Memory.reset();
+  const stored = getImportantMemory().name;
+  const st = addBotShell('خوش آمد گو');
+  const W = (stored ? 'سلام دوباره **'+stored+'**! 👋\n\n' : 'سلام! ') +
+    'من **زال‌بات** هستم؛ دستیار علمی **زال‌ورس**! 🔬\n\n' +
+    'از زیست، شیمی، فیزیک، زمین و فضا یا امکانات سایت بپرس؛ شبیه‌ساز مناسب را هم پیشنهاد می‌دهم.' +
+    (stored ? '' : ' اسم کوچکت را بگو تا یادم بماند!');
+
+  (async () => {
+    await typeOut(st, W, 16);
+    finishBot(st, W);
+    const chips = document.createElement('div');
+    chips.className = 'chips';
+    ['از کجا شروع کنم؟','کارت موشک چیه؟','اسمت چیست؟','چرا آسمان آبی است؟','چه مقاله‌هایی داری؟'].forEach(q => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = q;
+      b.addEventListener('click', () => {
+        inputEl.value = q;
+        $('#composer').requestSubmit();
+      });
+      chips.appendChild(b);
+    });
+    msgsEl.appendChild(chips);
+    scrollBottom();
+  })();
+}
+
+function autoGrow(){
+  inputEl.style.height = 'auto';
+  inputEl.style.height = Math.min(inputEl.scrollHeight, 120) + 'px';
+}
+
+function tryLocalReply(text){
+  if(/خودکشی/.test(text)) return { text: SUPPORT, asShell: false };
+  if(UNSAFE.test(text)) return { text: SAFE, asShell: false };
+
+  const nm = extractName(text);
+  if(nm){
+    saveImportantMemory(text);
+    Memory.userName = nm;
+    return {
+      text: 'خوشحال شدم **'+nm+'**! اسمت را به خاطر سپردم 🌱 حالا بپرس از کجای علوم شروع کنیم؟',
+      mood: 'خوش آمد گو',
+      asShell: true
+    };
+  }
+
+  const nn = normFa(text);
+  if(/(اسم|نام)/.test(nn) && /(چی|بود|یادت|بگو|تکرار)/.test(nn) && !/(اسمت|اسم تو)/.test(nn)){
+    const stored = getImportantMemory().name || Memory.userName;
+    return {
+      text: stored
+        ? 'بله یادم است! تو را **'+stored+'** صدا می‌زنم.'
+        : 'هنوز اسمت را نگفته‌ای! بنویس: «اسم من … است» تا به خاطر بسپارم.',
+      asShell: false
+    };
+  }
+
+  if(/(پاک|خالی|از اول)/.test(text) && /(گفتگو|چت|پیام)/.test(text)){
+    msgsEl.innerHTML = '';
+    addWelcome();
+    return { handled: true };
+  }
+
+  const idr = identityReply(text);
+  if(idr) return { text: idr.text, mood: idr.mood, asShell: true };
+
+  return null;
+}
+
+let busy = false;
+async function handleSend(){
+  if(busy) return;
+  const text = inputEl.value.trim();
+  if(!text) return;
+
+  const local = tryLocalReply(text);
+  if(local){
+    inputEl.value = '';
+    autoGrow();
+    document.querySelectorAll('.chips').forEach(c => c.remove());
+    if(local.handled) return;
+    addMsg('user', text);
+    if(local.asShell){
+      const st = addBotShell(local.mood || 'خوش آمد گو');
+      await typeOut(st, local.text, 16);
+      finishBot(st, local.text);
+    } else {
+      addMsg('bot', local.text);
+    }
+    return;
+  }
+
+  const limit = checkMessageLimit();
+  if(!limit.allowed){
+    toast('⏳ سهمیه پیام‌های این ساعت تمام شده — حدود ' + faDigits(limit.remaining) + ' دقیقه دیگر تلاش کن.');
+    return;
+  }
+
+  inputEl.value = '';
+  autoGrow();
+  document.querySelectorAll('.chips').forEach(c => c.remove());
+  consumeMessage();
+  updateLimitBadge();
+
+  addMsg('user', text);
+  saveImportantMemory(text);
+
+  busy = true;
+  $('#btnSend').disabled = true;
+  const st = addBotShell('خوش آمد گو');
+  st.gen.textContent = '…';
+  scrollBottom();
+
+  try{
+    let full = '';
+    try{
+      const history = Memory.msgs.slice(0, -1);
+      full = await callWorker(text, history);
+    }catch(err){
+      console.error('[ZalBot Error]', err);
+      toast('⚠️ ' + (err.message || 'خطای نامشخص'));
+      full = localBrain(text);
+    }
+    const safe = (full && full.trim()) ? full.slice(0, 3000) : 'متأسفانه پاسخی دریافت نشد. لطفاً دوباره تلاش کن.';
+    st.gen.textContent = '';
+    await typeOut(st, safe, 14);
+    finishBot(st, safe);
+  }catch(e){
+    console.error('[ZalBot UI Error]', e);
+    finishBot(st, 'یک خطای فنی پیش آمد؛ لطفاً دوباره بپرس.');
+  }
+  busy = false;
+  $('#btnSend').disabled = false;
+  inputEl.focus();
+}
+
+/* ═══ رویدادها ═══ */
+$('#composer').addEventListener('submit', e => {
+  e.preventDefault();
+  handleSend();
+});
+inputEl.addEventListener('input', autoGrow);
+inputEl.addEventListener('keydown', e => {
+  if(e.key === 'Enter' && !e.shiftKey){
+    e.preventDefault();
+    $('#composer').requestSubmit();
+  }
+});
+$('#btnClear').addEventListener('click', () => {
+  if(!busy){ msgsEl.innerHTML = ''; addWelcome(); }
+});
+
+/* ═══ راه‌اندازی ═══ */
+getDeviceId();
+syncTheme();
+KB.build();
+updateLimitBadge();
+setInterval(updateLimitBadge, 30000);
+addWelcome();
+</script>
+</body>
+</html>

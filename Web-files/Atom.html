@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>ZalVerse | زال‌ورس</title>
+    <link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
+    <style>
+        * { box-sizing: border-box; }
+        body { background: #000; margin: 0; height: 100vh; height: 100dvh; display: flex; justify-content: center; align-items: center; overflow: hidden; font-family: Tahoma, sans-serif; color: white; perspective: 1200px; touch-action: manipulation; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+        .info-panel, .controls, .instructions { user-select: text; -webkit-user-select: text; }
+
+        /* ---------- راهنما ---------- */
+        .instructions { position: absolute; top: 20px; left: 20px; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; pointer-events: none; border: 1px solid rgba(0, 210, 255, 0.3); backdrop-filter: blur(5px); z-index: 10; font-size: 13px; line-height: 2; }
+
+        /* ---------- صحنه سه‌بعدی ---------- */
+        #zoom-layer { transform-style: preserve-3d; transition: transform 0.1s ease-out; will-change: transform; }
+        #scene { position: relative; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-20deg) rotateY(20deg); }
+
+        /* ---------- هسته: پروتون‌ها و نوترون‌ها ---------- */
+        .nucleus { position: absolute; width: 0; height: 0; top: 0; left: 0; transform-style: preserve-3d; animation: nucleusPulse 2s infinite ease-in-out; }
+        @keyframes nucleusPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+        .particle { position: absolute; width: 22px; height: 22px; top: -11px; left: -11px; border-radius: 50%; box-shadow: inset -4px -4px 8px rgba(0,0,0,0.8); }
+        .proton  { background: radial-gradient(circle at 30% 30%, #ff5f5f, #7a0000); box-shadow: 0 0 20px rgba(255, 62, 62, 0.55), inset -4px -4px 8px rgba(0,0,0,0.8); }
+        .neutron { background: radial-gradient(circle at 30% 30%, #c4d0d6, #37424d); box-shadow: 0 0 12px rgba(255,255,255,0.15), inset -4px -4px 8px rgba(0,0,0,0.8); }
+
+        /* ---------- مدارها و الکترون‌ها ---------- */
+        .orbit { position: absolute; border: 1.5px solid rgba(0, 210, 255, 0.2); border-radius: 50%; transform-style: preserve-3d; top: 0; left: 0; }
+        .electron { position: absolute; width: 12px; height: 12px; background: #00d2ff; border-radius: 50%; box-shadow: 0 0 20px #00d2ff, 0 0 40px rgba(0, 210, 255, 0.5); top: -6px; left: -6px; }
+        /* الکترون‌های لایه ظرفیت (آخرین مدار) با رنگ طلایی مشخص می‌شوند */
+        .electron.valence { background: #ffd166; box-shadow: 0 0 20px #ffd166, 0 0 40px rgba(255, 209, 102, 0.5); }
+        .electron-holder { position: absolute; width: 100%; height: 100%; top: 0; left: 0; animation: rotate linear infinite; }
+
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .bg-glow { position: absolute; width: 100vw; height: 100vh; background: radial-gradient(circle at center, #001a33 0%, #000 70%); z-index: -1; }
+
+        /* ---------- پنل اطلاعات اتم ---------- */
+        .info-panel { position: fixed; top: 72px; right: 12px; z-index: 15; width: 258px; background: rgba(8, 16, 30, 0.62); border: 1px solid rgba(0, 210, 255, 0.35); border-radius: 14px; padding: 12px 14px; backdrop-filter: blur(8px); font-size: 13px; max-height: calc(100vh - 200px); overflow: auto; transition: border-color .3s, box-shadow .3s; }
+        .info-panel.cation { border-color: rgba(255, 95, 109, 0.7); box-shadow: 0 0 18px rgba(255, 95, 109, 0.25); }
+        .info-panel.anion  { border-color: rgba(0, 210, 255, 0.75); box-shadow: 0 0 18px rgba(0, 210, 255, 0.25); }
+        .ion-chip { display: block; text-align: center; font-weight: bold; padding: 9px; border-radius: 10px; margin-bottom: 9px; font-size: 15px; }
+        .ion-chip.cation  { background: linear-gradient(135deg, rgba(255,95,109,.25), rgba(164,6,6,.4)); border: 1px solid #ff5f6d; color: #ffb9be; }
+        .ion-chip.anion   { background: linear-gradient(135deg, rgba(0,210,255,.22), rgba(0,102,255,.35)); border: 1px solid #00d2ff; color: #b5ecff; }
+        .ion-chip.neutral { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.35); color: #e3e3e3; }
+        .symbol-box { text-align: center; margin: 4px 0 10px; direction: ltr; }
+        .nuclide { display: inline-flex; align-items: center; direction: ltr; font-weight: bold; }
+        .nuclide .stack { display: inline-flex; flex-direction: column; font-size: 11px; line-height: 1.2; font-weight: normal; color: #bfe3ff; text-align: left; }
+        .nuclide .sym { font-size: 30px; color: #fff; text-shadow: 0 0 12px rgba(0, 210, 255, 0.6); padding: 0 2px; }
+        .nuclide .chg { font-size: 15px; color: #ffd166; align-self: flex-start; }
+        .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 3px 0; }
+        .row .lbl { color: #9fc3e8; flex-shrink: 0; }
+        .note { font-size: 10.5px; color: #7fa6c9; margin-top: 9px; line-height: 1.8; border-top: 1px dashed rgba(127,166,201,.35); padding-top: 7px; }
+        .info-panel { touch-action: pan-y; }
+        .info-panel.hidden { opacity: 0; pointer-events: none; transform: translateY(-10px); }
+        .panel-close { position: absolute; top: 6px; left: 6px; width: 27px; height: 27px; border-radius: 8px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; font-size: 12px; line-height: 1; cursor: pointer; }
+
+        /* ---------- دکمه نمایش پنل (مخصوص موبایل) ---------- */
+        .panel-toggle { position: fixed; top: 15px; left: 50%; transform: translateX(-50%); z-index: 16; display: none; align-items: center; padding: 10px 18px; background: linear-gradient(135deg, rgba(10,20,35,.85), rgba(0,40,70,.85)); border: 1px solid rgba(0, 210, 255, .45); color: #fff; font-family: inherit; font-weight: bold; font-size: 13px; border-radius: 14px; cursor: pointer; backdrop-filter: blur(8px); box-shadow: 0 0 14px rgba(0, 210, 255, .3); transition: .25s; white-space: nowrap; }
+        .panel-toggle:active { transform: translateX(-50%) scale(.95); }
+
+        /* ---------- نوار کنترل پایین ---------- */
+        .controls { position: fixed; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); z-index: 20; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; background: rgba(10, 20, 35, 0.6); border: 1px solid rgba(0, 210, 255, 0.25); border-radius: 16px; padding: 10px 14px; backdrop-filter: blur(8px); max-width: min(96vw, 900px); }
+        .controls .clbl { color: #9fc3e8; font-size: 13px; }
+        select { font-family: inherit; background: rgba(0, 0, 0, 0.6); color: #fff; border: 1px solid rgba(0, 210, 255, 0.4); border-radius: 10px; padding: 8px 10px; font-size: 13px; max-width: 230px; cursor: pointer; outline: none; }
+        .btn { border: none; cursor: pointer; font-family: inherit; font-weight: bold; color: #fff; padding: 9px 14px; border-radius: 12px; font-size: 13px; transition: .25s; white-space: nowrap; }
+        .btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.15); }
+        .btn:disabled { opacity: .35; cursor: not-allowed; }
+        .btn.cation  { background: linear-gradient(135deg, #ff5f6d, #a40606); box-shadow: 0 0 12px rgba(255, 95, 109, .35); }
+        .btn.anion   { background: linear-gradient(135deg, #00d2ff, #0066ff); box-shadow: 0 0 12px rgba(0, 210, 255, .35); }
+        .btn.neutral { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); }
+
+        .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: #cfe9ff; width: 100%; justify-content: center; border-top: 1px dashed rgba(0, 210, 255, .25); padding-top: 7px; }
+        .chip { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+        .chip b { color: #fff; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+        .dot.p { background: radial-gradient(circle at 30% 30%, #ff6b6b, #900); }
+        .dot.n { background: radial-gradient(circle at 30% 30%, #c4d0d6, #37424d); }
+        .dot.e { background: #00d2ff; box-shadow: 0 0 6px #00d2ff; }
+        .dot.v { background: #ffd166; box-shadow: 0 0 6px #ffd166; }
+
+        /* ---------- دکمه خانه ---------- */
+        .home-btn {
+            position: fixed; top: calc(15px + env(safe-area-inset-top, 0px)); right: 0; z-index: 9999;
+            padding: 12px 25px; background: linear-gradient(135deg, #00d2ff, #0066ff);
+            color: white; text-decoration: none; font-weight: bold; border-radius: 15px 0 0 15px;
+            box-shadow: 0 0 15px rgba(0, 210, 255, .5); transition: .3s;
+        }
+        .home-btn:hover { padding-left: 35px; box-shadow: 0 0 25px rgba(0, 210, 255, .9); }
+
+        /* ---------- ریسپانسیو ---------- */
+        @media (max-width: 760px) {
+            .instructions { display: none; }
+            .info-panel { top: calc(64px + env(safe-area-inset-top, 0px)); left: 10px; right: 10px; width: auto; max-height: 42vh; font-size: 12px; }
+            .panel-toggle { top: calc(64px + env(safe-area-inset-top, 0px)); }
+            .nuclide .sym { font-size: 24px; }
+            .controls { bottom: calc(8px + env(safe-area-inset-bottom, 0px)); padding: 8px 10px; gap: 6px; max-width: 97vw; }
+            select { max-width: 150px; padding: 10px; }
+            .btn { padding: 10px 12px; font-size: 12.5px; }
+            .legend { gap: 3px 10px; font-size: 11px; }
+            .home-btn { padding: 10px 16px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="instructions">
+        🖱️ <b>درگ:</b> چرخش سه‌بعدی اتم <br>
+        🎡 <b>اسکرول / پینچ:</b> زوم نرم (Smooth Zoom) <br>
+        ⌨️ <b>کلید + و − :</b> یون‌سازی سریع <br>
+        🧪 عنصر و بار اتم را از نوار پایین عوض کن
+    </div>
+
+    <!-- دکمه نمایش پنل اطلاعات (وقتی پنل بسته است دیده می‌شود) -->
+    <button id="panelToggle" class="panel-toggle">📊 اطلاعات اتم</button>
+
+    <!-- پنل اطلاعات: نوع یون، پروتون، نوترون، الکترون، آرایش اوکتت -->
+    <div class="info-panel" id="infoPanel"></div>
+
+    <div id="zoom-layer">
+        <div id="scene">
+            <!-- هسته و مدارها به‌صورت پویا با جاوااسکریپت ساخته می‌شوند -->
+        </div>
+    </div>
+
+    <!-- نوار کنترل: انتخاب عنصر، یون‌سازی و راهنمای رنگ ذرات -->
+    <div class="controls">
+        <span class="clbl">عنصر:</span>
+        <select id="elementSelect"></select>
+        <button id="btnLose" class="btn cation">➖ از دست دادن الکترون (کاتیون)</button>
+        <button id="btnGain" class="btn anion">➕ گرفتن الکترون (آنیون)</button>
+        <button id="btnNeutral" class="btn neutral">⟲ خنثی</button>
+        <div class="legend">
+            <span class="chip"><span class="dot p"></span>پروتون: <b id="cntP">—</b></span>
+            <span class="chip"><span class="dot n"></span>نوترون: <b id="cntN">—</b></span>
+            <span class="chip"><span class="dot e"></span>الکترون: <b id="cntE">—</b></span>
+            <span class="chip"><span class="dot v"></span>الکترون لایه ظرفیت: <b id="cntV">—</b></span>
+        </div>
+    </div>
+
+    <a href="../index.html" class="home-btn">بازگشت به صفحه اصلی</a>
+
+    <script>
+        /* =============== داده‌ها =============== */
+        // ظرفیت لایه‌ها بر اساس قانون هشتایی (اوکتت) — مدل بور آموزشی: ۲، ۸، ۸، ۱۸، ۱۸، ۳۲
+        const SHELL_CAPS = [2, 8, 8, 18, 18, 32];
+        const SHELL_LETTERS = ['K', 'L', 'M', 'N', 'O', 'P'];
+        // زاویه‌ی هر مدار در فضای سه‌بعدی تا مدارها روی هم نیفتند
+        const TILTS = [
+            'rotateX(90deg)',
+            'rotateY(90deg)',
+            'rotateX(70deg) rotateY(35deg)',
+            'rotateX(-60deg) rotateY(60deg)',
+            'rotateY(65deg) rotateX(20deg)',
+            'rotateX(85deg) rotateZ(30deg)'
+        ];
+
+        // عناصر: عدد اتمی (z)، نماد (sym)، نام فارسی (fa)، عدد جرمی رایج‌ترین ایزوتوپ (a)
+        const ELEMENTS = [
+            { z: 1,  sym: 'H',  fa: 'هیدروژن',   a: 1 },
+            { z: 2,  sym: 'He', fa: 'هلیوم',     a: 4 },
+            { z: 3,  sym: 'Li', fa: 'لیتیم',     a: 7 },
+            { z: 4,  sym: 'Be', fa: 'بریلیم',    a: 9 },
+            { z: 5,  sym: 'B',  fa: 'بور',       a: 11 },
+            { z: 6,  sym: 'C',  fa: 'کربن',      a: 12 },
+            { z: 7,  sym: 'N',  fa: 'نیتروژن',   a: 14 },
+            { z: 8,  sym: 'O',  fa: 'اکسیژن',    a: 16 },
+            { z: 9,  sym: 'F',  fa: 'فلوئور',    a: 19 },
+            { z: 10, sym: 'Ne', fa: 'نئون',      a: 20 },
+            { z: 11, sym: 'Na', fa: 'سدیم',      a: 23 },
+            { z: 12, sym: 'Mg', fa: 'منیزیم',    a: 24 },
+            { z: 13, sym: 'Al', fa: 'آلومینیم',  a: 27 },
+            { z: 14, sym: 'Si', fa: 'سیلیسیم',   a: 28 },
+            { z: 15, sym: 'P',  fa: 'فسفر',      a: 31 },
+            { z: 16, sym: 'S',  fa: 'گوگرد',     a: 32 },
+            { z: 17, sym: 'Cl', fa: 'کلر',       a: 35 },
+            { z: 18, sym: 'Ar', fa: 'آرگون',     a: 40 },
+            { z: 19, sym: 'K',  fa: 'پتاسیم',    a: 39 },
+            { z: 20, sym: 'Ca', fa: 'کلسیم',     a: 40 },
+            { z: 26, sym: 'Fe', fa: 'آهن',       a: 56 },
+            { z: 29, sym: 'Cu', fa: 'مس',        a: 64 },
+            { z: 30, sym: 'Zn', fa: 'روی',       a: 64 }
+        ];
+
+        const state = { z: 11, charge: 0 }; // پیش‌فرض: سدیم خنثی
+        let shellCount = 0;
+
+        /* =============== ابزارها =============== */
+        const scene = document.getElementById('scene');
+        const zoomLayer = document.getElementById('zoom-layer');
+        const infoPanel = document.getElementById('infoPanel');
+        const btnLose = document.getElementById('btnLose');
+        const btnGain = document.getElementById('btnGain');
+        const btnNeutral = document.getElementById('btnNeutral');
+        const panelToggle = document.getElementById('panelToggle');
+
+        const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+        const byZ = z => ELEMENTS.find(e => e.z === +z);
+
+        // توزیع الکترون‌ها در لایه‌ها مطابق قانون هشتایی: هر لایه تا ظرفیتش پر می‌شود
+        function fillShells(electrons) {
+            const out = [];
+            let rem = electrons;
+            for (const cap of SHELL_CAPS) {
+                if (rem <= 0) break;
+                const take = Math.min(cap, rem);
+                out.push(take);
+                rem -= take;
+            }
+            return out;
+        }
+
+        /* =============== ساخت هسته =============== */
+        // همه‌ی پروتون‌ها و نوترون‌ها به‌صورت کره‌ی متراکم چیده می‌شوند تا واضح باشند
+        function buildNucleus(protons, neutrons) {
+            const total = protons + neutrons;
+            const R = Math.min(48, Math.max(13, 12 * Math.cbrt(total))); // شعاع کلاف هسته
+
+            const types = [];
+            for (let i = 0; i < protons; i++) types.push('proton');
+            for (let i = 0; i < neutrons; i++) types.push('neutron');
+            // بُر زدن ترتیب تا پروتون و نوترون در هم پخش شوند
+            for (let i = types.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [types[i], types[j]] = [types[j], types[i]];
+            }
+
+            const nucleus = document.createElement('div');
+            nucleus.className = 'nucleus';
+
+            const GA = Math.PI * (3 - Math.sqrt(5)); // زاویه‌ی طلایی برای چیدمان یکنواخت
+            types.forEach((t, i) => {
+                const f = (i + 0.5) / total;
+                const r = R * Math.cbrt(f);
+                const y = 1 - 2 * f;
+                const rad = Math.sqrt(Math.max(0, 1 - y * y));
+                const a = i * GA;
+                const x = Math.cos(a) * rad * r;
+                const z = Math.sin(a) * rad * r;
+                const p = document.createElement('div');
+                p.className = 'particle ' + t;
+                p.style.transform = `translate3d(${x.toFixed(1)}px, ${(y * r).toFixed(1)}px, ${z.toFixed(1)}px)`;
+                nucleus.appendChild(p);
+            });
+            return nucleus;
+        }
+
+        /* =============== ساخت مدارها =============== */
+        function buildShell(k, count, isOuter) {
+            const r = 85 + k * 70; // شعاع مدار k-اُم
+            const orbit = document.createElement('div');
+            orbit.className = 'orbit';
+            orbit.style.width = orbit.style.height = (2 * r) + 'px';
+            orbit.style.marginLeft = orbit.style.marginTop = (-r) + 'px';
+            orbit.style.transform = TILTS[k % TILTS.length];
+
+            const dur = 3 + k * 2.4; // مدارهای بیرونی کندتر می‌چرخند
+            for (let i = 0; i < count; i++) {
+                const holder = document.createElement('div');
+                holder.className = 'electron-holder';
+                holder.style.animationDuration = dur.toFixed(2) + 's';
+                // فاصله‌ی یکنواخت الکترون‌ها روی مدار با تأخیر منفی انیمیشن
+                holder.style.animationDelay = (-(i * dur / count)).toFixed(2) + 's';
+                if (k % 2 === 1) holder.style.animationDirection = 'reverse';
+                const e = document.createElement('div');
+                e.className = 'electron' + (isOuter ? ' valence' : '');
+                e.style.marginLeft = r + 'px';
+                holder.appendChild(e);
+                orbit.appendChild(holder);
+            }
+            return orbit;
+        }
+
+        /* =============== ساخت کل اتم =============== */
+        function build() {
+            const el = byZ(state.z);
+            const protons = el.z;
+            const neutrons = el.a - el.z;
+            const electrons = Math.max(0, protons - state.charge);
+            const shells = fillShells(electrons);
+            shellCount = shells.length;
+
+            scene.innerHTML = '';
+            scene.appendChild(buildNucleus(protons, neutrons));
+            shells.forEach((count, k) => {
+                scene.appendChild(buildShell(k, count, k === shells.length - 1));
+            });
+
+            fitView();
+            updateInfo(el, protons, neutrons, electrons, shells);
+        }
+
+        /* =============== پنل اطلاعات =============== */
+        function updateInfo(el, p, n, e, shells) {
+            const q = p - e; // بار الکتریکی = تعداد پروتون − تعداد الکترون
+            const type = q > 0 ? 'cation' : (q < 0 ? 'anion' : 'neutral');
+            const typeFa = q > 0 ? 'کاتیون' : (q < 0 ? 'آنیون' : 'اتم خنثی');
+            const chg = q === 0 ? '' : (Math.abs(q) === 1 ? (q > 0 ? '+' : '−') : Math.abs(q) + (q > 0 ? '+' : '−'));
+            const chgFa = q === 0 ? '' : `<bdi dir="ltr">(${q > 0 ? '+' : '−'}${Math.abs(q)})</bdi>`;
+
+            const cfg = shells.length
+                ? shells.map((c, i) => `${SHELL_LETTERS[i]}: ${fa(c)}`).join('، ')
+                : '—';
+            const outer = shells.length ? shells[shells.length - 1] : 0;
+            const cap = shells.length ? SHELL_CAPS[shells.length - 1] : 0;
+            const stable = shells.length > 0 && (outer === 8 || (shells.length === 1 && outer === 2));
+            const octetTxt = !shells.length
+                ? 'الکترونی باقی نمانده است'
+                : (stable ? '✅ برقرار — پایدار' : `⛔ کامل نشده (${fa(outer)} از ${fa(cap)})`);
+
+            // رنگ قاب پنل هم نوع یون را نشان می‌دهد (وضعیت مخفی‌بودن پنل حفظ شود)
+            const wasHidden = infoPanel.classList.contains('hidden');
+            infoPanel.className = 'info-panel' + (type !== 'neutral' ? ' ' + type : '') + (wasHidden ? ' hidden' : '');
+
+            infoPanel.innerHTML = `
+                <button class="panel-close" onclick="togglePanel()">✖</button>
+                <div class="ion-chip ${type}">${typeFa} ${chgFa}</div>
+                <div class="symbol-box">
+                    <span class="nuclide">
+                        <span class="stack"><span>${el.a}</span><span>${el.z}</span></span><span class="sym">${el.sym}</span><span class="chg">${chg}</span>
+                    </span>
+                </div>
+                <div class="row"><span class="lbl">عنصر</span><span>${el.fa} (${el.sym})</span></div>
+                <div class="row"><span class="lbl">عدد اتمی (Z)</span><span>${fa(p)}</span></div>
+                <div class="row"><span class="lbl">عدد جرمی (A)</span><span>${fa(el.a)}</span></div>
+                <div class="row"><span class="lbl">پروتون</span><span style="color:#ff9a9a">${fa(p)}</span></div>
+                <div class="row"><span class="lbl">نوترون</span><span style="color:#d7e0e4">${fa(n)}</span></div>
+                <div class="row"><span class="lbl">الکترون</span><span style="color:#7fe3ff">${fa(e)}</span></div>
+                <div class="row"><span class="lbl">بار الکتریکی</span><span dir="ltr" style="color:#ffd166">${q > 0 ? '+' + q : (q < 0 ? '−' + Math.abs(q) : '0')}</span></div>
+                <div class="row"><span class="lbl">آرایش الکترونی</span><span>${cfg}</span></div>
+                <div class="row"><span class="lbl">لایه ظرفیت</span><span>${shells.length ? fa(outer) + ' الکترون' : '—'}</span></div>
+                <div class="row"><span class="lbl">قانون اوکتت</span><span>${octetTxt}</span></div>
+                <div class="note">⚖️ کاتیون = الکترون از دست داده (بار مثبت) | آنیون = الکترون گرفته (بار منفی). ظرفیت لایه‌ها در مدل بور: ۲، ۸، ۸، ۱۸، ۱۸، ۳۲ — برای ۲۰ عنصر اول جدول تناوبی دقیق است و در عناصر سنگین‌تر با آرایش واقعی کوانتومی کمی متفاوت است.</div>`;
+
+            document.getElementById('cntP').textContent = fa(p);
+            document.getElementById('cntN').textContent = fa(n);
+            document.getElementById('cntE').textContent = fa(e);
+            document.getElementById('cntV').textContent = shells.length ? fa(outer) : '—';
+
+            // قفل دکمه‌ها در محدوده‌ی مجاز بار (−۳ تا +۳) و حداقل صفر الکترون
+            btnLose.disabled = !(e > 0 && q < 3);
+            btnGain.disabled = q <= -3;
+        }
+
+        /* =============== باز و بسته کردن پنل اطلاعات (مخصوص گوشی) =============== */
+        // در گوشی پنل پیش‌فرض بسته است تا اتم تمام‌صفحه دیده شود؛ با دکمه بالا باز می‌شود
+        function togglePanel() {
+            const hidden = infoPanel.classList.toggle('hidden');
+            panelToggle.style.display = hidden ? 'inline-flex' : 'none';
+        }
+        panelToggle.addEventListener('click', togglePanel);
+
+        /* =============== زوم و قاب‌بندی خودکار =============== */
+        let currentScale = 1;
+        function applyZoom() {
+            zoomLayer.style.transform = `scale(${currentScale})`;
+        }
+        function fitView() {
+            // بعد از هر ساخت، بزرگ‌ترین مدار داخل صفحه جا می‌شود
+            const maxR = shellCount ? 85 + (shellCount - 1) * 70 + 50 : 120;
+            const s = Math.min(1.15, (Math.min(innerWidth, innerHeight) * 0.36) / maxR);
+            currentScale = Math.max(0.15, +s.toFixed(2));
+            applyZoom();
+        }
+        window.addEventListener('resize', fitView);
+
+        /* =============== چرخش با درگ (ماوس) =============== */
+        let isDragging = false;
+        let lastX, lastY;
+        let rotX = -20, rotY = 20;
+
+        // اگر لمس یا کلیک روی پنل‌ها و دکمه‌ها شروع شود، اتم نباید بچرخد
+        const isUI = e => e.target && e.target.closest && e.target.closest('.info-panel, .controls, .instructions, .home-btn, button, select');
+        document.addEventListener('mousedown', e => { if (isUI(e)) return; isDragging = true; lastX = e.clientX; lastY = e.clientY; });
+        document.addEventListener('mouseup', () => isDragging = false);
+        document.addEventListener('mousemove', e => {
+            if (!isDragging) return;
+            rotY += (e.clientX - lastX) * 0.5;
+            rotX -= (e.clientY - lastY) * 0.5;
+            scene.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+            lastX = e.clientX; lastY = e.clientY;
+        });
+
+        /* =============== چرخش با لمس (گوشی) =============== */
+        document.addEventListener('touchstart', e => {
+            if (e.touches.length !== 1 || isUI(e)) return;
+            isDragging = true;
+            lastX = e.touches[0].clientX;
+            lastY = e.touches[0].clientY;
+        }, { passive: true });
+
+        document.addEventListener('touchend', () => { isDragging = false; });
+        document.addEventListener('touchcancel', () => { isDragging = false; });
+
+        document.addEventListener('touchmove', e => {
+            if (!isDragging || e.touches.length !== 1) return;
+            e.preventDefault();
+            const touchX = e.touches[0].clientX;
+            const touchY = e.touches[0].clientY;
+            rotY += (touchX - lastX) * 0.5;
+            rotX -= (touchY - lastY) * 0.5;
+            scene.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+            lastX = touchX; lastY = touchY;
+        }, { passive: false });
+
+        /* =============== زوم تصاعدی (باگ نسخه‌ی قبلی رفع شد) =============== */
+        // قبلاً currentScale جایگزین می‌شد و زوم انباشته نمی‌شد؛ حالا ضرب‌شونده است
+        document.addEventListener('wheel', e => {
+            e.preventDefault();
+            const delta = e.deltaY > 0 ? 0.9 : 1.1;
+            currentScale = Math.min(6, Math.max(0.15, currentScale * delta));
+            applyZoom();
+        }, { passive: false });
+
+        /* =============== زوم پینچ دو انگشتی =============== */
+        let pinchStartDist = null;
+        let pinchStartScale = 1;
+
+        function touchDist(t) {
+            const dx = t[0].clientX - t[1].clientX;
+            const dy = t[0].clientY - t[1].clientY;
+            return Math.hypot(dx, dy);
+        }
+
+        document.addEventListener('touchstart', e => {
+            if (e.touches.length === 2) {
+                isDragging = false;
+                pinchStartDist = touchDist(e.touches);
+                pinchStartScale = currentScale;
+            }
+        }, { passive: true });
+
+        document.addEventListener('touchmove', e => {
+            if (e.touches.length === 2 && pinchStartDist) {
+                e.preventDefault();
+                const newDist = touchDist(e.touches);
+                let scale = pinchStartScale * (newDist / pinchStartDist);
+                scale = Math.min(6, Math.max(0.15, scale));
+                currentScale = scale;
+                applyZoom();
+            }
+        }, { passive: false });
+
+        document.addEventListener('touchend', e => {
+            if (e.touches.length < 2) pinchStartDist = null;
+        });
+
+        /* =============== کنترل‌ها =============== */
+        const sel = document.getElementById('elementSelect');
+        ELEMENTS.forEach(el => {
+            const o = document.createElement('option');
+            o.value = el.z;
+            o.textContent = `${fa(el.z)} | ${el.fa} (${el.sym})`;
+            sel.appendChild(o);
+        });
+        sel.value = state.z;
+        sel.addEventListener('change', () => { state.z = +sel.value; state.charge = 0; build(); });
+
+        btnLose.addEventListener('click', () => { if (!btnLose.disabled) { state.charge++; build(); } });
+        btnGain.addEventListener('click', () => { if (!btnGain.disabled) { state.charge--; build(); } });
+        btnNeutral.addEventListener('click', () => { state.charge = 0; build(); });
+
+        // میان‌بر کیبورد: + یون منفی می‌سازد، − یون مثبت، ۰ خنثی
+        document.addEventListener('keydown', e => {
+            if (e.key === '+' || e.key === '=') btnGain.click();
+            else if (e.key === '-') btnLose.click();
+            else if (e.key === '0') btnNeutral.click();
+        });
+
+        build();
+
+        // در گوشی پنل اطلاعات پیش‌فرض بسته است تا اتم تمام‌صفحه دیده شود
+        if (window.innerWidth <= 760) togglePanel();
+    </script>
+<script src="MusicPlayer.js"></script>
+</body>
+</html>

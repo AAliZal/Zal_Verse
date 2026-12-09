@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZalVerse | زال‌ورس</title>
+    <link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+:root{
+  --bg:#050b16;
+  --card:rgba(13,27,46,.78);
+  --line:rgba(120,190,255,.16);
+  --line2:rgba(120,190,255,.32);
+  --txt:#e8f2ff;
+  --muted:#93a9c4;
+  --accent:#38bdf8;
+  --accent2:#22d3ee;
+  --accent-soft:rgba(56,189,248,.10);
+  --accent-glow:rgba(56,189,248,.45);
+  --radius:20px;
+  --shadow:0 24px 60px -20px rgba(0,0,0,.75);
+}
+body.theme-ear{--accent:#fbbf24;--accent2:#f59e0b;--accent-soft:rgba(251,191,36,.10);--accent-glow:rgba(251,191,36,.42)}
+body.theme-nose{--accent:#34d399;--accent2:#10b981;--accent-soft:rgba(52,211,153,.10);--accent-glow:rgba(52,211,153,.42)}
+body.theme-tongue{--accent:#f472b6;--accent2:#ec4899;--accent-soft:rgba(244,114,182,.10);--accent-glow:rgba(244,114,182,.42)}
+body.theme-bone{--accent:#e2c799;--accent2:#d4a85f;--accent-soft:rgba(226,199,153,.10);--accent-glow:rgba(226,199,153,.40)}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(1100px 620px at 78% -10%, var(--accent-soft), transparent 60%),
+    radial-gradient(900px 520px at 10% 8%, rgba(167,139,250,.13), transparent 60%),
+    radial-gradient(800px 800px at 50% 120%, rgba(14,165,233,.10), transparent 60%),
+    linear-gradient(180deg,#050b16,#03070f 60%,#050b16);
+  color:var(--txt);
+  font-family:"Vazirmatn","Segoe UI",Tahoma,sans-serif;
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:34px 34px;
+  mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 78%);
+}
+a{color:inherit}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:22px 20px 90px}
+
+.home-btn{
+  position:fixed;top:16px;left:0;z-index:9998;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;
+  background:linear-gradient(135deg,#00d2ff,#0066ff);
+  color:#fff;text-decoration:none;font-weight:700;font-size:14px;
+  border-radius:0 15px 15px 0;
+  box-shadow:0 0 15px rgba(0,210,255,.45);
+  transition:padding .25s, box-shadow .25s;
+}
+.home-btn:hover{padding-left:34px;box-shadow:0 0 26px rgba(0,210,255,.85)}
+
+header.hero{text-align:center;padding:12px 0 6px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:999px;
+  border:1px solid var(--line2);
+  background:var(--accent-soft);
+  color:#d9ecff;font-size:12.5px;letter-spacing:.3px;
+}
+h1{
+  margin:16px 0 6px;
+  font-size:clamp(26px,4.4vw,44px);
+  font-weight:800;letter-spacing:-.4px;
+  background:linear-gradient(100deg,#ffffff 10%,var(--accent) 48%,#c4b5fd 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{color:var(--muted);font-size:15px;margin:0 auto;max-width:680px}
+
+.tabs{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  margin:24px auto 22px;padding:8px;border-radius:18px;
+  border:1px solid var(--line);background:rgba(9,20,36,.6);
+  backdrop-filter:blur(10px);width:fit-content;
+}
+.tab{
+  border:0;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;
+  color:#a9c0d8;background:transparent;padding:10px 20px;border-radius:12px;transition:.22s;
+}
+.tab:hover{color:#e6f4ff;background:var(--accent-soft)}
+.tab.active{
+  color:#04121f;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 8px 22px -6px var(--accent-glow);
+}
+.panel{display:none}
+.panel.active{display:block;animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);backdrop-filter:blur(14px);min-width:0;
+}
+.card-head{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.card-head h2{margin:0;font-size:17px;font-weight:700}
+.card-head .hint{margin-inline-start:auto;color:var(--muted);font-size:12.5px;text-align:left}
+.card-body{padding:18px 20px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);flex:0 0 auto}
+
+.grid-2{display:grid;grid-template-columns:1.9fr .95fr;gap:18px;align-items:start}
+.grid-2 > *{min-width:0}
+@media (max-width:980px){.grid-2{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .wrap{padding-top:10px}
+  header.hero{padding-top:46px}
+  .home-btn{padding:9px 15px;font-size:12px;top:8px}
+  .anatomy-svg .label{display:none}
+  .tabs{width:100%;margin-inline:0}
+  .tab{flex:1 1 40%;padding:9px 8px;font-size:13px}
+  .card-body{padding:14px}
+}
+
+.stage{
+  position:relative;padding:6px 4px 0;max-width:100%;
+  background:
+    radial-gradient(circle at 50% 45%, var(--accent-soft), transparent 62%),
+    linear-gradient(180deg, rgba(4,10,20,.65), rgba(4,10,20,.2));
+  border-radius:var(--radius) var(--radius) 0 0;
+  overflow-x:auto;overflow-y:hidden;
+}
+.stage::-webkit-scrollbar{height:8px}
+.stage::-webkit-scrollbar-thumb{background:var(--accent-glow);border-radius:99px}
+.anatomy-svg{display:block;width:100%;height:auto}
+.anatomy-svg .part{cursor:pointer;transition:filter .25s}
+.anatomy-svg .part:hover{filter:drop-shadow(0 0 9px var(--accent-glow))}
+.anatomy-svg .hot{filter:drop-shadow(0 0 13px var(--accent-glow))}
+.anatomy-svg .lbl{
+  font-size:17px;font-family:"Vazirmatn",Tahoma,sans-serif;fill:#d7e7f8;
+  paint-order:stroke;stroke:rgba(3,10,20,.9);stroke-width:3px;
+}
+.anatomy-svg .label{cursor:pointer}
+.anatomy-svg .label:hover .lbl,.anatomy-svg .label.hot-lbl .lbl{fill:var(--accent)}
+.anatomy-svg .leader{stroke:rgba(125,211,252,.5);stroke-width:1.2;stroke-dasharray:3 4;fill:none}
+.anatomy-svg .label:hover .leader,.anatomy-svg .label.hot-lbl .leader{stroke:var(--accent);stroke-dasharray:none}
+.anatomy-svg .pin{fill:var(--accent)}
+.anatomy-svg text{cursor:pointer}
+
+.info-panel .p-title{font-size:20px;font-weight:800;margin:0 0 4px;color:#eaf6ff}
+.tag{
+  display:inline-block;font-size:11.5px;color:var(--accent);
+  border:1px solid var(--line2);background:var(--accent-soft);
+  padding:2px 10px;border-radius:999px;margin-bottom:12px;
+}
+.info-panel p{margin:0 0 12px;color:#c7d9ec;font-size:14px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.facts li{
+  display:flex;gap:9px;font-size:13.3px;color:#aec6dd;
+  background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:8px 11px;
+}
+.facts li::before{content:"◆";color:var(--accent);font-size:9px;line-height:2.4}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.chip{
+  border:1px solid var(--line);background:rgba(11,26,45,.8);
+  color:#b9d3ea;font-family:inherit;font-size:12.5px;
+  padding:6px 12px;border-radius:999px;cursor:pointer;transition:.18s;
+}
+.chip:hover{border-color:var(--line2);color:#e9f6ff}
+.chip.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0a1018;border-color:transparent;font-weight:700}
+
+.controls{display:grid;gap:16px}
+.control label,.control .row-label{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font-size:13.5px;color:#cfe2f4;margin-bottom:6px;
+}
+.control .val{
+  font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);border:1px solid var(--line);
+  padding:1px 10px;border-radius:8px;font-size:12.5px;min-width:66px;text-align:center;
+}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent2),var(--accent));outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:#eaf8ff;border:3px solid var(--accent);
+  box-shadow:0 0 0 4px var(--accent-soft),0 4px 12px rgba(0,0,0,.5);cursor:pointer;
+}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#eaf8ff;border:3px solid var(--accent)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;background:rgba(5,14,26,.7);padding:5px;border-radius:12px;border:1px solid var(--line)}
+.seg button{
+  flex:1 1 auto;border:0;background:transparent;color:#a5c0d9;font-family:inherit;
+  font-size:12.8px;padding:8px 12px;border-radius:9px;cursor:pointer;transition:.18s;white-space:nowrap;
+}
+.seg button:hover{color:#eaf7ff;background:var(--accent-soft)}
+.seg button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04131f;font-weight:700}
+
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:13px;color:#cfe2f4}
+.toggle{position:relative;width:46px;height:25px;border-radius:99px;background:#1e3350;border:1px solid var(--line2);cursor:pointer;transition:.2s;flex:0 0 auto}
+.toggle::after{content:"";position:absolute;top:2px;right:2px;width:19px;height:19px;border-radius:50%;background:#94a9c0;transition:.22s}
+.toggle.on{background:linear-gradient(135deg,var(--accent2),var(--accent))}
+.toggle.on::after{right:23px;background:#fff}
+
+.lab{display:grid;grid-template-columns:1.35fr .9fr;gap:16px;align-items:start}
+@media (max-width:980px){.lab{grid-template-columns:1fr}}
+.canvas-box{
+  position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(circle at 50% 40%, var(--accent-soft), rgba(3,9,18,.9) 70%);
+}
+.canvas-box svg{display:block;width:100%;height:auto}
+.badge{
+  position:absolute;top:10px;right:12px;font-size:11.5px;color:#d9ecff;
+  background:rgba(4,12,24,.8);border:1px solid var(--line2);border-radius:999px;padding:3px 11px;
+}
+.note{
+  margin-top:12px;font-size:13px;color:#a9c2da;
+  background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:10px 13px;
+}
+.note b{color:var(--accent)}
+.readouts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ro{background:rgba(4,12,24,.7);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.ro .k{font-size:11.5px;color:var(--muted)}
+.ro .v{font-size:15px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin-top:7px}
+.bar > i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .2s}
+.bar.green > i{background:linear-gradient(90deg,#34d399,#10b981)}
+.bar.amber > i{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+.bar.pink > i{background:linear-gradient(90deg,#f472b6,#ec4899)}
+
+.btn{
+  border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:13.5px;
+  padding:10px 20px;border-radius:12px;color:#0a1018;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 10px 24px -10px var(--accent-glow);transition:.2s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line2);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.footer-note{text-align:center;color:#6d87a0;font-size:12px;margin-top:26px}
+
+/* groups / lists for the skeleton */
+.group-title{font-size:12.5px;color:var(--muted);margin:14px 0 6px;letter-spacing:.2px}
+.bone-list{display:flex;flex-wrap:wrap;gap:6px}
+.bone-list .chip{font-size:12px;padding:5px 10px}
+.num-pin{cursor:pointer}
+.num-pin circle{fill:rgba(5,14,26,.9);stroke:var(--accent);stroke-width:1.3}
+.num-pin text{fill:#eaf7ff;font-size:9.5px;font-weight:700;font-family:"Vazirmatn",Tahoma}
+.num-pin:hover circle,.num-pin.hot circle{fill:var(--accent);stroke:#fff}
+.num-pin:hover text,.num-pin.hot text{fill:#0a1018}
+
+/* mini cards */
+.mini-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (max-width:760px){.mini-grid-2{grid-template-columns:1fr}}
+.mini-card{
+  border:1px solid var(--line);border-radius:16px;padding:14px 16px;
+  background:rgba(6,16,30,.66);
+}
+.mini-card h3{margin:0 0 6px;font-size:14.5px;color:#eaf6ff}
+.mini-card p{margin:0;font-size:13px;color:#aec6dd}
+.mini-card .big{font-size:22px;font-weight:800;color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px}
+
+/* ---- page specific styles ---- */
+</style>
+</head>
+<body class="theme-nose">
+
+<a href="../index.html" class="home-btn">← بازگشت به صفحه اصلی</a>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">◆ بینی و بویایی</div>
+    <h1>شبیه‌ساز آموزشی بینی انسان</h1>
+    <p class="sub">بخش‌های بینی را بشناس، مسیر یک مولکول بو را تا مغز دنبال کن و ببین چرا بوی غذا مزه آن را عوض می‌کند.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-panel="anatomy" role="tab" aria-selected="true">۱. ساختمان بینی</button>
+    <button class="tab" data-panel="lab" role="tab" aria-selected="false">۲. آزمایش بویایی</button>
+  </nav>
+
+  <section class="panel active" id="panel-anatomy">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <i class="dot"></i>
+          <h2>برش بینی</h2>
+          <span class="hint">روی هر بخش یا نام آن کلیک کن</span>
+        </div>
+        <div class="stage">
+          <svg class="anatomy-svg" id="noseSvg" viewBox="0 0 900 620" aria-label="برش بینی انسان با نام‌گذاری بخش‌ها">
+            <defs>
+              <linearGradient id="faceG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f3c1a4"/>
+                <stop offset="55%" stop-color="#db9a79"/>
+                <stop offset="100%" stop-color="#a9634a"/>
+              </linearGradient>
+              <linearGradient id="cavityG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6b2233"/>
+                <stop offset="60%" stop-color="#3d101d"/>
+                <stop offset="100%" stop-color="#260a12"/>
+              </linearGradient>
+              <linearGradient id="yellowG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fde68a"/>
+                <stop offset="100%" stop-color="#f59e0b"/>
+              </linearGradient>
+              <linearGradient id="nerveG" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#fef3c7"/>
+                <stop offset="100%" stop-color="#fbbf24"/>
+              </linearGradient>
+              <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="6" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <circle cx="450" cy="320" r="285" fill="none" stroke="rgba(52,211,153,.14)" stroke-width="1" stroke-dasharray="2 8"/>
+            <circle cx="450" cy="320" r="252" fill="none" stroke="rgba(52,211,153,.07)" stroke-width="1"/>
+
+            <!-- head profile -->
+            <path d="M430 70 C 340 70 275 120 252 190 C 244 215 235 235 212 255 C 196 268 194 286 210 294 C 224 301 240 298 250 306 C 258 313 255 326 247 336 C 240 346 244 358 258 362 C 280 369 292 390 294 420 L 308 545 L 640 545 C 672 460 672 320 632 225 C 585 115 510 70 430 70 Z"
+                  fill="url(#faceG)" stroke="#ffd7bd" stroke-width="2"/>
+
+            <!-- frontal sinus -->
+            <g class="part" data-key="sinus">
+              <path d="M312 152 C 338 140 370 143 386 160 C 392 176 380 192 362 193 C 338 195 316 182 312 166 Z"
+                    fill="rgba(253,230,138,.10)" stroke="#fcd34d" stroke-width="1.4" stroke-dasharray="4 4"/>
+            </g>
+
+            <!-- nasal cavity -->
+            <g class="part" data-key="cavity">
+              <path d="M262 332 C 256 300 264 268 280 242 C 304 202 342 182 386 177 C 442 170 492 192 522 232 C 550 270 560 312 562 352 L 532 372 L 296 374 Z"
+                    fill="url(#cavityG)" stroke="#f9a8d4" stroke-width="1.6"/>
+            </g>
+
+            <!-- red mucosa -->
+            <g class="part" data-key="red">
+              <path d="M280 330 C 300 352 340 366 380 370 L 530 370 L 520 344 C 470 352 400 346 350 326 C 320 314 296 300 284 288 Z"
+                    fill="#e11d48" opacity=".45"/>
+              <path d="M300 300 C 318 322 352 338 392 344" fill="none" stroke="#fb7185" stroke-width="2" opacity=".6"/>
+            </g>
+
+            <!-- yellow olfactory mucosa -->
+            <g class="part" data-key="yellow">
+              <path d="M318 214 C 352 190 400 180 444 186 C 466 189 486 196 502 208 L 488 226 C 458 210 414 204 376 212 C 352 218 334 226 322 234 Z"
+                    fill="url(#yellowG)" opacity=".95" stroke="#fbbf24" stroke-width="1"/>
+            </g>
+
+            <!-- receptors -->
+            <g class="part" data-key="receptors">
+              <g stroke="#fff7ed" stroke-width="2" opacity=".9">
+                <line x1="350" y1="212" x2="346" y2="228"/><line x1="370" y1="206" x2="366" y2="224"/>
+                <line x1="392" y1="202" x2="389" y2="220"/><line x1="414" y1="200" x2="412" y2="219"/>
+                <line x1="436" y1="201" x2="435" y2="220"/><line x1="458" y1="205" x2="458" y2="223"/>
+                <line x1="478" y1="211" x2="479" y2="228"/>
+              </g>
+              <g fill="#fffbeb">
+                <circle cx="346" cy="230" r="2.4"/><circle cx="366" cy="226" r="2.4"/><circle cx="389" cy="222" r="2.4"/>
+                <circle cx="412" cy="221" r="2.4"/><circle cx="435" cy="222" r="2.4"/><circle cx="458" cy="225" r="2.4"/>
+                <circle cx="479" cy="230" r="2.4"/>
+              </g>
+            </g>
+
+            <!-- turbinates -->
+            <g class="part" data-key="cavity">
+              <g fill="none" stroke="#f9a8d4" stroke-width="7" stroke-linecap="round" opacity=".75">
+                <path d="M492 214 C 520 226 522 250 496 260 C 520 272 522 296 494 306"/>
+                <path d="M470 246 C 492 256 492 276 470 284"/>
+              </g>
+            </g>
+
+            <!-- septum -->
+            <g class="part" data-key="septum">
+              <path d="M398 180 C 407 235 409 310 404 372 L 420 372 C 425 310 423 235 414 182 Z"
+                    fill="#f9a8d4" opacity=".55" stroke="#fbcfe8" stroke-width="1.2"/>
+            </g>
+
+            <!-- nostril -->
+            <g class="part" data-key="nostril">
+              <ellipse cx="240" cy="304" rx="14" ry="9" fill="#2a0b12" stroke="#f9a8d4" stroke-width="1.2"/>
+              <path d="M248 308 L 276 328 L 288 318 L 260 298 Z" fill="#2a0b12" opacity=".9"/>
+            </g>
+
+            <!-- pharynx tube -->
+            <g class="part" data-key="throat">
+              <path d="M540 356 C 552 398 560 442 584 486 L 618 470 C 594 424 580 388 568 352 Z"
+                    fill="#f9a8d4" opacity=".45" stroke="#fbcfe8" stroke-width="1.4"/>
+            </g>
+
+            <!-- olfactory bulb -->
+            <g class="part" data-key="bulb">
+              <ellipse cx="420" cy="150" rx="36" ry="17" fill="url(#nerveG)" stroke="#f59e0b" stroke-width="1.4"/>
+              <path d="M394 158 C 396 168 404 176 414 180" fill="none" stroke="#fbbf24" stroke-width="1.4" opacity=".8"/>
+              <path d="M420 162 L 420 188" stroke="#fbbf24" stroke-width="1.4" opacity=".65"/>
+              <path d="M440 160 C 446 170 448 180 444 190" fill="none" stroke="#fbbf24" stroke-width="1.4" opacity=".65"/>
+            </g>
+
+            <!-- olfactory nerve -->
+            <g class="part" data-key="nerve">
+              <path d="M452 144 C 510 128 570 106 626 112 C 660 116 690 130 716 150" fill="none" stroke="url(#nerveG)" stroke-width="7" stroke-linecap="round"/>
+              <path d="M452 144 C 510 128 570 106 626 112" fill="none" stroke="#fef3c7" stroke-width="1.6" opacity=".55"/>
+              <circle cx="720" cy="154" r="13" fill="#fbbf24" opacity=".25"/>
+              <circle cx="720" cy="154" r="6" fill="#fbbf24"/>
+            </g>
+
+            <!-- labels -->
+            <g class="label" data-key="external">
+              <line class="leader" x1="128" y1="152" x2="236" y2="238"/>
+              <circle class="pin" cx="236" cy="238" r="3"/>
+              <text class="lbl" x="124" y="146" text-anchor="start">بینی خارجی</text>
+            </g>
+            <g class="label" data-key="nostril">
+              <line class="leader" x1="128" y1="430" x2="238" y2="310"/>
+              <circle class="pin" cx="238" cy="310" r="3"/>
+              <text class="lbl" x="124" y="424" text-anchor="start">سوراخ بینی</text>
+            </g>
+            <g class="label" data-key="cavity">
+              <line class="leader" x1="300" y1="520" x2="380" y2="362"/>
+              <circle class="pin" cx="380" cy="362" r="3"/>
+              <text class="lbl" x="300" y="514" text-anchor="middle">حفره بینی</text>
+            </g>
+            <g class="label" data-key="septum">
+              <line class="leader" x1="480" y1="520" x2="412" y2="350"/>
+              <circle class="pin" cx="412" cy="350" r="3"/>
+              <text class="lbl" x="480" y="514" text-anchor="middle">تیغه بینی</text>
+            </g>
+            <g class="label" data-key="sinus">
+              <line class="leader" x1="250" y1="100" x2="340" y2="160"/>
+              <circle class="pin" cx="340" cy="160" r="3"/>
+              <text class="lbl" x="246" y="94" text-anchor="middle">سینوس پیشانی</text>
+            </g>
+            <g class="label" data-key="bulb">
+              <line class="leader" x1="714" y1="220" x2="444" y2="154"/>
+              <circle class="pin" cx="444" cy="154" r="3"/>
+              <text class="lbl" x="720" y="214" text-anchor="start">پیاز بویایی</text>
+            </g>
+            <g class="label" data-key="yellow">
+              <line class="leader" x1="714" y1="286" x2="500" y2="222"/>
+              <circle class="pin" cx="500" cy="222" r="3"/>
+              <text class="lbl" x="720" y="280" text-anchor="start">مخاط زرد</text>
+            </g>
+            <g class="label" data-key="receptors">
+              <line class="leader" x1="714" y1="352" x2="430" y2="226"/>
+              <circle class="pin" cx="430" cy="226" r="3"/>
+              <text class="lbl" x="720" y="346" text-anchor="start">گیرنده بویایی</text>
+            </g>
+            <g class="label" data-key="red">
+              <line class="leader" x1="714" y1="418" x2="520" y2="348"/>
+              <circle class="pin" cx="520" cy="348" r="3"/>
+              <text class="lbl" x="720" y="412" text-anchor="start">مخاط قرمز</text>
+            </g>
+            <g class="label" data-key="throat">
+              <line class="leader" x1="714" y1="490" x2="596" y2="462"/>
+              <circle class="pin" cx="596" cy="462" r="3"/>
+              <text class="lbl" x="720" y="484" text-anchor="start">مجرای حلق</text>
+            </g>
+            <g class="label" data-key="nerve">
+              <line class="leader" x1="800" y1="100" x2="640" y2="112"/>
+              <circle class="pin" cx="640" cy="112" r="3"/>
+              <text class="lbl" x="820" y="94" text-anchor="start">عصب بویایی</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card info-panel">
+        <div class="card-head"><i class="dot"></i><h2>شناسنامه بخش</h2></div>
+        <div class="card-body">
+          <span class="tag" id="partTag">بخش</span>
+          <p class="p-title" id="partTitle">بینی خارجی</p>
+          <p id="partDesc"></p>
+          <ul class="facts" id="partFacts"></ul>
+          <div class="chips" id="partChips"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mini-grid-2" style="margin-top:18px">
+      <div class="mini-card">
+        <h3>دو نوع مخاط</h3>
+        <p><b style="color:var(--accent)">مخاط زرد:</b> در سقف حفره بینی است و سلول‌های بویایی در آن قرار دارند.<br>
+        <b style="color:var(--accent)">مخاط قرمز:</b> بیشتر در تغذیه و تنفس سلول‌های بینی نقش دارد.</p>
+      </div>
+      <div class="mini-card">
+        <h3>بینی و زبان، با هم</h3>
+        <p>حس بویایی و چشایی همدیگر را کامل می‌کنند. وقتی بینی گرفته باشد، بوها به سقف بینی نمی‌رسند و مزه غذا هم کم‌تر احساس می‌شود.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-lab">
+    <div class="card">
+      <div class="card-head"><i class="dot"></i><h2>آزمایش — مسیر یک بو</h2><span class="hint">یک بو را انتخاب کن</span></div>
+      <div class="card-body">
+        <div class="seg" id="odorSeg" style="max-width:560px">
+          <button class="active" data-odor="گل">گل</button>
+          <button data-odor="قهوه">قهوه</button>
+          <button data-odor="لیمو">لیمو</button>
+          <button data-odor="نعناع">نعناع</button>
+        </div>
+
+        <div class="canvas-box" style="margin-top:14px">
+          <svg viewBox="0 0 820 300" id="odorSvg" aria-label="مسیر مولکول بو از بینی به مغز">
+            <rect width="820" height="300" fill="#050d18"/>
+            <g stroke="rgba(52,211,153,.10)" stroke-width="1">
+              <line x1="0" y1="80" x2="820" y2="80"/><line x1="0" y1="160" x2="820" y2="160"/><line x1="0" y1="240" x2="820" y2="240"/>
+            </g>
+            <!-- nose -->
+            <path d="M70 70 C 40 130 40 210 92 250 C 130 280 190 265 205 220 C 215 190 205 170 188 158 C 210 148 220 120 210 96 C 196 62 120 46 70 70 Z"
+                  fill="rgba(52,211,153,.08)" stroke="rgba(52,211,153,.45)" stroke-width="2"/>
+            <path d="M110 160 C 120 120 160 100 205 108" fill="none" stroke="#34d399" stroke-width="3" opacity=".7"/>
+            <text x="120" y="290" text-anchor="middle" font-size="12" fill="#64748b" font-family="Vazirmatn,Tahoma">بینی</text>
+            <!-- bulb -->
+            <ellipse cx="300" cy="112" rx="34" ry="15" fill="#fbbf24" opacity=".75" stroke="#fde68a" stroke-width="1.4"/>
+            <text x="300" y="92" text-anchor="middle" font-size="12" fill="#fcd34d" font-family="Vazirmatn,Tahoma">پیاز بویایی</text>
+            <!-- temporal lobe -->
+            <path d="M610 60 C 660 40 730 60 750 115 C 768 165 740 215 690 222 C 645 228 610 200 602 165 C 596 135 590 92 610 60 Z"
+                  fill="rgba(167,139,250,.12)" stroke="rgba(167,139,250,.5)" stroke-width="1.6"/>
+            <text x="678" y="145" text-anchor="middle" font-size="12.5" fill="#c4b5fd" font-family="Vazirmatn,Tahoma">لوب گیجگاهی</text>
+            <text x="678" y="164" text-anchor="middle" font-size="11" fill="#8b7bc4" font-family="Vazirmatn,Tahoma">تفسیر بو</text>
+            <!-- path -->
+            <path id="odorPath" d="M185 200 C 220 170 240 140 285 120 C 340 96 420 100 480 120 C 540 140 570 132 610 132"
+                  fill="none" stroke="rgba(52,211,153,.45)" stroke-width="2" stroke-dasharray="5 6"/>
+            <g id="particles"></g>
+            <circle cx="185" cy="200" r="5" fill="#34d399"/>
+            <circle cx="610" cy="132" r="4" fill="#a78bfa"/>
+          </svg>
+          <span class="badge" id="odorBadge">گل</span>
+        </div>
+
+        <div class="controls" style="margin-top:16px;max-width:620px">
+          <div class="control">
+            <label for="odorStrength">شدت بو <span class="val" id="odorVal">۷۰٪</span></label>
+            <input type="range" id="odorStrength" min="0" max="100" value="70">
+          </div>
+          <div class="row">
+            <button class="btn ghost" id="adaptBtn">بو را ادامه بده</button>
+            <div class="switch" style="flex:1 1 220px">
+              <span>بینی گرفته است</span>
+              <span class="toggle" id="blockToggle" role="switch" aria-checked="false" tabindex="0"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="readouts" style="max-width:620px">
+          <div class="ro"><div class="k">پیام بویایی</div><div class="v" id="signalVal">۷۰٪</div><div class="bar green"><i id="signalBar" style="width:70%"></i></div></div>
+          <div class="ro"><div class="k">محل تفسیر</div><div class="v" style="font-size:13px">لوب گیجگاهی مخ</div></div>
+        </div>
+        <div class="note" id="odorMsg">مولکول‌های بودار وارد حفره بینی می‌شوند، به مخاط زرد در سقف بینی می‌رسند و گیرنده‌های بویایی را تحریک می‌کنند. پیام از پیاز بویایی و عصب بویایی به لوب گیجگاهی می‌رود.</div>
+      </div>
+    </div>
+
+    <div class="mini-grid-2" style="margin-top:18px">
+      <div class="mini-card">
+        <h3>سازگاری با بو</h3>
+        <p>اگر مدتی در برابر یک بو بمانی، گیرنده‌ها کم‌کم کم‌کار می‌شوند و آن بو را کمتر حس می‌کنی. به این «سازگاری» می‌گویند. حس درد این‌طور نیست و با محرک خود سازگار نمی‌شود.</p>
+      </div>
+      <div class="mini-card">
+        <h3>چرا مزه غذا کم می‌شود؟</h3>
+        <p>بیشتر آنچه «مزه» می‌نامیم از بو می‌آید. با گرفتگی بینی، مسیر بو بسته می‌شود و زبان تنها می‌تواند مزه‌های اصلی را تشخیص دهد.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="footer-note">شبیه‌ساز آموزشی بینی انسان</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var FA = "۰۱۲۳۴۵۶۷۸۹";
+  function fa(n) { return String(n).replace(/[0-9]/g, function (d) { return FA[+d]; }); }
+
+  function initTabs() {
+    $$(".tab").forEach(function (t) {
+      t.addEventListener("click", function () {
+        $$(".tab").forEach(function (x) { x.classList.remove("active"); x.setAttribute("aria-selected", "false"); });
+        t.classList.add("active"); t.setAttribute("aria-selected", "true");
+        $$(".panel").forEach(function (p) { p.classList.remove("active"); });
+        var panel = $("panel-" + t.dataset.panel);
+        if (panel) panel.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  }
+
+  function initAnatomy(cfg) {
+    var svg = $(cfg.svgId);
+    var chipWrap = $(cfg.chipsId);
+    var parts = cfg.parts;
+    var order = cfg.order;
+    var current = null;
+
+    function select(key) {
+      var p = parts[key]; if (!p) return;
+      current = key;
+      $(cfg.tagId).textContent = p.tag;
+      $(cfg.titleId).textContent = p.name;
+      $(cfg.descId).textContent = p.desc;
+      var ul = $(cfg.factsId); ul.innerHTML = "";
+      p.facts.forEach(function (f) {
+        var li = document.createElement("li"); li.textContent = f; ul.appendChild(li);
+      });
+      $$(".chip", chipWrap).forEach(function (c) { c.classList.toggle("active", c.dataset.key === key); });
+      $$("[data-key]", svg).forEach(function (el) {
+        el.classList.toggle("hot", el.getAttribute("data-key") === key);
+        el.classList.toggle("hot-lbl", el.classList.contains("label") && el.getAttribute("data-key") === key);
+      });
+      $$(".num-pin", svg).forEach(function (el) {
+        el.classList.toggle("hot", el.getAttribute("data-key") === key);
+      });
+      if (typeof cfg.onSelect === "function") cfg.onSelect(key);
+    }
+
+    order.forEach(function (k) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.dataset.key = k;
+      b.textContent = parts[k].name;
+      b.addEventListener("click", function () { select(k); });
+      chipWrap.appendChild(b);
+    });
+
+    svg.addEventListener("click", function (e) {
+      var g = e.target.closest("[data-key]");
+      if (g) select(g.getAttribute("data-key"));
+    });
+
+    if (cfg.mobileViewBox) {
+      var mq = window.matchMedia("(max-width:760px)");
+      function fit() { svg.setAttribute("viewBox", mq.matches ? cfg.mobileViewBox : cfg.viewBox); }
+      if (mq.addEventListener) mq.addEventListener("change", fit); else mq.addListener(fit);
+      fit();
+    }
+
+    select(cfg.defaultKey || order[0]);
+    return { select: select };
+  }
+
+  window.Lesson = { $: $, $$: $$, fa: fa, initTabs: initTabs, initAnatomy: initAnatomy };
+})();
+
+/* ---- page specific logic ---- */
+(function(){
+  "use strict";
+  var $ = Lesson.$, $$ = Lesson.$$, fa = Lesson.fa;
+  Lesson.initTabs();
+
+  var PARTS = {
+    external:{tag:"بینی", name:"بینی خارجی", desc:"بخش بیرونی بینی که از استخوان و غضروف ساخته شده است. هوا از آن وارد می‌شود.", facts:["نوک بینی از غضروف است و تا آخر عمر باقی می‌ماند.","هوا را گرم و مرطوب می‌کند.","شکل آن در افراد مختلف است."]},
+    nostril:{tag:"ورودی هوا", name:"سوراخ بینی", desc:"ورودی حفره بینی. هوا و مولکول‌های بو از آن وارد می‌شوند.", facts:["موهای درون بینی گرد و خاک را می‌گیرند.","هوا پس از ورود به حفره بینی گرم می‌شود."]},
+    cavity:{tag:"فضای اصلی", name:"حفره بینی", desc:"فضای بزرگی در وسط صورت که هوا از آن می‌گذرد. سقف آن محل گیرنده‌های بویایی است.", facts:["دیواره‌های آن با مخاط پوشیده شده است.","شاخک‌های بینی سطح تماس هوا را زیاد می‌کنند.","هوا را گرم، مرطوب و پاک می‌کند."]},
+    septum:{tag:"دیواره", name:"تیغه بینی", desc:"دیواره‌ای که حفره بینی را به دو نیمه راست و چپ تقسیم می‌کند.", facts:["از استخوان و غضروف ساخته شده است.","کج شدن آن می‌تواند نفس کشیدن را سخت کند."]},
+    sinus:{tag:"فضای هوایی", name:"سینوس پیشانی", desc:"حفره‌های هوایی در استخوان پیشانی، بالای بینی.", facts:["سبک شدن جمجمه کمک می‌کند.","التهاب آن درد و فشار می‌سازد.","با حفره بینی در ارتباط است."]},
+    yellow:{tag:"گیرنده بویایی", name:"مخاط زرد", desc:"بخش زردرنگ سقف حفره بینی که سلول‌های بویایی در آن قرار دارند.", facts:["سلول‌های بویایی در تماس با مواد بودار تحریک می‌شوند.","پیام آن‌ها به پیاز بویایی می‌رود.","در انسان مساحت کوچکی دارد."]},
+    receptors:{tag:"سلول حسی", name:"گیرنده‌های بویایی", desc:"سلول‌های حساس در مخاط زرد که مولکول‌های بودار را می‌شناسند.", facts:["هر گیرنده به گروهی از مولکول‌ها پاسخ می‌دهد.","پیام آن‌ها عصب بویایی را می‌سازد.","با تکرار بو، پاسخ آن‌ها کم می‌شود."]},
+    bulb:{tag:"ایستگاه اول", name:"پیاز بویایی", desc:"بخش کوچکی بالای حفره بینی که پیام گیرنده‌های بویایی را جمع می‌کند.", facts:["نخستین ایستگاه مسیر بویایی است.","پیام را به عصب بویایی می‌دهد."]},
+    nerve:{tag:"مسیر عصبی", name:"عصب بویایی", desc:"پیام بویایی را از پیاز بویایی به مغز می‌برد.", facts:["به لوب گیجگاهی مخ می‌رود.","بو در مغز تفسیر می‌شود.","از حواس ویژه است و به تالاموس نمی‌رود."]},
+    red:{tag:"مخاط", name:"مخاط قرمز", desc:"بخش قرمزرنگ مخاط بینی که رگ‌های خونی فراوانی دارد.", facts:["در تغذیه و تنفس سلول‌های بینی نقش دارد.","هوا را گرم و مرطوب می‌کند.","التهاب آن گرفتگی بینی می‌سازد."]},
+    throat:{tag:"مسیر هوا", name:"مجرای حلق", desc:"مسیر پشت حفره بینی که هوا را به حلق می‌رساند.", facts:["هوا از بینی به حلق و سپس نای می‌رود.","مخاط آن هوا را مرطوب نگه می‌دارد."]}
+  };
+  Lesson.initAnatomy({
+    svgId:"noseSvg", chipsId:"partChips", parts:PARTS,
+    order:["external","nostril","cavity","septum","sinus","yellow","receptors","bulb","nerve","red","throat"],
+    tagId:"partTag", titleId:"partTitle", descId:"partDesc", factsId:"partFacts",
+    defaultKey:"external", viewBox:"0 0 900 620", mobileViewBox:"150 50 620 520"
+  });
+
+  /* ---- odor lab ---- */
+  var odor = "گل";
+  var odorSeg = $("odorSeg"), odorBadge = $("odorBadge"), odorStrength = $("odorStrength");
+  var odorVal = $("odorVal"), signalVal = $("signalVal"), signalBar = $("signalBar");
+  var odorMsg = $("odorMsg"), particles = $("particles"), path = $("odorPath");
+  var adaptBtn = $("adaptBtn"), blockToggle = $("blockToggle");
+  var blocked = false, adapted = false, raf = null, adaptedTimer = null;
+
+  var ODORS = {
+    "گل": "مولکول‌های گل به گیرنده‌های بویایی می‌رسند. پیام از پیاز بویایی به لوب گیجگاهی می‌رود و مغز آن را «بوی گل» می‌شناسد.",
+    "قهوه": "بوی قهوه از چند نوع مولکول ساخته شده است. مجموعه پیام‌های گیرنده‌ها در مغز به هم می‌پیوندند و بوی قهوه را می‌سازند.",
+    "لیمو": "مولکول‌های لیمو گیرنده‌های سقف بینی را تحریک می‌کنند. مغز با کمک بو و مزه، «لیمو» را تشخیص می‌دهد.",
+    "نعناع": "بوی نعناع گیرنده‌های بویایی را تحریک می‌کند. برخی مولکول‌های آن علاوه بر بو، گیرنده‌های سرمای پوست را هم فعال می‌کنند."
+  };
+
+  var pts = [];
+  var total = path.getTotalLength();
+  for (var i=0;i<9;i++){
+    var c = document.createElementNS("http://www.w3.org/2000/svg","circle");
+    c.setAttribute("r", (2.5 + (i%3)*0.8).toFixed(1));
+    c.setAttribute("fill", "#34d399");
+    c.setAttribute("opacity","0.9");
+    particles.appendChild(c);
+    pts.push({el:c, off:i/9});
+  }
+
+  function baseSignal(){
+    if (blocked) return Math.min(12, +odorStrength.value * 0.12);
+    return adapted ? +odorStrength.value * 0.28 : +odorStrength.value;
+  }
+  function renderSignal(){
+    var v = Math.round(baseSignal());
+    signalVal.textContent = fa(v) + "٪";
+    signalBar.style.width = v + "%";
+  }
+  function startParticles(){
+    if (raf) cancelAnimationFrame(raf);
+    var t0 = performance.now();
+    function frame(t){
+      var p = ((t - t0) / 2600) % 1;
+      pts.forEach(function(o){
+        var q = (p + o.off) % 1;
+        var pt = path.getPointAtLength(q * total);
+        o.el.setAttribute("cx", pt.x.toFixed(1));
+        o.el.setAttribute("cy", pt.y.toFixed(1));
+        o.el.setAttribute("opacity", (0.15 + 0.75 * Math.sin(q*Math.PI)).toFixed(2));
+        o.el.setAttribute("fill", q > 0.82 ? "#a78bfa" : "#34d399");
+      });
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function resetAdapt(){
+    adapted = false; adaptBtn.textContent = "بو را ادامه بده";
+    if (adaptedTimer){ clearTimeout(adaptedTimer); adaptedTimer = null; }
+    odorMsg.innerHTML = ODORS[odor];
+  }
+  function chooseOdor(o){
+    odor = o; odorBadge.textContent = o;
+    $$("#odorSeg button").forEach(function(b){ b.classList.toggle("active", b.dataset.odor === o); });
+    resetAdapt(); renderSignal(); startParticles();
+  }
+  $$("#odorSeg button").forEach(function(b){
+    b.addEventListener("click", function(){ chooseOdor(b.dataset.odor); });
+  });
+  odorStrength.addEventListener("input", function(){
+    odorVal.textContent = fa(odorStrength.value) + "٪";
+    resetAdapt(); renderSignal();
+  });
+  adaptBtn.addEventListener("click", function(){
+    if (blocked){ odorMsg.innerHTML = "<b>بینی گرفته است.</b> ابتدا گرفتگی را بردار."; return; }
+    if (adapted){
+      adapted = false; adaptBtn.textContent = "بو را ادامه بده";
+      if (adaptedTimer){ clearTimeout(adaptedTimer); adaptedTimer = null; }
+      odorMsg.innerHTML = "<b>بو دوباره حس می‌شود.</b> وقتی از محیط بو دور شوی، گیرنده‌ها دوباره حساس می‌شوند.";
+      renderSignal(); return;
+    }
+    adapted = true; adaptBtn.textContent = "توقف سازگاری";
+    odorMsg.innerHTML = "<b>سازگاری با بو:</b> گیرنده‌های بویایی کم‌کم پاسخ کمتری می‌دهند. این یک محافظت است، نه بی‌حس شدن کامل. اگر بو عوض شود، دوباره حس می‌شود.";
+    renderSignal();
+    adaptedTimer = setTimeout(function(){ renderSignal(); }, 1200);
+  });
+  function toggleBlock(){
+    blocked = !blocked;
+    blockToggle.classList.toggle("on", blocked);
+    blockToggle.setAttribute("aria-checked", String(blocked));
+    if (blocked){
+      odorMsg.innerHTML = "<b>بینی گرفته:</b> مولکول‌های بو به سقف بینی نمی‌رسند. پیام بویایی کم می‌شود و مزه غذا هم کم‌تر احساس می‌شود.";
+    } else {
+      odorMsg.innerHTML = "<b>بینی باز شد:</b> بو دوباره به مخاط زرد می‌رسد و پیام بویایی ساخته می‌شود.";
+    }
+    renderSignal();
+  }
+  blockToggle.addEventListener("click", toggleBlock);
+  blockToggle.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); toggleBlock(); } });
+
+  chooseOdor("گل");
+  renderSignal();
+})();
+</script>
+<script src="MusicPlayer.js"></script>
+</body>
+</html>

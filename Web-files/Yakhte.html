@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>ZalVerse | زال‌ورس</title>
+<link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:radial-gradient(circle at 50% 20%,#0a1530,#020617 70%);
+    color:white;
+    font-family:Tahoma,'Segoe UI',sans-serif;
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;
+    padding:20px 15px;overflow-x:hidden;
+  }
+  h1{
+    color:#38bdf8;
+    font-size:clamp(20px,5vw,28px);
+    margin:10px 0;
+    text-shadow:0 0 20px rgba(56,189,248,.4);
+    text-align:center;
+  }
+  .subtitle{
+    color:#94a3b8;
+    font-size:clamp(12px,3vw,14px);
+    margin-bottom:15px;
+    text-align:center;
+  }
+  .cell-wrap{
+    width:min(92vw,550px);
+    aspect-ratio:1;
+    position:relative;
+    border-radius:50%;
+    box-shadow:
+      0 0 80px rgba(56,189,248,.35),
+      0 0 20px rgba(56,189,248,.20),
+      inset 0 0 60px rgba(56,189,248,.15);
+    cursor:pointer;
+    transition:box-shadow .4s;
+  }
+  .cell-wrap.hovering{
+    box-shadow:
+      0 0 100px rgba(56,189,248,.55),
+      0 0 30px rgba(56,189,248,.35),
+      inset 0 0 60px rgba(56,189,248,.25);
+  }
+  .cell-wrap canvas{
+    width:100%;height:100%;display:block;border-radius:50%;
+  }
+  #info-card{
+    background:linear-gradient(135deg,rgba(30,41,59,.95),rgba(15,23,42,.95));
+    padding:20px;
+    border-radius:20px;
+    border:2px solid rgba(56,189,248,.5);
+    width:min(92vw,600px);
+    margin-top:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.5);
+    text-align:justify;
+    backdrop-filter:blur(10px);
+    transition:border-color .3s;
+  }
+  .part-name{
+    color:#38bdf8;
+    font-size:clamp(18px,4.5vw,24px);
+    border-bottom:2px solid rgba(56,189,248,.4);
+    margin-bottom:12px;
+    padding-bottom:8px;
+    transition:opacity .25s;
+  }
+  #p-desc{
+    line-height:1.75;
+    font-size:clamp(13px,3vw,15px);
+    color:#cbd5e1;
+    transition:opacity .25s;
+  }
+  .home-btn{
+    position:fixed;top:15px;left:0;z-index:9999;
+    padding:10px 20px;
+    background:linear-gradient(135deg,#00d2ff,#0066ff);
+    color:white;text-decoration:none;font-weight:bold;
+    border-radius:0 15px 15px 0;
+    box-shadow:0 0 15px rgba(0,210,255,.5);
+    transition:.3s;
+    font-size:clamp(11px,3vw,14px);
+  }
+  .home-btn:hover{padding-right:30px;box-shadow:0 0 25px rgba(0,210,255,.9);}
+  @media (max-width:500px){
+    body{padding:15px 10px;}
+    #info-card{margin-top:18px;padding:16px;}
+  }
+</style>
+</head>
+<body>
+
+<h1>زیست‌بوم مینیاتوری یاخته 🧬</h1>
+<p class="subtitle">یاخته در حال فعالیت است. برای تحلیل علمی روی هر اندامک کلیک کنید.</p>
+
+<div class="cell-wrap" id="cell-wrap">
+  <canvas id="cell-canvas"></canvas>
+</div>
+
+<div id="info-card">
+  <div id="p-name" class="part-name">سیستم آماده به کار</div>
+  <div id="p-desc">یاخته در وضعیت پایدار قرار دارد. برای دریافت گزارش علمی از هر اندامک، مستقیماً روی آن کلیک کنید تا جزئیات مشاهده شود.</div>
+</div>
+
+<div style="text-align:center;margin-top:15px;">
+  <a href="../index.html" class="home-btn">بازگشت به صفحه اصلی</a>
+</div>
+
+<script>
+/* ================================================================
+   ZALVERSE — INTERACTIVE CELL CANVAS
+   ================================================================ */
+const canvas = document.getElementById('cell-canvas');
+const ctx    = canvas.getContext('2d');
+const wrap   = document.getElementById('cell-wrap');
+
+const SIZE   = 800;                // internal render resolution
+const CELL_CX = SIZE / 2;
+const CELL_CY = SIZE / 2;
+const CELL_R  = SIZE * 0.44;
+
+function setCanvasSize(){
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width  = SIZE * dpr;
+  canvas.height = SIZE * dpr;
+  canvas.style.width  = '100%';
+  canvas.style.height = '100%';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+/* ---------- Organelle data ---------- */
+const PARTS = [
+  {
+    id: 'membrane',
+    name: 'غشا و میان‌یاخته (سیتوپلاسم)',
+    desc: 'غشا مانند یک نگهبان هوشمند عمل می‌کند که نفوذپذیری انتخابی دارد؛ یعنی فقط به مواد مورد نیاز اجازه ورود می‌دهد. میان‌یاخته (سیتوپلاسم) نیز محیطی نیمه‌مایع است که تمامی فعالیت‌های شیمیایی و سوخت‌وساز یاخته در این بستر حیاتی انجام می‌شود.',
+    type: 'membrane',
+  },
+  {
+    id: 'nucleus',
+    name: 'هسته (Nucleus)',
+    desc: 'هسته بزرگترین اندامک و مرکز فرماندهی یاخته است. درون آن رشته‌های کروماتین (DNA) قرار دارند که نقشه ساخت تمام پروتئین‌ها و دستورات حیاتی یاخته را در خود جای داده‌اند. بدون هسته، یاخته قادر به تقسیم و بازسازی نخواهد بود.',
+    type: 'nucleus',
+    nx: 0.5, ny: 0.5, r: 0.17,
+  },
+  {
+    id: 'er',
+    name: 'شبکه آندوپلاسمی (ER)',
+    desc: 'شبکه آندوپلاسمی (ER) مجموعه‌ای از غشاهای تا شده درون سیتوپلاسم است. نوع زبر آن با رناتن‌های چسبیده، پروتئین‌سازی می‌کند و نوع صاف آن در ساخت لیپیدها و سم‌زدایی نقش دارد.',
+    type: 'er',
+    nx: 0.5, ny: 0.5, r: 0.30,
+  },
+  {
+    id: 'mito1',
+    name: 'راکیزه (Mitochondria)',
+    desc: 'راکیزه‌ها نیروگاه‌های تولید انرژی هستند. طی فرآیند تنفس سلولی، انرژی نهفته در مواد غذایی (مانند گلوکز) را استخراج کرده و به مولکول قابل استفاده انرژی یعنی ATP تبدیل می‌کنند. تعداد آن‌ها در یاخته‌های پرکار مثل ماهیچه‌ها بسیار زیاد است.',
+    type: 'mito',
+    nx: 0.24, ny: 0.36, r: 0.062, rot: 0.55,
+  },
+  {
+    id: 'mito2',
+    name: 'راکیزه (Mitochondria)',
+    desc: 'راکیزه دارای دو غشا است که غشای داخلی آن برای افزایش سطح تولید انرژی، چین‌خوردگی‌های زیادی دارد. این اندامک حتی DNA مخصوص به خود را دارد!',
+    type: 'mito',
+    nx: 0.76, ny: 0.68, r: 0.058, rot: -0.75,
+  },
+  {
+    id: 'mito3',
+    name: 'راکیزه (Mitochondria)',
+    desc: 'راکیزه‌ها با کمک اکسیژن، گلوکز را می‌سوزانند و انرژی و دی‌اکسید کربن آزاد می‌کنند. این فرآیند پایه‌ی تنفس یاخته‌ای است.',
+    type: 'mito',
+    nx: 0.73, ny: 0.30, r: 0.052, rot: 1.35,
+  },
+  {
+    id: 'golgi',
+    name: 'دستگاه گلژی (Golgi)',
+    desc: 'این اندامک در واقع واحد بسته‌بندی و پست یاخته است! پروتئین‌هایی که در شبکه در میان‌یاخته‌ای ساخته می‌شوند، اینجا تغییر کرده، نهایی شده و درون کیسه‌های کوچکی به نام وزیکول برای ارسال به نقاط مختلف یا خارج از یاخته آماده می‌شوند.',
+    type: 'golgi',
+    nx: 0.73, ny: 0.50, r: 0.085,
+  },
+  {
+    id: 'vac1',
+    name: 'کریچه (Vacuole)',
+    desc: 'کریچه انبار ذخیره‌سازی یاخته است. این کیسه غشایی وظیفه نگهداری آب، مواد معدنی و گاهی دفع مواد زائد را بر عهده دارد. توازن فشار اسمزی و شادابی یاخته تا حد زیادی به سلامت کریچه‌ها بستگی دارد.',
+    type: 'vacuole',
+    nx: 0.30, ny: 0.68, r: 0.072,
+  },
+  {
+    id: 'vac2',
+    name: 'کریچه (Vacuole)',
+    desc: 'کریچه‌های کوچک‌تر وظیفه انتقال مواد درون یاخته را نیز بر عهده دارند.',
+    type: 'vacuole',
+    nx: 0.66, ny: 0.22, r: 0.042,
+  },
+  {
+    id: 'ribosome',
+    name: 'رناتن (Ribosome)',
+    desc: 'رناتن‌ها کارخانه‌های کوچک پروتئین‌سازی هستند. آن‌ها همان نقاط ریزی هستند که کدورت‌های ژنتیکی را خوانده و با سرعت بالا آمینواسیدها را به هم می‌چسبانند تا زنجیره‌های پروتئینی ساخته شود.',
+    type: 'ribosome',
+  },
+];
+
+function findPart(type){ return PARTS.find(p => p.type === type); }
+function findParts(type){ return PARTS.filter(p => p.type === type); }
+
+/* ---------- Precomputed free ribosome positions ---------- */
+const freeRibosomes = [];
+(function(){
+  for (let i = 0; i < 90; i++){
+    const a = Math.random() * Math.PI * 2;
+    const r = Math.sqrt(Math.random()) * CELL_R * 0.82;
+    freeRibosomes.push({
+      x: CELL_CX + Math.cos(a) * r,
+      y: CELL_CY + Math.sin(a) * r,
+      phase: Math.random() * Math.PI * 2,
+      size: 1.8 + Math.random() * 2.2,
+    });
+  }
+})();
+
+/* ================================================================
+   DRAWING PRIMITIVES
+   ================================================================ */
+
+function drawCellShape(g, cx, cy, R, t, offset = 0){
+  g.beginPath();
+  const N = 90;
+  for (let i = 0; i <= N; i++){
+    const a = (i / N) * Math.PI * 2;
+    const wob = 1
+      + Math.sin(a * 3 + t * 0.0004) * 0.022
+      + Math.sin(a * 5 - t * 0.0003) * 0.015
+      + Math.sin(a * 7 + t * 0.0005) * 0.010;
+    const r = R * wob + offset;
+    const x = cx + Math.cos(a) * r;
+    const y = cy + Math.sin(a) * r;
+    if (i === 0) g.moveTo(x, y);
+    else g.lineTo(x, y);
+  }
+  g.closePath();
+}
+
+/* ---------- Membrane + cytoplasm ---------- */
+function drawMembrane(g, t){
+  /* Cytoplasm fill */
+  drawCellShape(g, CELL_CX, CELL_CY, CELL_R, t);
+  const cyto = g.createRadialGradient(
+    CELL_CX - CELL_R * 0.25, CELL_CY - CELL_R * 0.30, 0,
+    CELL_CX, CELL_CY, CELL_R * 1.05
+  );
+  cyto.addColorStop(0,    'rgba(14, 165, 233, 0.22)');
+  cyto.addColorStop(0.45, 'rgba(8, 80, 140, 0.15)');
+  cyto.addColorStop(0.85, 'rgba(4, 30, 60, 0.30)');
+  cyto.addColorStop(1,    'rgba(2, 6, 23, 0.45)');
+  g.fillStyle = cyto;
+  g.fill();
+
+  /* Outer membrane glow */
+  g.save();
+  g.shadowColor = 'rgba(56, 189, 248, 0.8)';
+  g.shadowBlur = 24;
+  drawCellShape(g, CELL_CX, CELL_CY, CELL_R, t);
+  g.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+  g.lineWidth = 3.5;
+  g.stroke();
+  g.restore();
+
+  /* Inner lipid leaflet */
+  drawCellShape(g, CELL_CX, CELL_CY, CELL_R - 7, t);
+  g.strokeStyle = 'rgba(125, 211, 252, 0.45)';
+  g.lineWidth = 1.6;
+  g.stroke();
+
+  /* Lipid heads: small dots around membrane */
+  const N = 130;
+  for (let i = 0; i < N; i++){
+    const a = (i / N) * Math.PI * 2;
+    const wob = 1
+      + Math.sin(a * 3 + t * 0.0004) * 0.022
+      + Math.sin(a * 5 - t * 0.0003) * 0.015;
+    const r = CELL_R * wob;
+    const x = CELL_CX + Math.cos(a) * r;
+    const y = CELL_CY + Math.sin(a) * r;
+    g.beginPath();
+    g.arc(x, y, 1.4, 0, Math.PI * 2);
+    g.fillStyle = 'rgba(186, 230, 253, 0.7)';
+    g.fill();
+  }
+}
+
+/* ---------- Endoplasmic reticulum ---------- */
+function drawER(g, t){
+  const part = findPart('er');
+  if (!part) return;
+  const cx = part.nx * SIZE;
+  const cy = part.ny * SIZE;
+  const R  = part.r * SIZE;
+
+  const channels = 7;
+  for (let i = 0; i < channels; i++){
+    const baseA = (i / channels) * Math.PI * 2 + 0.15;
+    const phase = t * 0.0005 + i * 0.9;
+    const offset = Math.sin(phase) * 8;
+
+    g.beginPath();
+    const startR = R * 0.60;
+    const endR   = R * 1.15;
+    const segs = 28;
+    const pts = [];
+    for (let s = 0; s <= segs; s++){
+      const p = s / segs;
+      const a = baseA + Math.sin(p * Math.PI * 2 + phase) * 0.18;
+      const dist = startR + p * (endR - startR) + offset * Math.sin(p * Math.PI);
+      const px = cx + Math.cos(a) * dist;
+      const py = cy + Math.sin(a) * dist;
+      pts.push([px, py]);
+      if (s === 0) g.moveTo(px, py);
+      else g.lineTo(px, py);
+    }
+    /* Outer soft glow */
+    g.save();
+    g.strokeStyle = `rgba(168, 85, 247, 0.18)`;
+    g.lineWidth = 9;
+    g.lineCap = 'round';
+    g.stroke();
+    g.restore();
+
+    /* Core channel */
+    g.strokeStyle = `rgba(196, 145, 250, ${0.55 + (i % 3) * 0.08})`;
+    g.lineWidth = 3.5;
+    g.lineCap = 'round';
+    g.stroke();
+
+    /* Ribosomes on rough ER */
+    for (let s = 4; s < segs; s += 3){
+      if (s >= pts.length) break;
+      const [px, py] = pts[s];
+      g.beginPath();
+      g.arc(px, py, 2.4, 0, Math.PI * 2);
+      g.fillStyle = 'rgba(237, 233, 254, 0.95)';
+      g.fill();
+    }
+  }
+}
+
+/* ---------- Vacuole ---------- */
+function drawVacuole(g, x, y, r, t){
+  const wob = 1 + Math.sin(t * 0.0007 + x * 0.01) * 0.05;
+  const rr = r * wob;
+
+  /* Soft inner glow */
+  const glow = g.createRadialGradient(x, y, 0, x, y, rr * 1.4);
+  glow.addColorStop(0, 'rgba(56, 189, 248, 0.22)');
+  glow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+  g.fillStyle = glow;
+  g.beginPath();
+  g.arc(x, y, rr * 1.4, 0, Math.PI * 2);
+  g.fill();
+
+  /* Body */
+  const grd = g.createRadialGradient(
+    x - rr * 0.30, y - rr * 0.30, 0,
+    x, y, rr
+  );
+  grd.addColorStop(0,    'rgba(186, 230, 253, 0.40)');
+  grd.addColorStop(0.55, 'rgba(56, 189, 248, 0.18)');
+  grd.addColorStop(1,    'rgba(2, 132, 199, 0.30)');
+  g.beginPath();
+  const pts = 44;
+  for (let i = 0; i <= pts; i++){
+    const a = (i / pts) * Math.PI * 2;
+    const rw = rr * (1 + Math.sin(a * 4 + t * 0.0012) * 0.055);
+    const px = x + Math.cos(a) * rw;
+    const py = y + Math.sin(a) * rw;
+    if (i === 0) g.moveTo(px, py);
+    else g.lineTo(px, py);
+  }
+  g.closePath();
+  g.fillStyle = grd;
+  g.fill();
+
+  /* Membrane border */
+  g.strokeStyle = 'rgba(125, 211, 252, 0.75)';
+  g.lineWidth = 2;
+  g.stroke();
+
+  /* Inner membrane faint */
+  g.beginPath();
+  for (let i = 0; i <= pts; i++){
+    const a = (i / pts) * Math.PI * 2;
+    const rw = rr * 0.86 * (1 + Math.sin(a * 4 + t * 0.0012) * 0.055);
+    const px = x + Math.cos(a) * rw;
+    const py = y + Math.sin(a) * rw;
+    if (i === 0) g.moveTo(px, py);
+    else g.lineTo(px, py);
+  }
+  g.closePath();
+  g.strokeStyle = 'rgba(125, 211, 252, 0.25)';
+  g.lineWidth = 1;
+  g.stroke();
+
+  /* Specular */
+  const hl = g.createRadialGradient(
+    x - rr * 0.4, y - rr * 0.4, 0,
+    x - rr * 0.4, y - rr * 0.4, rr * 0.75
+  );
+  hl.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
+  hl.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  g.fillStyle = hl;
+  g.beginPath();
+  g.arc(x, y, rr, 0, Math.PI * 2);
+  g.fill();
+}
+
+/* ---------- Golgi ---------- */
+function drawGolgi(g, x, y, r, t){
+  g.save();
+  g.translate(x, y);
+  g.rotate(-0.28 + Math.sin(t * 0.0004) * 0.045);
+
+  /* Soft glow */
+  const glow = g.createRadialGradient(0, 0, r * 0.4, 0, 0, r * 1.7);
+  glow.addColorStop(0, 'rgba(16, 185, 129, 0.28)');
+  glow.addColorStop(1, 'rgba(16, 185, 129, 0)');
+  g.fillStyle = glow;
+  g.beginPath();
+  g.arc(0, 0, r * 1.7, 0, Math.PI * 2);
+  g.fill();
+
+  const layers = 5;
+  for (let i = 0; i < layers; i++){
+    const offset = (i - (layers - 1) / 2) * (r * 0.42);
+    const width  = r * 1.15 * (1 - Math.abs(i - 2) * 0.06);
+    const height = r * 0.20;
+
+    g.beginPath();
+    const x1 = -width / 2;
+    const x2 =  width / 2;
+    const yTop = offset - height / 2;
+    const yBot = offset + height / 2;
+    const curve = r * 0.16;
+
+    g.moveTo(x1, yTop + curve);
+    g.quadraticCurveTo(0, yTop - curve * 0.6, x2, yTop + curve);
+    g.quadraticCurveTo(x2 + curve * 0.4, offset, x2, yBot - curve);
+    g.quadraticCurveTo(0, yBot + curve * 0.6, x1, yBot - curve);
+    g.quadraticCurveTo(x1 - curve * 0.4, offset, x1, yTop + curve);
+    g.closePath();
+
+    const grd = g.createLinearGradient(0, yTop, 0, yBot);
+    grd.addColorStop(0,   '#6ee7b7');
+    grd.addColorStop(0.5, '#10b981');
+    grd.addColorStop(1,   '#047857');
+    g.fillStyle = grd;
+    g.fill();
+
+    g.strokeStyle = 'rgba(6, 78, 59, 0.85)';
+    g.lineWidth = 1.2;
+    g.stroke();
+  }
+
+  /* Vesicles budding */
+  for (let i = 0; i < 7; i++){
+    const phase = t * 0.0006 + i * 1.15;
+    const a = -0.6 + (i / 6) * Math.PI * 1.2 + Math.sin(phase) * 0.18;
+    const dist = r * (1.35 + Math.sin(phase) * 0.14);
+    const vx = Math.cos(a) * dist * (i % 2 === 0 ? 1 : 0.65);
+    const vy = Math.sin(a) * dist;
+    const vr = r * (0.085 + Math.sin(phase) * 0.015);
+
+    const vg = g.createRadialGradient(vx - vr * 0.35, vy - vr * 0.35, 0, vx, vy, vr);
+    vg.addColorStop(0, '#a7f3d0');
+    vg.addColorStop(1, '#059669');
+    g.beginPath();
+    g.arc(vx, vy, vr, 0, Math.PI * 2);
+    g.fillStyle = vg;
+    g.fill();
+    g.strokeStyle = 'rgba(6, 78, 59, 0.7)';
+    g.lineWidth = 1;
+    g.stroke();
+  }
+
+  g.restore();
+}
+
+/* ---------- Mitochondria ---------- */
+function drawMito(g, x, y, r, rot, t){
+  g.save();
+  g.translate(x, y);
+  g.rotate(rot + Math.sin(t * 0.0005 + x * 0.01) * 0.05);
+
+  const rx = r * 1.55;
+  const ry = r * 0.85;
+
+  /* Outer glow */
+  const glow = g.createRadialGradient(0, 0, rx * 0.7, 0, 0, rx * 1.4);
+  glow.addColorStop(0, 'rgba(245, 158, 11, 0.35)');
+  glow.addColorStop(1, 'rgba(245, 158, 11, 0)');
+  g.fillStyle = glow;
+  g.beginPath();
+  g.ellipse(0, 0, rx * 1.4, ry * 1.4, 0, 0, Math.PI * 2);
+  g.fill();
+
+  /* Outer membrane */
+  const grd = g.createRadialGradient(
+    -rx * 0.30, -ry * 0.40, 0,
+    0, 0, rx
+  );
+  grd.addColorStop(0,   '#fcd34d');
+  grd.addColorStop(0.4, '#f59e0b');
+  grd.addColorStop(0.8, '#b45309');
+  grd.addColorStop(1,   '#78350f');
+  g.beginPath();
+  g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+  g.fillStyle = grd;
+  g.fill();
+  g.strokeStyle = 'rgba(120, 53, 15, 0.9)';
+  g.lineWidth = 2;
+  g.stroke();
+
+  /* Inner membrane & cristae */
+  g.save();
+  g.beginPath();
+  g.ellipse(0, 0, rx * 0.87, ry * 0.82, 0, 0, Math.PI * 2);
+  g.fillStyle = 'rgba(120, 53, 15, 0.65)';
+  g.fill();
+  g.clip();
+
+  const folds = 7;
+  for (let i = 0; i < folds; i++){
+    const px = -rx * 0.75 + (i / (folds - 1)) * rx * 1.5;
+    g.beginPath();
+    g.moveTo(px, -ry * 0.85);
+    for (let yy = -ry * 0.85; yy <= ry * 0.85; yy += 3){
+      const wave = Math.sin((yy + i * 30 + t * 0.08) * 0.18) * 3;
+      g.lineTo(px + wave, yy);
+    }
+    g.strokeStyle = i % 2 === 0
+      ? 'rgba(251, 191, 36, 0.85)'
+      : 'rgba(252, 211, 77, 0.55)';
+    g.lineWidth = 2.4;
+    g.lineCap = 'round';
+    g.stroke();
+  }
+  g.restore();
+
+  /* Specular */
+  const hl = g.createRadialGradient(
+    -rx * 0.4, -ry * 0.5, 0,
+    -rx * 0.4, -ry * 0.5, rx * 0.7
+  );
+  hl.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
+  hl.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  g.beginPath();
+  g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+  g.fillStyle = hl;
+  g.fill();
+
+  g.restore();
+}
+
+/* ---------- Nucleus ---------- */
+function drawNucleus(g, x, y, r, t){
+  const wob = 1 + Math.sin(t * 0.0008) * 0.03;
+  const rr = r * wob;
+
+  g.save();
+  g.translate(x, y);
+
+  /* Outer glow */
+  const glow = g.createRadialGradient(0, 0, rr * 0.7, 0, 0, rr * 1.7);
+  glow.addColorStop(0, 'rgba(244, 63, 94, 0.35)');
+  glow.addColorStop(1, 'rgba(244, 63, 94, 0)');
+  g.fillStyle = glow;
+  g.beginPath();
+  g.arc(0, 0, rr * 1.7, 0, Math.PI * 2);
+  g.fill();
+
+  /* Outer nuclear envelope */
+  g.beginPath();
+  g.arc(0, 0, rr, 0, Math.PI * 2);
+  g.strokeStyle = 'rgba(251, 113, 133, 0.9)';
+  g.lineWidth = 3;
+  g.stroke();
+
+  /* Inner envelope */
+  g.beginPath();
+  g.arc(0, 0, rr - 5, 0, Math.PI * 2);
+  g.strokeStyle = 'rgba(251, 113, 133, 0.5)';
+  g.lineWidth = 1.6;
+  g.stroke();
+
+  /* Nucleoplasm fill */
+  const fillGrd = g.createRadialGradient(
+    -rr * 0.3, -rr * 0.3, 0,
+    0, 0, rr
+  );
+  fillGrd.addColorStop(0,   'rgba(244, 63, 94, 0.45)');
+  fillGrd.addColorStop(0.6, 'rgba(159, 18, 57, 0.60)');
+  fillGrd.addColorStop(1,   'rgba(76, 5, 25, 0.80)');
+  g.beginPath();
+  g.arc(0, 0, rr - 6, 0, Math.PI * 2);
+  g.fillStyle = fillGrd;
+  g.fill();
+
+  /* Chromatin threads */
+  g.save();
+  g.beginPath();
+  g.arc(0, 0, rr - 8, 0, Math.PI * 2);
+  g.clip();
+
+  const threads = 7;
+  for (let i = 0; i < threads; i++){
+    const baseA = (i / threads) * Math.PI * 2;
+    const phase = t * 0.0004 + i * 1.3;
+    g.beginPath();
+    let first = true;
+    const segs = 55;
+    for (let s = 0; s < segs; s++){
+      const p = s / segs;
+      const ang = baseA + Math.sin(p * Math.PI * 4 + phase) * 0.85;
+      const dist = p * rr * 0.85;
+      const px = Math.cos(ang) * dist;
+      const py = Math.sin(ang) * dist;
+      if (first){ g.moveTo(px, py); first = false; }
+      else g.lineTo(px, py);
+    }
+    g.strokeStyle = `rgba(253, 164, 175, ${0.30 + (i % 3) * 0.10})`;
+    g.lineWidth = 1.6;
+    g.lineCap = 'round';
+    g.stroke();
+  }
+  g.restore();
+
+  /* Nuclear pores */
+  const pores = 22;
+  for (let i = 0; i < pores; i++){
+    const a = (i / pores) * Math.PI * 2 + t * 0.0003;
+    const px = Math.cos(a) * rr;
+    const py = Math.sin(a) * rr;
+    g.beginPath();
+    g.arc(px, py, 2.6, 0, Math.PI * 2);
+    g.fillStyle = 'rgba(2, 6, 23, 0.9)';
+    g.fill();
+    g.strokeStyle = 'rgba(251, 113, 133, 0.6)';
+    g.lineWidth = 1;
+    g.stroke();
+  }
+
+  /* Nucleolus */
+  const nlR = rr * 0.34;
+  const nlGrd = g.createRadialGradient(
+    -rr * 0.15 - nlR * 0.3, -rr * 0.10 - nlR * 0.3, 0,
+    -rr * 0.15, -rr * 0.10, nlR
+  );
+  nlGrd.addColorStop(0, 'rgba(190, 24, 93, 0.95)');
+  nlGrd.addColorStop(1, 'rgba(76, 5, 25, 0.95)');
+  g.beginPath();
+  g.arc(-rr * 0.15, -rr * 0.10, nlR, 0, Math.PI * 2);
+  g.fillStyle = nlGrd;
+  g.fill();
+  g.strokeStyle = 'rgba(251, 113, 133, 0.45)';
+  g.lineWidth = 1.2;
+  g.stroke();
+
+  /* Specular highlight */
+  const hl = g.createRadialGradient(
+    -rr * 0.35, -rr * 0.42, 0,
+    -rr * 0.35, -rr * 0.42, rr * 0.62
+  );
+  hl.addColorStop(0, 'rgba(255, 255, 255, 0.42)');
+  hl.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  g.beginPath();
+  g.arc(-rr * 0.35, -rr * 0.42, rr * 0.62, 0, Math.PI * 2);
+  g.fillStyle = hl;
+  g.fill();
+
+  g.restore();
+}
+
+/* ---------- Free ribosomes ---------- */
+function drawFreeRibosomes(g, t){
+  for (let i = 0; i < freeRibosomes.length; i++){
+    const r = freeRibosomes[i];
+    const pulse = 0.55 + Math.sin(t * 0.0022 + r.phase) * 0.45;
+
+    /* Soft glow */
+    const gg = g.createRadialGradient(r.x, r.y, 0, r.x, r.y, r.size * 3);
+    gg.addColorStop(0, `rgba(226, 232, 240, ${0.35 * pulse})`);
+    gg.addColorStop(1, 'rgba(226, 232, 240, 0)');
+    g.fillStyle = gg;
+    g.beginPath();
+    g.arc(r.x, r.y, r.size * 3, 0, Math.PI * 2);
+    g.fill();
+
+    /* Core */
+    g.beginPath();
+    g.arc(r.x, r.y, r.size * pulse, 0, Math.PI * 2);
+    g.fillStyle = `rgba(248, 250, 252, ${0.55 + pulse * 0.4})`;
+    g.fill();
+  }
+}
+
+/* ---------- Ambient floating particles (cytoplasm texture) ---------- */
+const cytoParticles = [];
+for (let i = 0; i < 60; i++){
+  const a = Math.random() * Math.PI * 2;
+  const r = Math.sqrt(Math.random()) * CELL_R * 0.92;
+  cytoParticles.push({
+    x: CELL_CX + Math.cos(a) * r,
+    y: CELL_CY + Math.sin(a) * r,
+    vx: (Math.random() - 0.5) * 0.05,
+    vy: (Math.random() - 0.5) * 0.05,
+    size: 0.5 + Math.random() * 1.2,
+    alpha: 0.06 + Math.random() * 0.14,
+  });
+}
+function drawCytoplasmicParticles(g, t){
+  for (let i = 0; i < cytoParticles.length; i++){
+    const p = cytoParticles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    const dx = p.x - CELL_CX, dy = p.y - CELL_CY;
+    if (dx*dx + dy*dy > CELL_R * CELL_R * 0.85){
+      p.vx *= -1; p.vy *= -1;
+      p.x += p.vx * 2; p.y += p.vy * 2;
+    }
+    g.beginPath();
+    g.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    g.fillStyle = `rgba(186, 230, 253, ${p.alpha})`;
+    g.fill();
+  }
+}
+
+/* ================================================================
+   MAIN RENDER
+   ================================================================ */
+function render(t){
+  ctx.clearRect(0, 0, SIZE, SIZE);
+
+  /* 1 — Membrane + cytoplasm base */
+  drawMembrane(ctx, t);
+
+  /* 2 — Cytoplasmic dust */
+  ctx.save();
+  drawCellShape(ctx, CELL_CX, CELL_CY, CELL_R - 10, t);
+  ctx.clip();
+  drawCytoplasmicParticles(ctx, t);
+  ctx.restore();
+
+  /* 3 — ER (behind nucleus) */
+  ctx.save();
+  drawCellShape(ctx, CELL_CX, CELL_CY, CELL_R - 10, t);
+  ctx.clip();
+  drawER(ctx, t);
+  ctx.restore();
+
+  /* 4 — Vacuoles */
+  findParts('vacuole').forEach(p => {
+    drawVacuole(ctx, p.nx * SIZE, p.ny * SIZE, p.r * SIZE, t);
+  });
+
+  /* 5 — Golgi */
+  const golgi = findPart('golgi');
+  if (golgi) drawGolgi(ctx, golgi.nx * SIZE, golgi.ny * SIZE, golgi.r * SIZE, t);
+
+  /* 6 — Mitochondria */
+  findParts('mito').forEach(p => {
+    drawMito(ctx, p.nx * SIZE, p.ny * SIZE, p.r * SIZE, p.rot, t);
+  });
+
+  /* 7 — Nucleus (front) */
+  const nuc = findPart('nucleus');
+  if (nuc) drawNucleus(ctx, nuc.nx * SIZE, nuc.ny * SIZE, nuc.r * SIZE, t);
+
+  /* 8 — Free ribosomes */
+  ctx.save();
+  drawCellShape(ctx, CELL_CX, CELL_CY, CELL_R - 10, t);
+  ctx.clip();
+  drawFreeRibosomes(ctx, t);
+  ctx.restore();
+
+  requestAnimationFrame(render);
+}
+
+/* ================================================================
+   INTERACTION
+   ================================================================ */
+let lastHoverPart = null;
+
+function dist2(ax, ay, bx, by){
+  const dx = ax - bx, dy = ay - by;
+  return dx * dx + dy * dy;
+}
+
+function hitTest(mx, my){
+  /* Nucleus (front-most) */
+  const nuc = findPart('nucleus');
+  if (nuc && dist2(mx, my, nuc.nx * SIZE, nuc.ny * SIZE) < (nuc.r * SIZE * 1.02) ** 2){
+    return nuc;
+  }
+
+  /* Golgi */
+  const golgi = findPart('golgi');
+  if (golgi && dist2(mx, my, golgi.nx * SIZE, golgi.ny * SIZE) < (golgi.r * SIZE * 1.55) ** 2){
+    return golgi;
+  }
+
+  /* Mitochondria */
+  for (const p of findParts('mito')){
+    if (dist2(mx, my, p.nx * SIZE, p.ny * SIZE) < (p.r * SIZE * 1.9) ** 2){
+      return p;
+    }
+  }
+
+  /* Vacuoles */
+  for (const p of findParts('vacuole')){
+    if (dist2(mx, my, p.nx * SIZE, p.ny * SIZE) < (p.r * SIZE * 1.2) ** 2){
+      return p;
+    }
+  }
+
+  /* Free ribosomes (individually) */
+  for (const r of freeRibosomes){
+    if (dist2(mx, my, r.x, r.y) < (r.size * 4) ** 2){
+      return findPart('ribosome');
+    }
+  }
+
+  /* ER ring region (between nucleus and membrane) */
+  const dC = Math.sqrt(dist2(mx, my, CELL_CX, CELL_CY));
+  const nucR = (findPart('nucleus')?.r || 0.17) * SIZE;
+  if (dC > nucR * 1.05 && dC < nucR * 2.05){
+    return findPart('er');
+  }
+
+  /* Cell body (membrane / cytoplasm) */
+  if (dC < CELL_R * 1.02){
+    return findPart('membrane');
+  }
+
+  return null;
+}
+
+function toCanvasCoords(clientX, clientY){
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (clientX - rect.left) * (SIZE / rect.width),
+    y: (clientY - rect.top)  * (SIZE / rect.height),
+  };
+}
+
+function showInfo(part){
+  if (!part) return;
+  const nEl = document.getElementById('p-name');
+  const dEl = document.getElementById('p-desc');
+  nEl.style.opacity = 0;
+  dEl.style.opacity = 0;
+  setTimeout(() => {
+    nEl.innerText = part.name;
+    dEl.innerText = part.desc;
+    nEl.style.opacity = 1;
+    dEl.style.opacity = 1;
+  }, 180);
+}
+
+/* Hover: change cursor + wrapper glow */
+wrap.addEventListener('pointermove', (e) => {
+  const p = toCanvasCoords(e.clientX, e.clientY);
+  const hit = hitTest(p.x, p.y);
+  canvas.style.cursor = hit ? 'pointer' : 'default';
+  if (hit && hit !== lastHoverPart){
+    wrap.classList.add('hovering');
+    lastHoverPart = hit;
+  } else if (!hit && lastHoverPart){
+    wrap.classList.remove('hovering');
+    lastHoverPart = null;
+  }
+});
+wrap.addEventListener('pointerleave', () => {
+  canvas.style.cursor = 'default';
+  wrap.classList.remove('hovering');
+  lastHoverPart = null;
+});
+
+/* Click / tap */
+wrap.addEventListener('click', (e) => {
+  const p = toCanvasCoords(e.clientX, e.clientY);
+  const hit = hitTest(p.x, p.y);
+  if (hit) showInfo(hit);
+});
+
+/* ================================================================
+   BOOT
+   ================================================================ */
+setCanvasSize();
+window.addEventListener('resize', setCanvasSize);
+requestAnimationFrame(render);
+</script>
+
+<script src="MusicPlayer.js"></script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>ZalVerse | زال‌ورس</title>
+  <link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
+  <style>
+    :root{color-scheme:dark;--bg:#07111e;--panel:#101e30;--panel2:#0b1929;--line:#b4d3ef20;--text:#eef6ff;--muted:#91a7be;--cyan:#42d9dc;--blue:#599dff;--gold:#ffc76d;--green:#64e3ac;--red:#ff7184;--shadow:0 20px 55px #0005}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 30%,#162b45 0,#0b1728 46%,var(--bg) 85%);color:var(--text);font-family:Tahoma,"Segoe UI",sans-serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(#aac8e515 1px,transparent 1px),linear-gradient(90deg,#aac8e515 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(#000,transparent 90%)}
+    button{font:inherit;color:inherit}.app{position:relative;z-index:1;max-width:1440px;margin:auto;padding:22px clamp(14px,3vw,42px) 30px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.brand-icon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#50e3dd,#548eff);color:#071623;font-size:23px;font-weight:bold;box-shadow:0 9px 24px #36cbd244}.brand h1{font-size:18px;margin:0 0 5px}.brand p{font-size:11px;color:var(--muted);margin:0}.top-right{display:flex;align-items:center;gap:9px}.tag-live{font-size:11px;color:#9aebca;border:1px solid #64e3ac35;background:#15332988;padding:9px 12px;border-radius:99px}.tag-live i{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-left:7px;box-shadow:0 0 10px var(--green)}.home{color:#deedff;text-decoration:none;font-size:11px;padding:10px 13px;background:#11243b;border:1px solid var(--line);border-radius:12px;transition:.2s}.home:hover{border-color:#59d9dc77;transform:translateY(-1px)}
+    .planet-bar{display:flex;align-items:center;gap:8px;margin-bottom:15px;flex-wrap:wrap}.planet-label{color:var(--muted);font-size:11px;margin-left:5px}.planet-btn{border:1px solid var(--line);background:#0d1b2c;padding:9px 14px;border-radius:999px;font-size:11px;cursor:pointer;transition:.2s}.planet-btn:hover{border-color:#5a9dff75}.planet-btn.active{color:#071621;background:linear-gradient(120deg,#58e4dc,#62a9ff);border-color:transparent;font-weight:bold;box-shadow:0 0 16px #55d6e533}.gravity-info{margin-right:auto;color:#a9bed2;background:#0b1929;border:1px solid var(--line);padding:8px 12px;border-radius:11px;font-size:11px}.gravity-info b{color:#fff}
+    .workspace{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);gap:17px;align-items:stretch}.panel{background:linear-gradient(145deg,#12233adf,#0b1928f2);border:1px solid var(--line);border-radius:21px;box-shadow:var(--shadow)}.side{padding:19px}.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.heading h2{font-size:14px;margin:0}.eyebrow{font-size:9px;letter-spacing:1px;color:#7f96ae}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{min-height:90px;padding:12px;border-radius:14px;border:1px solid var(--line);background:#07142377}.stat-label{color:var(--muted);font-size:10px;display:flex;justify-content:space-between}.stat-label i{font-style:normal;color:var(--cyan);font-size:14px}.stat-val{font-size:22px;font-weight:bold;margin-top:10px;font-variant-numeric:tabular-nums}.stat-val small{font-size:10px;color:#91a7be;font-weight:normal}.status{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid #64e3ac27;background:#11312675;border-radius:13px;margin-top:12px}.status-dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}.status strong{font-size:11px;color:#9af0c6;display:block}.status span{display:block;color:#9cb3a7;font-size:9px;margin-top:4px;line-height:1.7}.status.warn{border-color:#ffc76d35;background:#342b1875}.status.warn .status-dot{background:var(--gold);box-shadow:0 0 10px var(--gold)}.status.warn strong{color:var(--gold)}.status.info{border-color:#61a6ff35;background:#15294475}.status.info .status-dot{background:var(--blue);box-shadow:0 0 10px var(--blue)}.status.info strong{color:#9bc7ff}
+    .help{margin:15px 0 0;padding:12px;border-radius:13px;background:#081727;border:1px solid var(--line);color:#9bb0c5;font-size:10px;line-height:1.9}.help b{color:#dcecff}.reset{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:11px;background:#142741;color:#d8e8f8;cursor:pointer;font-size:11px}.reset:hover{background:#1b3453}
+    .lab{min-height:585px;position:relative;overflow:hidden;padding:19px 20px 17px;display:flex;flex-direction:column}.lab:before{content:"";position:absolute;width:420px;height:420px;top:43%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#23557526,transparent 70%);pointer-events:none}.lab-head{position:relative;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:11px}.lab-head h2{font-size:14px;margin:0 0 5px}.lab-head p{font-size:10px;color:var(--muted);margin:0}.state-chip{font-size:9px;padding:7px 10px;border-radius:99px;border:1px solid #63dfe02f;background:#12323a;color:#9aeee4;white-space:nowrap}
+    .apparatus{flex:1;min-height:410px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:13px;position:relative;z-index:1}.dropzone{position:relative;border:1px dashed #93aec62c;border-radius:16px;background:#07142355;transition:.2s;overflow:hidden}.dropzone.hover{border-color:#48e0db;background:#15414a55;box-shadow:inset 0 0 26px #47d7d722}.zone-title{position:absolute;top:11px;right:12px;z-index:8;display:flex;align-items:center;gap:7px;font-size:10px;color:#b7cbe0}.zone-title i{font-style:normal;color:var(--cyan);font-size:14px}.zone-hint{position:absolute;left:11px;top:12px;color:#627e99;font-size:8px;z-index:8}.spring-zone{display:flex;justify-content:center;align-items:flex-start}.spring-assembly{position:absolute;top:30px;display:flex;flex-direction:column;align-items:center;transform-origin:top center;transition:transform .35s}.support{width:120px;height:7px;background:linear-gradient(#b9cde0,#526d85);border-radius:8px;box-shadow:0 4px 12px #0008}.spring-line{width:9px;height:34px;min-height:30px;margin-top:3px;background:repeating-linear-gradient(to bottom,#aab9c7 0 4px,#44576a 4px 8px);border-radius:5px;box-shadow:0 0 8px #a9c6df33;transition:height .3s}.hook{width:23px;height:16px;border:3px solid #ff8b73;border-top:0;border-radius:0 0 13px 13px;margin-top:-2px}.weight-stack{display:flex;flex-direction:column;align-items:center}.weight-cube{position:relative;width:62px;height:27px;display:grid;place-items:center;border-radius:6px;border:1px solid #ffffff55;color:#111;font-size:9px;font-weight:bold;margin-top:-2px;box-shadow:inset 3px 3px 8px #ffffff35,inset -4px -5px 10px #0004;animation:dropIn .4s ease-out both}.weight-cube:after{content:"";position:absolute;inset:4px;border:1px solid #ffffff42;border-radius:3px}@keyframes dropIn{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:translateY(0)}}
+    .scale-zone{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:20px}.scale-stack{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-end;max-height:65%;overflow:hidden}.scale-platform{height:8px;width:145px;border-radius:10px;background:linear-gradient(#d2deea,#667b91);box-shadow:0 5px 12px #0008}.scale-screen{width:128px;height:39px;display:grid;place-items:center;margin-top:7px;border:1px solid #6bdcc34a;border-radius:8px;background:linear-gradient(#112d2b,#091817);font:700 15px monospace;color:#7cffd2;direction:ltr;box-shadow:inset 0 0 12px #0008}.scale-base{width:103px;height:13px;background:#26394e;border-radius:0 0 8px 8px;border:1px solid #3f5c75}
+    .tank-zone{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:15px;min-height:185px}.tank-glass{position:relative;width:min(74%,410px);height:147px;border:3px solid #b7d9ef72;border-top:0;border-radius:0 0 19px 19px;background:linear-gradient(90deg,#c5edff08,#a5daef0c 48%,#c5edff08);box-shadow:inset 0 -10px 22px #0004,0 9px 25px #0003;overflow:hidden}.tank-glass:before,.tank-glass:after{content:"";position:absolute;top:0;height:100%;width:2px;background:#c1e7f388}.tank-glass:before{left:0}.tank-glass:after{right:0}.water{position:absolute;z-index:1;left:0;right:0;bottom:0;height:53%;background:linear-gradient(180deg,#31cfe33b,#0873b878);border-top:2px solid #63e7eb;transition:height .45s}.water:before{content:"";position:absolute;top:-5px;left:-10%;width:120%;height:10px;border-radius:50%;background:#66e5e0a1;filter:blur(3px)}.water-line{position:absolute;z-index:2;top:calc(100% - 53% - 18px);left:12px;color:#b0eeed;font-size:8px;transition:top .45s}.tank-objects{position:absolute;inset:0;z-index:3}.tank-cube{position:absolute;width:47px;height:35px;display:grid;place-items:center;border-radius:5px;color:#111;font-size:8px;font-weight:bold;border:1px solid #ffffff66;box-shadow:inset 3px 3px 8px #ffffff40,inset -4px -5px 10px #0004;transition:top .5s,left .3s;animation:dropIn .45s ease-out both}.tank-cube.floats{animation:float 2.8s ease-in-out infinite}@keyframes float{50%{transform:translateY(-4px)}}.tank-cube.sunk{filter:saturate(.78)}.tank-glint{position:absolute;z-index:4;right:13%;top:12px;height:70%;width:2px;background:linear-gradient(transparent,#eaffff35,transparent);pointer-events:none}.bucket-label{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);z-index:4;font-size:8px;color:#d1f6f1;white-space:nowrap}
+    .lab-footer{position:relative;z-index:2;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}.mini-chip{font-size:9px;color:#9cb2c7;padding:7px 10px;border:1px solid var(--line);border-radius:99px;background:#091727}.mini-chip b{color:#d9eaff;font-weight:500}
+    .palette-wrap{position:relative;z-index:1;margin-top:15px;border:1px solid var(--line);border-radius:16px;padding:12px;background:#091727a8}.palette-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.palette-head strong{font-size:11px}.palette-head span{color:var(--muted);font-size:9px}.palette{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}.material{--mat:#c39b34;min-width:83px;flex:1;position:relative;border:1px solid #ffffff18;border-radius:11px;padding:9px 8px;background:linear-gradient(145deg,color-mix(in srgb,var(--mat) 25%,#15243a),#0b1727);cursor:grab;touch-action:none;user-select:none;transition:.18s;text-align:right}.material:hover,.material:focus-visible{transform:translateY(-2px);border-color:color-mix(in srgb,var(--mat) 75%,white);outline:none}.material:active{cursor:grabbing}.material strong{display:block;font-size:10px;color:#f3f7fb}.material small{display:block;font-size:8px;color:#a6b8ca;margin-top:5px;direction:ltr;text-align:right}.swatch{position:absolute;left:9px;top:10px;width:13px;height:13px;border-radius:4px;background:var(--mat);box-shadow:0 0 9px color-mix(in srgb,var(--mat) 45%,transparent)}
+    .destinations{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}.dest-label{font-size:9px;color:var(--muted);margin-left:4px}.dest-btn{border:1px solid var(--line);background:#112139;color:#b9cbe0;border-radius:8px;padding:6px 9px;font-size:9px;cursor:pointer}.dest-btn.active{border-color:#42d9dc70;color:#8cebe6;background:#103237}
+    .toast{position:fixed;z-index:10;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:11px 15px;background:#172b43;border:1px solid var(--line);border-radius:12px;color:#e0efff;font-size:11px;box-shadow:var(--shadow);transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}.drag-ghost{position:fixed!important;z-index:9999!important;pointer-events:none!important;opacity:.85!important;transform:scale(1.06)!important}.empty-note{position:absolute;z-index:5;inset:0;display:grid;place-items:center;text-align:center;color:#617990;font-size:9px;pointer-events:none;padding-top:25px}.reduced *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+    @media(max-width:920px){.workspace{grid-template-columns:1fr}.lab{order:1}.side{order:2}.stats{grid-template-columns:repeat(4,1fr)}.stat{min-height:78px}.stat-val{font-size:18px}}
+    @media(max-width:600px){.app{padding:14px 10px 22px}.topbar{align-items:flex-start}.brand h1{font-size:15px}.brand-icon{width:40px;height:40px}.tag-live{display:none}.home{padding:9px 10px}.planet-bar{gap:6px}.planet-label{width:100%;margin:0 0 2px}.planet-btn{font-size:10px;padding:8px 11px}.gravity-info{margin-right:auto;font-size:10px}.lab{padding:15px 10px;min-height:600px}.lab-head h2{font-size:12px}.apparatus{min-height:440px;gap:8px;grid-template-rows:1fr .9fr}.dropzone{border-radius:12px}.zone-title{font-size:9px;right:8px;top:8px}.zone-hint{left:7px;top:9px;font-size:7px}.support{width:95px}.tank-zone{min-height:165px}.tank-glass{width:91%;height:130px}.tank-cube{width:41px;height:31px;font-size:7px}.scale-platform{width:105px}.scale-screen{width:108px}.stats{grid-template-columns:1fr 1fr}.stat{min-height:76px}.palette{gap:6px}.material{min-width:calc(33.33% - 5px);padding:8px 7px}.material strong{font-size:9px}.lab-footer{gap:5px}.mini-chip{font-size:8px;padding:6px 8px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="top-right"><div class="tag-live"><i></i>آزمایشگاه آماده</div><a class="home" href="../index.html">⌂ صفحهٔ اصلی</a></div>
+  </header>
+  <nav class="planet-bar" aria-label="انتخاب میدان گرانش">
+    <span class="planet-label">میدان گرانش:</span>
+    <button class="planet-btn active" data-g="9.8" type="button">🌍 زمین</button>
+    <button class="planet-btn" data-g="1.6" type="button">🌑 ماه</button>
+    <button class="planet-btn" data-g="24.8" type="button">🪐 مشتری</button>
+    <div class="gravity-info">شتاب گرانش: <b id="gravityText">9.8 m/s²</b></div>
+  </nav>
+  <div class="workspace">
+    <aside class="panel side" aria-label="نتایج آزمایش">
+      <div class="heading"><h2>نتایج اندازه‌گیری</h2><span class="eyebrow">LIVE READOUT</span></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-label"><span>جرم روی ترازو</span><i>⚖</i></div><div class="stat-val"><span id="massRead">0.00</span> <small>kg</small></div></div>
+        <div class="stat"><div class="stat-label"><span>وزن آویزان</span><i>↓</i></div><div class="stat-val"><span id="forceRead">0.0</span> <small>N</small></div></div>
+        <div class="stat"><div class="stat-label"><span>آب جابه‌جا‌شده</span><i>≈</i></div><div class="stat-val"><span id="displacementRead">0.00</span> <small>L</small></div></div>
+        <div class="stat"><div class="stat-label"><span>تعداد اجسام</span><i>◇</i></div><div class="stat-val"><span id="countRead">0</span> <small>عدد</small></div></div>
+      </div>
+      <div class="status" id="statusBox" role="status" aria-live="polite"><i class="status-dot"></i><div><strong id="statusTitle">آمادهٔ آزمایش</strong><span id="statusText">اجسام را بکشید و داخل ابزار رها کنید؛ با لمس کوتاه هم به مقصد انتخاب‌شده اضافه می‌شود.</span></div></div>
+      <div class="help"><b>راهنما</b><br>جسم را بکشید و داخل فنرسنج، ترازو یا مخزن رها کنید. روی گوشی هم با لمس و کشیدن کار می‌کند. وزن با گرانش تغییر می‌کند؛ جرم ثابت می‌ماند.</div>
+      <button class="reset" id="resetBtn" type="button">↻ پاک‌کردن آزمایش و شروع دوباره</button>
+    </aside>
+
+    <section class="panel lab" aria-label="میز آزمایش مجازی">
+      <div class="lab-head"><div><h2>میز آزمایش مجازی</h2><p>جسم را بکشید و روی ابزار رها کنید؛ یا مقصد را انتخاب کنید و جسم را لمس کنید.</p></div><span class="state-chip" id="stateChip">حالت: آماده</span></div>
+      <div class="apparatus">
+        <div class="dropzone spring-zone" data-zone="sp" id="springZone" aria-label="فنرسنج؛ رها کردن جسم برای اندازه‌گیری وزن">
+          <div class="zone-title"><i>↕</i> فنرسنج <span style="color:#7590a8">(وزن)</span></div><div class="zone-hint">رها کنید تا وزن سنجیده شود</div>
+          <div class="spring-assembly" id="springAssembly"><div class="support"></div><div class="spring-line" id="springLine"></div><div class="hook"></div><div class="weight-stack" id="springItems"></div></div>
+          <div class="empty-note" id="springEmpty">جسمی روی فنرسنج نیست</div>
+        </div>
+        <div class="dropzone scale-zone" data-zone="sc" id="scaleZone" aria-label="ترازو؛ رها کردن جسم برای اندازه‌گیری جرم">
+          <div class="zone-title"><i>⚖</i> ترازو <span style="color:#7590a8">(جرم)</span></div><div class="zone-hint">جرم مستقل از گرانش است</div>
+          <div class="scale-stack" id="scaleItems"></div><div class="scale-platform"></div><div class="scale-screen"><span id="scaleScreen">0.00 kg</span></div><div class="scale-base"></div>
+          <div class="empty-note" id="scaleEmpty">جسمی روی ترازو نیست</div>
+        </div>
+        <div class="dropzone tank-zone" data-zone="tk" id="tankZone" aria-label="مخزن آب؛ رها کردن جسم برای آزمایش شناوری">
+          <div class="zone-title"><i>◉</i> مخزن شناوری <span style="color:#7590a8">(چگالی و جابه‌جایی)</span></div><div class="zone-hint">اجسام سبک‌تر شناور می‌مانند</div>
+          <div class="tank-glass" id="tankGlass"><div class="water" id="water"></div><span class="water-line" id="waterLine">سطح آب</span><div class="tank-objects" id="tankObjects"></div><div class="tank-glint"></div><span class="bucket-label">مخزن آب • ρ = 1.00 kg/L</span></div>
+          <div class="empty-note" id="tankEmpty">جسمی در آب نیست</div>
+        </div>
+      </div>
+      <div class="lab-footer"><span class="mini-chip">چگالی آب: <b>1.00 kg/L</b></span><span class="mini-chip">مدل: <b>شبیه‌سازی آموزشی</b></span><span class="mini-chip">جرم کل: <b id="totalMassFoot">0.00 kg</b></span></div>
+      <div class="palette-wrap">
+        <div class="palette-head"><strong>اجسام</strong><span>بکشید و رها کنید، یا برای مقصد انتخاب‌شده لمس کنید</span></div>
+        <div class="palette" id="palette">
+          <button class="material" style="--mat:#e3bd54" type="button" data-name="طلا" data-mass="15" data-volume="1.5" data-color="#e3bd54"><span class="swatch"></span><strong>طلا</strong><small>15 kg • 1.5 L</small></button>
+          <button class="material" style="--mat:#98a7b5" type="button" data-name="سنگ" data-mass="3" data-volume="2" data-color="#98a7b5"><span class="swatch"></span><strong>سنگ</strong><small>3 kg • 2 L</small></button>
+          <button class="material" style="--mat:#ad7145" type="button" data-name="چوب" data-mass="0.5" data-volume="2" data-color="#ad7145"><span class="swatch"></span><strong>چوب</strong><small>0.5 kg • 2 L</small></button>
+        </div>
+        <div class="destinations"><span class="dest-label">مقصد افزودن:</span><button class="dest-btn active" type="button" data-dest="tk">مخزن آب</button><button class="dest-btn" type="button" data-dest="sc">ترازو</button><button class="dest-btn" type="button" data-dest="sp">فنرسنج</button></div>
+      </div>
+    </section>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(() => {
+  'use strict';
+  let gravity = 9.8;
+  let destination = 'tk';
+  let serial = 0;
+  const objects = {sp:[], sc:[], tk:[]};
+  const $ = id => document.getElementById(id);
+  const palette = $('palette');
+  let toastTimer;
+  let suppressClickUntil=0;
+
+  function materialData(el) {
+    return {name:el.dataset.name, mass:Number(el.dataset.mass), volume:Number(el.dataset.volume), color:el.dataset.color};
+  }
+  function addMaterial(data, zone, clientX) {
+    if (!['sp','sc','tk'].includes(zone)) return;
+    if (zone === 'tk' && objects.tk.length >= 8) { showToast('مخزن پر شده؛ برای ادامه آزمایش پاکش کنید.'); return; }
+    const item = {...data, id:++serial}; objects[zone].push(item);
+    if (zone === 'sp' || zone === 'sc') {
+      // هر ابزار فقط یک بلوکِ مجموع را نشان می‌دهد تا فنرسنج از قاب بیرون نزند.
+    } else {
+      const tank = $('tankGlass'); const tankRect=tank.getBoundingClientRect();
+      const px=(clientX == null ? tankRect.left+tankRect.width/2 : clientX);
+      const innerWidth=tank.clientWidth;
+      const x=Math.max(4,Math.min(innerWidth-51,px-tankRect.left-23));
+      item.x=x;
+      const cube=document.createElement('div'); cube.className='tank-cube'; cube.textContent=item.name; cube.style.background=item.color; cube.title=`${item.name}: چگالی ${(item.mass/item.volume).toFixed(2)} kg/L`;
+      cube.dataset.itemId=String(item.id); $('tankObjects').appendChild(cube);
+    }
+    update();
+  }
+  function total(arr) {return arr.reduce((sum,item)=>sum+item.mass,0)}
+  function renderGroup(zone) {
+    const container = $(zone === 'sp' ? 'springItems' : 'scaleItems');
+    const list = objects[zone]; container.replaceChildren();
+    if (!list.length) return;
+    const block = document.createElement('div'); block.className = 'weight-cube';
+    block.textContent = total(list).toFixed(1) + ' kg';
+    block.style.background = list[list.length - 1].color;
+    block.title = `${list.length} جسم • جرم کل ${total(list).toFixed(2)} کیلوگرم`;
+    container.appendChild(block);
+  }
+  function renderTank() {
+    const tank=$('tankGlass'); const height=$('tankObjects').clientHeight || tank.clientHeight;
+    const width=$('tankObjects').clientWidth || tank.clientWidth;
+    const displacement=objects.tk.reduce((sum,item)=>sum+Math.min(item.volume,item.mass),0);
+    const level=Math.min(77,Math.max(38,53+displacement*2.2));
+    $('water').style.height=level+'%'; $('waterLine').style.top=`calc(100% - ${level}% - 18px)`;
+    const cols=Math.max(1,Math.floor((width-8)/50)); let sinkIndex=0, floatIndex=0;
+    objects.tk.forEach(item=>{
+      const cube=document.querySelector(`[data-item-id="${item.id}"]`); if(!cube)return;
+      const density=item.mass/item.volume; const floats=density<1;
+      cube.classList.toggle('floats',floats); cube.classList.toggle('sunk',!floats);
+      const surface=height*(1-level/100);
+      let x, top;
+      if(floats){
+        const col=floatIndex%cols, row=Math.floor(floatIndex/cols); floatIndex++;
+        x=4+col*50; top=Math.max(4,surface-31-row*24);
+      }else{
+        const col=sinkIndex%cols, row=Math.floor(sinkIndex/cols); sinkIndex++;
+        x=4+col*50; top=Math.max(4,height-40-row*31);
+      }
+      x=Math.min(x,Math.max(3,width-50));
+      cube.style.left=Math.round(x)+'px'; cube.style.top=Math.round(top)+'px';
+    });
+    return displacement;
+  }
+  function update() {
+    renderGroup('sp'); renderGroup('sc');
+    const scaleMass=total(objects.sc); const hangingMass=total(objects.sp); const force=hangingMass*gravity;
+    const displacement=renderTank(); const count=objects.sp.length+objects.sc.length+objects.tk.length;
+    $('massRead').textContent=scaleMass.toFixed(2); $('scaleScreen').textContent=scaleMass.toFixed(2)+' kg';
+    $('forceRead').textContent=force.toFixed(1); $('springLine').style.height=(30+Math.min(force*.45,55))+'px';
+    $('displacementRead').textContent=displacement.toFixed(2); $('countRead').textContent=count;
+    $('totalMassFoot').textContent=(scaleMass+hangingMass+total(objects.tk)).toFixed(2)+' kg';
+    $('springEmpty').hidden=objects.sp.length>0; $('scaleEmpty').hidden=objects.sc.length>0; $('tankEmpty').hidden=objects.tk.length>0;
+    $('gravityText').textContent=gravity.toFixed(1)+' m/s²';
+    updateStatus();
+  }
+  function updateStatus() {
+    const box=$('statusBox'); const title=$('statusTitle'); const text=$('statusText'); const chip=$('stateChip');
+    const wet=objects.tk; const floating=wet.filter(x=>x.mass/x.volume<1).length; const sinking=wet.length-floating;
+    box.className='status';
+    if (!objects.sp.length&&!objects.sc.length&&!objects.tk.length) {title.textContent='آمادهٔ آزمایش';text.textContent='مقصد را انتخاب کنید، سپس روی یک جسم بزنید.';chip.textContent='حالت: آماده';return;}
+    if(wet.length && floating && sinking){box.classList.add('info');title.textContent='شناوری و فرورفتن';text.textContent=`${floating} جسم شناور و ${sinking} جسم در کف مخزن قرار گرفته است.`;chip.textContent='حالت: آزمایش فعال';}
+    else if(wet.length&&floating){box.classList.add('info');title.textContent='اجسام شناور';text.textContent='چگالی جسم(ها) از چگالی آب کمتر است.';chip.textContent='حالت: شناوری';}
+    else if(wet.length&&sinking){box.classList.add('warn');title.textContent='اجسام فرورفته';text.textContent='چگالی جسم(ها) از چگالی آب بیشتر است.';chip.textContent='حالت: فرورفتن';}
+    else {title.textContent='اندازه‌گیری انجام شد';text.textContent='مقدار جرم و وزن با توجه به ابزار انتخابی به‌روز شده است.';chip.textContent='حالت: اندازه‌گیری';}
+  }
+  function showToast(message) {const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2100)}
+  document.querySelectorAll('.planet-btn').forEach(btn=>btn.addEventListener('click',()=>{
+    gravity=Number(btn.dataset.g);document.querySelectorAll('.planet-btn').forEach(b=>b.classList.toggle('active',b===btn));update();showToast(`گرانش روی ${btn.textContent.trim()} تنظیم شد.`);
+  }));
+  document.querySelectorAll('.dest-btn').forEach(btn=>btn.addEventListener('click',()=>{
+    destination=btn.dataset.dest;document.querySelectorAll('.dest-btn').forEach(b=>b.classList.toggle('active',b===btn));
+    const names={tk:'مخزن آب',sc:'ترازو',sp:'فنرسنج'};showToast(`مقصد انتخاب‌شده: ${names[destination]}`);
+  }));
+  palette.querySelectorAll('.material').forEach(card=>{
+    // ماوس و لمس هر دو با Pointer Events کار می‌کنند؛ لمس کوتاه هم افزودن سریع است.
+    card.addEventListener('click',event=>{
+      if(Date.now()<suppressClickUntil) return;
+      if(event.detail===0) addMaterial(materialData(card),destination); // صفحه‌کلید
+    });
+    card.addEventListener('pointerdown',event=>{
+      if(event.button!==undefined&&event.button!==0) return;
+      event.preventDefault();
+      const startX=event.clientX, startY=event.clientY;
+      const ghost=card.cloneNode(true); ghost.classList.add('drag-ghost');
+      ghost.style.width=card.getBoundingClientRect().width+'px';
+      document.body.appendChild(ghost);
+      const move=e=>{
+        ghost.style.left=(e.clientX-ghost.offsetWidth/2)+'px';
+        ghost.style.top=(e.clientY-ghost.offsetHeight/2)+'px';
+        const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.dropzone');
+        document.querySelectorAll('.dropzone').forEach(zone=>zone.classList.toggle('hover',zone===target));
+      };
+      const cleanup=()=>{
+        document.removeEventListener('pointermove',move);
+        document.removeEventListener('pointerup',finish);
+        document.removeEventListener('pointercancel',cancel);
+        ghost.remove(); document.querySelectorAll('.dropzone').forEach(zone=>zone.classList.remove('hover'));
+      };
+      const finish=e=>{
+        const moved=Math.hypot(e.clientX-startX,e.clientY-startY)>9;
+        const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.dropzone');
+        suppressClickUntil=Date.now()+400;
+        cleanup();
+        if(moved){
+          if(target) addMaterial(materialData(card),target.dataset.zone,e.clientX);
+          else showToast('جسم را روی فنرسنج، ترازو یا مخزن رها کنید.');
+        }else addMaterial(materialData(card),destination);
+      };
+      const cancel=()=>cleanup();
+      ghost.style.left=(startX-ghost.offsetWidth/2)+'px';
+      ghost.style.top=(startY-ghost.offsetHeight/2)+'px';
+      document.addEventListener('pointermove',move);
+      document.addEventListener('pointerup',finish);
+      document.addEventListener('pointercancel',cancel);
+    });
+  });
+  $('resetBtn').addEventListener('click',()=>{
+    objects.sp=[];objects.sc=[];objects.tk=[];serial=0;$('springItems').replaceChildren();$('scaleItems').replaceChildren();$('tankObjects').replaceChildren();
+    gravity=9.8;document.querySelectorAll('.planet-btn').forEach(b=>b.classList.toggle('active',Number(b.dataset.g)===gravity));update();showToast('آزمایش پاک شد و به وضعیت اولیه بازگشت.');
+  });
+  window.addEventListener('resize',()=>requestAnimationFrame(renderTank));
+  update();
+})();
+</script>
+</body>
+</html>

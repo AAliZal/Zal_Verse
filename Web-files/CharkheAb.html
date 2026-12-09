@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#08111d">
+  <title>ZalVerse | زال‌ورس</title>
+  <link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08111d;
+      --panel: rgba(14, 23, 37, .94);
+      --line: rgba(255, 255, 255, .11);
+      --text: #f4f8fc;
+      --muted: #a9b7c9;
+      --cyan: #62e4ff;
+      --blue: #2d9cdb;
+      --gold: #ffd86b;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background:
+        radial-gradient(760px 420px at 50% 32%, rgba(30, 116, 166, .17), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font-family: Vazirmatn, Tahoma, sans-serif;
+      overflow: hidden;
+    }
+    body {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      justify-items: center;
+      gap: 7px;
+      padding: 8px 10px 10px;
+    }
+    button, a { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible { outline: 2px solid #9aeaff; outline-offset: 3px; }
+
+    .topbar {
+      width: min(1180px, 100%);
+      min-height: 42px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .title { min-width: 0; text-align: right; }
+    .title b { display: block; font-size: 15px; font-weight: 800; }
+    .title span { display: block; margin-top: 1px; color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .home-btn {
+      flex: 0 0 auto; padding: 9px 14px;
+      background: linear-gradient(135deg, #00a7cc, #1465ec);
+      color: #fff; text-decoration: none; font-weight: 700; font-size: 12px;
+      border: 1px solid rgba(139, 222, 255, .32); border-radius: 11px;
+      box-shadow: 0 7px 18px rgba(0, 143, 214, .22);
+      transition: filter .2s, transform .2s;
+    }
+    .home-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+    .scene-wrap {
+      --scene-ratio: 1.6129;
+      width: min(1180px, 100%, calc((100dvh - 126px) * var(--scene-ratio)));
+      height: auto; max-height: 100%; aspect-ratio: 1000 / 620;
+      align-self: center; justify-self: center;
+      min-height: 0; border-radius: 20px; overflow: hidden; position: relative;
+      border: 1px solid rgba(184, 226, 248, .2);
+      background: #87ceeb;
+      box-shadow: 0 18px 44px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.18);
+    }
+    #world { display: block; width: 100%; height: 100%; user-select: none; }
+    #world text { font-family: Vazirmatn, Tahoma, sans-serif; pointer-events: none; }
+
+    .controls {
+      width: min(1180px, 100%);
+      min-height: 50px;
+      display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+    }
+    .ui-btn {
+      min-height: 42px; padding: 10px 22px;
+      background: linear-gradient(180deg, #268fd0, #176aa8);
+      border: 1px solid rgba(151, 220, 255, .42); color: #fff; border-radius: 999px;
+      cursor: pointer; font-size: 13.5px; font-weight: 800; white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(13, 102, 165, .3), inset 0 1px 0 rgba(255,255,255,.18);
+      transition: filter .18s, transform .18s, opacity .18s;
+    }
+    .ui-btn:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+    .ui-btn:disabled { cursor: default; opacity: .82; }
+    .phase-pill {
+      min-height: 38px; max-width: 100%; padding: 7px 12px;
+      display: inline-flex; align-items: center; gap: 8px;
+      border-radius: 12px; border: 1px solid var(--line); background: var(--panel);
+      color: #d9e6f3; font-size: 11.5px; line-height: 1.6;
+    }
+    .phase-dot { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: #78c7ec; box-shadow: 0 0 9px rgba(98,228,255,.45); }
+    .is-running + .phase-pill .phase-dot, .phase-pill.live .phase-dot { background: var(--cyan); animation: pulseDot 1.2s ease-in-out infinite; }
+    @keyframes pulseDot { 50% { transform: scale(1.3); opacity: .65; } }
+
+    /* SVG atmosphere */
+    .rain-shade { opacity: 0; transition: opacity 1s; pointer-events: none; }
+    .raining .rain-shade { opacity: .22; }
+    .sun-rays { transform-origin: center; animation: sunSpin 36s linear infinite; opacity: .55; }
+    .sun-core, .sun-glow { transition: opacity 1s; }
+    .raining .sun-core { opacity: .72; }
+    .raining .sun-glow { opacity: .35; }
+    @keyframes sunSpin { to { transform: rotate(360deg); } }
+
+    .cloud-drift { animation: cloudFloat 6s ease-in-out infinite; }
+    .cloud-drift.alt { animation-delay: -3s; }
+    @keyframes cloudFloat { 50% { transform: translateX(7px); } }
+    .cloud-top { fill: url(#cloudGrad); transition: fill .8s, filter .8s; filter: drop-shadow(0 5px 7px rgba(33,72,98,.16)); }
+    .cloud-base { fill: #d9eaf4; opacity: .85; transition: fill .8s; }
+    .raining .cloud-top { filter: drop-shadow(0 6px 9px rgba(22,46,68,.28)) brightness(.86); }
+    .raining .cloud-base { fill: #8ea9bd; }
+
+    .rain-drop { stroke: #eefaff; stroke-width: 1.8; stroke-linecap: round; opacity: 0; pointer-events: none; }
+    .raining .rain-drop { animation: rainFall var(--dur, .8s) linear var(--delay, 0s) infinite; }
+    @keyframes rainFall {
+      0% { transform: translate(0, 0); opacity: 0; }
+      12% { opacity: .88; }
+      88% { opacity: .88; }
+      100% { transform: translate(-5px, var(--fall, 280px)); opacity: 0; }
+    }
+    .splash { fill: none; stroke: #e8f8ff; stroke-width: 1.3; opacity: 0; }
+    .raining .splash { animation: splashPulse 1s ease-out infinite; }
+    @keyframes splashPulse { 0% { opacity: .7; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.3); } }
+
+    /* Surface and sea motion */
+    .wave-foam { fill: none; stroke: rgba(232, 250, 255, .8); stroke-width: 2; stroke-linecap: round; animation: waveShift 3.2s ease-in-out infinite; }
+    .wave-foam.sub { stroke-width: 1.3; opacity: .5; animation-delay: -1.6s; }
+    @keyframes waveShift { 50% { transform: translate(-7px, 1.5px); } }
+    .river-shine { fill: none; stroke: #b8ecff; stroke-linecap: round; stroke-dasharray: 7 14; animation: riverMove 1.5s linear infinite; opacity: .72; }
+    @keyframes riverMove { to { stroke-dashoffset: -42; } }
+
+    .runoff-group { opacity: 0; transition: opacity .45s; }
+    .flowing .runoff-group { opacity: 1; }
+    .runoff-water { fill: none; stroke: #59c9f5; stroke-linecap: round; stroke-linejoin: round; }
+    .runoff-dash { fill: none; stroke: #ecfbff; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 6 12; animation: downFlow .75s linear infinite; }
+    @keyframes downFlow { to { stroke-dashoffset: -36; } }
+
+    .vapor-group { transition: opacity .6s; }
+    .vapor-line {
+      fill: none; stroke: rgba(246, 252, 255, .72); stroke-width: 2.2; stroke-linecap: round;
+      stroke-dasharray: 5 11; animation: vaporRise 2.8s linear infinite; opacity: .5;
+    }
+    .evaporating .vapor-line { opacity: .95; animation-duration: 1.45s; stroke-width: 2.6; }
+    .land-vapor { opacity: 0; transition: opacity .6s; }
+    .evaporating .land-vapor { opacity: .8; }
+    @keyframes vaporRise { to { stroke-dashoffset: 48; } }
+
+    /* Soil, infiltration and groundwater */
+    .infil-group { opacity: .12; transition: opacity .5s; }
+    .infiltrating .infil-group { opacity: .92; }
+    .infil-arrow { fill: none; stroke: #7fe3ff; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 4 8; animation: soakDown 1s linear infinite; }
+    .wet-plume { fill: url(#plumeGrad); opacity: 0; transition: opacity .6s; }
+    .infiltrating .wet-plume { opacity: .48; }
+    @keyframes soakDown { to { stroke-dashoffset: -24; } }
+
+    .wt-line { fill: none; stroke: #78f0ff; stroke-width: 2.3; stroke-dasharray: 8 5; filter: drop-shadow(0 0 4px rgba(98,228,255,.5)); }
+    .gw-flow { fill: none; stroke: rgba(175, 239, 255, .42); stroke-width: 1.6; stroke-dasharray: 5 10; animation: riverMove 3s linear infinite; }
+    .zoom-connector { fill: none; stroke: rgba(235, 246, 255, .65); stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .zoom-target { fill: none; stroke: #e8f7ff; stroke-width: 1.4; stroke-dasharray: 3 3; }
+
+    /* Readable labels */
+    .tag rect { fill: rgba(8, 17, 28, .84); stroke: rgba(255,255,255,.18); stroke-width: 1; }
+    .tag.blue rect { stroke: rgba(98,228,255,.5); }
+    .tag.green rect { stroke: rgba(134,226,161,.4); }
+    .tag.amber rect { stroke: rgba(255,216,107,.42); }
+    .tag-title { font-size: 12px; font-weight: 800; fill: #f5f9fd; text-anchor: middle; }
+    .tag-sub { font-size: 9.5px; font-weight: 500; fill: #b7c8d9; text-anchor: middle; }
+    .tag.blue .tag-title { fill: #baf5ff; }
+    .sea-title { font-size: 16px; font-weight: 800; fill: #effaff; text-anchor: middle; paint-order: stroke; stroke: rgba(13,72,112,.5); stroke-width: 3; }
+    .sea-sub { font-size: 10px; fill: #d3efff; text-anchor: middle; }
+    .zoom-caption { font-size: 11px; font-weight: 800; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: rgba(30,20,14,.7); stroke-width: 3; }
+    .zoom-sub { font-size: 9.5px; fill: #d7f3ff; text-anchor: middle; paint-order: stroke; stroke: rgba(20,26,32,.7); stroke-width: 2.5; }
+    .bedrock-label { font-size: 10px; fill: #d4dbe4; font-weight: 600; text-anchor: middle; }
+    .leader { fill: none; stroke: rgba(240,248,255,.65); stroke-width: 1.1; stroke-dasharray: 3 3; }
+
+    @media (max-width: 640px) {
+      body { padding: 6px 7px 8px; gap: 6px; }
+      .topbar { min-height: 36px; }
+      .title b { font-size: 13px; }
+      .title span { font-size: 9.8px; max-width: 205px; }
+      .home-btn { padding: 8px 10px; font-size: 10.8px; border-radius: 10px; }
+      .scene-wrap { border-radius: 15px; }
+      .controls { gap: 6px; min-height: 0; }
+      .ui-btn { width: 100%; min-height: 39px; padding: 8px 14px; font-size: 12.5px; }
+      .phase-pill { width: 100%; min-height: 33px; justify-content: center; padding: 5px 9px; font-size: 10.3px; text-align: center; }
+      #world .tag-title { font-size: 12.5px; }
+      #world .tag-sub { font-size: 9.8px; }
+    }
+    @media (max-height: 560px) and (orientation: landscape) {
+      body { padding: 5px 8px 6px; gap: 4px; }
+      .title span { display: none; }
+      .topbar { min-height: 32px; }
+      .home-btn { padding: 6px 10px; }
+      .controls { flex-wrap: nowrap; }
+      .ui-btn { min-height: 36px; padding: 7px 15px; font-size: 12px; }
+      .phase-pill { min-height: 34px; padding: 5px 10px; font-size: 10.5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sun-rays, .cloud-drift, .wave-foam, .river-shine, .runoff-dash, .vapor-line, .infil-arrow, .gw-flow { animation: none !important; }
+      .raining .rain-drop { animation: none; opacity: .55; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title">
+      <b>چرخهٔ آب و تغییر سطح ایستابی</b>
+      <span>بارش، رواناب، نفوذ در خاک و پرشدن فضای خالی دانه‌ها</span>
+    </div>
+    <a href="../index.html" class="home-btn">بازگشت به صفحه اصلی</a>
+  </header>
+
+  <main class="scene-wrap">
+    <svg id="world" viewBox="0 0 1000 620" role="img" aria-labelledby="worldTitle worldDesc">
+      <title id="worldTitle">برش شماتیک چرخهٔ آب و آب زیرزمینی</title>
+      <desc id="worldDesc">بارش روی کوه رواناب ایجاد می‌کند و به رودخانه می‌رسد. بخشی از باران در منطقهٔ هوادار نفوذ می‌کند، سطح ایستابی بالا می‌آید و فضای خالی دانه‌های خاک در منطقهٔ اشباع از آب پر می‌شود.</desc>
+    </svg>
+  </main>
+
+  <footer class="controls">
+    <button type="button" class="ui-btn" id="cycleBtn" onclick="startCycle()">🌧️ شروع بارش و تغییر تراز آب</button>
+    <div class="phase-pill" id="phasePill" aria-live="polite">
+      <i class="phase-dot"></i><span id="phaseText">برای دیدن مسیر آب و بالا آمدن سطح ایستابی، بارش را شروع کن</span>
+    </div>
+  </footer>
+
+  <script>
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const world = document.getElementById("world");
+    const cycleBtn = document.getElementById("cycleBtn");
+    const phaseText = document.getElementById("phaseText");
+    const phasePill = document.getElementById("phasePill");
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const rand = (a, b) => a + Math.random() * (b - a);
+
+    function svgEl(tag, attrs = {}) {
+      const el = document.createElementNS(SVG_NS, tag);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+      return el;
+    }
+
+    const DESKTOP = {
+      mode: "desktop", vb: "0 0 1000 620", w: 1000, h: 620, bottom: 598, bedrockY: 598,
+      surfaceBase: 400,
+      sun: { x: 905, y: 65, r: 27 },
+      clouds: [
+        { x: 295, y: 78, s: 1, rain: [210, 385], alt: false },
+        { x: 680, y: 82, s: 1.05, rain: [585, 785], alt: true }
+      ],
+      distant: "M0 400L85 285L155 342L265 245L395 400Z",
+      mountain: "M0 400L45 368L110 290L160 220L205 145L255 215L315 288L375 355L430 400Z",
+      mountainShade: "M205 145L255 215L315 288L375 355L430 400L250 400L232 305L202 235Z",
+      mountainFacet: "M45 368L110 290L160 220L205 145L188 242L145 320L95 400L0 400Z",
+      snow: "M160 220L205 145L255 215L234 205L219 214L204 198L189 214L175 207Z",
+      rockLines: ["M118 296L150 312L178 286", "M245 244L274 264L292 292", "M178 344L215 332L246 355"],
+      landTop: "M430 400C475 396 515 402 555 399C615 396 690 400 770 404",
+      landMass: "M0 400L430 400C475 396 515 402 555 399C615 396 690 400 770 404L770 598L0 598Z",
+      topsoil: "M422 400C475 396 515 402 555 399C615 396 690 400 770 404L770 416C690 412 615 409 555 412C515 414 475 408 422 412Z",
+      grass: "M430 399C475 396 515 402 555 399C615 396 690 400 770 404",
+      strata: ["M205 440Q330 428 445 444T760 446", "M190 492Q340 480 455 495T755 497"],
+      runoff: "M213 160L255 215L315 288L375 355L426 397",
+      rills: ["M238 192L263 230L291 264", "M278 249L315 288L345 325"],
+      runoffLabel: { x: 354, y: 236, target: [306, 276] },
+      river: "M426 398C475 394 518 402 560 399C625 395 695 401 774 401",
+      riverWidth: [3.5, 12], riverLabel: { x: 592, y: 374 },
+      oceanWater: "M770 400C835 397 910 400 1000 399L1000 477C915 469 825 440 770 404Z",
+      oceanBed: "M770 404C825 440 915 469 1000 477L1000 620L770 620Z",
+      seaSat: "M770 500C845 498 925 506 1000 512L1000 598L770 598Z",
+      waves: ["M780 400Q805 394 830 400T880 400T930 400T980 400T1030 400", "M800 411Q823 407 846 411T892 411T938 411T984 411"],
+      seaLabel: { x: 900, y: 433 },
+      wt: { rest: 548, wet: 478, xEnd: 744, coastX: 774, coastY: 404, labelX: 530, satX: 530, unsatX: 530 },
+      zoom: { x: 116, y: 510, r: 48, target: [202, 505] },
+      infiltration: [468, 515, 565, 620, 675, 725],
+      infilLabel: { x: 704, y: 431 },
+      trees: [[56, 356, .72], [84, 325, .62], [392, 370, .65], [462, 397, .72], [650, 398, .82], [720, 401, .68]],
+      vapors: [815, 843, 872, 901, 930], vaporTop: 155, evapLabel: { x: 872, y: 234 },
+      landVapors: [615, 682],
+      labels: {
+        rain: [354, 124], gwY: 582, bedrockX: 535, bedrockY: 612,
+        roots: [[465, 400], [650, 400]]
+      }
+    };
+
+    const PORTRAIT = {
+      mode: "portrait", vb: "0 0 640 780", w: 640, h: 780, bottom: 704, bedrockY: 704,
+      surfaceBase: 360,
+      sun: { x: 578, y: 55, r: 22 },
+      clouds: [
+        { x: 180, y: 66, s: .78, rain: [112, 252], alt: false },
+        { x: 418, y: 64, s: .82, rain: [348, 486], alt: true }
+      ],
+      distant: "M0 360L58 270L112 318L198 232L282 360Z",
+      mountain: "M0 360L30 330L80 255L118 190L145 135L185 198L228 262L262 315L292 360Z",
+      mountainShade: "M145 135L185 198L228 262L262 315L292 360L174 360L163 285L143 225Z",
+      mountainFacet: "M30 330L80 255L118 190L145 135L132 220L100 292L65 360L0 360Z",
+      snow: "M118 190L145 135L185 198L169 190L158 197L145 184L133 198L124 192Z",
+      rockLines: ["M84 260L108 274L126 254", "M175 218L197 236L210 257", "M126 308L152 298L176 318"],
+      landTop: "M292 360C330 358 368 363 405 360C435 358 460 360 484 362",
+      landMass: "M0 360L292 360C330 358 368 363 405 360C435 358 460 360 484 362L484 704L0 704Z",
+      topsoil: "M286 360C330 358 368 363 405 360C435 358 460 360 484 362L484 374C460 372 435 371 405 373C368 375 330 370 286 373Z",
+      grass: "M292 359C330 358 368 363 405 360C435 358 460 360 484 362",
+      strata: ["M145 420Q240 410 305 424T475 426", "M150 505Q250 492 320 508T472 510"],
+      runoff: "M150 148L185 198L228 262L262 315L290 358",
+      rills: ["M168 177L190 210L210 238", "M199 225L228 262L248 290"],
+      runoffLabel: { x: 253, y: 214, target: [219, 249] },
+      river: "M289 359C330 356 368 363 406 360C436 358 462 360 486 361",
+      riverWidth: [3.5, 10], riverLabel: { x: 356, y: 336 },
+      oceanWater: "M484 360C532 358 585 360 640 359L640 425C582 416 526 398 484 362Z",
+      oceanBed: "M484 362C526 398 582 416 640 425L640 780L484 780Z",
+      seaSat: "M484 460C530 464 590 475 640 484L640 704L484 704Z",
+      waves: ["M488 360Q506 355 524 360T560 360T596 360T632 360T668 360", "M505 371Q522 368 539 371T573 371T607 371T641 371"],
+      seaLabel: { x: 574, y: 386 },
+      wt: { rest: 565, wet: 465, xEnd: 460, coastX: 486, coastY: 362, labelX: 332, satX: 335, unsatX: 332 },
+      zoom: { x: 90, y: 622, r: 44, target: [154, 540] },
+      infiltration: [330, 365, 400, 435, 462],
+      infilLabel: { x: 446, y: 405 },
+      trees: [[40, 316, .58], [68, 276, .52], [274, 334, .55], [315, 359, .6], [450, 360, .58]],
+      vapors: [510, 534, 558, 582, 606], vaporTop: 145, evapLabel: { x: 548, y: 226 },
+      landVapors: [405, 452],
+      labels: {
+        rain: [226, 110], gwY: 678, bedrockX: 335, bedrockY: 742,
+        roots: [[318, 361], [450, 362]]
+      }
+    };
+
+    function surfaceY(L, x) {
+      if (L.mode === "desktop") {
+        const seg = [[0,400],[45,368],[110,290],[160,220],[205,145],[255,215],[315,288],[375,355],[430,398]];
+        if (x <= 430) {
+          for (let i = 1; i < seg.length; i++) {
+            if (x <= seg[i][0]) {
+              const [x0,y0] = seg[i-1], [x1,y1] = seg[i];
+              return lerp(y0, y1, (x - x0) / (x1 - x0));
+            }
+          }
+        }
+        return x < 770 ? 399 : 400;
+      }
+      const seg = [[0,360],[30,330],[80,255],[118,190],[145,135],[185,198],[228,262],[262,315],[292,360]];
+      if (x <= 292) {
+        for (let i = 1; i < seg.length; i++) {
+          if (x <= seg[i][0]) {
+            const [x0,y0] = seg[i-1], [x1,y1] = seg[i];
+            return lerp(y0, y1, (x - x0) / (x1 - x0));
+          }
+        }
+      }
+      return 360;
+    }
+
+    const sim = {
+      running: false,
+      rise: 0, riseTarget: 0,
+      river: 0, riverTarget: 0,
+      infil: 0, infilTarget: 0,
+      layout: null,
+      airBubbles: [],
+      timers: []
+    };
+
+    function tagMarkup(id, x, y, w, h, title, sub = "", tone = "") {
+      return `<g class="tag ${tone}" ${id ? `id="${id}"` : ""} transform="translate(${x} ${y})">
+        <rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${Math.min(9, h/3)}"/>
+        <text y="${sub ? -2.5 : 4}" class="tag-title">${title}</text>
+        ${sub ? `<text y="10.5" class="tag-sub">${sub}</text>` : ""}
+      </g>`;
+    }
+
+    function treeMarkup(x, y, s) {
+      return `<g transform="translate(${x} ${y}) scale(${s})">
+        <path d="M-2 0L-1-17H2L3 0Z" fill="#5b3d27"/>
+        <ellipse cx="0" cy="-18" rx="10" ry="8" fill="#2d7d4b"/>
+        <ellipse cx="-5" cy="-14" rx="7" ry="6" fill="#3d965b"/>
+        <ellipse cx="4" cy="-22" rx="7" ry="7" fill="#55aa69"/>
+      </g>`;
+    }
+
+    function cloudMarkup(c) {
+      return `<g transform="translate(${c.x} ${c.y}) scale(${c.s})">
+        <g class="cloud-drift ${c.alt ? "alt" : ""}">
+          <ellipse class="cloud-base" cx="0" cy="10" rx="61" ry="18"/>
+          <circle class="cloud-top" cx="-31" cy="4" r="22"/>
+          <circle class="cloud-top" cx="-8" cy="-8" r="28"/>
+          <circle class="cloud-top" cx="21" cy="-5" r="25"/>
+          <circle class="cloud-top" cx="39" cy="7" r="18"/>
+        </g>
+      </g>`;
+    }
+
+    function renderWorld() {
+      const portrait = window.innerWidth <= 640 && window.innerHeight >= window.innerWidth;
+      const L = portrait ? PORTRAIT : DESKTOP;
+      sim.layout = L;
+      sim.airBubbles = [];
+      world.setAttribute("viewBox", L.vb);
+
+      const z = L.zoom, r = z.r;
+      const sunRays = Array.from({ length: 12 }, (_, i) => {
+        const a = i * Math.PI / 6;
+        const x1 = Math.cos(a) * (L.sun.r + 7), y1 = Math.sin(a) * (L.sun.r + 7);
+        const x2 = Math.cos(a) * (L.sun.r + 14), y2 = Math.sin(a) * (L.sun.r + 14);
+        return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+      }).join("");
+
+      world.innerHTML = `
+        <title id="worldTitle">برش شماتیک چرخهٔ آب و آب زیرزمینی</title>
+        <desc id="worldDesc">بارش روی کوه رواناب ایجاد می‌کند و به رودخانه می‌رسد. بخشی از باران در منطقهٔ هوادار نفوذ می‌کند، سطح ایستابی بالا می‌آید و فضای خالی دانه‌های خاک در منطقهٔ اشباع از آب پر می‌شود.</desc>
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#62b5e2"/><stop offset="62%" stop-color="#a9dcf1"/><stop offset="100%" stop-color="#d9eef6"/>
+          </linearGradient>
+          <radialGradient id="sunGlow"><stop offset="0%" stop-color="#fff5b5" stop-opacity=".8"/><stop offset="100%" stop-color="#ffe27a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="cloudGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#e7f1f7"/></linearGradient>
+          <linearGradient id="rockGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9aa6ad"/><stop offset="55%" stop-color="#78868f"/><stop offset="100%" stop-color="#596770"/></linearGradient>
+          <linearGradient id="soilGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#79563e"/><stop offset="55%" stop-color="#684832"/><stop offset="100%" stop-color="#533a2a"/></linearGradient>
+          <linearGradient id="satGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38b7e8" stop-opacity=".7"/><stop offset="100%" stop-color="#1d75ad" stop-opacity=".82"/></linearGradient>
+          <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#37a9e6"/><stop offset="45%" stop-color="#1f83c6"/><stop offset="100%" stop-color="#145a94"/></linearGradient>
+          <linearGradient id="plumeGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7fdcff" stop-opacity=".65"/><stop offset="100%" stop-color="#38a9df" stop-opacity=".08"/></linearGradient>
+          <linearGradient id="zoomAir" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#eadbbd"/><stop offset="100%" stop-color="#cbb38c"/></linearGradient>
+          <linearGradient id="zoomWaterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6fd6ff" stop-opacity=".9"/><stop offset="100%" stop-color="#268bc8" stop-opacity=".96"/></linearGradient>
+          <pattern id="soilSpeckle" width="28" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="5" cy="7" r="1.3" fill="#b48b68" opacity=".28"/><circle cx="19" cy="16" r="1.8" fill="#35251b" opacity=".22"/><circle cx="25" cy="4" r=".9" fill="#d0ab87" opacity=".2"/>
+          </pattern>
+          <pattern id="rockPattern" width="44" height="22" patternUnits="userSpaceOnUse">
+            <rect width="44" height="22" fill="#3d4652"/><path d="M0 11H44M22 0V11M10 11V22M35 11V22" stroke="#596573" stroke-width="1" opacity=".55"/>
+          </pattern>
+          <clipPath id="landClip"><path d="${L.landMass}"/></clipPath>
+          <clipPath id="zoomClip"><circle r="${r - 3}"/></clipPath>
+          <marker id="downTip" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L7 4L0 7Z" fill="#8be8ff"/></marker>
+          <marker id="upTip" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L7 4L0 7Z" fill="rgba(246,252,255,.78)"/></marker>
+        </defs>
+
+        <!-- Sky and rain mood -->
+        <rect width="${L.w}" height="${L.h}" fill="url(#skyGrad)"/>
+        <g transform="translate(${L.sun.x} ${L.sun.y})">
+          <circle class="sun-glow" r="${L.sun.r * 2.3}" fill="url(#sunGlow)"/>
+          <g class="sun-rays" stroke="#ffe083" stroke-width="2.3" stroke-linecap="round">${sunRays}</g>
+          <circle class="sun-core" r="${L.sun.r}" fill="#f7ca3a" stroke="#fff0a6" stroke-width="2"/>
+        </g>
+        <rect class="rain-shade" width="${L.w}" height="${L.h}" fill="#263d55"/>
+
+        <!-- Distant relief and main mountain -->
+        <path d="${L.distant}" fill="#8daab2" opacity=".52"/>
+        <path d="${L.mountain}" fill="url(#rockGrad)" stroke="#667680" stroke-width="1.2"/>
+        <path d="${L.mountainFacet}" fill="#a6b1b7" opacity=".34"/>
+        <path d="${L.mountainShade}" fill="#42515d" opacity=".33"/>
+        ${L.rockLines.map(d => `<path d="${d}" fill="none" stroke="rgba(45,58,68,.35)" stroke-width="1.4"/>`).join("")}
+        <path d="${L.snow}" fill="#f4fbff" stroke="#d7eaf3" stroke-width="1"/>
+
+        <!-- Subsurface profile -->
+        <path d="${L.landMass}" fill="url(#soilGrad)"/>
+        <path d="${L.landMass}" fill="url(#soilSpeckle)"/>
+        <g clip-path="url(#landClip)">
+          <path id="saturationZone" fill="url(#satGrad)"/>
+          <path id="satSpeckle" fill="url(#soilSpeckle)" opacity=".65"/>
+          <g id="plumeLayer"></g>
+          ${L.strata.map(d => `<path d="${d}" fill="none" stroke="rgba(238,207,172,.14)" stroke-width="1.4"/>`).join("")}
+        </g>
+        <path d="${L.topsoil}" fill="#4b3525" opacity=".9"/>
+
+        <!-- Seabed is separate from the seawater above it -->
+        <path d="${L.oceanBed}" fill="#846a50"/>
+        <path d="${L.seaSat}" fill="url(#satGrad)" opacity=".62"/>
+        <path d="${L.oceanWater}" fill="url(#oceanGrad)"/>
+        ${L.waves.map((d, i) => `<path class="wave-foam ${i ? "sub" : ""}" d="${d}"/>`).join("")}
+        <text x="${L.seaLabel.x}" y="${L.seaLabel.y}" class="sea-title">دریا</text>
+        <text x="${L.seaLabel.x}" y="${L.seaLabel.y + 14}" class="sea-sub">تبخیر ← ابر ← بارش</text>
+
+        <!-- Impermeable/fractured bedrock base -->
+        <rect x="0" y="${L.bedrockY}" width="${L.w}" height="${L.h - L.bedrockY}" fill="url(#rockPattern)"/>
+        <line x1="0" x2="${L.w}" y1="${L.bedrockY}" y2="${L.bedrockY}" stroke="#2d3540" stroke-width="2"/>
+        <text x="${L.labels.bedrockX}" y="${L.labels.bedrockY}" class="bedrock-label">سنگ بسترِ کم‌نفوذ</text>
+
+        <!-- Humus, grass, roots and vegetation -->
+        <path d="${L.grass}" fill="none" stroke="#3d8d50" stroke-width="5" stroke-linecap="round"/>
+        <path d="${L.grass}" fill="none" stroke="#7cc66d" stroke-width="2" stroke-linecap="round"/>
+        ${L.labels.roots.map(([x,y]) => `<path d="M${x} ${y}q-4 10-2 20m2-12l7 9m-8-4l-7 7" fill="none" stroke="rgba(52,35,22,.48)" stroke-width="1.2"/>`).join("")}
+        ${L.trees.map(([x,y,s]) => treeMarkup(x,y,s)).join("")}
+
+        <!-- River joins mountain runoff to the sea -->
+        <path id="riverBank" d="${L.river}" fill="none" stroke="#164e72" stroke-width="${L.riverWidth[0] + 3}" stroke-linecap="round"/>
+        <path id="river" d="${L.river}" fill="none" stroke="#2d9ee0" stroke-width="${L.riverWidth[0]}" stroke-linecap="round"/>
+        <path id="riverShine" class="river-shine" d="${L.river}" stroke-width="1.7"/>
+
+        <!-- Runoff follows the actual mountain slope -->
+        <g class="runoff-group">
+          <path class="runoff-water" d="${L.runoff}" stroke-width="5"/>
+          <path class="runoff-dash" d="${L.runoff}"/>
+          ${L.rills.map(d => `<path class="runoff-water" d="${d}" stroke-width="2.4" opacity=".8"/>`).join("")}
+        </g>
+
+        <!-- Infiltration through the unsaturated zone -->
+        <g class="infil-group" id="infilGroup" clip-path="url(#landClip)"></g>
+
+        <!-- Groundwater table and gentle discharge toward coast -->
+        <path id="waterTableLine" class="wt-line"/>
+        <path class="gw-flow" d="M${L.wt.satX - 90} ${L.labels.gwY}Q${L.wt.satX + 40} ${L.labels.gwY + 3} ${L.wt.xEnd - 12} ${L.labels.gwY - 6}"/>
+
+        <!-- Evaporation from sea (and wet land after rain) -->
+        <g class="vapor-group" id="vaporGroup">
+          ${L.vapors.map((x, i) => {
+            const top = L.vaporTop + (i % 2) * 18;
+            const y0 = L.surfaceBase - 4;
+            return `<path class="vapor-line" style="animation-delay:${(-i * .43).toFixed(2)}s" d="M${x} ${y0}C${x - 10} ${lerp(y0,top,.68)} ${x + 10} ${lerp(y0,top,.35)} ${x - 3} ${top}" marker-end="url(#upTip)"/>`;
+          }).join("")}
+          ${L.landVapors.map((x, i) => `<path class="vapor-line land-vapor" style="animation-delay:${(-i * .7).toFixed(2)}s" d="M${x} ${L.surfaceBase - 5}C${x - 8} ${L.surfaceBase - 60} ${x + 8} ${L.surfaceBase - 100} ${x} ${L.surfaceBase - 145}" marker-end="url(#upTip)"/>`).join("")}
+        </g>
+
+        <!-- Clouds and surface-limited rainfall -->
+        <g id="cloudGroup">${L.clouds.map(cloudMarkup).join("")}</g>
+        <g id="rainLayer"></g>
+        <g id="splashLayer"></g>
+
+        <!-- Direct labels -->
+        ${tagMarkup("", L.labels.rain[0], L.labels.rain[1], 66, 23, "بارش", "", "blue")}
+        <path class="leader" d="M${L.runoffLabel.x - 44} ${L.runoffLabel.y + 6}L${L.runoffLabel.target[0]} ${L.runoffLabel.target[1]}"/>
+        ${tagMarkup("", L.runoffLabel.x, L.runoffLabel.y, 102, 25, "رواناب سطحی", "", "blue")}
+        ${tagMarkup("", L.riverLabel.x, L.riverLabel.y, 90, 24, "رودخانه", "", "blue")}
+        ${tagMarkup("", L.evapLabel.x, L.evapLabel.y, 74, 24, "تبخیر", "", "")}
+        ${tagMarkup("", L.infilLabel.x, L.infilLabel.y, 66, 23, "نفوذ", "", "blue")}
+        ${tagMarkup("unsatTag", L.wt.unsatX, 460, L.mode === "desktop" ? 182 : 164, 34, "منطقهٔ هوادار (غیراشباع)", "فضای خالی: هوا + رطوبت", "amber")}
+        ${tagMarkup("waterTableTag", L.wt.labelX, L.wt.rest - 14, 146, 22, "سطح ایستابی", "", "blue")}
+        ${tagMarkup("saturationTag", L.wt.satX, 574, L.mode === "desktop" ? 176 : 166, 34, "منطقهٔ اشباع", "فضای خالی پر از آب", "blue")}
+
+        <!-- Magnified soil-pore view: water is behind grains and fills pores upward -->
+        <path class="zoom-connector" d="M${z.target[0]} ${z.target[1]}L${z.x + r * .72} ${z.y - r * .35}"/>
+        <circle class="zoom-target" cx="${z.target[0]}" cy="${z.target[1]}" r="8"/>
+        <g id="zoomGroup" transform="translate(${z.x} ${z.y})">
+          <circle r="${r + 3}" fill="rgba(7,15,24,.35)"/>
+          <circle r="${r}" fill="#d9c6a3" stroke="#f2f8fc" stroke-width="3"/>
+          <g clip-path="url(#zoomClip)">
+            <rect x="${-r}" y="${-r}" width="${r*2}" height="${r*2}" fill="url(#zoomAir)"/>
+            <rect id="zoomWater" x="${-r}" y="24" width="${r*2}" height="${r*2}" fill="url(#zoomWaterGrad)"/>
+            <line id="zoomMeniscus" x1="${-r}" x2="${r}" y1="24" y2="24" stroke="#d5f6ff" stroke-width="1.5" opacity=".85"/>
+            <g id="zoomAirBubbles"></g>
+            <g id="zoomGrains"></g>
+          </g>
+          <circle r="${r}" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1"/>
+          <text y="${r + 16}" class="zoom-caption">بزرگ‌نمایی دانه‌های خاک</text>
+          <text id="zoomState" y="${r + 29}" class="zoom-sub">هوا و آب در فضای خالی</text>
+        </g>
+      `;
+
+      buildRain(L);
+      buildInfiltration(L);
+      buildZoomGrains(L);
+      syncWorldClasses();
+      updateHydrology();
+    }
+
+    function buildRain(L) {
+      const rainLayer = document.getElementById("rainLayer");
+      const splashLayer = document.getElementById("splashLayer");
+      L.clouds.forEach((c) => {
+        const count = L.mode === "desktop" ? 38 : 30;
+        for (let i = 0; i < count; i++) {
+          const x = rand(c.rain[0], c.rain[1]);
+          const y0 = c.y + 18 * c.s + rand(0, 10);
+          const endY = surfaceY(L, x) - 5;
+          const fall = Math.max(35, endY - y0);
+          const holder = svgEl("g", { transform: `translate(${x.toFixed(1)} ${y0.toFixed(1)})` });
+          const drop = svgEl("line", { x1: 0, y1: 0, x2: -1.6, y2: rand(7, 12).toFixed(1), class: "rain-drop" });
+          drop.style.setProperty("--fall", `${fall.toFixed(1)}px`);
+          drop.style.setProperty("--dur", `${(fall / rand(360, 470)).toFixed(2)}s`);
+          drop.style.setProperty("--delay", `${(-rand(0, 1.2)).toFixed(2)}s`);
+          holder.appendChild(drop);
+          rainLayer.appendChild(holder);
+        }
+        for (let i = 0; i < 5; i++) {
+          const x = lerp(c.rain[0], c.rain[1], (i + .5) / 5);
+          const y = surfaceY(L, x);
+          const sp = svgEl("ellipse", { cx: x.toFixed(1), cy: y.toFixed(1), rx: 4, ry: 1.5, class: "splash" });
+          sp.style.transformOrigin = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+          sp.style.animationDelay = `${(-i * .19).toFixed(2)}s`;
+          splashLayer.appendChild(sp);
+        }
+      });
+    }
+
+    function buildInfiltration(L) {
+      const plumeLayer = document.getElementById("plumeLayer");
+      const group = document.getElementById("infilGroup");
+      L.infiltration.forEach((x, i) => {
+        const top = surfaceY(L, x) + 8;
+        const plume = svgEl("path", { id: `plume${i}`, class: "wet-plume" });
+        const arrow = svgEl("path", { id: `infil${i}`, class: "infil-arrow", "marker-end": "url(#downTip)" });
+        arrow.style.animationDelay = `${(-i * .17).toFixed(2)}s`;
+        plumeLayer.appendChild(plume);
+        group.appendChild(arrow);
+      });
+    }
+
+    function buildZoomGrains(L) {
+      const r = L.zoom.r;
+      const scale = r / 48;
+      const grains = [
+        [-31,-29,13,10,-12],[-7,-33,12,13,8],[20,-31,14,10,-8],[36,-13,10,13,14],
+        [-35,-4,12,13,5],[-13,-8,13,11,-15],[12,-7,12,14,10],[-28,23,13,11,-5],
+        [-3,19,14,12,12],[25,18,13,12,-10],[-16,39,11,8,4],[11,39,12,8,-6],[36,34,9,8,12]
+      ];
+      const gEl = document.getElementById("zoomGrains");
+      grains.forEach(([x,y,rx,ry,rot]) => {
+        const g = svgEl("g", { transform: `translate(${(x*scale).toFixed(1)} ${(y*scale).toFixed(1)}) rotate(${rot}) scale(${scale.toFixed(2)})` });
+        g.appendChild(svgEl("ellipse", { rx, ry, fill: "#6f4e35", stroke: "#3f2b1e", "stroke-width": 1.4 }));
+        g.appendChild(svgEl("path", { d: `M${-rx*.55} ${-ry*.25}Q0 ${-ry*.75} ${rx*.5} ${-ry*.3}`, fill: "none", stroke: "rgba(255,229,193,.34)", "stroke-width": 1.5, "stroke-linecap": "round" }));
+        gEl.appendChild(g);
+      });
+      const bubbles = [[-20,-40,2.3],[6,-43,1.8],[30,-25,2],[-2,-20,1.7],[-40,-18,1.8],[22,-17,1.5],[-18,5,1.7]];
+      const bEl = document.getElementById("zoomAirBubbles");
+      sim.airBubbles = bubbles.map(([x,y,br]) => {
+        const c = svgEl("circle", { cx: x*scale, cy: y*scale, r: br*scale, fill: "none", stroke: "rgba(255,255,255,.85)", "stroke-width": 1 });
+        bEl.appendChild(c);
+        return { el: c, y: y*scale };
+      });
+    }
+
+    function wtPath(L, wtY, closeBottom = false) {
+      const w = L.wt;
+      const top = `M0 ${wtY.toFixed(1)}C${(w.xEnd*.3).toFixed(1)} ${(wtY-3).toFixed(1)} ${(w.xEnd*.68).toFixed(1)} ${(wtY+2).toFixed(1)} ${w.xEnd} ${wtY.toFixed(1)}C${(w.coastX-10).toFixed(1)} ${wtY.toFixed(1)} ${(w.coastX-4).toFixed(1)} ${(w.coastY+32).toFixed(1)} ${w.coastX} ${w.coastY}`;
+      return closeBottom ? `${top}L${w.coastX} ${L.bottom}L0 ${L.bottom}Z` : top;
+    }
+
+    function updateHydrology() {
+      const L = sim.layout;
+      if (!L || !document.getElementById("saturationZone")) return;
+      const w = L.wt;
+      const wtY = lerp(w.rest, w.wet, sim.rise);
+      const topD = wtPath(L, wtY, false);
+      document.getElementById("saturationZone").setAttribute("d", wtPath(L, wtY, true));
+      document.getElementById("satSpeckle").setAttribute("d", wtPath(L, wtY, true));
+      document.getElementById("waterTableLine").setAttribute("d", topD);
+
+      const surface = L.surfaceBase + 10;
+      const unsatY = (surface + wtY) / 2;
+      const satY = wtY + (L.bottom - wtY) * .5;
+      document.getElementById("unsatTag").setAttribute("transform", `translate(${w.unsatX} ${unsatY.toFixed(1)})`);
+      document.getElementById("waterTableTag").setAttribute("transform", `translate(${w.labelX} ${(wtY - 14).toFixed(1)})`);
+      document.getElementById("saturationTag").setAttribute("transform", `translate(${w.satX} ${satY.toFixed(1)})`);
+
+      const rw = lerp(L.riverWidth[0], L.riverWidth[1], sim.river);
+      document.getElementById("river").setAttribute("stroke-width", rw.toFixed(2));
+      document.getElementById("riverBank").setAttribute("stroke-width", (rw + 3).toFixed(2));
+      document.getElementById("riverShine").style.animationDuration = `${lerp(1.6, .65, sim.river).toFixed(2)}s`;
+
+      L.infiltration.forEach((x, i) => {
+        const y0 = surfaceY(L, x) + 9;
+        const maxEnd = wtY - 9;
+        const end = lerp(y0 + 8, maxEnd, sim.infil);
+        const arrow = document.getElementById(`infil${i}`);
+        const plume = document.getElementById(`plume${i}`);
+        if (!arrow || !plume) return;
+        arrow.setAttribute("d", `M${x} ${y0.toFixed(1)}Q${(x + (i%2 ? 3 : -3)).toFixed(1)} ${((y0+end)/2).toFixed(1)} ${x} ${end.toFixed(1)}`);
+        plume.setAttribute("d", `M${x-10} ${y0}Q${x} ${(y0+end)*.5} ${x-7} ${end.toFixed(1)}L${x+7} ${end.toFixed(1)}Q${x} ${(y0+end)*.5} ${x+10} ${y0}Z`);
+      });
+
+      const zr = L.zoom.r;
+      const zy = lerp(zr * .48, -zr * .68, sim.rise);
+      const zw = document.getElementById("zoomWater");
+      zw.setAttribute("y", zy.toFixed(1));
+      zw.setAttribute("height", (zr * 2).toFixed(1));
+      document.getElementById("zoomMeniscus").setAttribute("y1", zy.toFixed(1));
+      document.getElementById("zoomMeniscus").setAttribute("y2", zy.toFixed(1));
+      sim.airBubbles.forEach((b) => b.el.style.opacity = b.y < zy - 2 ? ".8" : "0");
+      const stateText = sim.rise > .68 ? "آب جای هوا را می‌گیرد" : sim.rise > .2 ? "در حال پرشدن فضای خالی" : "هوا و آب در فضای خالی";
+      const zState = document.getElementById("zoomState");
+      if (zState.textContent !== stateText) zState.textContent = stateText;
+    }
+
+    function syncWorldClasses() {
+      world.classList.toggle("raining", sim.rainOn);
+      world.classList.toggle("flowing", sim.runoffOn);
+      world.classList.toggle("infiltrating", sim.infilOn);
+      world.classList.toggle("evaporating", sim.evapBoost);
+    }
+
+    function setPhase(text, live = true) {
+      phaseText.textContent = text;
+      phasePill.classList.toggle("live", live);
+    }
+
+    function later(fn, ms) {
+      const id = setTimeout(fn, ms);
+      sim.timers.push(id);
+    }
+
+    function startCycle() {
+      if (sim.running) return;
+      sim.timers.forEach(clearTimeout);
+      sim.timers = [];
+      sim.running = true;
+      sim.rainOn = true;
+      sim.runoffOn = true;
+      sim.infilOn = true;
+      sim.evapBoost = false;
+      sim.riseTarget = 0;
+      sim.riverTarget = .18;
+      sim.infilTarget = .3;
+      cycleBtn.disabled = true;
+      cycleBtn.textContent = "🌧️ در حال بارش…";
+      syncWorldClasses();
+      setPhase("۱. بارش روی کوه و دشت؛ بخشی رواناب و بخشی وارد خاک می‌شود");
+
+      later(() => {
+        sim.riverTarget = 1;
+        sim.infilTarget = .7;
+        setPhase("۲. رواناب روی شیب کوه، آبِ رودخانه را بیشتر می‌کند");
+      }, 900);
+
+      later(() => {
+        sim.infilTarget = 1;
+        sim.riseTarget = .35;
+        cycleBtn.textContent = "💧 نفوذ آب در خاک…";
+        setPhase("۳. آب از فضای خالیِ منطقهٔ هوادار به سمت پایین نفوذ می‌کند");
+      }, 2100);
+
+      later(() => {
+        sim.riseTarget = 1;
+        cycleBtn.textContent = "📈 بالا آمدن سطح ایستابی…";
+        setPhase("۴. ورود آبِ نفوذی، سطح ایستابی و منطقهٔ اشباع را بالا می‌برد");
+      }, 3300);
+
+      later(() => {
+        sim.rainOn = false;
+        sim.evapBoost = true;
+        sim.riverTarget = .65;
+        cycleBtn.textContent = "☀️ پایان بارش و تبخیر…";
+        syncWorldClasses();
+        setPhase("۵. بارش تمام می‌شود؛ تبخیر از دریا و زمینِ مرطوب ادامه دارد");
+      }, 7400);
+
+      later(() => {
+        sim.riseTarget = 0;
+        sim.riverTarget = 0;
+        sim.infilTarget = 0;
+        cycleBtn.textContent = "🌊 زهکشی و بازگشت تدریجی…";
+        setPhase("۶. با قطع تغذیه و زهکشی کند، سطح ایستابی به حالت اول بازمی‌گردد");
+      }, 9100);
+
+      later(() => {
+        sim.runoffOn = false;
+        sim.infilOn = false;
+        syncWorldClasses();
+      }, 10300);
+
+      later(() => {
+        sim.running = false;
+        sim.evapBoost = false;
+        syncWorldClasses();
+        cycleBtn.disabled = false;
+        cycleBtn.textContent = "🌧️ اجرای دوبارهٔ بارش";
+        setPhase("چرخه کامل شد: بارش ← رواناب و نفوذ ← بالا آمدن سطح ایستابی", false);
+      }, 12200);
+    }
+    window.startCycle = startCycle;
+
+    let lastFrame = performance.now();
+    function tick(now) {
+      const dt = clamp((now - lastFrame) / 1000, 0, .08);
+      lastFrame = now;
+      const riseTau = sim.riseTarget > sim.rise ? .85 : 1.35;
+      const riverTau = sim.riverTarget > sim.river ? .55 : 1.1;
+      const infilTau = sim.infilTarget > sim.infil ? .8 : .7;
+      sim.rise += (sim.riseTarget - sim.rise) * (1 - Math.exp(-dt / riseTau));
+      sim.river += (sim.riverTarget - sim.river) * (1 - Math.exp(-dt / riverTau));
+      sim.infil += (sim.infilTarget - sim.infil) * (1 - Math.exp(-dt / infilTau));
+      if (!sim.running && sim.rise < .001) sim.rise = 0;
+      updateHydrology();
+      requestAnimationFrame(tick);
+    }
+
+    let resizeFrame = 0;
+    window.addEventListener("resize", () => {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(() => {
+        const portrait = window.innerWidth <= 640 && window.innerHeight >= window.innerWidth;
+        const mode = portrait ? "portrait" : "desktop";
+        if (!sim.layout || sim.layout.mode !== mode) renderWorld();
+      });
+    });
+
+    renderWorld();
+    requestAnimationFrame(tick);
+  </script>
+  <script src="MusicPlayer.js" onerror="this.remove()"></script>
+</body>
+</html>

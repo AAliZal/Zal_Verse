@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZalVerse | زال‌ورس</title>
+    <link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+:root{
+  --bg:#050b16;
+  --bg2:#0a1526;
+  --card:rgba(13,27,46,.78);
+  --card2:rgba(8,18,33,.9);
+  --line:rgba(120,190,255,.16);
+  --line2:rgba(120,190,255,.32);
+  --txt:#e8f2ff;
+  --muted:#93a9c4;
+  --cyan:#38bdf8;
+  --cyan2:#22d3ee;
+  --violet:#a78bfa;
+  --amber:#fbbf24;
+  --red:#fb7185;
+  --green:#34d399;
+  --iris:#8a5a2b;
+  --radius:20px;
+  --shadow:0 24px 60px -20px rgba(0,0,0,.75);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(1100px 620px at 78% -10%, rgba(56,189,248,.16), transparent 60%),
+    radial-gradient(900px 520px at 10% 8%, rgba(167,139,250,.14), transparent 60%),
+    radial-gradient(800px 800px at 50% 120%, rgba(14,165,233,.10), transparent 60%),
+    linear-gradient(180deg,#050b16,#03070f 60%,#050b16);
+  color:var(--txt);
+  font-family:"Vazirmatn","Segoe UI",Tahoma,sans-serif;
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px);
+  background-size:34px 34px;
+  mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 78%);
+}
+a{color:inherit}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:22px 20px 90px}
+
+/* ---------- home button ---------- */
+.home-btn{
+  position:fixed;top:16px;left:0;z-index:9998;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;
+  background:linear-gradient(135deg,#00d2ff,#0066ff);
+  color:#fff;text-decoration:none;font-weight:700;font-size:14px;
+  border-radius:0 15px 15px 0;
+  box-shadow:0 0 15px rgba(0,210,255,.45);
+  transition:padding .25s, box-shadow .25s;
+}
+.home-btn:hover{padding-left:34px;box-shadow:0 0 26px rgba(0,210,255,.85)}
+
+/* ---------- hero ---------- */
+header.hero{text-align:center;padding:12px 0 6px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:999px;
+  border:1px solid var(--line2);
+  background:rgba(56,189,248,.09);
+  color:#bfe6ff;font-size:12.5px;letter-spacing:.3px;
+}
+h1{
+  margin:16px 0 6px;
+  font-size:clamp(26px,4.4vw,44px);
+  font-weight:800;letter-spacing:-.4px;
+  background:linear-gradient(100deg,#ffffff 10%,#8ee4ff 45%,#c4b5fd 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{color:var(--muted);font-size:15px;margin:0 auto;max-width:640px}
+
+/* ---------- tabs ---------- */
+.tabs{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  margin:24px 0 22px;
+  padding:8px;border-radius:18px;
+  border:1px solid var(--line);
+  background:rgba(9,20,36,.6);
+  backdrop-filter:blur(10px);
+  width:fit-content;margin-inline:auto;
+}
+.tab{
+  border:0;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;
+  color:#a9c0d8;background:transparent;
+  padding:10px 20px;border-radius:12px;transition:.22s;
+}
+.tab:hover{color:#e6f4ff;background:rgba(56,189,248,.10)}
+.tab.active{
+  color:#04121f;
+  background:linear-gradient(135deg,#7dd3fc,#38bdf8 55%,#22d3ee);
+  box-shadow:0 8px 22px -6px rgba(56,189,248,.8);
+}
+.panel{display:none}
+.panel.active{display:block;animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- generic cards ---------- */
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(14px);
+}
+.card-head{
+  display:flex;align-items:center;gap:10px;
+  padding:16px 20px;border-bottom:1px solid var(--line);
+}
+.card-head h2{margin:0;font-size:17px;font-weight:700}
+.card-head .hint{margin-inline-start:auto;color:var(--muted);font-size:12.5px}
+.card-body{padding:18px 20px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);flex:0 0 auto}
+
+.grid-2{display:grid;grid-template-columns:1.9fr .92fr;gap:18px;align-items:start}
+.grid-2 > *{min-width:0}
+.card{min-width:0}
+.lab > *{min-width:0}
+@media (max-width:980px){.grid-2{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .wrap{padding-top:10px}
+  header.hero{padding-top:46px}
+  .home-btn{padding:9px 15px;font-size:12px;top:8px}
+  #anatomyEye .label{display:none}
+  .tabs{width:100%;margin-inline:0}
+  .tab{flex:1 1 40%;padding:9px 8px;font-size:13px}
+}
+
+/* ---------- eye stage ---------- */
+.stage{
+  position:relative;
+  padding:6px 4px 0;
+  max-width:100%;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(56,189,248,.10), transparent 62%),
+    linear-gradient(180deg, rgba(4,10,20,.65), rgba(4,10,20,.2));
+  border-radius:var(--radius) var(--radius) 0 0;
+  overflow-x:auto;
+  overflow-y:hidden;
+}
+.stage::-webkit-scrollbar{height:8px}
+.stage::-webkit-scrollbar-thumb{background:rgba(56,189,248,.35);border-radius:99px}
+.eye-svg{display:block;width:100%;height:auto}
+#anatomyEye .part{cursor:pointer;transition:filter .25s}
+#anatomyEye .hit{fill:transparent;stroke:none}
+#anatomyEye .part:hover{filter:drop-shadow(0 0 9px rgba(56,189,248,.9))}
+#anatomyEye .hot{filter:drop-shadow(0 0 12px rgba(56,189,248,1))}
+#anatomyEye .lbl{
+  font-size:17px;font-family:"Vazirmatn",Tahoma,sans-serif;
+  fill:#cfe4f8;letter-spacing:.1px;
+  paint-order:stroke;stroke:rgba(3,10,20,.85);stroke-width:3px;
+}
+#anatomyEye .label{cursor:pointer}
+#anatomyEye .label:hover .lbl,#anatomyEye .label.hot-lbl .lbl{fill:#7ee6ff}
+#anatomyEye .leader{
+  stroke:rgba(125,211,252,.5);stroke-width:1.2;stroke-dasharray:3 4;fill:none;
+  transition:stroke .2s;
+}
+#anatomyEye .label:hover .leader,#anatomyEye .label.hot-lbl .leader{stroke:#7ee6ff;stroke-dasharray:none}
+#anatomyEye .pin{fill:#7ee6ff;opacity:.85}
+#anatomyEye text{cursor:pointer}
+
+/* ---------- info panel ---------- */
+.info-panel .p-title{font-size:20px;font-weight:800;margin:0 0 4px;color:#eaf6ff}
+.tag{
+  display:inline-block;font-size:11.5px;color:#9fe4ff;
+  border:1px solid var(--line2);background:rgba(56,189,248,.10);
+  padding:2px 10px;border-radius:999px;margin-bottom:12px;
+}
+.info-panel p{margin:0 0 12px;color:#c7d9ec;font-size:14px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.facts li{
+  display:flex;gap:9px;font-size:13.3px;color:#aec6dd;
+  background:rgba(56,189,248,.055);
+  border:1px solid var(--line);border-radius:12px;padding:8px 11px;
+}
+.facts li::before{content:"◆";color:var(--cyan);font-size:9px;line-height:2.4}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.chip{
+  border:1px solid var(--line);background:rgba(11,26,45,.8);
+  color:#b9d3ea;font-family:inherit;font-size:12.5px;
+  padding:6px 12px;border-radius:999px;cursor:pointer;transition:.18s;
+}
+.chip:hover{border-color:var(--line2);color:#e9f6ff}
+.chip.active{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#03121d;border-color:transparent;font-weight:700}
+
+.swatches{display:flex;gap:9px;margin-top:6px;align-items:center;flex-wrap:wrap}
+.sw{
+  width:30px;height:30px;border-radius:50%;cursor:pointer;border:2px solid rgba(255,255,255,.15);
+  box-shadow:inset 0 0 8px rgba(0,0,0,.5);transition:transform .18s,border-color .18s;
+}
+.sw:hover{transform:translateY(-2px)}
+.sw.active{border-color:#fff;transform:translateY(-2px) scale(1.06)}
+.lbl-sm{font-size:12.5px;color:var(--muted);margin:12px 0 4px}
+
+/* ---------- controls ---------- */
+.controls{display:grid;gap:16px}
+.control label,.control .row-label{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font-size:13.5px;color:#cfe2f4;margin-bottom:6px;
+}
+.control .val{
+  font-variant-numeric:tabular-nums;font-weight:700;color:#7ee6ff;
+  background:rgba(56,189,248,.10);border:1px solid var(--line);
+  padding:1px 10px;border-radius:8px;font-size:12.5px;min-width:56px;text-align:center;
+}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+  background:linear-gradient(90deg,#0ea5e9,#22d3ee);
+  outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:#eaf8ff;border:3px solid #38bdf8;
+  box-shadow:0 0 0 4px rgba(56,189,248,.18),0 4px 12px rgba(0,0,0,.5);
+  cursor:pointer;
+}
+input[type=range]::-moz-range-thumb{
+  width:16px;height:16px;border-radius:50%;background:#eaf8ff;border:3px solid #38bdf8;
+}
+.seg{display:flex;flex-wrap:wrap;gap:6px;background:rgba(5,14,26,.7);padding:5px;border-radius:12px;border:1px solid var(--line)}
+.seg button{
+  flex:1 1 auto;border:0;background:transparent;color:#a5c0d9;font-family:inherit;
+  font-size:12.8px;padding:8px 12px;border-radius:9px;cursor:pointer;transition:.18s;white-space:nowrap;
+}
+.seg button:hover{color:#eaf7ff;background:rgba(56,189,248,.1)}
+#cbSeg button{font-size:12px;padding:8px 6px}
+.seg button.active{background:linear-gradient(135deg,#38bdf8,#22d3ee);color:#04131f;font-weight:700}
+
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:rgba(56,189,248,.06);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:13px;color:#cfe2f4}
+.toggle{position:relative;width:46px;height:25px;border-radius:99px;background:#1e3350;border:1px solid var(--line2);cursor:pointer;transition:.2s;flex:0 0 auto}
+.toggle::after{content:"";position:absolute;top:2px;right:2px;width:19px;height:19px;border-radius:50%;background:#94a9c0;transition:.22s}
+.toggle.on{background:linear-gradient(135deg,#0ea5e9,#22d3ee)}
+.toggle.on::after{right:23px;background:#fff}
+
+/* ---------- lab layout ---------- */
+.lab{display:grid;grid-template-columns:1.35fr .9fr;gap:16px;align-items:start}
+@media (max-width:980px){.lab{grid-template-columns:1fr}}
+.canvas-box{
+  position:relative;border-radius:16px;overflow:hidden;
+  border:1px solid var(--line);
+  background:radial-gradient(circle at 50% 40%, rgba(56,189,248,.09), rgba(3,9,18,.9) 70%);
+}
+.canvas-box svg{display:block;width:100%;height:auto}
+.badge{
+  position:absolute;top:10px;right:12px;
+  font-size:11.5px;color:#bfe6ff;background:rgba(4,12,24,.8);
+  border:1px solid var(--line2);border-radius:999px;padding:3px 11px;
+}
+.note{
+  margin-top:12px;font-size:13px;color:#a9c2da;
+  background:rgba(56,189,248,.06);border:1px solid var(--line);
+  border-radius:12px;padding:10px 13px;
+}
+.note b{color:#7ee6ff}
+.readouts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ro{
+  background:rgba(4,12,24,.7);border:1px solid var(--line);border-radius:12px;padding:9px 12px;
+}
+.ro .k{font-size:11.5px;color:var(--muted)}
+.ro .v{font-size:16px;font-weight:800;color:#8ee4ff;font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin-top:7px}
+.bar > i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#38bdf8);transition:width .2s}
+.bar.red > i{background:linear-gradient(90deg,#fb7185,#f43f5e)}
+.bar.green > i{background:linear-gradient(90deg,#34d399,#10b981)}
+.bar.amber > i{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+
+/* ---------- color lab ---------- */
+.cone-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.cone{
+  border-radius:14px;border:1px solid var(--line);padding:10px;
+  background:rgba(4,12,24,.65);text-align:center;font-size:12px;color:#b9d3ea;
+}
+.cone .glow{width:38px;height:38px;margin:6px auto 8px;border-radius:50%;transition:.2s}
+.swatch-big{height:74px;border-radius:14px;border:1px solid rgba(255,255,255,.14);transition:.25s;box-shadow:inset 0 0 24px rgba(0,0,0,.35)}
+.swatch-cap{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.mini-cell{height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.1);transition:.25s}
+
+.btn{
+  border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:13.5px;
+  padding:10px 20px;border-radius:12px;color:#04131f;
+  background:linear-gradient(135deg,#7dd3fc,#38bdf8);
+  box-shadow:0 10px 24px -10px rgba(56,189,248,.9);transition:.2s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:#9fe4ff;border:1px solid var(--line2);box-shadow:none}
+.footer-note{text-align:center;color:#6d87a0;font-size:12px;margin-top:26px}
+</style>
+</head>
+<body>
+
+<a href="../index.html" class="home-btn">← بازگشت به صفحه اصلی</a>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">◆ آناتومی و بینایی</div>
+    <h1>شبیه‌ساز آموزشی چشم انسان</h1>
+    <p class="sub">ساختمان چشم را ببین، بخش‌ها را با نام درست بشناس، و با آزمایش‌های زنده اثر نور، تطابق عدسی و اختلال‌های بینایی را خودت بررسی کن.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-panel="anatomy" role="tab" aria-selected="true">۱. ساختمان چشم</button>
+    <button class="tab" data-panel="lab" role="tab" aria-selected="false">۲. آزمایشگاه نور و تصویر</button>
+    <button class="tab" data-panel="color" role="tab" aria-selected="false">۳. دید رنگی و شبکیه</button>
+  </nav>
+
+  <!-- ================= PANEL 1 : ANATOMY ================= -->
+  <section class="panel active" id="panel-anatomy">
+    <div class="grid-2">
+
+      <div class="card">
+        <div class="card-head">
+          <i class="dot"></i>
+          <h2>برش جانبی کره چشم</h2>
+          <span class="hint">روی هر بخش یا نام آن کلیک کن</span>
+        </div>
+
+        <div class="stage">
+          <svg class="eye-svg" id="anatomyEye" viewBox="0 0 980 620" aria-label="برش چشم انسان با نام‌گذاری بخش‌ها">
+            <defs>
+              <radialGradient id="irisGrad" cx="45%" cy="42%" r="62%">
+                <stop offset="0%" stop-color="#c9a06a"/>
+                <stop offset="55%" stop-color="#8a5a2b"/>
+                <stop offset="100%" stop-color="#3f2611"/>
+              </radialGradient>
+              <linearGradient id="lensGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#bae6fd" stop-opacity=".92"/>
+                <stop offset="50%" stop-color="#e0f2fe" stop-opacity=".98"/>
+                <stop offset="100%" stop-color="#7dd3fc" stop-opacity=".92"/>
+              </linearGradient>
+              <radialGradient id="vitGrad" cx="40%" cy="38%" r="68%">
+                <stop offset="0%" stop-color="#bae6fd" stop-opacity=".34"/>
+                <stop offset="62%" stop-color="#38bdf8" stop-opacity=".20"/>
+                <stop offset="100%" stop-color="#0c4a6e" stop-opacity=".46"/>
+              </radialGradient>
+              <linearGradient id="aqGrad" x1="1" y1="0" x2="0" y2="0">
+                <stop offset="0%" stop-color="#a5f3fc" stop-opacity=".42"/>
+                <stop offset="100%" stop-color="#e0f2fe" stop-opacity=".20"/>
+              </linearGradient>
+              <radialGradient id="macGrad" cx="45%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#fde68a"/>
+                <stop offset="100%" stop-color="#f59e0b"/>
+              </radialGradient>
+              <linearGradient id="nerveGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#fde68a"/>
+                <stop offset="100%" stop-color="#fbbf24"/>
+              </linearGradient>
+              <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="7" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="glassBlur" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="0.6"/>
+              </filter>
+            </defs>
+
+            <!-- ambient glows -->
+            <circle cx="520" cy="300" r="252" fill="none" stroke="rgba(56,189,248,.14)" stroke-width="1" stroke-dasharray="2 8"/>
+            <circle cx="520" cy="300" r="228" fill="none" stroke="rgba(56,189,248,.08)" stroke-width="1"/>
+
+            <!-- extrinsic muscle (top) -->
+            <g class="part" data-key="muscle">
+              <path d="M320 214 C 372 168 520 142 646 172 L646 197 C 524 170 388 196 340 240 Z"
+                    fill="#c2410c" opacity=".55" stroke="#fb923c" stroke-width="1" stroke-opacity=".7"/>
+              <path d="M320 214 C 372 168 520 142 646 172" fill="none" stroke="#fdba74" stroke-width="1.4" opacity=".55"/>
+            </g>
+
+            <!-- vitreous -->
+            <g class="part" data-key="vitreous">
+              <circle cx="520" cy="300" r="141" fill="url(#vitGrad)"/>
+              <circle cx="520" cy="300" r="141" fill="none" stroke="rgba(125,211,252,.25)" stroke-width="1"/>
+            </g>
+
+            <!-- choroid -->
+            <g class="part" data-key="choroid">
+              <path d="M368.6 229.4 A167 167 0 1 1 368.6 370.6"
+                    fill="none" stroke="#7f1d2e" stroke-width="15" stroke-linecap="round"/>
+              <path d="M368.6 229.4 A167 167 0 1 1 368.6 370.6"
+                    fill="none" stroke="#b91c3c" stroke-width="6" stroke-opacity=".55" stroke-linecap="round"/>
+            </g>
+
+            <!-- retina -->
+            <g class="part" data-key="retina">
+              <path d="M429.9 171.4 A157 157 0 1 1 429.9 428.6"
+                    fill="none" stroke="#e8553f" stroke-width="9" stroke-linecap="round" opacity=".95"/>
+              <path d="M429.9 171.4 A157 157 0 1 1 429.9 428.6"
+                    fill="none" stroke="#ffb4a2" stroke-width="3" stroke-dasharray="2 6" opacity=".45"/>
+            </g>
+
+            <!-- sclera -->
+            <g class="part" data-key="sclera">
+              <path d="M356.9 223.9 A180 180 0 1 1 356.9 376.1"
+                    fill="none" stroke="#b3c8dd" stroke-width="12" stroke-linecap="round"/>
+              <path d="M356.9 223.9 A180 180 0 1 1 356.9 376.1"
+                    fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+            </g>
+
+            <!-- anterior chamber -->
+            <g class="part" data-key="aqueous">
+              <path d="M356.9 223.9 Q255 300 356.9 376.1 L398 356 L398 244 Z"
+                    fill="url(#aqGrad)" stroke="rgba(165,243,252,.55)" stroke-width="1.2"/>
+            </g>
+
+            <!-- cornea -->
+            <g class="part" data-key="cornea">
+              <path d="M356.9 223.9 Q255 300 356.9 376.1"
+                    fill="rgba(186,230,253,.14)" stroke="#7dd3fc" stroke-width="3.4" stroke-linejoin="round"/>
+              <path d="M330 250 Q276 292 306 342" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+            </g>
+
+            <!-- iris + pupil -->
+            <g class="part" data-key="iris">
+              <path id="cutIrisTop" d="M398 226 C 412 222 424 232 424 244 L424 272 L398 272 Z" fill="url(#irisGrad)"/>
+              <path id="cutIrisBot" d="M398 328 L424 328 L424 356 C 424 368 412 378 398 374 Z" fill="url(#irisGrad)"/>
+              <path id="cutIrisTopLine" d="M398 226 C 412 222 424 232 424 244 L424 272 L398 272 Z" fill="none" stroke="#2b1a0c" stroke-width="1" stroke-opacity=".45"/>
+              <path id="cutIrisBotLine" d="M398 328 L424 328 L424 356 C 424 368 412 378 398 374 Z" fill="none" stroke="#2b1a0c" stroke-width="1" stroke-opacity=".45"/>
+            </g>
+            <g class="part" data-key="pupil">
+              <ellipse id="cutPupil" cx="405" cy="300" rx="7" ry="28" fill="#05070d"/>
+              <path d="M424 272 L432 272 L432 328 L424 328 Z" fill="#05070d" opacity=".9"/>
+            </g>
+
+            <!-- ciliary muscle + zonules -->
+            <g class="part" data-key="ciliary">
+              <path d="M406 224 C 398 208 412 198 424 206 C 432 212 428 224 418 228 Z" fill="#b45309" stroke="#f59e0b" stroke-width="1"/>
+              <path d="M406 376 C 398 392 412 402 424 394 C 432 388 428 376 418 372 Z" fill="#b45309" stroke="#f59e0b" stroke-width="1"/>
+            </g>
+            <g class="part" data-key="zonule">
+              <g stroke="#fcd34d" stroke-width="1.4" opacity=".95">
+                <line x1="418" y1="224" x2="434" y2="240"/>
+                <line x1="422" y1="220" x2="438" y2="238"/>
+                <line x1="414" y1="230" x2="430" y2="244"/>
+                <line x1="418" y1="376" x2="434" y2="360"/>
+                <line x1="422" y1="380" x2="438" y2="362"/>
+                <line x1="414" y1="370" x2="430" y2="356"/>
+              </g>
+            </g>
+
+            <!-- lens -->
+            <g class="part" data-key="lens">
+              <ellipse id="cutLens" cx="444" cy="300" rx="17" ry="63" fill="url(#lensGrad)" stroke="#a5f3fc" stroke-width="2"/>
+              <ellipse cx="440" cy="284" rx="3.6" ry="16" fill="rgba(255,255,255,.7)"/>
+            </g>
+
+            <!-- macula + optic disc -->
+            <g class="part" data-key="macula">
+              <circle cx="668" cy="286" r="10" fill="url(#macGrad)" stroke="#f59e0b" stroke-width="1"/>
+            </g>
+            <g class="part" data-key="blindspot">
+              <ellipse cx="673" cy="332" rx="8.5" ry="13" fill="#fde68a" stroke="#eab308" stroke-width="1.2"/>
+            </g>
+
+            <!-- optic nerve -->
+            <g class="part" data-key="nerve">
+              <path d="M678 338 C 712 346 736 352 766 372 L766 398 C 736 388 708 382 678 376 Z"
+                    fill="url(#nerveGrad)" stroke="#eab308" stroke-width="1.2"/>
+              <path d="M690 352 C 718 360 738 366 760 382" fill="none" stroke="#b45309" stroke-width="1" opacity=".6"/>
+            </g>
+
+            <!-- hyaloid canal -->
+            <g class="part" data-key="hyaloid">
+              <path d="M452 300 L 660 330" fill="none" stroke="rgba(224,242,254,.5)" stroke-width="1.6" stroke-dasharray="4 5"/>
+            </g>
+
+            <!-- labels: left column -->
+            <g class="label" data-key="zonule">
+              <line class="leader" x1="272" y1="122" x2="438" y2="238"/>
+              <circle class="pin" cx="438" cy="238" r="2.8"/>
+              <text class="lbl" x="266" y="126" text-anchor="end">رشته‌های مژگانی</text>
+            </g>
+            <g class="label" data-key="ciliary">
+              <line class="leader" x1="272" y1="176" x2="420" y2="212"/>
+              <circle class="pin" cx="420" cy="212" r="2.8"/>
+              <text class="lbl" x="266" y="180" text-anchor="end">ماهیچه‌های مژگانی</text>
+            </g>
+            <g class="label" data-key="cornea">
+              <line class="leader" x1="272" y1="232" x2="302" y2="264"/>
+              <circle class="pin" cx="302" cy="264" r="2.8"/>
+              <text class="lbl" x="266" y="236" text-anchor="end">قرنیه</text>
+            </g>
+            <g class="label" data-key="aqueous">
+              <line class="leader" x1="272" y1="288" x2="366" y2="304"/>
+              <circle class="pin" cx="366" cy="304" r="2.8"/>
+              <text class="lbl" x="266" y="292" text-anchor="end">زلالیه</text>
+            </g>
+            <g class="label" data-key="aqueous">
+              <line class="leader" x1="272" y1="344" x2="382" y2="352"/>
+              <circle class="pin" cx="382" cy="352" r="2.8"/>
+              <text class="lbl" x="266" y="348" text-anchor="end">اتاق جلوی چشم</text>
+            </g>
+            <g class="label" data-key="iris">
+              <line class="leader" x1="272" y1="400" x2="404" y2="256"/>
+              <circle class="pin" cx="404" cy="256" r="2.8"/>
+              <text class="lbl" x="266" y="404" text-anchor="end">عنبیه</text>
+            </g>
+            <g class="label" data-key="pupil">
+              <line class="leader" x1="272" y1="456" x2="406" y2="300"/>
+              <circle class="pin" cx="406" cy="300" r="2.8"/>
+              <text class="lbl" x="266" y="460" text-anchor="end">مردمک</text>
+            </g>
+            <g class="label" data-key="lens">
+              <line class="leader" x1="272" y1="512" x2="448" y2="352"/>
+              <circle class="pin" cx="448" cy="352" r="2.8"/>
+              <text class="lbl" x="266" y="516" text-anchor="end">عدسی</text>
+            </g>
+            <g class="label" data-key="muscle">
+              <line class="leader" x1="500" y1="96" x2="500" y2="164"/>
+              <circle class="pin" cx="500" cy="164" r="2.8"/>
+              <text class="lbl" x="500" y="90" text-anchor="middle">ماهیچه‌های بیرونی چشم</text>
+            </g>
+
+            <!-- labels: right column -->
+            <g class="label" data-key="sclera">
+              <line class="leader" x1="806" y1="132" x2="690" y2="192"/>
+              <circle class="pin" cx="690" cy="192" r="2.8"/>
+              <text class="lbl" x="812" y="136" text-anchor="start">صلبیه</text>
+            </g>
+            <g class="label" data-key="choroid">
+              <line class="leader" x1="806" y1="190" x2="676" y2="232"/>
+              <circle class="pin" cx="676" cy="232" r="2.8"/>
+              <text class="lbl" x="812" y="194" text-anchor="start">مشیمیه</text>
+            </g>
+            <g class="label" data-key="retina">
+              <line class="leader" x1="806" y1="248" x2="664" y2="270"/>
+              <circle class="pin" cx="664" cy="270" r="2.8"/>
+              <text class="lbl" x="812" y="252" text-anchor="start">شبکیه</text>
+            </g>
+            <g class="label" data-key="vitreous">
+              <line class="leader" x1="806" y1="306" x2="596" y2="340"/>
+              <circle class="pin" cx="596" cy="340" r="2.8"/>
+              <text class="lbl" x="812" y="310" text-anchor="start">زجاجیه</text>
+            </g>
+            <g class="label" data-key="macula">
+              <line class="leader" x1="806" y1="364" x2="682" y2="288"/>
+              <circle class="pin" cx="682" cy="288" r="2.8"/>
+              <text class="lbl" x="812" y="368" text-anchor="start">لکه زرد</text>
+            </g>
+            <g class="label" data-key="blindspot">
+              <line class="leader" x1="806" y1="422" x2="686" y2="334"/>
+              <circle class="pin" cx="686" cy="334" r="2.8"/>
+              <text class="lbl" x="812" y="426" text-anchor="start">نقطه کور</text>
+            </g>
+            <g class="label" data-key="nerve">
+              <line class="leader" x1="806" y1="480" x2="740" y2="392"/>
+              <circle class="pin" cx="740" cy="392" r="2.8"/>
+              <text class="lbl" x="812" y="484" text-anchor="start">عصب بینایی</text>
+            </g>
+            <g class="label" data-key="hyaloid">
+              <line class="leader" x1="806" y1="538" x2="610" y2="320"/>
+              <circle class="pin" cx="610" cy="320" r="2.8"/>
+              <text class="lbl" x="812" y="542" text-anchor="start">کانال هیالوئید</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card info-panel">
+        <div class="card-head"><i class="dot"></i><h2>شناسنامه بخش</h2></div>
+        <div class="card-body">
+          <div class="tag" id="partTag">لایه بیرونی</div>
+          <h3 class="p-title" id="partTitle">صلبیه</h3>
+          <p id="partDesc"></p>
+          <ul class="facts" id="partFacts"></ul>
+
+          <div class="lbl-sm">رنگ عنبیه را انتخاب کن:</div>
+          <div class="swatches" id="irisSwatches">
+            <div class="sw active" data-iris="#8a5a2b" style="background:#8a5a2b"></div>
+            <div class="sw" data-iris="#3f6f8f" style="background:#3f6f8f"></div>
+            <div class="sw" data-iris="#3f7d5a" style="background:#3f7d5a"></div>
+            <div class="sw" data-iris="#5b4b8a" style="background:#5b4b8a"></div>
+            <div class="sw" data-iris="#6b5a45" style="background:#6b5a45"></div>
+          </div>
+
+          <div class="chips" id="partChips"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PANEL 2 : LAB ================= -->
+  <section class="panel" id="panel-lab">
+
+    <!-- Lab 1 : pupil & light -->
+    <div class="card" style="margin-bottom:18px">
+      <div class="card-head">
+        <i class="dot"></i><h2>آزمایش ۱ — نور و مردمک</h2>
+        <span class="hint">مردمک با نور کم گشاد و با نور زیاد تنگ می‌شود</span>
+      </div>
+      <div class="card-body lab">
+        <div>
+          <div class="canvas-box">
+            <span class="badge">نمای روبه‌رو</span>
+            <svg viewBox="0 0 420 320" id="frontEye" aria-label="چشم از روبه‌رو">
+              <defs>
+                <clipPath id="eyeClip">
+                  <path d="M34 160 C 96 68 330 68 386 160 C 330 252 96 252 34 160 Z"/>
+                </clipPath>
+                <radialGradient id="frontIris" cx="44%" cy="38%" r="66%">
+                  <stop offset="0%" stop-color="#d9ab74"/>
+                  <stop offset="55%" stop-color="#8a5a2b"/>
+                  <stop offset="100%" stop-color="#2b1a0c"/>
+                </radialGradient>
+                <radialGradient id="irisShadow" cx="50%" cy="50%" r="50%">
+                  <stop offset="62%" stop-color="#000" stop-opacity="0"/>
+                  <stop offset="100%" stop-color="#000" stop-opacity=".62"/>
+                </radialGradient>
+                <radialGradient id="scleraShade" cx="48%" cy="44%" r="62%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="64%" stop-color="#eef5fc"/>
+                  <stop offset="100%" stop-color="#a9bed6"/>
+                </radialGradient>
+                <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#8a5a45"/>
+                  <stop offset="55%" stop-color="#5e372b"/>
+                  <stop offset="100%" stop-color="#3d231c"/>
+                </linearGradient>
+                <filter id="lidShadow" x="-20%" y="-40%" width="140%" height="200%">
+                  <feGaussianBlur stdDeviation="7"/>
+                </filter>
+                <filter id="irisTex" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.09 0.42" numOctaves="3" seed="9" result="n"/>
+                  <feColorMatrix in="n" type="saturate" values="0"/>
+                  <feComponentTransfer><feFuncA type="linear" slope=".45" intercept="0"/></feComponentTransfer>
+                  <feComposite in2="SourceGraphic" operator="in"/>
+                  <feBlend in2="SourceGraphic" mode="overlay"/>
+                </filter>
+              </defs>
+
+              <!-- skin around the eye opening -->
+              <path d="M0 0 H420 V320 H0 Z M34 160 C 96 68 330 68 386 160 C 330 252 96 252 34 160 Z"
+                    fill="url(#skinGrad)" fill-rule="evenodd"/>
+              <path d="M0 0 H420 V118 C 330 44 96 44 0 118 Z" fill="#ffffff" opacity=".06"/>
+
+              <!-- eye ball -->
+              <g clip-path="url(#eyeClip)">
+                <path d="M34 160 C 96 68 330 68 386 160 C 330 252 96 252 34 160 Z" fill="url(#scleraShade)"/>
+                <path d="M74 120 C 132 92 232 86 300 108" stroke="#ffffff" stroke-width="12" fill="none" opacity=".5" stroke-linecap="round"/>
+                <ellipse cx="210" cy="160" rx="74" ry="74" fill="url(#frontIris)"/>
+                <ellipse cx="210" cy="160" rx="74" ry="74" fill="#000" filter="url(#irisTex)" opacity=".5"/>
+                <ellipse cx="210" cy="160" rx="74" ry="74" fill="url(#irisShadow)"/>
+                <circle id="frontPupil" cx="210" cy="160" r="42" fill="#04060b"/>
+                <circle cx="210" cy="160" r="44" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="3"/>
+                <ellipse cx="186" cy="134" rx="18" ry="12" fill="#ffffff" opacity=".9" transform="rotate(-26 186 134)"/>
+                <ellipse cx="242" cy="190" rx="10" ry="6" fill="#ffffff" opacity=".4" transform="rotate(-26 242 190)"/>
+                <path d="M34 160 C 96 68 330 68 386 160" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="16" filter="url(#lidShadow)"/>
+                <path d="M34 160 C 96 68 330 68 386 160 C 330 252 96 252 34 160 Z" fill="none" stroke="#1c100b" stroke-width="4" opacity=".85"/>
+                <path d="M34 160 C 96 68 330 68 386 160 C 330 252 96 252 34 160 Z" fill="none" stroke="#f2c9a5" stroke-width="1.4" opacity=".35"/>
+              </g>
+
+              <!-- crease and lashes -->
+              <path d="M66 100 C 132 40 292 40 356 100" fill="none" stroke="#3a2118" stroke-width="2.6" opacity=".45"/>
+              <g stroke="#2b1710" stroke-width="4" stroke-linecap="round" opacity=".92">
+                <path d="M72 125 l -16 -17"/><path d="M127 102 l -10 -20"/><path d="M190 91 l -4 -22"/>
+                <path d="M230 91 l 4 -22"/><path d="M293 102 l 10 -20"/><path d="M348 125 l 16 -17"/>
+              </g>
+
+              <rect id="ambientRect" x="0" y="0" width="420" height="320" fill="#ffe9b0"
+                    style="mix-blend-mode:screen" opacity="0"/>
+            </svg>
+          </div>
+          <div class="note">مردمک سوراخ میانی عنبیه است. اندازه آن را ماهیچه‌های عنبیه تنظیم می‌کنند تا نور ورودی به شبکیه کنترل شود.</div>
+        </div>
+
+        <div class="controls">
+          <div class="control">
+            <label for="lightSlider">شدت نور محیط <span class="val" id="lightVal">۵۰٪</span></label>
+            <input type="range" id="lightSlider" min="0" max="100" value="50">
+          </div>
+          <div class="readouts">
+            <div class="ro">
+              <div class="k">باز بودن مردمک</div>
+              <div class="v" id="pupilVal">—</div>
+              <div class="bar"><i id="pupilBar"></i></div>
+            </div>
+            <div class="ro">
+              <div class="k">نور محیط</div>
+              <div class="v" id="lightInVal">—</div>
+              <div class="bar amber"><i id="lightInBar"></i></div>
+            </div>
+          </div>
+          <div class="note" id="lightMsg"></div>
+          <div class="switch">
+            <span>مقایسه: چشم در نور کم و زیاد</span>
+            <div class="toggle" id="lightAuto" role="switch" aria-checked="false"><span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lab 2 : image formation -->
+    <div class="card" style="margin-bottom:18px">
+      <div class="card-head">
+        <i class="dot"></i><h2>آزمایش ۲ — عدسی، فاصله و محل تصویر</h2>
+        <span class="hint">جسم را دور و نزدیک کن و ببین تصویر کجا می‌افتد</span>
+      </div>
+      <div class="card-body lab">
+        <div>
+          <div class="canvas-box">
+            <span class="badge" id="defectBadge">چشم سالم</span>
+            <svg viewBox="0 0 780 320" id="raySvg" aria-label="نمودار پرتوهای نور و محل تصویر">
+              <defs>
+                <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#fde047" stop-opacity=".25"/>
+                  <stop offset="60%" stop-color="#fde047" stop-opacity=".95"/>
+                  <stop offset="100%" stop-color="#fde047" stop-opacity=".55"/>
+                </linearGradient>
+                <radialGradient id="blurSpot" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fca5a5" stop-opacity=".95"/>
+                  <stop offset="100%" stop-color="#fca5a5" stop-opacity="0"/>
+                </radialGradient>
+                <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+                  <path d="M0 0 L8 4 L0 8 Z" fill="#93c5fd"/>
+                </marker>
+              </defs>
+
+              <line x1="20" y1="170" x2="770" y2="170" stroke="rgba(148,180,214,.25)" stroke-width="1" stroke-dasharray="5 6"/>
+
+              <!-- schematic eye -->
+              <g>
+                <circle cx="575" cy="170" r="122" fill="rgba(56,189,248,.06)" stroke="rgba(203,213,225,.75)" stroke-width="6"/>
+                <path d="M510.8 78.3 A112 112 0 1 1 510.8 261.7" fill="none" stroke="#e8553f" stroke-width="7" stroke-linecap="round" opacity=".95"/>
+                <path d="M510.8 78.3 A112 112 0 1 1 510.8 261.7" fill="none" stroke="#ffb4a2" stroke-width="2" stroke-dasharray="2 6" opacity=".45"/>
+                <line x1="575" y1="170" x2="696" y2="170" stroke="none"/>
+                <circle id="retinaMark" cx="684" cy="170" r="4" fill="#ef4444"/>
+
+                <!-- lens -->
+                <ellipse id="rayLens" cx="452" cy="170" rx="11" ry="58" fill="url(#lensGrad)" stroke="#a5f3fc" stroke-width="1.4" opacity=".95"/>
+                <line x1="452" y1="102" x2="452" y2="238" stroke="rgba(165,243,252,.25)" stroke-dasharray="3 4"/>
+              </g>
+
+              <!-- correction lens -->
+              <g id="correctionLens" style="display:none">
+                <ellipse cx="408" cy="170" rx="7" ry="62" fill="rgba(186,230,253,.25)" stroke="#7dd3fc" stroke-width="2.4"/>
+                <text x="408" y="88" text-anchor="middle" font-size="12" fill="#7dd3fc" font-family="Vazirmatn,Tahoma">عدسی اصلاح‌کننده</text>
+              </g>
+
+              <!-- object -->
+              <g id="objectGroup">
+                <line id="objCn" x1="120" y1="170" x2="120" y2="96" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/>
+                <path id="objHead" d="M120 96 l -12 -16 l 24 0 Z" fill="#93c5fd"/>
+                <text x="120" y="206" text-anchor="middle" font-size="12.5" fill="#9fc4e8" font-family="Vazirmatn,Tahoma">جسم</text>
+              </g>
+
+              <!-- rays -->
+              <g id="rayGroup" fill="none" stroke="url(#beamGrad)" stroke-width="2">
+                <path class="ray" d=""/>
+                <path class="ray" d=""/>
+                <path class="ray" d=""/>
+              </g>
+
+              <!-- focus + blur -->
+              <circle id="focusDot" cx="684" cy="170" r="5" fill="#fde047"/>
+              <ellipse id="blurCircle" cx="684" cy="170" rx="4" ry="12" fill="url(#blurSpot)"/>
+              <text id="focusLabel" x="0" y="0" font-size="12" fill="#fde047" font-family="Vazirmatn,Tahoma" text-anchor="middle">تصویر</text>
+
+              <text x="686" y="308" text-anchor="middle" font-size="13" fill="#fca5a5" font-family="Vazirmatn,Tahoma">شبکیه</text>
+              <text x="452" y="308" text-anchor="middle" font-size="13" fill="#a5f3fc" font-family="Vazirmatn,Tahoma">عدسی</text>
+            </svg>
+          </div>
+          <div class="note" id="focusMsg"></div>
+        </div>
+
+        <div class="controls">
+          <div class="control">
+            <label for="distSlider">فاصله جسم <span class="val" id="distVal">۶ متر</span></label>
+            <input type="range" id="distSlider" min="0" max="100" value="100">
+          </div>
+
+          <div class="control">
+            <div class="row-label">وضعیت چشم</div>
+            <div class="seg" id="defectSeg">
+              <button class="active" data-defect="normal">سالم</button>
+              <button data-defect="myopia">نزدیک‌بینی</button>
+              <button data-defect="hyperopia">دوربینی</button>
+              <button data-defect="astigmatism">آستیگماتیسم</button>
+              <button data-defect="night">شب‌کوری</button>
+            </div>
+          </div>
+
+          <div class="switch">
+            <span>عینک اصلاح‌کننده</span>
+            <div class="toggle" id="correctToggle" role="switch" aria-checked="false"><span></span></div>
+          </div>
+
+          <div class="readouts">
+            <div class="ro">
+              <div class="k">محل تصویر</div>
+              <div class="v" id="focusWhere">روی شبکیه</div>
+            </div>
+            <div class="ro">
+              <div class="k">وضوح دید</div>
+              <div class="v" id="sharpVal">۱۰۰٪</div>
+              <div class="bar green"><i id="sharpBar"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lab 3 : what the person sees -->
+    <div class="card">
+      <div class="card-head">
+        <i class="dot"></i><h2>آزمایش ۳ — آنچه فرد می‌بیند</h2>
+        <span class="hint">همان وضعیت چشم را در این پنجره ببین</span>
+      </div>
+      <div class="card-body lab">
+        <div>
+          <div class="canvas-box">
+            <span class="badge" id="viewBadge">دید سالم</span>
+            <svg viewBox="0 0 460 300" id="viewSvg" aria-label="نمای صحنه از دید فرد">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0e2a4d"/>
+                  <stop offset="60%" stop-color="#1b4b74"/>
+                  <stop offset="100%" stop-color="#2b6b83"/>
+                </linearGradient>
+                <filter id="viewBlur" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur id="viewBlurEl" stdDeviation="0 0"/>
+                </filter>
+              </defs>
+              <rect x="0" y="0" width="460" height="300" fill="#050d18"/>
+              <g filter="url(#viewBlur)">
+                <rect x="24" y="24" width="412" height="252" rx="14" fill="url(#skyGrad)"/>
+                <circle cx="380" cy="70" r="22" fill="#fde68a"/>
+                <path d="M24 232 C 90 198 150 214 210 226 C 270 238 330 204 436 214 L436 262 L24 262 Z" fill="#123a3a"/>
+                <g>
+                  <rect x="150" y="168" width="11" height="70" rx="4" fill="#7c4a2a"/>
+                  <path d="M156 174 C 130 160 118 140 122 122 C 146 128 158 148 160 168 Z" fill="#2f9e6b"/>
+                  <path d="M156 174 C 182 158 196 138 192 120 C 168 126 156 146 154 166 Z" fill="#37b47c"/>
+                  <path d="M155 168 C 152 142 158 124 168 112 C 178 132 172 154 160 170 Z" fill="#48c98c"/>
+                </g>
+                <rect x="236" y="176" width="120" height="34" rx="8" fill="#e2e8f0"/>
+                <text x="296" y="200" text-anchor="middle" font-size="21" font-weight="800" fill="#0f172a" font-family="Vazirmatn,Tahoma">چشم</text>
+                <rect x="236" y="222" width="120" height="8" rx="4" fill="#94a3b8"/>
+              </g>
+              <rect id="nightOverlay" x="0" y="0" width="460" height="300" fill="#020612" opacity="0" style="transition:opacity .3s"/>
+              <rect id="astroOverlay" x="0" y="0" width="460" height="300" fill="none"/>
+            </svg>
+          </div>
+          <div class="note" id="viewMsg"></div>
+        </div>
+
+        <div class="controls">
+          <div class="seg" id="defectSeg2">
+            <button class="active" data-defect="normal">سالم</button>
+            <button data-defect="myopia">نزدیک‌بینی</button>
+            <button data-defect="hyperopia">دوربینی</button>
+            <button data-defect="astigmatism">آستیگماتیسم</button>
+            <button data-defect="night">شب‌کوری</button>
+          </div>
+          <div class="note">
+            <b>نزدیک‌بینی:</b> اشیای دور تار است.<br>
+            <b>دوربینی:</b> اشیای نزدیک تار است.<br>
+            <b>آستیگماتیسم:</b> خط‌های راست کج دیده می‌شوند.<br>
+            <b>شب‌کوری:</b> در نور کم دید خوب نیست.
+          </div>
+          <div class="readouts">
+            <div class="ro" style="grid-column:1/-1">
+              <div class="k">تجربه</div>
+              <div class="v" id="expHint" style="font-size:13px;line-height:1.7">فاصله را کم کن تا تفاوت دید نزدیک و دور را حس کنی.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PANEL 3 : COLOR ================= -->
+  <section class="panel" id="panel-color">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <i class="dot"></i><h2>آزمایش ۴ — سه نوع سلول مخروطی</h2>
+          <span class="hint">رنگ را از ترکیب سه پیام بساز</span>
+        </div>
+        <div class="card-body">
+          <div class="cone-row">
+            <div class="cone">
+              <div class="glow" id="coneR" style="background:radial-gradient(circle at 35% 30%,#ffd0d0,#ef4444)"></div>
+              <div>حساس به قرمز</div>
+              <div class="bar red" style="margin-top:8px"><i id="barR"></i></div>
+            </div>
+            <div class="cone">
+              <div class="glow" id="coneG" style="background:radial-gradient(circle at 35% 30%,#c9f9dd,#22c55e)"></div>
+              <div>حساس به سبز</div>
+              <div class="bar green" style="margin-top:8px"><i id="barG"></i></div>
+            </div>
+            <div class="cone">
+              <div class="glow" id="coneB" style="background:radial-gradient(circle at 35% 30%,#cfe6ff,#3b82f6)"></div>
+              <div>حساس به آبی</div>
+              <div class="bar" style="margin-top:8px"><i id="barB"></i></div>
+            </div>
+          </div>
+
+          <div class="controls" style="margin-bottom:16px">
+            <div class="control">
+              <label for="slR">پیام سلول قرمز <span class="val" id="valR">۷۰٪</span></label>
+              <input type="range" id="slR" min="0" max="100" value="70">
+            </div>
+            <div class="control">
+              <label for="slG">پیام سلول سبز <span class="val" id="valG">۴۵٪</span></label>
+              <input type="range" id="slG" min="0" max="100" value="45">
+            </div>
+            <div class="control">
+              <label for="slB">پیام سلول آبی <span class="val" id="valB">۳۰٪</span></label>
+              <input type="range" id="slB" min="0" max="100" value="30">
+            </div>
+          </div>
+
+          <div class="compare">
+            <div>
+              <div class="swatch-big" id="mixSwatch"></div>
+              <div class="swatch-cap"><span>رنگی که مغز می‌سازد</span><span id="mixHex">—</span></div>
+            </div>
+            <div class="note" style="margin-top:0">
+              مغز درصد پیام هر سه نوع سلول را با هم مقایسه می‌کند. ترکیب‌های بی‌شمار این سه پیام، همه رنگ‌هایی را می‌سازد که می‌بینیم.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><i class="dot"></i><h2>کور رنگی</h2></div>
+        <div class="card-body">
+          <div class="seg" id="cbSeg" style="margin-bottom:14px">
+            <button class="active" data-cb="normal">دید عادی</button>
+            <button data-cb="protan">قرمز</button>
+            <button data-cb="deutan">سبز</button>
+            <button data-cb="tritan">آبی</button>
+          </div>
+          <div class="swatch-cap"><span>آنچه فرد می‌بیند</span><span id="cbName">دید عادی</span></div>
+          <div class="mini-grid" id="cbGrid"></div>
+          <div class="note" style="margin-top:14px">
+            در کور رنگی، یک یا چند نوع سلول مخروطی پیام درست نمی‌فرستند. فرد آن رنگ را تیره می‌بیند و رنگ‌های ساخته‌شده از آن را هم درست تشخیص نمی‌دهد.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <div class="card-head"><i class="dot"></i><h2>آزمایش استوانه‌ای و مخروطی</h2><span class="hint">روی نقطه سیاه خیره شو</span></div>
+      <div class="card-body grid-2" style="align-items:center">
+        <div class="canvas-box" style="background:#02060f">
+          <svg viewBox="0 0 460 220" id="foveaSvg" aria-label="آزمایش تراکم مخروطی‌ها">
+            <rect width="460" height="220" fill="#02060f"/>
+            <g id="foveaDots"></g>
+            <line id="fixLine" x1="230" y1="110" x2="400" y2="110" stroke="rgba(148,163,184,.35)" stroke-width="1" stroke-dasharray="4 5"/>
+            <circle cx="230" cy="110" r="4" fill="#f8fafc"/>
+            <circle cx="230" cy="110" r="11" fill="none" stroke="rgba(248,250,252,.25)" stroke-width="1"/>
+            <text x="230" y="200" text-anchor="middle" font-size="11.5" fill="#64748b" font-family="Vazirmatn,Tahoma">نقطه ثابت نگاه</text>
+          </svg>
+        </div>
+        <div>
+          <div class="note" style="margin-top:0">
+            در مرکز شبکیه، لکه زرد، بیشترین تراکم سلول مخروطی وجود دارد. دورتر از مرکز، سلول استوانه‌ای بیشتر است.
+          </div>
+          <div class="readouts" style="margin-top:12px">
+            <div class="ro"><div class="k">مرکز (لکه زرد)</div><div class="v" style="font-size:13px">مخروطی زیاد — دید رنگی و واضح</div></div>
+            <div class="ro"><div class="k">پیرامون</div><div class="v" style="font-size:13px">استوانه‌ای زیاد — دید سیاه و سفید در نور کم</div></div>
+          </div>
+          <div class="note">
+            سلول‌های استوانه‌ای در نور کم فعال‌اند و به سیاه و سفید حساسند. سلول‌های مخروطی در نور زیاد فعال‌اند و دید رنگی می‌سازند.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="footer-note">شبیه‌ساز آموزشی چشم انسان</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  /* ---------------- tabs ---------------- */
+  $$(".tab").forEach(function(t){
+    t.addEventListener("click", function(){
+      $$(".tab").forEach(function(x){ x.classList.remove("active"); x.setAttribute("aria-selected","false"); });
+      t.classList.add("active"); t.setAttribute("aria-selected","true");
+      $$(".panel").forEach(function(p){ p.classList.remove("active"); });
+      $("panel-" + t.dataset.panel).classList.add("active");
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+  });
+
+  /* ---------------- anatomy data ---------------- */
+  var PARTS = {
+    sclera:{tag:"لایه بیرونی", name:"صلبیه", desc:"خارجی‌ترین لایه کره چشم است؛ سخت، محکم، نسبتاً ضخیم و سفیدرنگ و از جنس بافت پیوندی. همان سفیدی چشمی که می‌بینیم.", facts:["از بخش‌های داخلی کره چشم محافظت می‌کند.","در جلوی چشم شفاف و برجسته می‌شود و قرنیه را می‌سازد.","چشم را به ماهیچه‌های بیرونی وصل می‌کند."]},
+    cornea:{tag:"بخش شفاف جلو", name:"قرنیه", desc:"بخش جلویی شفاف و برجسته صلبیه است. نور از آن وارد چشم می‌شود و در همین بخش شکست پیدا می‌کند.", facts:["شفاف است و رگ خونی ندارد.","زلالیه غذا و اکسیژن آن را تأمین می‌کند.","سطح ناصاف قرنیه آستیگماتیسم می‌سازد."]},
+    aqueous:{tag:"مایع درونی", name:"زلالیه", desc:"مایع شفافی که فضای بین قرنیه تا عدسی را پر می‌کند.", facts:["غذا و اکسیژن قرنیه را تأمین می‌کند.","فضای جلوی عنبیه را اتاق جلوی چشم و فضای پشت آن را اتاق پشت چشم می‌گویند."]},
+    iris:{tag:"لایه میانی", name:"عنبیه", desc:"بخش رنگی چشم. مشیمیه در جلوی چشم مسطح و رنگی می‌شود و عنبیه را می‌سازد. رنگ چشم هر فرد به عنبیه او بستگی دارد.", facts:["ماهیچه‌های آن اندازه مردمک را تنظیم می‌کنند.","رنگ عنبیه با رنگدانه آن تعیین می‌شود."]},
+    pupil:{tag:"مسیر نور", name:"مردمک", desc:"سوراخی در میان عنبیه که نور از آن به داخل چشم می‌رود.", facts:["نور زیاد: مردمک تنگ‌تر می‌شود تا به سلول‌ها آسیب نرسد.","نور کم: مردمک گشاد می‌شود تا نور بیشتری وارد شود.","اندازه آن دائماً تغییر می‌کند."]},
+    lens:{tag:"بخش شکست نور", name:"عدسی", desc:"در پشت عنبیه قرار دارد و با تغییر تحدب خود، تصویر را روی شبکیه می‌اندازد.", facts:["با نگاه به جسم نزدیک، عدسی گردتر و ضخیم‌تر می‌شود.","با نگاه به جسم دور، عدسی صاف‌تر می‌شود.","تحدب آن را ماهیچه‌های مژگانی کنترل می‌کنند."]},
+    ciliary:{tag:"ماهیچه", name:"ماهیچه‌های مژگانی", desc:"از مشیمیه ایجاد می‌شوند و با انقباض خود تحدب عدسی را کنترل می‌کنند.", facts:["کار آن‌ها تطابق چشم برای دیدن نزدیک و دور است."]},
+    zonule:{tag:"رشته نگهدارنده", name:"رشته‌های مژگانی", desc:"رشته‌های ظریفی که عدسی را به ماهیچه‌های مژگانی وصل و در جای خود نگه می‌دارند.", facts:["کشش این رشته‌ها شکل عدسی را تغییر می‌دهد."]},
+    choroid:{tag:"لایه میانی", name:"مشیمیه", desc:"لایه میانی و تیره چشم. رنگ تیره آن مانع بازتاب نور در داخل چشم می‌شود و رگ‌های فراوان آن چشم را تغذیه می‌کنند.", facts:["در جلوی چشم مسطح و رنگی می‌شود و عنبیه را می‌سازد.","ماهیچه‌های مژگانی از آن ساخته می‌شوند."]},
+    retina:{tag:"لایه درونی", name:"شبکیه", desc:"درونی‌ترین لایه و حساس به نور. سلول‌های آن نور را دریافت و به پیام عصبی تبدیل می‌کنند.", facts:["سلول‌های استوانه‌ای: فعال در نور کم، دید سیاه و سفید.","سلول‌های مخروطی: فعال در نور زیاد، دید رنگی.","پیام آن با عصب بینایی به مغز می‌رود."]},
+    macula:{tag:"ناحیه ویژه", name:"لکه زرد", desc:"ناحیه‌ای در شبکیه با بیشترین تراکم سلول مخروطی. دید رنگی و دید واضح در مرکز میدان بینایی از همین‌جا می‌آید.", facts:["برای خواندن و تشخیص رنگ مهم است.","در مرکز دید قرار دارد."]},
+    blindspot:{tag:"ناحیه ویژه", name:"نقطه کور", desc:"محل خروج عصب بینایی از شبکیه. در این نقطه سلول نوری وجود ندارد.", facts:["نور این نقطه به پیام عصبی تبدیل نمی‌شود.","مغز این نقص کوچک را با اطلاعات چشم دیگر پر می‌کند."]},
+    nerve:{tag:"مسیر عصبی", name:"عصب بینایی", desc:"پیام عصبی شبکیه را به مغز می‌برد. در مغز این پیام‌ها تفسیر می‌شوند و ما تصویر را می‌بینیم.", facts:["عصب از نقطه کور خارج می‌شود.","پیام بینایی با پیام چشم دیگر در مغز ترکیب می‌شود."]},
+    vitreous:{tag:"مایع درونی", name:"زجاجیه", desc:"مایع شفاف و ژله‌مانندی که درون کره چشم را پر کرده است.", facts:["به کره چشم حالت می‌دهد و شکل آن را حفظ می‌کند.","بیشتر حجم چشم را تشکیل می‌دهد."]},
+    hyaloid:{tag:"کانال", name:"کانال هیالوئید", desc:"کانال باریکی که از عدسی تا عصب بینایی در زجاجیه ادامه دارد.", facts:["در جنین محل عبور سرخرگ هیالوئید است.","در چشم بالغ باریک و بی‌کار می‌شود."]},
+    muscle:{tag:"ماهیچه", name:"ماهیچه‌های بیرونی چشم", desc:"ماهیچه‌هایی که کره چشم را به دیواره حفره استخوانی وصل می‌کنند.", facts:["حرکت و چرخش چشم در جهات مختلف به آن‌ها بستگی دارد.","هماهنگی دو چشم در نگاه کردن با همین ماهیچه‌ها است."]}
+  };
+
+  var eyeSvg = $("anatomyEye");
+  var chipWrap = $("partChips");
+  var order = ["sclera","cornea","aqueous","iris","pupil","lens","ciliary","zonule","choroid","retina","macula","blindspot","nerve","vitreous","hyaloid","muscle"];
+  order.forEach(function(k){
+    var b = document.createElement("button");
+    b.className = "chip"; b.textContent = PARTS[k].name; b.dataset.key = k;
+    b.addEventListener("click", function(){ select(k); });
+    chipWrap.appendChild(b);
+  });
+
+  function select(key){
+    var p = PARTS[key]; if(!p) return;
+    $("partTag").textContent = p.tag;
+    $("partTitle").textContent = p.name;
+    $("partDesc").textContent = p.desc;
+    var ul = $("partFacts"); ul.innerHTML = "";
+    p.facts.forEach(function(f){
+      var li = document.createElement("li"); li.textContent = f; ul.appendChild(li);
+    });
+    $$(".chip").forEach(function(c){ c.classList.toggle("active", c.dataset.key === key); });
+    $$("[data-key]", eyeSvg).forEach(function(el){
+      el.classList.toggle("hot", el.getAttribute("data-key") === key);
+      el.classList.toggle("hot-lbl", el.classList.contains("label") && el.getAttribute("data-key") === key);
+    });
+  }
+
+  eyeSvg.addEventListener("click", function(e){
+    var g = e.target.closest("[data-key]");
+    if (g) select(g.getAttribute("data-key"));
+  });
+
+  /* iris color */
+  function shade(hex, amt){
+    var n = parseInt(hex.slice(1), 16);
+    var r = Math.min(255, Math.max(0, (n>>16) + amt));
+    var g = Math.min(255, Math.max(0, ((n>>8)&255) + amt));
+    var b = Math.min(255, Math.max(0, (n&255) + amt));
+    return "rgb(" + r + "," + g + "," + b + ")";
+  }
+  function setIrisColor(hex){
+    var stops = $("irisGrad").childNodes;
+    var list = [];
+    for (var i=0;i<stops.length;i++){ if (stops[i].nodeType===1 && stops[i].tagName.toLowerCase()==="stop") list.push(stops[i]); }
+    if (list[0]) list[0].setAttribute("stop-color", shade(hex, 62));
+    if (list[1]) list[1].setAttribute("stop-color", hex);
+    if (list[2]) list[2].setAttribute("stop-color", shade(hex, -55));
+    var fg = $("frontIris");
+    if (fg){
+      var fs = []; for (var j=0;j<fg.childNodes.length;j++){ if (fg.childNodes[j].nodeType===1) fs.push(fg.childNodes[j]); }
+      if (fs[0]) fs[0].setAttribute("stop-color", shade(hex, 70));
+      if (fs[1]) fs[1].setAttribute("stop-color", hex);
+      if (fs[2]) fs[2].setAttribute("stop-color", shade(hex, -55));
+    }
+  }
+  $$("#irisSwatches .sw").forEach(function(sw){
+    sw.addEventListener("click", function(){
+      $$("#irisSwatches .sw").forEach(function(s){ s.classList.remove("active"); });
+      sw.classList.add("active");
+      setIrisColor(sw.dataset.iris);
+    });
+  });
+
+  select("sclera");
+
+  /* zoom the cutaway on small screens (labels are hidden there) */
+  var mq = window.matchMedia("(max-width:760px)");
+  function fitEye(){
+    eyeSvg.setAttribute("viewBox", mq.matches ? "215 75 650 470" : "0 0 980 620");
+  }
+  if (mq.addEventListener) mq.addEventListener("change", fitEye); else mq.addListener(fitEye);
+  fitEye();
+
+  /* ---------------- Lab 1 : light & pupil ---------------- */
+  var frontPupil = $("frontPupil"), cutPupil = $("cutPupil"), ambient = $("ambientRect");
+  var lightAuto = $("lightAuto"), lightSlider = $("lightSlider"), autoTimer = null;
+
+  function fa(n){ return String(n).replace(/[0-9]/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹"[+d]; }); }
+
+  function setLight(v){
+    var t = v/100;
+    var rFront = 40 - 27*t;
+    var pCut = 28 - 17*t;
+    if (frontPupil) frontPupil.setAttribute("r", rFront.toFixed(1));
+    if (cutPupil) cutPupil.setAttribute("ry", pCut.toFixed(1));
+    var top = $("cutIrisTop"), bot = $("cutIrisBot"), topL = $("cutIrisTopLine"), botL = $("cutIrisBotLine");
+    var yTop = (300 - pCut).toFixed(1), yBot = (300 + pCut).toFixed(1);
+    var dTop = "M398 228 C 406 226 412 232 412 240 L412 " + yTop + " L398 " + yTop + " Z";
+    var dBot = "M398 " + yBot + " L412 " + yBot + " L412 360 C 412 368 406 374 398 372 Z";
+    if (top) top.setAttribute("d", dTop);
+    if (bot) bot.setAttribute("d", dBot);
+    if (topL) topL.setAttribute("d", dTop);
+    if (botL) botL.setAttribute("d", dBot);
+    if (ambient) ambient.setAttribute("opacity", (0.10 + 0.62*t).toFixed(3));
+    $("lightVal").textContent = fa(Math.round(v)) + "٪";
+    var aperture = (rFront*rFront) / (40*40);
+    $("pupilVal").textContent = fa(Math.round(aperture*100)) + "٪";
+    $("pupilBar").style.width = (aperture*100) + "%";
+    $("lightInVal").textContent = fa(Math.round(v)) + "٪";
+    $("lightInBar").style.width = v + "%";
+    var msg;
+    if (v > 72) msg = "<b>نور زیاد:</b> مردمک تنگ می‌شود تا نور ورودی کم شود و به سلول‌های شبکیه آسیب نرسد.";
+    else if (v < 28) msg = "<b>نور کم:</b> مردمک گشاد می‌شود تا نور بیشتری به شبکیه برسد.";
+    else msg = "<b>نور متوسط:</b> مردمک اندازه متعادل دارد. اندازه مردمک دائماً با نور محیط تغییر می‌کند.";
+    $("lightMsg").innerHTML = msg;
+  }
+  lightSlider.addEventListener("input", function(){ setLight(+lightSlider.value); });
+  setLight(50);
+
+  lightAuto.addEventListener("click", function(){
+    var on = !lightAuto.classList.contains("on");
+    lightAuto.classList.toggle("on", on);
+    lightAuto.setAttribute("aria-checked", String(on));
+    if (autoTimer){ clearInterval(autoTimer); autoTimer = null; }
+    if (on){
+      var dir = 1;
+      autoTimer = setInterval(function(){
+        var v = +lightSlider.value + dir*4;
+        if (v >= 100){ v = 100; dir = -1; }
+        if (v <= 0){ v = 0; dir = 1; }
+        lightSlider.value = v; setLight(v);
+      }, 90);
+    }
+  });
+
+  /* ---------------- Lab 2 : rays ---------------- */
+  var LENS_X = 452, RET_X = 684, AXIS_Y = 170;
+  var defect = "normal", corrected = false, distance = 100;
+
+  function nearness(){ return 1 - distance/100; }
+
+  function focusOffset(){
+    var n = nearness();
+    if (corrected) return 0;
+    if (defect === "myopia") return -100 * (1 - n);
+    if (defect === "hyperopia") return 100 * n;
+    if (defect === "astigmatism") return 34 + 46*n;
+    return 0;
+  }
+
+  function defectName(){
+    return {normal:"چشم سالم", myopia:"نزدیک‌بینی", hyperopia:"دوربینی", astigmatism:"آستیگماتیسم", night:"شب‌کوری"}[defect];
+  }
+
+  function objX(){ return 84 + distance*0.86; }
+  function objTipY(){ return 100; }
+
+  function updateRays(){
+    var n = nearness();
+    var ox = objX();
+    var tipY = objTipY();
+    var lensRy = 58;
+    var lensRx = 9 + 8*n;
+    var lens = $("rayLens");
+    lens.setAttribute("rx", lensRx.toFixed(1));
+
+    var offset = focusOffset();
+    var astig = (defect === "astigmatism" && !corrected);
+    var fx = RET_X + offset;
+    if (defect === "night" && !corrected) fx = RET_X;
+
+    var lensPoints = [{y:AXIS_Y-42},{y:AXIS_Y},{y:AXIS_Y+42}];
+    var stopX = Math.max(RET_X, fx + 10);
+    var paths = $$(".ray", $("rayGroup"));
+    paths.forEach(function(p, i){
+      var ly = lensPoints[i].y;
+      var rayFocusX = astig ? (i === 1 ? fx + 16 : fx - 16) : fx;
+      var m = (AXIS_Y - ly) / (rayFocusX - LENS_X);
+      var y = ly + m * (stopX - LENS_X);
+      y = Math.max(64, Math.min(290, y));
+      p.setAttribute("d", "M " + ox.toFixed(1) + " " + tipY + " L " + LENS_X + " " + ly.toFixed(1) + " L " + stopX.toFixed(1) + " " + y.toFixed(1));
+    });
+
+    // object
+    $("objCn").setAttribute("x1", ox.toFixed(1)); $("objCn").setAttribute("x2", ox.toFixed(1));
+    $("objCn").setAttribute("y2", tipY);
+    $("objHead").setAttribute("d", "M" + ox.toFixed(1) + " " + tipY + " l -11 -16 l 22 0 Z");
+    var objTxt = $("objectGroup").querySelector("text");
+    objTxt.setAttribute("x", ox.toFixed(1)); objTxt.setAttribute("y", tipY + 108);
+
+    // focus visuals
+    var fdot = $("focusDot"), fcirc = $("blurCircle"), flab = $("focusLabel");
+    var spread = Math.abs(RET_X - fx);
+    fdot.setAttribute("cx", fx.toFixed(1)); fdot.setAttribute("cy", AXIS_Y);
+    fdot.setAttribute("r", astig ? 3 : 5);
+    var br = 3 + spread*0.13;
+    fcirc.setAttribute("rx", Math.min(26, br).toFixed(1));
+    fcirc.setAttribute("ry", Math.min(30, 10 + br).toFixed(1));
+    fcirc.setAttribute("opacity", spread > 4 ? 0.95 : 0);
+    flab.setAttribute("x", fx.toFixed(1));
+    flab.setAttribute("y", AXIS_Y - 74);
+    flab.textContent = spread > 4 ? "تصویر" : "تصویر روی شبکیه";
+
+    // correction lens
+    var cl = $("correctionLens");
+    cl.style.display = corrected && defect !== "normal" ? "inline" : "none";
+    var clText = cl.querySelector("text");
+    clText.textContent = (defect === "myopia") ? "عدسی مقعر" : "عدسی محدب";
+
+    // readouts
+    var where, sharp;
+    if (defect === "night"){
+      where = "روی شبکیه (نور کم)"; sharp = 26;
+    } else if (spread < 6){
+      where = "روی شبکیه"; sharp = 100;
+    } else if (fx < RET_X){
+      where = "جلوی شبکیه"; sharp = Math.max(12, 100 - spread*0.8);
+    } else {
+      where = "پشت شبکیه"; sharp = Math.max(12, 100 - spread*0.8);
+    }
+    if (astig) where = "دو نقطه، نه یک نقطه";
+    if (corrected && defect !== "normal" && defect !== "night"){ where = "روی شبکیه"; sharp = 100; }
+
+    $("focusWhere").textContent = where;
+    $("sharpVal").textContent = fa(Math.round(sharp)) + "٪";
+    $("sharpBar").style.width = sharp + "%";
+
+    // badge + message
+    $("defectBadge").textContent = corrected ? defectName() + " + عینک" : defectName();
+    var msg;
+    if (defect === "normal") msg = "<b>چشم سالم:</b> عدسی با تغییر تحدب، تصویر جسم را دقیقاً روی شبکیه می‌اندازد. این کار را تطابق می‌نامند.";
+    else if (defect === "myopia") msg = corrected
+      ? "<b>نزدیک‌بینی اصلاح شد:</b> عدسی مقعر پرتوها را کمی واگرا می‌کند و تصویر را به شبکیه برمی‌گرداند."
+      : "<b>نزدیک‌بینی:</b> تصویر جلوی شبکیه تشکیل می‌شود. جسم نزدیک واضح و جسم دور تار است.";
+    else if (defect === "hyperopia") msg = corrected
+      ? "<b>دوربینی اصلاح شد:</b> عدسی محدب پرتوها را کمی همگرا می‌کند و تصویر را روی شبکیه می‌آورد."
+      : "<b>دوربینی:</b> تصویر پشت شبکیه تشکیل می‌شود. جسم دور واضح و جسم نزدیک تار است.";
+    else if (defect === "astigmatism") msg = corrected
+      ? "<b>آستیگماتیسم اصلاح شد:</b> عدسی مخصوص، ناصافی سطح قرنیه را جبران می‌کند."
+      : "<b>آستیگماتیسم:</b> سطح قرنیه ناصاف است، پس پرتوها در دو نقطه جمع می‌شوند و خط‌های راست کج دیده می‌شوند.";
+    else msg = "<b>شب‌کوری:</b> ساختار چشم سالم است، اما در نور کم سلول‌های حساس به نور پیام کافی نمی‌سازند و دید ضعیف می‌شود.";
+    $("focusMsg").innerHTML = msg;
+
+    updateView(sharp);
+  }
+
+  function updateView(sharp){
+    var blurY = 0, blurX = 0, dark = 0;
+    var normalized = Math.max(0, Math.min(100, sharp));
+    blurY = (100 - normalized) / 6.5;
+    blurX = blurY;
+    if (defect === "astigmatism" && !corrected){ blurX = blurY * 0.35; blurY = blurY * 1.5 + 1.5; }
+    if (defect === "night" && !corrected){ dark = 0.86; blurY = 1.2; blurX = 1.2; }
+    $("viewBlurEl").setAttribute("stdDeviation", blurX.toFixed(2) + " " + blurY.toFixed(2));
+    $("nightOverlay").setAttribute("opacity", dark.toFixed(2));
+
+    var badge = defectName() + (corrected && defect !== "normal" && defect !== "night" ? " + عینک" : "");
+    $("viewBadge").textContent = badge;
+
+    var m;
+    if (defect === "myopia") m = corrected ? "با عینک، جسم دور هم واضح دیده می‌شود." : (nearness() > 0.7 ? "جسم نزدیک است و در نزدیک‌بینی واضح دیده می‌شود." : "جسم دور است و در نزدیک‌بینی تار دیده می‌شود.");
+    else if (defect === "hyperopia") m = corrected ? "با عینک، جسم نزدیک هم واضح دیده می‌شود." : (nearness() > 0.7 ? "جسم نزدیک است و در دوربینی تار دیده می‌شود." : "جسم دور است و در دوربینی واضح دیده می‌شود.");
+    else if (defect === "astigmatism") m = corrected ? "عینک، کجی خط‌ها را اصلاح می‌کند." : "خطوط راست، کج و نامنظم دیده می‌شوند.";
+    else if (defect === "night") m = "در نور کم، دید ضعیف می‌شود؛ شب‌کوری همین حالت است.";
+    else m = "تصویر واضح است، چون نور دقیقاً روی شبکیه جمع می‌شود.";
+    $("viewMsg").innerHTML = m;
+
+    var hint;
+    if (defect === "normal") hint = "فاصله را تغییر بده. در چشم سالم تصویر همیشه واضح است.";
+    else if (defect === "myopia") hint = "فاصله را زیاد کن تا تاری بیشتر شود، بعد عینک را روشن کن.";
+    else if (defect === "hyperopia") hint = "فاصله را کم کن تا تاری بیشتر شود، بعد عینک را روشن کن.";
+    else if (defect === "astigmatism") hint = "عینک را روشن و خاموش کن و کجی خط‌ها را مقایسه کن.";
+    else hint = "نور محیط را در آزمایش ۱ کم کن و دوباره نگاه کن.";
+    $("expHint").textContent = hint;
+  }
+
+  function fmtDist(){
+    var d = 20 + distance*5.8;
+    if (d < 100) return fa(Math.round(d)) + " سانتی‌متر";
+    return fa((d/100).toFixed(1).replace(".", "٫")) + " متر";
+  }
+
+  $("distSlider").addEventListener("input", function(){
+    distance = +this.value;
+    $("distVal").textContent = fmtDist();
+    updateRays();
+  });
+
+  function setDefect(d){
+    defect = d;
+    $$("[data-defect]").forEach(function(b){ b.classList.toggle("active", b.dataset.defect === d); });
+    updateRays();
+  }
+
+  $$("[data-defect]").forEach(function(b){
+    b.addEventListener("click", function(){ setDefect(b.dataset.defect); });
+  });
+
+  $("correctToggle").addEventListener("click", function(){
+    corrected = !corrected;
+    this.classList.toggle("on", corrected);
+    this.setAttribute("aria-checked", String(corrected));
+    if (corrected && defect === "normal"){ defect = "myopia"; }
+    updateRays();
+  });
+
+  $("distVal").textContent = fmtDist();
+  updateRays();
+
+  /* ---------------- Lab 4 : color mix ---------------- */
+  var slR = $("slR"), slG = $("slG"), slB = $("slB");
+
+  function updateMix(){
+    var r = +slR.value, g = +slG.value, b = +slB.value;
+    $("valR").textContent = fa(r) + "٪";
+    $("valG").textContent = fa(g) + "٪";
+    $("valB").textContent = fa(b) + "٪";
+    $("barR").style.width = r + "%";
+    $("barG").style.width = g + "%";
+    $("barB").style.width = b + "%";
+    var col = "rgb(" + Math.round(r*2.4) + "," + Math.round(g*2.4) + "," + Math.round(b*2.4) + ")";
+    $("mixSwatch").style.background = col;
+    $("mixHex").textContent = "R" + Math.round(r*2.4) + " G" + Math.round(g*2.4) + " B" + Math.round(b*2.4);
+    $("coneR").style.opacity = 0.32 + r/150;
+    $("coneG").style.opacity = 0.32 + g/150;
+    $("coneB").style.opacity = 0.32 + b/150;
+  }
+  [slR, slG, slB].forEach(function(s){ s.addEventListener("input", updateMix); });
+  updateMix();
+
+  /* color blindness simulation */
+  var PALETTE = ["#ef4444","#f97316","#facc15","#22c55e","#06b6d4","#3b82f6","#a855f7","#ec4899","#f87171","#84cc16","#14b8a6","#6366f1"];
+  var MAT = {
+    normal: [1,0,0,0,1,0,0,0,1],
+    protan: [0.567,0.433,0,0.558,0.442,0,0,0.242,0.758],
+    deutan: [0.625,0.375,0,0.7,0.3,0,0,0.3,0.7],
+    tritan: [0.95,0.05,0,0,0.433,0.567,0,0.475,0.525]
+  };
+  var cbType = "normal";
+
+  function hexToRgb(h){ var n = parseInt(h.slice(1),16); return [n>>16, (n>>8)&255, n&255]; }
+  function applyMat(rgb, m){
+    var r = rgb[0], g = rgb[1], b = rgb[2];
+    return [
+      Math.round(r*m[0] + g*m[1] + b*m[2]),
+      Math.round(r*m[3] + g*m[4] + b*m[5]),
+      Math.round(r*m[6] + g*m[7] + b*m[8])
+    ];
+  }
+  function renderCb(){
+    var m = MAT[cbType];
+    var grid = $("cbGrid"); grid.innerHTML = "";
+    PALETTE.forEach(function(hex){
+      var out = applyMat(hexToRgb(hex), m);
+      var cell = document.createElement("div");
+      cell.className = "mini-cell";
+      cell.style.background = "rgb(" + out[0] + "," + out[1] + "," + out[2] + ")";
+      cell.title = hex;
+      grid.appendChild(cell);
+    });
+    $("cbName").textContent = {normal:"دید عادی", protan:"کور رنگی قرمز", deutan:"کور رنگی سبز", tritan:"کور رنگی آبی"}[cbType];
+  }
+  $$("[data-cb]").forEach(function(b){
+    b.addEventListener("click", function(){
+      $$("[data-cb]").forEach(function(x){ x.classList.remove("active"); });
+      b.classList.add("active");
+      cbType = b.dataset.cb; renderCb();
+    });
+  });
+  renderCb();
+
+  /* ---------------- fovea dots ---------------- */
+  (function(){
+    var g = $("foveaDots");
+    var NS = "http://www.w3.org/2000/svg";
+    var rnd = (function(){ var s = 42; return function(){ s = (s*9301+49297)%233280; return s/233280; }; })();
+    for (var i=0;i<260;i++){
+      var x = 30 + rnd()*400;
+      var y = 22 + rnd()*176;
+      var dist = Math.hypot(x-230, y-110);
+      var cone = rnd() < Math.max(0.05, 0.9 - dist/230);
+      var c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", x.toFixed(1));
+      c.setAttribute("cy", y.toFixed(1));
+      c.setAttribute("r", (cone ? 2.6 : 2.1).toFixed(1));
+      c.setAttribute("fill", cone ? "#38bdf8" : "#94a3b8");
+      c.setAttribute("opacity", cone ? "0.9" : "0.55");
+      g.appendChild(c);
+    }
+  })();
+
+})();
+</script>
+<script src="MusicPlayer.js"></script>
+</body>
+</html>

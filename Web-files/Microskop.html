@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZalVerse | زال‌ورس</title>
+<link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:radial-gradient(circle at top,#101827,#030303 70%);
+  color:white; font-family:tahoma; height:100vh;
+  display:flex; overflow:hidden;
+}
+#side{
+  width:250px; background:#0d0d0d;
+  border-left:1px solid #00d9ff55;
+  overflow:auto; padding:10px;
+}
+.item{
+  padding:12px; margin-bottom:8px; border-radius:12px;
+  background:#151515; cursor:pointer; border:1px solid #222;
+  text-align:center; transition:.2s;
+}
+.item:hover{border-color:#00e5ff;transform:translateX(-4px);}
+.active{background:#00d9ff;color:black;font-weight:bold;}
+
+#main{
+  flex:1; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+}
+
+.scope{
+  width:540px; height:540px; border-radius:50%;
+  overflow:hidden; background:black; border:14px solid #111;
+  box-shadow:0 0 80px #000 inset, 0 0 30px #00e5ff33;
+  position:relative;
+}
+.scope canvas{width:100%; height:100%; display:block;}
+.scope::after{
+  content:''; position:absolute; inset:0; border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,
+    rgba(255,255,255,0.10) 0%,
+    rgba(255,255,255,0.03) 15%,
+    transparent 35%);
+  pointer-events:none;
+}
+
+.panel{
+  width:430px; margin-top:20px; background:#111;
+  padding:18px; border-radius:18px; border:1px solid #222;
+}
+.title{
+  text-align:center; color:#00e5ff;
+  font-size:22px; margin-bottom:12px;
+}
+label{
+  color:#aaa; font-size:13px;
+  display:block; margin-top:10px;
+}
+.slider{width:100%; accent-color:#00e5ff; margin:6px 0;}
+button{
+  width:100%; padding:12px; border:0; border-radius:12px;
+  background:#00d9ff; cursor:pointer; font-weight:bold; margin-top:12px;
+}
+.info{text-align:center; margin-top:10px; color:#aaa;}
+
+.home-btn{
+  position:fixed; top:15px; left:0; z-index:9999;
+  padding:12px 25px;
+  background:linear-gradient(135deg,#00d2ff,#0066ff);
+  color:white; text-decoration:none; font-weight:bold;
+  border-radius:0 15px 15px 0;
+  box-shadow:0 0 15px rgba(0,210,255,.5);
+  transition:.3s;
+}
+.home-btn:hover{padding-right:35px; box-shadow:0 0 25px rgba(0,210,255,.9);}
+</style>
+</head>
+
+<body>
+
+<div id="side"></div>
+
+<div id="main">
+  <div class="scope">
+    <canvas id="c"></canvas>
+  </div>
+
+  <div class="panel">
+    <div class="title" id="name"></div>
+
+    <label>شدت تاری (عمق میدان)</label>
+    <input id="blurInput" type="range" min="0" max="20" value="6" class="slider">
+
+    <label>فاصله فوکوس</label>
+    <input id="focusInput" type="range" min="0" max="100" value="50" class="slider">
+
+    <button onclick="changeMaterial()">تغییر ماده</button>
+
+    <div class="info" id="materialName">ماده فعلی: آب</div>
+  </div>
+</div>
+
+<div style="text-align:center;margin-top:15px;">
+  <a href="../index.html" class="home-btn">بازگشت به صفحه اصلی</a>
+</div>
+
+<script>
+/* ================================================================
+   ZALVERSE MICROSCOPE — PROFESSIONAL RENDERER v2
+   + Procedural Photorealistic Specimens
+   ================================================================ */
+
+const W = 540, H = 540;
+const canvas = document.getElementById('c');
+canvas.width = W; canvas.height = H;
+const ctx = canvas.getContext('2d');
+
+const blurInput    = document.getElementById('blurInput');
+const focusInput   = document.getElementById('focusInput');
+const titleEl      = document.getElementById('name');
+const materialNameEl = document.getElementById('materialName');
+const sideEl       = document.getElementById('side');
+
+/* -------- helpers -------- */
+function mkCanvas(w, h){
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h; return c;
+}
+function lerp(a, b, t){ return a + (b - a) * t; }
+
+/* -------- offscreen layers -------- */
+const bufFar   = mkCanvas(W, H);
+const bufMid   = mkCanvas(W, H);
+const bufNear  = mkCanvas(W, H);
+const bufBloom = mkCanvas(180, 180);
+const bufNoise = mkCanvas(256, 256);
+
+const cFar   = bufFar.getContext('2d');
+const cMid   = bufMid.getContext('2d');
+const cNear  = bufNear.getContext('2d');
+const cBloom = bufBloom.getContext('2d');
+
+/* -------- noise texture -------- */
+(function(){
+  const g = bufNoise.getContext('2d');
+  const img = g.createImageData(256, 256);
+  const d = img.data;
+  for (let i = 0; i < d.length; i += 4){
+    const v = (128 + (Math.random() - 0.5) * 130) | 0;
+    d[i] = d[i+1] = d[i+2] = v;
+    d[i+3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+})();
+
+/* -------- vignette -------- */
+const vignetteCanvas = mkCanvas(W, H);
+(function(){
+  const g = vignetteCanvas.getContext('2d');
+  const grd = g.createRadialGradient(W/2, H/2, W*0.10, W/2, H/2, W*0.54);
+  grd.addColorStop(0,    'rgba(0,0,0,0)');
+  grd.addColorStop(0.50, 'rgba(0,0,0,0.04)');
+  grd.addColorStop(0.78, 'rgba(0,0,0,0.38)');
+  grd.addColorStop(1,    'rgba(0,0,0,0.96)');
+  g.fillStyle = grd;
+  g.fillRect(0, 0, W, H);
+})();
+
+/* -------- illumination -------- */
+const illumCanvas = mkCanvas(W, H);
+(function(){
+  const g = illumCanvas.getContext('2d');
+  const grd = g.createRadialGradient(W/2, H/2, 0, W/2, H/2, W*0.55);
+  grd.addColorStop(0,    'rgba(140,190,255,0.10)');
+  grd.addColorStop(0.40, 'rgba(70,130,210,0.05)');
+  grd.addColorStop(0.75, 'rgba(20,50,110,0.015)');
+  grd.addColorStop(1,    'rgba(0,0,0,0)');
+  g.fillStyle = grd;
+  g.fillRect(0, 0, W, H);
+})();
+
+/* -------- organelle sprites -------- */
+function makeVesicleSprite(hue){
+  const s = 64, c = mkCanvas(s, s), g = c.getContext('2d');
+  const grd = g.createRadialGradient(s*0.35, s*0.35, 0, s/2, s/2, s/2);
+  grd.addColorStop(0,    `hsla(${hue},85%,85%,0.95)`);
+  grd.addColorStop(0.35, `hsla(${hue},80%,60%,0.65)`);
+  grd.addColorStop(0.75, `hsla(${hue},80%,40%,0.25)`);
+  grd.addColorStop(1,    `hsla(${hue},80%,30%,0)`);
+  g.fillStyle = grd;
+  g.beginPath(); g.arc(s/2, s/2, s/2, 0, Math.PI*2); g.fill();
+  return c;
+}
+function makeDotSprite(hue){
+  const s = 32, c = mkCanvas(s, s), g = c.getContext('2d');
+  const grd = g.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+  grd.addColorStop(0,   `hsla(${hue},70%,90%,1)`);
+  grd.addColorStop(0.5, `hsla(${hue},70%,60%,0.6)`);
+  grd.addColorStop(1,   `hsla(${hue},70%,40%,0)`);
+  g.fillStyle = grd;
+  g.beginPath(); g.arc(s/2, s/2, s/2, 0, Math.PI*2); g.fill();
+  return c;
+}
+const vesicleSprites = [
+  makeVesicleSprite(190), makeVesicleSprite(160),
+  makeVesicleSprite(220), makeVesicleSprite(30),
+  makeVesicleSprite(300)
+];
+const dotSprites = [makeDotSprite(200), makeDotSprite(170), makeDotSprite(250)];
+
+/* -------- dust -------- */
+const dustSprite = (function(){
+  const s = 64, c = mkCanvas(s, s), g = c.getContext('2d');
+  const grd = g.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+  grd.addColorStop(0,   'rgba(0,0,0,0.75)');
+  grd.addColorStop(0.5, 'rgba(0,0,0,0.30)');
+  grd.addColorStop(1,   'rgba(0,0,0,0)');
+  g.fillStyle = grd; g.fillRect(0, 0, s, s);
+  return c;
+})();
+
+/* -------- glow sprite -------- */
+function makeGlowSprite(rgb){
+  const s = 128, c = mkCanvas(s, s), g = c.getContext('2d');
+  const grd = g.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+  grd.addColorStop(0,   `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.85)`);
+  grd.addColorStop(0.3, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.30)`);
+  grd.addColorStop(0.7, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.04)`);
+  grd.addColorStop(1,   `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0)`);
+  g.fillStyle = grd; g.fillRect(0, 0, s, s);
+  return c;
+}
+
+/* ================================================================
+   PROCEDURAL PHOTOREALISTIC SPRITES
+   ================================================================ */
+
+/* ---------- PLATELET (پلاکت خون) ---------- */
+function makeSpritePlatelet(size = 512){
+  const c = mkCanvas(size, size), g = c.getContext('2d');
+  const cx = size/2, cy = size/2, R = size * 0.34;
+
+  const N = 20;
+  const pts = [];
+  for (let i = 0; i < N; i++){
+    const ang = (i / N) * Math.PI * 2;
+    const wob = 0.50 + Math.random() * 0.55;
+    pts.push({ ang, r: R * wob });
+  }
+
+  function pathBody(){
+    g.beginPath();
+    for (let i = 0; i < N; i++){
+      const a = pts[i], b = pts[(i + 1) % N];
+      const x1 = cx + Math.cos(a.ang) * a.r;
+      const y1 = cy + Math.sin(a.ang) * a.r;
+      const x2 = cx + Math.cos(b.ang) * b.r;
+      const y2 = cy + Math.sin(b.ang) * b.r;
+      const midR = Math.min(a.r, b.r) * 0.78;
+      const midA = (a.ang + b.ang) / 2;
+      const mx = cx + Math.cos(midA) * midR;
+      const my = cy + Math.sin(midA) * midR;
+      if (i === 0) g.moveTo(x1, y1);
+      g.quadraticCurveTo(mx, my, x2, y2);
+    }
+    g.closePath();
+  }
+
+  // Subsurface glow
+  g.save();
+  g.filter = 'blur(8px)';
+  g.globalAlpha = 0.6;
+  pathBody();
+  g.fillStyle = 'rgba(255, 215, 130, 0.75)';
+  g.fill();
+  g.restore();
+
+  // Body
+  pathBody();
+  const bodyGrd = g.createRadialGradient(cx - R*0.28, cy - R*0.28, 0, cx, cy, R*1.1);
+  bodyGrd.addColorStop(0,    'rgba(255, 248, 200, 0.93)');
+  bodyGrd.addColorStop(0.40, 'rgba(248, 205, 105, 0.90)');
+  bodyGrd.addColorStop(0.75, 'rgba(222, 162, 55, 0.88)');
+  bodyGrd.addColorStop(1,    'rgba(175, 105, 25, 0.80)');
+  g.fillStyle = bodyGrd;
+  g.fill();
+
+  // Internal granules
+  g.save();
+  pathBody();
+  g.clip();
+  for (let i = 0; i < 280; i++){
+    const a = Math.random() * Math.PI * 2;
+    const rr = Math.sqrt(Math.random()) * R * 1.0;
+    const x = cx + Math.cos(a) * rr;
+    const y = cy + Math.sin(a) * rr;
+    const r = 0.6 + Math.random() * 2.6;
+    if (Math.random() < 0.5){
+      g.fillStyle = `rgba(${120 + Math.random()*70},${40 + Math.random()*40},${150 + Math.random()*60},${0.3 + Math.random()*0.45})`;
+    } else {
+      g.fillStyle = `rgba(${140 + Math.random()*60},${80 + Math.random()*40},${20 + Math.random()*30},${0.4 + Math.random()*0.4})`;
+    }
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI*2); g.fill();
+  }
+  // Ambient occlusion inner rim
+  const ao = g.createRadialGradient(cx, cy, R*0.55, cx, cy, R*1.05);
+  ao.addColorStop(0, 'rgba(0,0,0,0)');
+  ao.addColorStop(1, 'rgba(60, 20, 0, 0.30)');
+  g.fillStyle = ao;
+  g.fillRect(0, 0, size, size);
+  g.restore();
+
+  // Specular highlight
+  const hl = g.createRadialGradient(
+    cx - R*0.35, cy - R*0.42, 0,
+    cx - R*0.35, cy - R*0.42, R*0.75
+  );
+  hl.addColorStop(0,    'rgba(255, 255, 255, 0.60)');
+  hl.addColorStop(0.35, 'rgba(255, 255, 255, 0.14)');
+  hl.addColorStop(1,    'rgba(255, 255, 255, 0)');
+  g.fillStyle = hl;
+  g.fillRect(0, 0, size, size);
+
+  return c;
+}
+
+/* ---------- NEURON (سلول عصبی) ---------- */
+function makeSpriteNeuron(size = 512){
+  const c = mkCanvas(size, size), g = c.getContext('2d');
+  const cx = size/2, cy = size/2;
+  const somaR = size * 0.105;
+
+  function dendrite(x, y, ang, len, width, depth){
+    if (depth <= 0 || len < 4) return;
+    const segs = 4;
+    let px = x, py = y, pa = ang;
+    for (let i = 0; i < segs; i++){
+      pa += (Math.random() - 0.5) * 0.55;
+      const stepLen = len / segs;
+      const nx = px + Math.cos(pa) * stepLen;
+      const ny = py + Math.sin(pa) * stepLen;
+      const w = width * (1 - (i / segs) * 0.6);
+
+      // Outer soft glow
+      g.save();
+      g.strokeStyle = 'rgba(130, 70, 210, 0.28)';
+      g.lineWidth = w + 3.5;
+      g.lineCap = 'round';
+      g.beginPath(); g.moveTo(px, py); g.lineTo(nx, ny); g.stroke();
+      g.restore();
+
+      // Core with gradient
+      const coreGrd = g.createLinearGradient(px, py, nx, ny);
+      coreGrd.addColorStop(0,   'rgba(235, 200, 255, 0.92)');
+      coreGrd.addColorStop(0.5, 'rgba(185, 135, 235, 0.95)');
+      coreGrd.addColorStop(1,   'rgba(130, 70, 190, 0.92)');
+      g.strokeStyle = coreGrd;
+      g.lineWidth = Math.max(1, w);
+      g.lineCap = 'round';
+      g.beginPath(); g.moveTo(px, py); g.lineTo(nx, ny); g.stroke();
+
+      // Bright center stripe
+      g.save();
+      g.globalAlpha = 0.55;
+      g.strokeStyle = 'rgba(255, 245, 255, 0.75)';
+      g.lineWidth = Math.max(0.6, w * 0.22);
+      g.beginPath();
+      g.moveTo(px - w*0.12, py - w*0.12);
+      g.lineTo(nx - w*0.12, ny - w*0.12);
+      g.stroke();
+      g.restore();
+
+      // Occasional varicosity (bead)
+      if (Math.random() < 0.32){
+        g.fillStyle = 'rgba(225, 185, 255, 0.65)';
+        g.beginPath(); g.arc(nx, ny, Math.max(1.2, w * 0.85), 0, Math.PI*2); g.fill();
+      }
+
+      // Branch
+      if (depth > 1 && Math.random() < 0.55){
+        const brAng = pa + (Math.random() < 0.5 ? 1 : -1) * (0.45 + Math.random()*0.55);
+        dendrite(nx, ny, brAng, len * 0.58, w * 0.72, depth - 1);
+      }
+
+      px = nx; py = ny;
+    }
+
+    // Terminal bouton
+    g.fillStyle = 'rgba(220, 165, 255, 0.88)';
+    g.beginPath(); g.arc(px, py, Math.max(1.6, width * 0.9), 0, Math.PI*2); g.fill();
+    g.fillStyle = 'rgba(255, 245, 255, 0.9)';
+    g.beginPath(); g.arc(px - 0.6, py - 0.6, Math.max(0.6, width * 0.35), 0, Math.PI*2); g.fill();
+  }
+
+  // 9 dendrites radiating outward
+  for (let i = 0; i < 9; i++){
+    const ang = (i / 9) * Math.PI * 2 + Math.random() * 0.5;
+    dendrite(cx, cy, ang, size * 0.34, 4.2, 3);
+  }
+  // One long axon
+  dendrite(cx, cy, Math.PI * 0.78, size * 0.44, 3.5, 2);
+
+  // Soma
+  const somaGrd = g.createRadialGradient(
+    cx - somaR*0.35, cy - somaR*0.35, 0,
+    cx, cy, somaR
+  );
+  somaGrd.addColorStop(0,    'rgba(248, 228, 255, 0.99)');
+  somaGrd.addColorStop(0.5,  'rgba(205, 158, 240, 0.97)');
+  somaGrd.addColorStop(0.85, 'rgba(145, 92, 200, 0.95)');
+  somaGrd.addColorStop(1,    'rgba(88, 42, 145, 0.93)');
+  g.fillStyle = somaGrd;
+  g.beginPath(); g.arc(cx, cy, somaR, 0, Math.PI*2); g.fill();
+
+  // Nucleus
+  const nucR = somaR * 0.52;
+  const nucGrd = g.createRadialGradient(
+    cx - nucR*0.28, cy - nucR*0.28, 0,
+    cx, cy, nucR
+  );
+  nucGrd.addColorStop(0,   'rgba(255, 205, 245, 1)');
+  nucGrd.addColorStop(0.6, 'rgba(222, 125, 205, 0.96)');
+  nucGrd.addColorStop(1,   'rgba(150, 60, 140, 0.92)');
+  g.fillStyle = nucGrd;
+  g.beginPath(); g.arc(cx, cy, nucR, 0, Math.PI*2); g.fill();
+
+  // Nucleolus
+  const nlR = nucR * 0.42;
+  g.fillStyle = 'rgba(180, 45, 125, 0.9)';
+  g.beginPath(); g.arc(cx + nlR*0.35, cy - nlR*0.15, nlR, 0, Math.PI*2); g.fill();
+
+  // Soma highlight
+  const hl = g.createRadialGradient(
+    cx - somaR*0.42, cy - somaR*0.48, 0,
+    cx - somaR*0.42, cy - somaR*0.48, somaR*0.65
+  );
+  hl.addColorStop(0, 'rgba(255, 255, 255, 0.62)');
+  hl.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  g.fillStyle = hl;
+  g.beginPath(); g.arc(cx, cy, somaR, 0, Math.PI*2); g.fill();
+
+  return c;
+}
+
+/* ---------- POLLEN (گرده گل) ---------- */
+function drawPollenSpike(g, cx, cy, sp, R, isBack){
+  const x1 = cx + Math.cos(sp.ang) * R * 0.88;
+  const y1 = cy + Math.sin(sp.ang) * R * 0.88;
+  const x2 = cx + Math.cos(sp.ang) * (R + sp.len);
+  const y2 = cy + Math.sin(sp.ang) * (R + sp.len);
+  const nx = -Math.sin(sp.ang);
+  const ny = Math.cos(sp.ang);
+
+  const grd = g.createLinearGradient(x1, y1, x2, y2);
+  if (isBack){
+    grd.addColorStop(0, 'rgba(170, 95, 15, 0.85)');
+    grd.addColorStop(1, 'rgba(90, 45, 5, 0.9)');
+  } else {
+    grd.addColorStop(0, 'rgba(255, 215, 95, 0.98)');
+    grd.addColorStop(1, 'rgba(175, 95, 20, 0.92)');
+  }
+  g.fillStyle = grd;
+  g.beginPath();
+  g.moveTo(x1 + nx * sp.w, y1 + ny * sp.w);
+  g.lineTo(x2, y2);
+  g.lineTo(x1 - nx * sp.w, y1 - ny * sp.w);
+  g.closePath();
+  g.fill();
+}
+
+function makeSpritePollen(size = 512){
+  const c = mkCanvas(size, size), g = c.getContext('2d');
+  const cx = size/2, cy = size/2, R = size * 0.30;
+
+  // Generate spikes
+  const spikes = [];
+  const N = 90;
+  for (let i = 0; i < N; i++){
+    const ang = Math.random() * Math.PI * 2;
+    const len = R * (0.08 + Math.random() * 0.20);
+    spikes.push({
+      ang,
+      len,
+      w: R * (0.028 + Math.random() * 0.028),
+    });
+  }
+  // Sort by sin(angle): top (negative y) first → drawn behind sphere
+  spikes.sort((a, b) => Math.sin(a.ang) - Math.sin(b.ang));
+
+  // Back spikes
+  for (const sp of spikes){
+    if (Math.sin(sp.ang) > 0) continue;
+    drawPollenSpike(g, cx, cy, sp, R, true);
+  }
+
+  // Main sphere
+  const bodyGrd = g.createRadialGradient(
+    cx - R*0.36, cy - R*0.42, 0,
+    cx, cy, R * 1.02
+  );
+  bodyGrd.addColorStop(0,    'rgba(255, 240, 160, 1)');
+  bodyGrd.addColorStop(0.35, 'rgba(252, 195, 75, 1)');
+  bodyGrd.addColorStop(0.72, 'rgba(205, 122, 30, 0.99)');
+  bodyGrd.addColorStop(1,    'rgba(120, 58, 8, 0.96)');
+  g.fillStyle = bodyGrd;
+  g.beginPath(); g.arc(cx, cy, R, 0, Math.PI*2); g.fill();
+
+  // Surface pores
+  for (let i = 0; i < 220; i++){
+    const a = Math.random() * Math.PI * 2;
+    const rr = Math.sqrt(Math.random()) * R * 0.96;
+    const x = cx + Math.cos(a) * rr;
+    const y = cy + Math.sin(a) * rr;
+    const r = 0.8 + Math.random() * 2.4;
+    const z = Math.sqrt(Math.max(0, 1 - (rr/R)*(rr/R)));
+    g.fillStyle = `rgba(${75 + Math.random()*60},${28 + Math.random()*35},0,${0.15 + z*0.35})`;
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI*2); g.fill();
+  }
+
+  // Front spikes
+  for (const sp of spikes){
+    if (Math.sin(sp.ang) <= 0) continue;
+    drawPollenSpike(g, cx, cy, sp, R, false);
+  }
+
+  // Wet specular highlight
+  const hl = g.createRadialGradient(
+    cx - R*0.42, cy - R*0.48, 0,
+    cx - R*0.42, cy - R*0.48, R*0.6
+  );
+  hl.addColorStop(0,    'rgba(255, 255, 255, 0.88)');
+  hl.addColorStop(0.30, 'rgba(255, 250, 220, 0.38)');
+  hl.addColorStop(1,    'rgba(255, 255, 255, 0)');
+  g.fillStyle = hl;
+  g.beginPath(); g.arc(cx, cy, R, 0, Math.PI*2); g.fill();
+
+  // Bottom ambient occlusion
+  const ao = g.createRadialGradient(
+    cx + R*0.2, cy + R*0.4, 0,
+    cx, cy, R*1.02
+  );
+  ao.addColorStop(0,    'rgba(0,0,0,0)');
+  ao.addColorStop(0.75, 'rgba(0,0,0,0.12)');
+  ao.addColorStop(1,    'rgba(0,0,0,0.42)');
+  g.save();
+  g.beginPath(); g.arc(cx, cy, R, 0, Math.PI*2); g.clip();
+  g.fillStyle = ao; g.fillRect(0, 0, size, size);
+  g.restore();
+
+  return c;
+}
+
+/* ---------- ICE CRYSTAL (کریستال یخ) ---------- */
+function drawIceBranch(g, x, y, ang, len, depth, width, glowMode){
+  if (depth <= 0 || len < 4) return;
+  const x2 = x + Math.cos(ang) * len;
+  const y2 = y + Math.sin(ang) * len;
+
+  if (glowMode){
+    g.strokeStyle = 'rgba(120, 200, 255, 0.55)';
+    g.lineWidth = width * 2.2;
+  } else {
+    // Distance from center → dimmer at edges
+    const dist = Math.hypot(x2 - 256, y2 - 256) / 256;
+    const alpha = 1 - dist * 0.35;
+    const cR = Math.min(255, 200 + (1-dist)*45);
+    const cG = Math.min(255, 225 + (1-dist)*25);
+    g.strokeStyle = `rgba(${cR|0},${cG|0},255,${alpha})`;
+    g.lineWidth = Math.max(0.9, width);
+  }
+  g.lineCap = 'round';
+  g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2); g.stroke();
+
+  // Side branches at ~55%
+  if (depth > 1){
+    const mx = x + Math.cos(ang) * len * 0.55;
+    const my = y + Math.sin(ang) * len * 0.55;
+    for (let s = -1; s <= 1; s += 2){
+      const brAng = ang + s * Math.PI / 3;
+      drawIceBranch(g, mx, my, brAng, len * 0.42, depth - 1, width * 0.72, glowMode);
+    }
+  }
+}
+
+function makeSpriteIceCrystal(size = 512){
+  const c = mkCanvas(size, size), g = c.getContext('2d');
+  const cx = size/2, cy = size/2;
+  const R = size * 0.42;
+
+  // Soft outer glow
+  g.save();
+  g.filter = 'blur(10px)';
+  g.globalAlpha = 0.55;
+  for (let i = 0; i < 6; i++){
+    const ang = (i/6) * Math.PI * 2 - Math.PI/2;
+    drawIceBranch(g, cx, cy, ang, R, 4, 3, true);
+  }
+  g.restore();
+
+  // Main arms
+  for (let i = 0; i < 6; i++){
+    const ang = (i/6) * Math.PI * 2 - Math.PI/2;
+    drawIceBranch(g, cx, cy, ang, R, 4, 3, false);
+  }
+
+  // Center bright star
+  g.save();
+  g.globalCompositeOperation = 'lighter';
+  const starGrd = g.createRadialGradient(cx, cy, 0, cx, cy, size*0.08);
+  starGrd.addColorStop(0, 'rgba(220, 245, 255, 0.9)');
+  starGrd.addColorStop(0.5, 'rgba(120, 200, 255, 0.35)');
+  starGrd.addColorStop(1, 'rgba(80, 160, 255, 0)');
+  g.fillStyle = starGrd;
+  g.beginPath(); g.arc(cx, cy, size*0.08, 0, Math.PI*2); g.fill();
+  g.restore();
+
+  // Center hexagon
+  g.strokeStyle = 'rgba(230, 245, 255, 0.9)';
+  g.lineWidth = 1.4;
+  g.beginPath();
+  for (let i = 0; i < 6; i++){
+    const ang = (i/6) * Math.PI * 2 - Math.PI/2;
+    const px = cx + Math.cos(ang) * size * 0.035;
+    const py = cy + Math.sin(ang) * size * 0.035;
+    if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+  }
+  g.closePath();
+  g.stroke();
+
+  return c;
+}
+
+/* ---------- PARAMECIUM (پارامسیوم) ---------- */
+function makeSpriteParamecium(size = 512){
+  const c = mkCanvas(size, size), g = c.getContext('2d');
+  const cx = size/2, cy = size/2;
+  const rx = size * 0.36;
+  const ry = size * 0.20;
+  const tilt = -Math.PI / 7;
+
+  g.save();
+  g.translate(cx, cy);
+  g.rotate(tilt);
+
+  // Soft outer glow (translucent body)
+  g.save();
+  g.filter = 'blur(7px)';
+  g.globalAlpha = 0.5;
+  const glowGrd = g.createRadialGradient(-rx*0.3, -ry*0.4, 0, 0, 0, rx);
+  glowGrd.addColorStop(0, 'rgba(230, 255, 200, 0.9)');
+  glowGrd.addColorStop(1, 'rgba(120, 190, 100, 0.55)');
+  g.fillStyle = glowGrd;
+  g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI*2); g.fill();
+  g.restore();
+
+  // Body
+  const bodyGrd = g.createRadialGradient(-rx*0.28, -ry*0.38, 0, 0, 0, rx*1.02);
+  bodyGrd.addColorStop(0,    'rgba(228, 252, 205, 0.87)');
+  bodyGrd.addColorStop(0.4,  'rgba(175, 222, 142, 0.87)');
+  bodyGrd.addColorStop(0.75, 'rgba(112, 172, 90, 0.87)');
+  bodyGrd.addColorStop(1,    'rgba(58, 118, 48, 0.88)');
+  g.fillStyle = bodyGrd;
+  g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI*2); g.fill();
+
+  // Internal vacuoles
+  for (let i = 0; i < 16; i++){
+    const t = Math.random() * Math.PI * 2;
+    const rr = Math.sqrt(Math.random()) * 0.85;
+    const x = Math.cos(t) * rx * rr;
+    const y = Math.sin(t) * ry * rr;
+    const vr = 5 + Math.random() * 15;
+
+    const vg = g.createRadialGradient(x - vr*0.3, y - vr*0.3, 0, x, y, vr);
+    vg.addColorStop(0,   'rgba(232, 255, 222, 0.78)');
+    vg.addColorStop(0.6, 'rgba(178, 228, 158, 0.52)');
+    vg.addColorStop(1,   'rgba(88, 158, 78, 0.30)');
+    g.fillStyle = vg;
+    g.beginPath(); g.arc(x, y, vr, 0, Math.PI*2); g.fill();
+
+    g.strokeStyle = 'rgba(200, 240, 180, 0.4)';
+    g.lineWidth = 0.9;
+    g.beginPath(); g.arc(x, y, vr * 0.95, 0, Math.PI*2); g.stroke();
+  }
+
+  // Macronucleus (kidney-shaped)
+  const mnr = ry * 0.65;
+  const mnG = g.createRadialGradient(-mnr*0.3, -mnr*0.3, 0, 0, 0, mnr*1.6);
+  mnG.addColorStop(0,   'rgba(222, 142, 242, 0.82)');
+  mnG.addColorStop(0.6, 'rgba(158, 78, 202, 0.78)');
+  mnG.addColorStop(1,   'rgba(88, 28, 128, 0.72)');
+  g.fillStyle = mnG;
+  g.beginPath();
+  g.ellipse(-rx*0.10, 0, mnr*1.55, mnr, 0.30, 0, Math.PI*2);
+  g.fill();
+
+  // Nucleus highlight
+  g.fillStyle = 'rgba(255, 220, 255, 0.35)';
+  g.beginPath();
+  g.ellipse(-rx*0.15, -mnr*0.25, mnr*0.85, mnr*0.32, 0.30, 0, Math.PI*2);
+  g.fill();
+
+  // Cilia around the edge
+  const ciliaN = 150;
+  for (let i = 0; i < ciliaN; i++){
+    const t = (i / ciliaN) * Math.PI * 2;
+    const px = Math.cos(t) * rx;
+    const py = Math.sin(t) * ry;
+
+    // Outward normal (ellipse)
+    const nx = Math.cos(t) / rx;
+    const ny = Math.sin(t) / ry;
+    const nm = Math.hypot(nx, ny);
+    const ux = nx / nm, uy = ny / nm;
+
+    const len = 6 + Math.random() * 10;
+    const curve = (Math.random() - 0.5) * 0.7;
+    const endX = px + ux * len + (-uy) * curve * len * 0.5;
+    const endY = py + uy * len + (ux) * curve * len * 0.5;
+
+    g.strokeStyle = `rgba(190, 232, 168, ${0.4 + Math.random()*0.5})`;
+    g.lineWidth = 0.9;
+    g.lineCap = 'round';
+    g.beginPath();
+    g.moveTo(px, py);
+    g.quadraticCurveTo(
+      px + ux * len * 0.5, py + uy * len * 0.5,
+      endX, endY
+    );
+    g.stroke();
+  }
+
+  // Oral groove (dark indent)
+  g.save();
+  g.translate(rx * 0.42, ry * 0.10);
+  g.rotate(0.35);
+  const ogG = g.createRadialGradient(0, 0, 0, 0, 0, ry*0.75);
+  ogG.addColorStop(0, 'rgba(40, 80, 30, 0.72)');
+  ogG.addColorStop(1, 'rgba(40, 80, 30, 0)');
+  g.fillStyle = ogG;
+  g.beginPath();
+  g.ellipse(0, 0, ry*0.75, ry*0.38, 0, 0, Math.PI*2);
+  g.fill();
+  g.restore();
+
+  // Specular highlight
+  const hlG = g.createRadialGradient(-rx*0.42, -ry*0.42, 0, -rx*0.42, -ry*0.42, rx*0.62);
+  hlG.addColorStop(0,    'rgba(255, 255, 255, 0.65)');
+  hlG.addColorStop(0.35, 'rgba(255, 255, 255, 0.15)');
+  hlG.addColorStop(1,    'rgba(255, 255, 255, 0)');
+  g.save();
+  g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI*2); g.clip();
+  g.fillStyle = hlG;
+  g.fillRect(-rx, -ry, rx*2, ry*2);
+  g.restore();
+
+  g.restore();
+  return c;
+}
+
+/* ================================================================
+   SAMPLES
+   ================================================================ */
+const samples = [
+  /* --- موجودی از فایل عکس --- */
+  { n: "گلبول قرمز", image: "Microskop/redcell.png",   color: [220, 60, 80]  },
+  { n: "باکتری",      image: "Microskop/bacteria.png", color: [110, 210, 130] },
+  { n: "DNA",         image: "Microskop/dna.png",      color: [120, 150, 255] },
+  { n: "بلور نمک",    image: "Microskop/salt.png",     color: [200, 220, 255] },
+  { n: "ویروس",       image: "Microskop/virus.png",    color: [180, 110, 220] },
+  /* --- جدید: رندر پروسیجرال با Canvas --- */
+  { n: "پلاکت خون",   generate: makeSpritePlatelet,     color: [248, 200, 100] },
+  { n: "سلول عصبی",   generate: makeSpriteNeuron,       color: [200, 140, 245] },
+  { n: "گرده گل",     generate: makeSpritePollen,       color: [252, 195, 75]  },
+  { n: "کریستال یخ",  generate: makeSpriteIceCrystal,   color: [200, 230, 255] },
+  { n: "پارامسیوم",   generate: makeSpriteParamecium,   color: [175, 222, 142] },
+];
+
+const materials = [
+  { name: "آب",            speed: 0.30, glow: 1.00, size: 1.00, fluidHue: 210, tint: 0.05, bloom: 0.30 },
+  { name: "واکنش شیمیایی", speed: 1.20, glow: 1.50, size: 1.30, fluidHue: 285, tint: 0.13, bloom: 0.55 },
+  { name: "واکسن",         speed: 0.50, glow: 1.20, size: 0.80, fluidHue: 165, tint: 0.10, bloom: 0.42 },
+  { name: "اسید",          speed: 2.00, glow: 2.00, size: 1.10, fluidHue:  30, tint: 0.16, bloom: 0.65 },
+  { name: "خون",           speed: 0.70, glow: 1.00, size: 1.50, fluidHue: 350, tint: 0.18, bloom: 0.38 },
+];
+
+/* -------- state -------- */
+let currentSample   = 0;
+let currentMaterial = 0;
+
+const imageStore = []; /* indexed by sample index */
+const particles  = [];
+const organelles = [];
+const dust       = [];
+
+/* -------- build sidebar -------- */
+samples.forEach((s, i) => {
+  const div = document.createElement('div');
+  div.className = 'item' + (i === 0 ? ' active' : '');
+  div.innerText = s.n;
+  div.onclick = () => {
+    currentSample = i;
+    document.querySelectorAll('.item').forEach(e => e.classList.remove('active'));
+    div.classList.add('active');
+    titleEl.innerText = s.n;
+    spawnParticles();
+  };
+  sideEl.appendChild(div);
+});
+
+/* -------- dominant colour from image -------- */
+function extractColor(img){
+  try {
+    const t = mkCanvas(32, 32);
+    const g = t.getContext('2d', { willReadFrequently: true });
+    g.drawImage(img, 0, 0, 32, 32);
+    const d = g.getImageData(0, 0, 32, 32).data;
+    let r = 0, gr = 0, b = 0, n = 0;
+    for (let i = 0; i < d.length; i += 4){
+      const a = d[i+3] / 255;
+      if (a > 0.15){
+        r  += d[i]   * a;
+        gr += d[i+1] * a;
+        b  += d[i+2] * a;
+        n  += a;
+      }
+    }
+    if (n === 0) return null;
+    return [Math.round(r/n), Math.round(gr/n), Math.round(b/n)];
+  } catch(e){ return null; }
+}
+
+/* -------- loading -------- */
+function loadSampleImages(){
+  samples.forEach((s, i) => {
+    if (s.generate){
+      /* Procedural sprite */
+      const sprite = s.generate(512);
+      imageStore[i] = {
+        img: sprite,
+        glow: makeGlowSprite(s.color),
+        ready: true,
+        color: s.color,
+      };
+      return;
+    }
+
+    /* Image file */
+    const img   = new Image();
+    const entry = { img, glow: null, ready: false, color: s.color };
+    imageStore[i] = entry;
+
+    img.onload = () => {
+      const c = extractColor(img);
+      if (c) entry.color = c;
+      entry.glow  = makeGlowSprite(entry.color);
+      entry.ready = true;
+    };
+    img.onerror = () => {
+      entry.glow  = makeGlowSprite(entry.color);
+      entry.ready = false;
+    };
+    img.src = s.image;
+  });
+}
+
+/* -------- spawning -------- */
+function spawnParticles(){
+  particles.length = 0;
+  for (let i = 0; i < 70; i++){
+    particles.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      z: Math.random(),
+      r: 8 + Math.random() * 14,
+      dx: (Math.random() - 0.5) * 0.6,
+      dy: (Math.random() - 0.5) * 0.6,
+      rot: Math.random() * Math.PI * 2,
+      drot: (Math.random() - 0.5) * 0.01,
+    });
+  }
+}
+
+function spawnOrganelles(){
+  organelles.length = 0;
+  for (let i = 0; i < 45; i++){
+    const isVes = Math.random() < 0.35;
+    organelles.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      z: Math.random(),
+      r: isVes ? 2 + Math.random() * 4 : 0.8 + Math.random() * 2,
+      dx: (Math.random() - 0.5) * 0.4,
+      dy: (Math.random() - 0.5) * 0.4,
+      sprite: isVes
+        ? vesicleSprites[(Math.random() * vesicleSprites.length) | 0]
+        : dotSprites[(Math.random() * dotSprites.length) | 0],
+    });
+  }
+}
+
+function spawnDust(){
+  dust.length = 0;
+  for (let i = 0; i < 14; i++){
+    dust.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 2 + Math.random() * 6,
+      alpha: 0.08 + Math.random() * 0.22,
+    });
+  }
+}
+
+/* -------- material -------- */
+window.changeMaterial = function(){
+  currentMaterial = (currentMaterial + 1) % materials.length;
+  materialNameEl.innerText = 'ماده فعلی: ' + materials[currentMaterial].name;
+};
+
+/* -------- fluid background -------- */
+function drawFluidBackground(g, t, mat){
+  const base = g.createRadialGradient(W/2, H/2, 0, W/2, H/2, W*0.72);
+  base.addColorStop(0,    `hsl(${mat.fluidHue},45%,13%)`);
+  base.addColorStop(0.55, `hsl(${mat.fluidHue},55%,6%)`);
+  base.addColorStop(1,    `hsl(${mat.fluidHue},65%,2%)`);
+  g.fillStyle = base;
+  g.fillRect(0, 0, W, H);
+
+  g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 5; i++){
+    const ph = i * 1.73;
+    const bx = W/2 + Math.sin(t*0.00021 + ph) * W * 0.34;
+    const by = H/2 + Math.cos(t*0.00027 + ph*1.31) * H * 0.34;
+    const br = W*0.28 + Math.sin(t*0.00033 + ph) * W * 0.10;
+    const grd = g.createRadialGradient(bx, by, 0, bx, by, br);
+    grd.addColorStop(0, `hsla(${mat.fluidHue+15},70%,32%,0.13)`);
+    grd.addColorStop(1, `hsla(${mat.fluidHue+15},70%,32%,0)`);
+    g.fillStyle = grd;
+    g.fillRect(0, 0, W, H);
+  }
+  g.globalCompositeOperation = 'source-over';
+}
+
+/* -------- MAIN RENDER -------- */
+function draw(t){
+  requestAnimationFrame(draw);
+
+  const mat   = materials[currentMaterial];
+  const entry = imageStore[currentSample];
+
+  const dof = +blurInput.value;
+  const focusWobble = Math.sin(t*0.00041) * 0.012 + Math.sin(t*0.00077 + 1.3) * 0.008;
+  const focus = +focusInput.value / 100 + focusWobble;
+
+  /* 1 — fluid background */
+  drawFluidBackground(ctx, t, mat);
+
+  /* 2 — clear layers */
+  cFar.clearRect(0, 0, W, H);
+  cMid.clearRect(0, 0, W, H);
+  cNear.clearRect(0, 0, W, H);
+
+  /* 3 — organelles */
+  for (let i = 0; i < organelles.length; i++){
+    const o = organelles[i];
+    o.x += o.dx * mat.speed;
+    o.y += o.dy * mat.speed;
+
+    if (o.x < -20) o.x = W + 20;
+    if (o.x > W + 20) o.x = -20;
+    if (o.y < -20) o.y = H + 20;
+    if (o.y > H + 20) o.y = -20;
+
+    const layer = o.z < 0.33 ? cFar : o.z < 0.66 ? cMid : cNear;
+    const r = o.r * (0.5 + o.z * 1.5) * mat.size;
+    layer.globalAlpha = 0.25 + o.z * 0.7;
+    layer.drawImage(o.sprite, o.x - r, o.y - r, r*2, r*2);
+  }
+  cFar.globalAlpha = cMid.globalAlpha = cNear.globalAlpha = 1;
+
+  /* 4 — main particles */
+  for (let i = 0; i < particles.length; i++){
+    const p = particles[i];
+    p.x += p.dx * mat.speed;
+    p.y += p.dy * mat.speed;
+    p.rot += p.drot * mat.speed;
+
+    if (p.x < -140) p.x = W + 140;
+    if (p.x > W + 140) p.x = -140;
+    if (p.y < -140) p.y = H + 140;
+    if (p.y > H + 140) p.y = -140;
+
+    const layer = p.z < 0.33 ? cFar : p.z < 0.66 ? cMid : cNear;
+    const scale = 0.45 + p.z * 1.55;
+    const r     = p.r * scale * mat.size;
+    const alpha = 0.30 + p.z * 0.70;
+
+    /* glow halo */
+    if (entry && entry.glow && p.z > 0.25){
+      layer.save();
+      layer.globalCompositeOperation = 'lighter';
+      layer.globalAlpha = Math.min(1, (p.z - 0.2) * 1.4) * 0.55 * mat.glow;
+      layer.drawImage(entry.glow, p.x - r*2.2, p.y - r*2.2, r*4.4, r*4.4);
+      layer.restore();
+    }
+
+    /* image or procedural sprite */
+    const imgEl = entry && entry.img;
+    const iw = imgEl ? (imgEl.naturalWidth  || imgEl.width  || 0) : 0;
+    const ih = imgEl ? (imgEl.naturalHeight || imgEl.height || 0) : 0;
+
+    if (entry && entry.ready && iw > 0 && ih > 0){
+      const fit = Math.min((r*2) / iw, (r*2) / ih);
+      const dw = iw * fit, dh = ih * fit;
+      layer.save();
+      layer.translate(p.x, p.y);
+      layer.rotate(p.rot);
+      layer.globalAlpha = alpha;
+      layer.drawImage(imgEl, -dw/2, -dh/2, dw, dh);
+      layer.restore();
+    } else {
+      /* Fallback colored sphere */
+      const col = (entry && entry.color) || [180, 230, 255];
+      layer.save();
+      layer.translate(p.x, p.y);
+      layer.rotate(p.rot);
+      layer.globalAlpha = alpha;
+      const grd = layer.createRadialGradient(-r*0.35, -r*0.35, 0, 0, 0, r);
+      grd.addColorStop(0,   `rgba(${Math.min(255, col[0]+100)},${Math.min(255, col[1]+100)},${Math.min(255, col[2]+100)},1)`);
+      grd.addColorStop(0.5, `rgba(${col[0]},${col[1]},${col[2]},1)`);
+      grd.addColorStop(1,   `rgba(${(col[0]*0.3)|0},${(col[1]*0.3)|0},${(col[2]*0.3)|0},1)`);
+      layer.fillStyle = grd;
+      layer.beginPath(); layer.arc(0, 0, r, 0, Math.PI*2); layer.fill();
+      layer.restore();
+    }
+  }
+
+  /* 5 — DOF composite */
+  const driftX = Math.sin(t * 0.00013) * 8;
+  const driftY = Math.cos(t * 0.00017) * 6;
+
+  const farBlur  = Math.min(20, dof * Math.abs(0.16 - focus) * 2.3);
+  const midBlur  = Math.min(20, dof * Math.abs(0.50 - focus) * 2.3);
+  const nearBlur = Math.min(20, dof * Math.abs(0.84 - focus) * 2.3);
+
+  ctx.save();
+  if (farBlur > 0.3) ctx.filter = `blur(${farBlur.toFixed(2)}px)`;
+  ctx.drawImage(bufFar, driftX, driftY);
+  ctx.restore();
+
+  ctx.save();
+  if (midBlur > 0.3) ctx.filter = `blur(${midBlur.toFixed(2)}px)`;
+  ctx.drawImage(bufMid, driftX, driftY);
+  ctx.restore();
+
+  ctx.save();
+  if (nearBlur > 0.3) ctx.filter = `blur(${nearBlur.toFixed(2)}px)`;
+  ctx.drawImage(bufNear, driftX, driftY);
+  ctx.restore();
+
+  /* 6 — bloom */
+  const bw = bufBloom.width, bh = bufBloom.height;
+  cBloom.clearRect(0, 0, bw, bh);
+  cBloom.filter = 'brightness(1.35) contrast(1.5) blur(2.5px)';
+  cBloom.drawImage(canvas, 0, 0, bw, bh);
+  cBloom.filter = 'none';
+
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.globalAlpha = mat.bloom;
+  ctx.drawImage(bufBloom, 0, 0, W, H);
+  ctx.restore();
+
+  /* 7 — illumination */
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.globalAlpha = 0.5;
+  ctx.drawImage(illumCanvas, 0, 0);
+  ctx.restore();
+
+  /* 8 — vignette */
+  ctx.drawImage(vignetteCanvas, 0, 0);
+
+  /* 9 — color grade */
+  ctx.save();
+  ctx.globalCompositeOperation = 'overlay';
+  ctx.globalAlpha = mat.tint;
+  ctx.fillStyle = `hsl(${mat.fluidHue},75%,50%)`;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+
+  /* 10 — sensor grain */
+  ctx.save();
+  ctx.globalAlpha = 0.045;
+  ctx.globalCompositeOperation = 'overlay';
+  const nx = -Math.random() * 256;
+  const ny = -Math.random() * 256;
+  for (let x = nx; x < W; x += 256)
+    for (let y = ny; y < H; y += 256)
+      ctx.drawImage(bufNoise, x, y);
+  ctx.restore();
+
+  /* 11 — lens dust */
+  ctx.save();
+  ctx.globalCompositeOperation = 'multiply';
+  for (let i = 0; i < dust.length; i++){
+    const d = dust[i];
+    ctx.globalAlpha = d.alpha;
+    ctx.drawImage(dustSprite, d.x - d.r, d.y - d.r, d.r*2, d.r*2);
+  }
+  ctx.restore();
+}
+
+/* -------- boot -------- */
+loadSampleImages();
+titleEl.innerText = samples[0].n;
+materialNameEl.innerText = 'ماده فعلی: ' + materials[0].name;
+spawnParticles();
+spawnOrganelles();
+spawnDust();
+requestAnimationFrame(draw);
+</script>
+
+<script src="MusicPlayer.js"></script>
+</body>
+</html>

@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZalVerse | زال‌ورس</title>
+    <link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+:root{
+  --bg:#050b16;
+  --card:rgba(13,27,46,.78);
+  --line:rgba(120,190,255,.16);
+  --line2:rgba(120,190,255,.32);
+  --txt:#e8f2ff;
+  --muted:#93a9c4;
+  --accent:#38bdf8;
+  --accent2:#22d3ee;
+  --accent-soft:rgba(56,189,248,.10);
+  --accent-glow:rgba(56,189,248,.45);
+  --radius:20px;
+  --shadow:0 24px 60px -20px rgba(0,0,0,.75);
+}
+body.theme-ear{--accent:#fbbf24;--accent2:#f59e0b;--accent-soft:rgba(251,191,36,.10);--accent-glow:rgba(251,191,36,.42)}
+body.theme-nose{--accent:#34d399;--accent2:#10b981;--accent-soft:rgba(52,211,153,.10);--accent-glow:rgba(52,211,153,.42)}
+body.theme-tongue{--accent:#f472b6;--accent2:#ec4899;--accent-soft:rgba(244,114,182,.10);--accent-glow:rgba(244,114,182,.42)}
+body.theme-bone{--accent:#e2c799;--accent2:#d4a85f;--accent-soft:rgba(226,199,153,.10);--accent-glow:rgba(226,199,153,.40)}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(1100px 620px at 78% -10%, var(--accent-soft), transparent 60%),
+    radial-gradient(900px 520px at 10% 8%, rgba(167,139,250,.13), transparent 60%),
+    radial-gradient(800px 800px at 50% 120%, rgba(14,165,233,.10), transparent 60%),
+    linear-gradient(180deg,#050b16,#03070f 60%,#050b16);
+  color:var(--txt);
+  font-family:"Vazirmatn","Segoe UI",Tahoma,sans-serif;
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:34px 34px;
+  mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 78%);
+}
+a{color:inherit}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:22px 20px 90px}
+
+.home-btn{
+  position:fixed;top:16px;left:0;z-index:9998;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;
+  background:linear-gradient(135deg,#00d2ff,#0066ff);
+  color:#fff;text-decoration:none;font-weight:700;font-size:14px;
+  border-radius:0 15px 15px 0;
+  box-shadow:0 0 15px rgba(0,210,255,.45);
+  transition:padding .25s, box-shadow .25s;
+}
+.home-btn:hover{padding-left:34px;box-shadow:0 0 26px rgba(0,210,255,.85)}
+
+header.hero{text-align:center;padding:12px 0 6px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:999px;
+  border:1px solid var(--line2);
+  background:var(--accent-soft);
+  color:#d9ecff;font-size:12.5px;letter-spacing:.3px;
+}
+h1{
+  margin:16px 0 6px;
+  font-size:clamp(26px,4.4vw,44px);
+  font-weight:800;letter-spacing:-.4px;
+  background:linear-gradient(100deg,#ffffff 10%,var(--accent) 48%,#c4b5fd 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{color:var(--muted);font-size:15px;margin:0 auto;max-width:680px}
+
+.tabs{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  margin:24px auto 22px;padding:8px;border-radius:18px;
+  border:1px solid var(--line);background:rgba(9,20,36,.6);
+  backdrop-filter:blur(10px);width:fit-content;
+}
+.tab{
+  border:0;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;
+  color:#a9c0d8;background:transparent;padding:10px 20px;border-radius:12px;transition:.22s;
+}
+.tab:hover{color:#e6f4ff;background:var(--accent-soft)}
+.tab.active{
+  color:#04121f;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 8px 22px -6px var(--accent-glow);
+}
+.panel{display:none}
+.panel.active{display:block;animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);backdrop-filter:blur(14px);min-width:0;
+}
+.card-head{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.card-head h2{margin:0;font-size:17px;font-weight:700}
+.card-head .hint{margin-inline-start:auto;color:var(--muted);font-size:12.5px;text-align:left}
+.card-body{padding:18px 20px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);flex:0 0 auto}
+
+.grid-2{display:grid;grid-template-columns:1.9fr .95fr;gap:18px;align-items:start}
+.grid-2 > *{min-width:0}
+@media (max-width:980px){.grid-2{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .wrap{padding-top:10px}
+  header.hero{padding-top:46px}
+  .home-btn{padding:9px 15px;font-size:12px;top:8px}
+  .anatomy-svg .label{display:none}
+  .tabs{width:100%;margin-inline:0}
+  .tab{flex:1 1 40%;padding:9px 8px;font-size:13px}
+  .card-body{padding:14px}
+}
+
+.stage{
+  position:relative;padding:6px 4px 0;max-width:100%;
+  background:
+    radial-gradient(circle at 50% 45%, var(--accent-soft), transparent 62%),
+    linear-gradient(180deg, rgba(4,10,20,.65), rgba(4,10,20,.2));
+  border-radius:var(--radius) var(--radius) 0 0;
+  overflow-x:auto;overflow-y:hidden;
+}
+.stage::-webkit-scrollbar{height:8px}
+.stage::-webkit-scrollbar-thumb{background:var(--accent-glow);border-radius:99px}
+.anatomy-svg{display:block;width:100%;height:auto}
+.anatomy-svg .part{cursor:pointer;transition:filter .25s}
+.anatomy-svg .part:hover{filter:drop-shadow(0 0 9px var(--accent-glow))}
+.anatomy-svg .hot{filter:drop-shadow(0 0 13px var(--accent-glow))}
+.anatomy-svg .lbl{
+  font-size:17px;font-family:"Vazirmatn",Tahoma,sans-serif;fill:#d7e7f8;
+  paint-order:stroke;stroke:rgba(3,10,20,.9);stroke-width:3px;
+}
+.anatomy-svg .label{cursor:pointer}
+.anatomy-svg .label:hover .lbl,.anatomy-svg .label.hot-lbl .lbl{fill:var(--accent)}
+.anatomy-svg .leader{stroke:rgba(125,211,252,.5);stroke-width:1.2;stroke-dasharray:3 4;fill:none}
+.anatomy-svg .label:hover .leader,.anatomy-svg .label.hot-lbl .leader{stroke:var(--accent);stroke-dasharray:none}
+.anatomy-svg .pin{fill:var(--accent)}
+.anatomy-svg text{cursor:pointer}
+
+.info-panel .p-title{font-size:20px;font-weight:800;margin:0 0 4px;color:#eaf6ff}
+.tag{
+  display:inline-block;font-size:11.5px;color:var(--accent);
+  border:1px solid var(--line2);background:var(--accent-soft);
+  padding:2px 10px;border-radius:999px;margin-bottom:12px;
+}
+.info-panel p{margin:0 0 12px;color:#c7d9ec;font-size:14px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.facts li{
+  display:flex;gap:9px;font-size:13.3px;color:#aec6dd;
+  background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:8px 11px;
+}
+.facts li::before{content:"◆";color:var(--accent);font-size:9px;line-height:2.4}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.chip{
+  border:1px solid var(--line);background:rgba(11,26,45,.8);
+  color:#b9d3ea;font-family:inherit;font-size:12.5px;
+  padding:6px 12px;border-radius:999px;cursor:pointer;transition:.18s;
+}
+.chip:hover{border-color:var(--line2);color:#e9f6ff}
+.chip.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0a1018;border-color:transparent;font-weight:700}
+
+.controls{display:grid;gap:16px}
+.control label,.control .row-label{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font-size:13.5px;color:#cfe2f4;margin-bottom:6px;
+}
+.control .val{
+  font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);border:1px solid var(--line);
+  padding:1px 10px;border-radius:8px;font-size:12.5px;min-width:66px;text-align:center;
+}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent2),var(--accent));outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:#eaf8ff;border:3px solid var(--accent);
+  box-shadow:0 0 0 4px var(--accent-soft),0 4px 12px rgba(0,0,0,.5);cursor:pointer;
+}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#eaf8ff;border:3px solid var(--accent)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;background:rgba(5,14,26,.7);padding:5px;border-radius:12px;border:1px solid var(--line)}
+.seg button{
+  flex:1 1 auto;border:0;background:transparent;color:#a5c0d9;font-family:inherit;
+  font-size:12.8px;padding:8px 12px;border-radius:9px;cursor:pointer;transition:.18s;white-space:nowrap;
+}
+.seg button:hover{color:#eaf7ff;background:var(--accent-soft)}
+.seg button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04131f;font-weight:700}
+
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:13px;color:#cfe2f4}
+.toggle{position:relative;width:46px;height:25px;border-radius:99px;background:#1e3350;border:1px solid var(--line2);cursor:pointer;transition:.2s;flex:0 0 auto}
+.toggle::after{content:"";position:absolute;top:2px;right:2px;width:19px;height:19px;border-radius:50%;background:#94a9c0;transition:.22s}
+.toggle.on{background:linear-gradient(135deg,var(--accent2),var(--accent))}
+.toggle.on::after{right:23px;background:#fff}
+
+.lab{display:grid;grid-template-columns:1.35fr .9fr;gap:16px;align-items:start}
+@media (max-width:980px){.lab{grid-template-columns:1fr}}
+.canvas-box{
+  position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(circle at 50% 40%, var(--accent-soft), rgba(3,9,18,.9) 70%);
+}
+.canvas-box svg{display:block;width:100%;height:auto}
+.badge{
+  position:absolute;top:10px;right:12px;font-size:11.5px;color:#d9ecff;
+  background:rgba(4,12,24,.8);border:1px solid var(--line2);border-radius:999px;padding:3px 11px;
+}
+.note{
+  margin-top:12px;font-size:13px;color:#a9c2da;
+  background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:10px 13px;
+}
+.note b{color:var(--accent)}
+.readouts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ro{background:rgba(4,12,24,.7);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.ro .k{font-size:11.5px;color:var(--muted)}
+.ro .v{font-size:15px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin-top:7px}
+.bar > i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .2s}
+.bar.green > i{background:linear-gradient(90deg,#34d399,#10b981)}
+.bar.amber > i{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+.bar.pink > i{background:linear-gradient(90deg,#f472b6,#ec4899)}
+
+.btn{
+  border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:13.5px;
+  padding:10px 20px;border-radius:12px;color:#0a1018;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 10px 24px -10px var(--accent-glow);transition:.2s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line2);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.footer-note{text-align:center;color:#6d87a0;font-size:12px;margin-top:26px}
+
+/* groups / lists for the skeleton */
+.group-title{font-size:12.5px;color:var(--muted);margin:14px 0 6px;letter-spacing:.2px}
+.bone-list{display:flex;flex-wrap:wrap;gap:6px}
+.bone-list .chip{font-size:12px;padding:5px 10px}
+.num-pin{cursor:pointer}
+.num-pin circle{fill:rgba(5,14,26,.9);stroke:var(--accent);stroke-width:1.3}
+.num-pin text{fill:#eaf7ff;font-size:9.5px;font-weight:700;font-family:"Vazirmatn",Tahoma}
+.num-pin:hover circle,.num-pin.hot circle{fill:var(--accent);stroke:#fff}
+.num-pin:hover text,.num-pin.hot text{fill:#0a1018}
+
+/* mini cards */
+.mini-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (max-width:760px){.mini-grid-2{grid-template-columns:1fr}}
+.mini-card{
+  border:1px solid var(--line);border-radius:16px;padding:14px 16px;
+  background:rgba(6,16,30,.66);
+}
+.mini-card h3{margin:0 0 6px;font-size:14.5px;color:#eaf6ff}
+.mini-card p{margin:0;font-size:13px;color:#aec6dd}
+.mini-card .big{font-size:22px;font-weight:800;color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px}
+
+/* ---- page specific styles ---- */
+</style>
+</head>
+<body class="theme-ear">
+
+<a href="../index.html" class="home-btn">← بازگشت به صفحه اصلی</a>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">◆ گوش، شنوایی و تعادل</div>
+    <h1>شبیه‌ساز آموزشی گوش انسان</h1>
+    <p class="sub">بخش‌های گوش را با نام درست بشناس، مسیر لرزش صدا را دنبال کن و با آزمایش زنده محدوده شنوایی و نقش مجاری نیم‌دایره در تعادل را بررسی کن.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-panel="anatomy" role="tab" aria-selected="true">۱. ساختمان گوش</button>
+    <button class="tab" data-panel="lab" role="tab" aria-selected="false">۲. آزمایش شنوایی و تعادل</button>
+  </nav>
+
+  <section class="panel active" id="panel-anatomy">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <i class="dot"></i>
+          <h2>برش گوش</h2>
+          <span class="hint">روی هر بخش یا نام آن کلیک کن</span>
+        </div>
+        <div class="stage">
+          <svg class="anatomy-svg" id="earSvg" viewBox="0 0 980 620" aria-label="برش گوش انسان با نام‌گذاری بخش‌ها">
+            <defs>
+              <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f2b48a"/>
+                <stop offset="55%" stop-color="#d98a62"/>
+                <stop offset="100%" stop-color="#9c4f33"/>
+              </linearGradient>
+              <linearGradient id="canalG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3a1d1a"/>
+                <stop offset="50%" stop-color="#1b0d0c"/>
+                <stop offset="100%" stop-color="#4a2a22"/>
+              </linearGradient>
+              <linearGradient id="boneG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f5e7c8"/>
+                <stop offset="100%" stop-color="#d9bd8b"/>
+              </linearGradient>
+              <linearGradient id="cochG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fbcfe8"/>
+                <stop offset="55%" stop-color="#e879b9"/>
+                <stop offset="100%" stop-color="#9d3c76"/>
+              </linearGradient>
+              <linearGradient id="nerveG" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#fde68a"/>
+                <stop offset="100%" stop-color="#fbbf24"/>
+              </linearGradient>
+              <radialGradient id="membraneG" cx="40%" cy="35%" r="70%">
+                <stop offset="0%" stop-color="#fff7ed"/>
+                <stop offset="70%" stop-color="#fcd9b6"/>
+                <stop offset="100%" stop-color="#c98a5e"/>
+              </radialGradient>
+              <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="6" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <circle cx="560" cy="310" r="268" fill="none" stroke="rgba(251,191,36,.14)" stroke-width="1" stroke-dasharray="2 8"/>
+            <circle cx="560" cy="310" r="240" fill="none" stroke="rgba(251,191,36,.07)" stroke-width="1"/>
+
+            <!-- temporal bone -->
+            <path d="M470 210 C 560 150 700 140 800 190 C 860 225 870 300 850 370 C 830 440 760 465 690 448 C 640 435 620 410 600 380 L 570 370 L 520 380 Z"
+                  fill="#3b2a1c" opacity=".55" stroke="#7c5a38" stroke-width="1"/>
+            <g fill="#8a6a44" opacity=".5">
+              <circle cx="760" cy="180" r="2"/><circle cx="790" cy="205" r="1.6"/><circle cx="815" cy="245" r="2.2"/>
+              <circle cx="700" cy="170" r="1.8"/><circle cx="735" cy="210" r="1.5"/><circle cx="780" cy="250" r="1.7"/>
+              <circle cx="820" cy="300" r="2"/><circle cx="800" cy="345" r="1.6"/><circle cx="765" cy="390" r="1.9"/>
+              <circle cx="720" cy="420" r="1.5"/><circle cx="675" cy="400" r="1.7"/><circle cx="640" cy="345" r="1.4"/>
+            </g>
+
+            <!-- pinna -->
+            <g class="part" data-key="pinna">
+              <path d="M150 148 C 104 150 74 192 78 240 C 81 274 66 300 71 342 C 77 390 102 424 133 436 C 162 447 184 424 181 394 L 174 348 C 172 330 162 320 153 312 L 153 250 C 153 218 162 188 150 148 Z"
+                    fill="url(#skin)" stroke="#ffd7b5" stroke-width="2"/>
+              <path d="M140 190 C 112 198 98 232 104 268 C 109 298 98 330 108 366 C 116 395 136 410 150 402"
+                    fill="none" stroke="#8f452c" stroke-width="3" opacity=".55"/>
+              <path d="M146 226 C 128 240 124 268 132 292" fill="none" stroke="#ffd7b5" stroke-width="2" opacity=".5"/>
+            </g>
+
+            <!-- ear canal -->
+            <g class="part" data-key="canal">
+              <path d="M168 284 L 470 280 L 470 350 L 168 346 Z" fill="url(#canalG)"/>
+              <path d="M168 284 L 470 280" stroke="#f0b088" stroke-width="4" opacity=".65"/>
+              <path d="M168 346 L 470 350" stroke="#f0b088" stroke-width="4" opacity=".65"/>
+              <ellipse cx="172" cy="315" rx="9" ry="25" fill="#120807"/>
+            </g>
+
+            <!-- eardrum -->
+            <g class="part" data-key="eardrum">
+              <ellipse cx="478" cy="315" rx="9" ry="34" fill="url(#membraneG)" stroke="#fde68a" stroke-width="1.2"/>
+              <ellipse cx="478" cy="315" rx="4" ry="24" fill="none" stroke="#c98a5e" stroke-width="1" opacity=".7"/>
+            </g>
+
+            <!-- middle ear cavity -->
+            <path d="M484 208 C 540 200 610 212 646 250 C 662 270 662 320 646 350 C 620 392 548 400 490 388 Z"
+                  fill="#2a1b14" opacity=".6" stroke="#8a6a44" stroke-width="1.2"/>
+
+            <!-- ossicles -->
+            <g class="part" data-key="malleus">
+              <path d="M490 300 C 500 278 512 262 524 252 L 532 260 C 520 274 510 292 502 310 Z" fill="url(#boneG)" stroke="#fef3c7" stroke-width="1"/>
+              <circle cx="524" cy="252" r="8" fill="url(#boneG)" stroke="#fef3c7" stroke-width="1"/>
+            </g>
+            <g class="part" data-key="incus">
+              <circle cx="546" cy="264" r="10" fill="url(#boneG)" stroke="#fef3c7" stroke-width="1"/>
+              <path d="M552 270 L 572 292 L 564 300 L 544 278 Z" fill="url(#boneG)" stroke="#fef3c7" stroke-width="1"/>
+            </g>
+            <g class="part" data-key="stapes">
+              <path d="M572 296 L 600 308 L 600 316 L 570 304 Z" fill="url(#boneG)" stroke="#fef3c7" stroke-width="1"/>
+              <path d="M600 296 C 614 296 618 330 602 332" fill="none" stroke="url(#boneG)" stroke-width="5"/>
+              <ellipse cx="604" cy="314" rx="5" ry="13" fill="#fef3c7" stroke="#a16207" stroke-width="1"/>
+            </g>
+
+            <!-- oval + round window -->
+            <ellipse cx="610" cy="314" rx="6" ry="14" fill="#7dd3fc" opacity=".55" stroke="#bae6fd" stroke-width="1"/>
+            <ellipse cx="610" cy="348" rx="6" ry="10" fill="#0f172a" stroke="#bae6fd" stroke-width="1" opacity=".8"/>
+
+            <!-- vestibule -->
+            <g class="part" data-key="vestibule">
+              <ellipse cx="672" cy="262" rx="34" ry="42" fill="#f9a8d4" opacity=".55" stroke="#f472b6" stroke-width="2"/>
+            </g>
+
+            <!-- semicircular canals -->
+            <g class="part" data-key="canals">
+              <path d="M700 240 C 676 210 676 168 704 148 C 732 128 768 142 778 172" fill="none" stroke="#f9a8d4" stroke-width="7" stroke-linecap="round"/>
+              <path d="M700 240 C 668 232 654 200 664 174 C 674 148 700 138 722 146" fill="none" stroke="#f472b6" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+              <path d="M704 252 C 736 246 760 262 766 288" fill="none" stroke="#fbcfe8" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+              <circle cx="776" cy="174" r="7" fill="#f472b6"/>
+              <circle cx="664" cy="172" r="6" fill="#f9a8d4"/>
+              <circle cx="766" cy="290" r="6" fill="#fbcfe8"/>
+            </g>
+
+            <!-- cochlea -->
+            <g class="part" data-key="cochlea">
+              <circle cx="742" cy="332" r="60" fill="#3b1d33" opacity=".55"/>
+              <path d="M742 332 c 0 -8 7 -14 15 -14 c 11 0 20 9 20 20 c 0 15 -12 27 -27 27 c -20 0 -36 -16 -36 -36 c 0 -25 20 -45 45 -45 c 30 0 54 24 54 54"
+                    fill="none" stroke="url(#cochG)" stroke-width="11" stroke-linecap="round"/>
+              <path d="M742 332 c 0 -8 7 -14 15 -14 c 11 0 20 9 20 20 c 0 15 -12 27 -27 27 c -20 0 -36 -16 -36 -36 c 0 -25 20 -45 45 -45"
+                    fill="none" stroke="#fdf2f8" stroke-width="2" opacity=".35"/>
+            </g>
+
+            <!-- auditory nerve -->
+            <g class="part" data-key="nerve">
+              <path d="M786 318 C 830 322 862 342 898 366 L 898 386 C 858 364 824 346 782 342 Z" fill="url(#nerveG)" stroke="#f59e0b" stroke-width="1"/>
+              <path d="M796 306 C 838 312 872 330 902 352" fill="none" stroke="#fbbf24" stroke-width="3" opacity=".7"/>
+              <path d="M794 330 C 834 338 864 354 896 374" fill="none" stroke="#b45309" stroke-width="1.2" opacity=".7"/>
+            </g>
+
+            <!-- eustachian tube -->
+            <g class="part" data-key="eustachian">
+              <path d="M560 372 C 586 430 604 496 648 548 L 682 528 C 640 476 622 418 606 360 Z"
+                    fill="#f0a7b8" opacity=".7" stroke="#fda4af" stroke-width="1.6"/>
+              <path d="M585 400 C 606 452 626 504 662 540" fill="none" stroke="#fecdd3" stroke-width="1.4" opacity=".6"/>
+            </g>
+
+            <!-- labels -->
+            <g class="label" data-key="pinna">
+              <line class="leader" x1="96" y1="118" x2="118" y2="222"/>
+              <circle class="pin" cx="118" cy="222" r="3"/>
+              <text class="lbl" x="96" y="112" text-anchor="middle">لاله گوش</text>
+            </g>
+            <g class="label" data-key="malleus">
+              <line class="leader" x1="432" y1="176" x2="512" y2="266"/>
+              <circle class="pin" cx="512" cy="266" r="3"/>
+              <text class="lbl" x="432" y="170" text-anchor="end">چکشی</text>
+            </g>
+            <g class="label" data-key="incus">
+              <line class="leader" x1="556" y1="140" x2="550" y2="248"/>
+              <circle class="pin" cx="550" cy="248" r="3"/>
+              <text class="lbl" x="556" y="134" text-anchor="middle">سندانی</text>
+            </g>
+            <g class="label" data-key="stapes">
+              <line class="leader" x1="676" y1="172" x2="600" y2="300"/>
+              <circle class="pin" cx="600" cy="300" r="3"/>
+              <text class="lbl" x="676" y="166" text-anchor="start">رکابی</text>
+            </g>
+            <g class="label" data-key="eardrum">
+              <line class="leader" x1="452" y1="500" x2="478" y2="346"/>
+              <circle class="pin" cx="478" cy="346" r="3"/>
+              <text class="lbl" x="452" y="494" text-anchor="middle">پرده صماخ</text>
+            </g>
+            <g class="label" data-key="canal">
+              <line class="leader" x1="300" y1="454" x2="330" y2="350"/>
+              <circle class="pin" cx="330" cy="350" r="3"/>
+              <text class="lbl" x="300" y="448" text-anchor="middle">مجرای شنوایی</text>
+            </g>
+            <g class="label" data-key="canals">
+              <line class="leader" x1="894" y1="150" x2="768" y2="178"/>
+              <circle class="pin" cx="768" cy="178" r="3"/>
+              <text class="lbl" x="920" y="144" text-anchor="start">مجاری نیم‌دایره</text>
+            </g>
+            <g class="label" data-key="vestibule">
+              <line class="leader" x1="894" y1="238" x2="706" y2="256"/>
+              <circle class="pin" cx="706" cy="256" r="3"/>
+              <text class="lbl" x="920" y="232" text-anchor="start">دهلیز</text>
+            </g>
+            <g class="label" data-key="cochlea">
+              <line class="leader" x1="894" y1="330" x2="798" y2="330"/>
+              <circle class="pin" cx="798" cy="330" r="3"/>
+              <text class="lbl" x="920" y="324" text-anchor="start">حلزون</text>
+            </g>
+            <g class="label" data-key="nerve">
+              <line class="leader" x1="894" y1="424" x2="854" y2="368"/>
+              <circle class="pin" cx="854" cy="368" r="3"/>
+              <text class="lbl" x="920" y="418" text-anchor="start">عصب شنوایی</text>
+            </g>
+            <g class="label" data-key="eustachian">
+              <line class="leader" x1="894" y1="532" x2="672" y2="522"/>
+              <circle class="pin" cx="672" cy="522" r="3"/>
+              <text class="lbl" x="920" y="526" text-anchor="start">شیپور استاش</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card info-panel">
+        <div class="card-head"><i class="dot"></i><h2>شناسنامه بخش</h2></div>
+        <div class="card-body">
+          <span class="tag" id="partTag">بخش</span>
+          <p class="p-title" id="partTitle">لاله گوش</p>
+          <p id="partDesc"></p>
+          <ul class="facts" id="partFacts"></ul>
+          <div class="chips" id="partChips"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mini-grid-2" style="margin-top:18px">
+      <div class="mini-card">
+        <h3>سه بخش گوش</h3>
+        <p><b style="color:var(--accent)">بیرونی:</b> لاله گوش، مجرای شنوایی و پرده صماخ؛ صدا را جمع می‌کند.<br>
+        <b style="color:var(--accent)">میانی:</b> سه استخوان چکشی، سندانی و رکابی؛ صدا را تقویت می‌کند.<br>
+        <b style="color:var(--accent)">درونی:</b> حلزون، دهلیز و مجاری نیم‌دایره؛ پیام عصبی و تعادل.</p>
+      </div>
+      <div class="mini-card">
+        <h3>یک نکته مهم</h3>
+        <p>عصب شنوایی از گوش مستقیماً به <b style="color:var(--accent)">لوب گیجگاهی مخ</b> می‌رود. گوش بیرونی و میانی صدا را آماده می‌کنند، اما تبدیل صدا به پیام عصبی در حلزون انجام می‌شود.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-lab">
+    <div class="lab">
+      <div class="card">
+        <div class="card-head"><i class="dot"></i><h2>آزمایش ۱ — محدوده شنوایی</h2><span class="hint">فرکانس را تغییر بده و صدا را بشنو</span></div>
+        <div class="card-body">
+          <div class="canvas-box">
+            <svg viewBox="0 0 820 260" id="waveSvg" aria-label="نمودار موج صدا">
+              <rect width="820" height="260" fill="#050d18"/>
+              <g stroke="rgba(251,191,36,.12)" stroke-width="1">
+                <line x1="0" y1="65" x2="820" y2="65"/><line x1="0" y1="130" x2="820" y2="130"/><line x1="0" y1="195" x2="820" y2="195"/>
+              </g>
+              <path id="wavePath" d="" fill="none" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"/>
+              <circle id="speaker" cx="70" cy="130" r="30" fill="#f59e0b" opacity=".2" stroke="#fbbf24" stroke-width="1.4"/>
+              <path d="M64 118 L 52 118 L 52 142 L 64 142 L 74 152 L 74 108 Z" fill="#fbbf24"/>
+              <path d="M82 120 C 88 126 88 134 82 140" fill="none" stroke="#fbbf24" stroke-width="2"/>
+              <text x="70" y="196" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="Vazirmatn,Tahoma">منبع صدا</text>
+              <text x="760" y="244" text-anchor="end" font-size="12" fill="#64748b" font-family="Vazirmatn,Tahoma" id="waveHint">۲۰ تا ۲۰۰۰۰ هرتز</text>
+            </svg>
+            <span class="badge">موج صوتی</span>
+          </div>
+
+          <div class="controls" style="margin-top:16px">
+            <div class="control">
+              <label for="freq">فرکانس صدا <span class="val" id="freqVal">۱۰۰۰ هرتز</span></label>
+              <input type="range" id="freq" min="0" max="100" value="56">
+            </div>
+            <div class="row">
+              <button class="btn" id="playTone">پخش صدا</button>
+              <span style="font-size:12.5px;color:var(--muted)">صدا کوتاه است. صدای دستگاه را کم کنید.</span>
+            </div>
+          </div>
+
+          <div class="readouts">
+            <div class="ro"><div class="k">دسته صدا</div><div class="v" id="freqKind">میانه</div></div>
+            <div class="ro"><div class="k">طول موج</div><div class="v" id="freqWave">میانه</div></div>
+          </div>
+          <div class="note" id="freqMsg">گوش انسان صداهای بین <b>۲۰ تا ۲۰۰۰۰ هرتز</b> را می‌شنود. فرکانس پایین صدای بم و فرکانس بالا صدای زیر می‌سازد.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><i class="dot"></i><h2>آزمایش ۲ — تعادل</h2><span class="hint">سر را کج کن</span></div>
+        <div class="card-body">
+          <div class="canvas-box">
+            <svg viewBox="0 0 420 300" id="balanceSvg" aria-label="مجاری نیم‌دایره و مایع درون آن">
+              <rect width="420" height="300" fill="#050d18"/>
+              <g id="headGroup" transform="rotate(0 210 165)">
+                <circle cx="210" cy="165" r="80" fill="rgba(251,191,36,.08)" stroke="rgba(251,191,36,.5)" stroke-width="2"/>
+                <path d="M150 205 C 160 250 260 250 270 205" fill="none" stroke="rgba(251,191,36,.35)" stroke-width="1.4"/>
+                <g id="canalGroup" transform="translate(210 150)">
+                  <path d="M-8 18 C -40 4 -42 -36 -14 -52 C 14 -68 44 -48 48 -22" fill="none" stroke="#f9a8d4" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M-8 18 C -30 30 -34 58 -12 72" fill="none" stroke="#f472b6" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M-2 20 C 26 26 34 50 24 70" fill="none" stroke="#fbcfe8" stroke-width="6" stroke-linecap="round"/>
+                  <circle id="fluid" cx="-26" cy="-26" r="6" fill="#fde68a"/>
+                </g>
+                <circle cx="210" cy="160" r="36" fill="rgba(244,114,182,.12)" stroke="rgba(244,114,182,.4)" stroke-width="1.2"/>
+                <text x="210" y="166" text-anchor="middle" font-size="11" fill="#f9a8d4" font-family="Vazirmatn,Tahoma">مجاری نیم‌دایره</text>
+              </g>
+              <text x="210" y="288" text-anchor="middle" font-size="12" fill="#64748b" font-family="Vazirmatn,Tahoma">مایع درون مجاری با حرکت سر تکان می‌خورد</text>
+            </svg>
+            <span class="badge">تعادل</span>
+          </div>
+          <div class="controls" style="margin-top:16px">
+            <div class="control">
+              <label for="tilt">زاویه سر <span class="val" id="tiltVal">۰ درجه</span></label>
+              <input type="range" id="tilt" min="-40" max="40" value="0">
+            </div>
+          </div>
+          <div class="note" id="balanceMsg"><b>سر راست:</b> مایع آرام است. با کج شدن سر، مایع تکان می‌خورد، سلول‌های مژه‌دار تحریک می‌شوند و پیام وضعیت سر به مغز می‌رود. مغز با این پیام تعادل را حفظ می‌کند.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="footer-note">شبیه‌ساز آموزشی گوش انسان</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var FA = "۰۱۲۳۴۵۶۷۸۹";
+  function fa(n) { return String(n).replace(/[0-9]/g, function (d) { return FA[+d]; }); }
+
+  function initTabs() {
+    $$(".tab").forEach(function (t) {
+      t.addEventListener("click", function () {
+        $$(".tab").forEach(function (x) { x.classList.remove("active"); x.setAttribute("aria-selected", "false"); });
+        t.classList.add("active"); t.setAttribute("aria-selected", "true");
+        $$(".panel").forEach(function (p) { p.classList.remove("active"); });
+        var panel = $("panel-" + t.dataset.panel);
+        if (panel) panel.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  }
+
+  function initAnatomy(cfg) {
+    var svg = $(cfg.svgId);
+    var chipWrap = $(cfg.chipsId);
+    var parts = cfg.parts;
+    var order = cfg.order;
+    var current = null;
+
+    function select(key) {
+      var p = parts[key]; if (!p) return;
+      current = key;
+      $(cfg.tagId).textContent = p.tag;
+      $(cfg.titleId).textContent = p.name;
+      $(cfg.descId).textContent = p.desc;
+      var ul = $(cfg.factsId); ul.innerHTML = "";
+      p.facts.forEach(function (f) {
+        var li = document.createElement("li"); li.textContent = f; ul.appendChild(li);
+      });
+      $$(".chip", chipWrap).forEach(function (c) { c.classList.toggle("active", c.dataset.key === key); });
+      $$("[data-key]", svg).forEach(function (el) {
+        el.classList.toggle("hot", el.getAttribute("data-key") === key);
+        el.classList.toggle("hot-lbl", el.classList.contains("label") && el.getAttribute("data-key") === key);
+      });
+      $$(".num-pin", svg).forEach(function (el) {
+        el.classList.toggle("hot", el.getAttribute("data-key") === key);
+      });
+      if (typeof cfg.onSelect === "function") cfg.onSelect(key);
+    }
+
+    order.forEach(function (k) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.dataset.key = k;
+      b.textContent = parts[k].name;
+      b.addEventListener("click", function () { select(k); });
+      chipWrap.appendChild(b);
+    });
+
+    svg.addEventListener("click", function (e) {
+      var g = e.target.closest("[data-key]");
+      if (g) select(g.getAttribute("data-key"));
+    });
+
+    if (cfg.mobileViewBox) {
+      var mq = window.matchMedia("(max-width:760px)");
+      function fit() { svg.setAttribute("viewBox", mq.matches ? cfg.mobileViewBox : cfg.viewBox); }
+      if (mq.addEventListener) mq.addEventListener("change", fit); else mq.addListener(fit);
+      fit();
+    }
+
+    select(cfg.defaultKey || order[0]);
+    return { select: select };
+  }
+
+  window.Lesson = { $: $, $$: $$, fa: fa, initTabs: initTabs, initAnatomy: initAnatomy };
+})();
+
+/* ---- page specific logic ---- */
+(function(){
+  "use strict";
+  var $ = Lesson.$, fa = Lesson.fa;
+  Lesson.initTabs();
+
+  var PARTS = {
+    pinna:{tag:"گوش بیرونی", name:"لاله گوش", desc:"بخش گوشتی و غضروفی بیرونی گوش. صدا را می‌گیرد و به سمت مجرای شنوایی می‌فرستد.", facts:["از غضروف ساخته شده و انعطاف‌پذیر است.","شکل آن به جمع‌آوری صدا کمک می‌کند.","در برخی جانوران، لاله گوش حرکت می‌کند."]},
+    canal:{tag:"گوش بیرونی", name:"مجرای شنوایی", desc:"لوله‌ای که صدا را از لاله گوش به پرده صماخ می‌رساند.", facts:["جدار آن موم ترشح می‌کند تا گرد و خاک را بگیرد.","صدا در این مسیر کمی تقویت می‌شود.","التهاب آن شنوایی را کم می‌کند."]},
+    eardrum:{tag:"گوش بیرونی", name:"پرده صماخ", desc:"پرده نازکی که در انتهای مجرای شنوایی است. موج صدا آن را می‌لرزاند.", facts:["لرزش آن به استخوان‌های گوش میانی می‌رسد.","فشار هوا در دو طرف آن باید برابر باشد.","بعضی کتاب‌ها آن را جزء گوش میانی می‌دانند."]},
+    malleus:{tag:"گوش میانی", name:"استخوان چکشی", desc:"نخستین استخوان کوچک گوش میانی. لرزش پرده صماخ را می‌گیرد و به سندانی می‌رساند.", facts:["یکی از سه استخوان بسیار ظریف بدن است.","با پرده صماخ در تماس است.","لرزش را تقویت می‌کند."]},
+    incus:{tag:"گوش میانی", name:"استخوان سندانی", desc:"استخوان میانی گوش. چکشی را به رکابی وصل می‌کند.", facts:["لرزش را از چکشی به رکابی منتقل می‌کند.","با مفصل کوچکی به دو استخوان دیگر وصل است."]},
+    stapes:{tag:"گوش میانی", name:"استخوان رکابی", desc:"کوچک‌ترین استخوان بدن. پایه آن روی پنجره بیضی حلزون می‌نشیند.", facts:["لرزش را به مایع حلزون می‌رساند.","اندازه آن حدود ۳ میلی‌متر است.","صدا را تقویت می‌کند."]},
+    eustachian:{tag:"گوش میانی", name:"شیپور استاش", desc:"لوله‌ای که گوش میانی را به حلق و بینی وصل می‌کند.", facts:["فشار هوا در دو طرف پرده صماخ را برابر می‌کند.","با بلع یا خمیازه باز می‌شود.","گرفتگی آن احساس «گوش گرفته» می‌سازد."]},
+    vestibule:{tag:"گوش درونی", name:"دهلیز", desc:"حفره کوچکی بین حلزون و مجاری نیم‌دایره. گیرنده‌های تعادل در آن قرار دارند.", facts:["پیام وضعیت سر را به مغز می‌فرستد.","با حلزون و مجاری نیم‌دایره در ارتباط است."]},
+    cochlea:{tag:"گوش درونی", name:"حلزون", desc:"بخش مارپیچی گوش درونی. صدا در آن به پیام عصبی تبدیل می‌شود.", facts:["درون آن سلول‌های مژه‌دار وجود دارد.","لرزش مایع، سلول‌های مژه‌دار را تحریک می‌کند.","پیام آن با عصب شنوایی به مغز می‌رود."]},
+    canals:{tag:"گوش درونی", name:"مجاری نیم‌دایره", desc:"سه لوله حلقه‌ای در گوش درونی که با مایع پر شده‌اند و در تعادل نقش دارند.", facts:["با حرکت و کج شدن سر، مایع درون آن‌ها تکان می‌خورد.","سلول‌های مژه‌دار پیام وضعیت سر را می‌سازند.","پیام آن‌ها به مغز و مخچه می‌رود."]},
+    nerve:{tag:"مسیر عصبی", name:"عصب شنوایی", desc:"پیام عصبی حلزون را به مغز می‌برد.", facts:["به لوب گیجگاهی مخ می‌رود.","پیام شنوایی در مغز تفسیر می‌شود.","آسیب آن شنوایی را کم می‌کند."]}
+  };
+  Lesson.initAnatomy({
+    svgId:"earSvg", chipsId:"partChips", parts:PARTS,
+    order:["pinna","canal","eardrum","malleus","incus","stapes","eustachian","vestibule","cochlea","canals","nerve"],
+    tagId:"partTag", titleId:"partTitle", descId:"partDesc", factsId:"partFacts",
+    defaultKey:"pinna", viewBox:"0 0 980 620", mobileViewBox:"55 90 850 510"
+  });
+
+  /* ---- frequency lab ---- */
+  var freq = $("freq"), freqVal = $("freqVal"), freqKind = $("freqKind"), freqWave = $("freqWave");
+  var freqMsg = $("freqMsg"), wavePath = $("wavePath"), waveHint = $("waveHint"), playBtn = $("playTone");
+  var MINF = 20, MAXF = 20000;
+
+  function hzFromSlider(v){ return Math.round(MINF * Math.pow(MAXF/MINF, v/100)); }
+  function drawWave(hz){
+    var cycles = 2 + 26 * (Math.log10(hz/20) / 3);
+    var amp = 42;
+    var d = "M 130 130";
+    for (var x = 130; x <= 790; x += 4){
+      var t = (x-130)/660;
+      var y = 130 - Math.sin(t * cycles * Math.PI * 2) * amp * (0.35 + 0.65*(1-Math.abs(t-0.5)*1.2));
+      d += " L " + x + " " + y.toFixed(1);
+    }
+    wavePath.setAttribute("d", d);
+  }
+  function updateFreq(){
+    var hz = hzFromSlider(+freq.value);
+    freqVal.textContent = fa(hz.toLocaleString("en-US")) + " هرتز";
+    var kind, wave, msg;
+    if (hz < 120){ kind = "بم و بسیار کم"; wave = "بلند"; msg = "<b>فرکانس پایین:</b> صدا بم است. این صداها با لرزش‌های آهسته ساخته می‌شوند."; }
+    else if (hz < 500){ kind = "بم"; wave = "بلند"; msg = "<b>صدای بم:</b> مثل صدای درام. گوش آن را خوب می‌شنود، اما تشخیص جهت آن سخت‌تر است."; }
+    else if (hz < 4000){ kind = "میانه — محدوده گفتار"; wave = "متوسط"; msg = "<b>محدوده گفتار:</b> بیشتر صداهای انسان در این محدوده است. گوش به این فرکانس‌ها حساس است."; }
+    else if (hz < 10000){ kind = "زیر"; wave = "کوتاه"; msg = "<b>صدای زیر:</b> مثل سوت. با افزایش سن، شنیدن صداهای خیلی زیر سخت‌تر می‌شود."; }
+    else { kind = "بسیار زیر"; wave = "خیلی کوتاه"; msg = "<b>فرکانس بالا:</b> نزدیک مرز شنوایی انسان. بعضی جانوران این صداها را بهتر می‌شنوند."; }
+    freqKind.textContent = kind; freqWave.textContent = wave; freqMsg.innerHTML = msg;
+    waveHint.textContent = fa(hz.toLocaleString("en-US")) + " هرتز";
+    drawWave(hz);
+  }
+  freq.addEventListener("input", updateFreq);
+  updateFreq();
+
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var actx = null;
+  playBtn.addEventListener("click", function(){
+    var hz = hzFromSlider(+freq.value);
+    if (!AC) { freqMsg.innerHTML = "<b>مرورگر شما پخش صدا را پشتیبانی نمی‌کند.</b>"; return; }
+    if (!actx) actx = new AC();
+    if (actx.state === "suspended") actx.resume();
+    var osc = actx.createOscillator(), gain = actx.createGain();
+    osc.type = "sine"; osc.frequency.value = hz;
+    gain.gain.setValueAtTime(0.0001, actx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.09, actx.currentTime + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 0.9);
+    osc.connect(gain); gain.connect(actx.destination);
+    osc.start(); osc.stop(actx.currentTime + 0.95);
+    playBtn.textContent = "در حال پخش…";
+    setTimeout(function(){ playBtn.textContent = "پخش صدا"; }, 1000);
+  });
+
+  /* ---- balance lab ---- */
+  var tilt = $("tilt"), tiltVal = $("tiltVal"), headGroup = $("headGroup"), fluid = $("fluid"), balanceMsg = $("balanceMsg");
+  function updateTilt(){
+    var v = +tilt.value;
+    tiltVal.textContent = fa(Math.abs(v)) + " درجه" + (v === 0 ? "" : (v > 0 ? " به راست" : " به چپ"));
+    headGroup.setAttribute("transform", "rotate(" + v + " 210 165)");
+    var fx = -26 + v * 1.1;
+    var fy = -26 + Math.abs(v) * 0.55;
+    fluid.setAttribute("cx", fx.toFixed(1));
+    fluid.setAttribute("cy", fy.toFixed(1));
+    if (Math.abs(v) < 6){
+      balanceMsg.innerHTML = "<b>سر راست:</b> مایع آرام است. گیرنده‌های تعادل پیام یکنواخت می‌فرستند و مغز وضعیت را متعادل می‌داند.";
+    } else if (v > 0){
+      balanceMsg.innerHTML = "<b>سر به راست کج شده:</b> مایع به سمت دیگر می‌رود. سلول‌های مژه‌دار تحریک می‌شوند و پیام «سر کج است» به مغز می‌رسد. مغز با اصلاح وضعیت بدن تعادل را برمی‌گرداند.";
+    } else {
+      balanceMsg.innerHTML = "<b>سر به چپ کج شده:</b> مایع در جهت مخالف حرکت می‌کند. پیام وضعیت سر به مغز می‌رود و مغز برای حفظ تعادل به ماهیچه‌ها دستور می‌دهد.";
+    }
+  }
+  tilt.addEventListener("input", updateTilt);
+  updateTilt();
+})();
+</script>
+<script src="MusicPlayer.js"></script>
+</body>
+</html>

@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZalVerse | زال‌ورس</title>
+    <link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+:root{
+  --bg:#050b16;
+  --card:rgba(13,27,46,.78);
+  --line:rgba(120,190,255,.16);
+  --line2:rgba(120,190,255,.32);
+  --txt:#e8f2ff;
+  --muted:#93a9c4;
+  --accent:#38bdf8;
+  --accent2:#22d3ee;
+  --accent-soft:rgba(56,189,248,.10);
+  --accent-glow:rgba(56,189,248,.45);
+  --radius:20px;
+  --shadow:0 24px 60px -20px rgba(0,0,0,.75);
+}
+body.theme-ear{--accent:#fbbf24;--accent2:#f59e0b;--accent-soft:rgba(251,191,36,.10);--accent-glow:rgba(251,191,36,.42)}
+body.theme-nose{--accent:#34d399;--accent2:#10b981;--accent-soft:rgba(52,211,153,.10);--accent-glow:rgba(52,211,153,.42)}
+body.theme-tongue{--accent:#f472b6;--accent2:#ec4899;--accent-soft:rgba(244,114,182,.10);--accent-glow:rgba(244,114,182,.42)}
+body.theme-bone{--accent:#e2c799;--accent2:#d4a85f;--accent-soft:rgba(226,199,153,.10);--accent-glow:rgba(226,199,153,.40)}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(1100px 620px at 78% -10%, var(--accent-soft), transparent 60%),
+    radial-gradient(900px 520px at 10% 8%, rgba(167,139,250,.13), transparent 60%),
+    radial-gradient(800px 800px at 50% 120%, rgba(14,165,233,.10), transparent 60%),
+    linear-gradient(180deg,#050b16,#03070f 60%,#050b16);
+  color:var(--txt);
+  font-family:"Vazirmatn","Segoe UI",Tahoma,sans-serif;
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:34px 34px;
+  mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 78%);
+}
+a{color:inherit}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:22px 20px 90px}
+
+.home-btn{
+  position:fixed;top:16px;left:0;z-index:9998;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;
+  background:linear-gradient(135deg,#00d2ff,#0066ff);
+  color:#fff;text-decoration:none;font-weight:700;font-size:14px;
+  border-radius:0 15px 15px 0;
+  box-shadow:0 0 15px rgba(0,210,255,.45);
+  transition:padding .25s, box-shadow .25s;
+}
+.home-btn:hover{padding-left:34px;box-shadow:0 0 26px rgba(0,210,255,.85)}
+
+header.hero{text-align:center;padding:12px 0 6px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:999px;
+  border:1px solid var(--line2);
+  background:var(--accent-soft);
+  color:#d9ecff;font-size:12.5px;letter-spacing:.3px;
+}
+h1{
+  margin:16px 0 6px;
+  font-size:clamp(26px,4.4vw,44px);
+  font-weight:800;letter-spacing:-.4px;
+  background:linear-gradient(100deg,#ffffff 10%,var(--accent) 48%,#c4b5fd 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{color:var(--muted);font-size:15px;margin:0 auto;max-width:680px}
+
+.tabs{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  margin:24px auto 22px;padding:8px;border-radius:18px;
+  border:1px solid var(--line);background:rgba(9,20,36,.6);
+  backdrop-filter:blur(10px);width:fit-content;
+}
+.tab{
+  border:0;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;
+  color:#a9c0d8;background:transparent;padding:10px 20px;border-radius:12px;transition:.22s;
+}
+.tab:hover{color:#e6f4ff;background:var(--accent-soft)}
+.tab.active{
+  color:#04121f;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 8px 22px -6px var(--accent-glow);
+}
+.panel{display:none}
+.panel.active{display:block;animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);backdrop-filter:blur(14px);min-width:0;
+}
+.card-head{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.card-head h2{margin:0;font-size:17px;font-weight:700}
+.card-head .hint{margin-inline-start:auto;color:var(--muted);font-size:12.5px;text-align:left}
+.card-body{padding:18px 20px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);flex:0 0 auto}
+
+.grid-2{display:grid;grid-template-columns:1.9fr .95fr;gap:18px;align-items:start}
+.grid-2 > *{min-width:0}
+@media (max-width:980px){.grid-2{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .wrap{padding-top:10px}
+  header.hero{padding-top:46px}
+  .home-btn{padding:9px 15px;font-size:12px;top:8px}
+  .anatomy-svg .label{display:none}
+  .tabs{width:100%;margin-inline:0}
+  .tab{flex:1 1 40%;padding:9px 8px;font-size:13px}
+  .card-body{padding:14px}
+}
+
+.stage{
+  position:relative;padding:6px 4px 0;max-width:100%;
+  background:
+    radial-gradient(circle at 50% 45%, var(--accent-soft), transparent 62%),
+    linear-gradient(180deg, rgba(4,10,20,.65), rgba(4,10,20,.2));
+  border-radius:var(--radius) var(--radius) 0 0;
+  overflow-x:auto;overflow-y:hidden;
+}
+.stage::-webkit-scrollbar{height:8px}
+.stage::-webkit-scrollbar-thumb{background:var(--accent-glow);border-radius:99px}
+.anatomy-svg{display:block;width:100%;height:auto}
+.anatomy-svg .part{cursor:pointer;transition:filter .25s}
+.anatomy-svg .part:hover{filter:drop-shadow(0 0 9px var(--accent-glow))}
+.anatomy-svg .hot{filter:drop-shadow(0 0 13px var(--accent-glow))}
+.anatomy-svg .lbl{
+  font-size:17px;font-family:"Vazirmatn",Tahoma,sans-serif;fill:#d7e7f8;
+  paint-order:stroke;stroke:rgba(3,10,20,.9);stroke-width:3px;
+}
+.anatomy-svg .label{cursor:pointer}
+.anatomy-svg .label:hover .lbl,.anatomy-svg .label.hot-lbl .lbl{fill:var(--accent)}
+.anatomy-svg .leader{stroke:rgba(125,211,252,.5);stroke-width:1.2;stroke-dasharray:3 4;fill:none}
+.anatomy-svg .label:hover .leader,.anatomy-svg .label.hot-lbl .leader{stroke:var(--accent);stroke-dasharray:none}
+.anatomy-svg .pin{fill:var(--accent)}
+.anatomy-svg text{cursor:pointer}
+
+.info-panel .p-title{font-size:20px;font-weight:800;margin:0 0 4px;color:#eaf6ff}
+.tag{
+  display:inline-block;font-size:11.5px;color:var(--accent);
+  border:1px solid var(--line2);background:var(--accent-soft);
+  padding:2px 10px;border-radius:999px;margin-bottom:12px;
+}
+.info-panel p{margin:0 0 12px;color:#c7d9ec;font-size:14px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.facts li{
+  display:flex;gap:9px;font-size:13.3px;color:#aec6dd;
+  background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:8px 11px;
+}
+.facts li::before{content:"◆";color:var(--accent);font-size:9px;line-height:2.4}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.chip{
+  border:1px solid var(--line);background:rgba(11,26,45,.8);
+  color:#b9d3ea;font-family:inherit;font-size:12.5px;
+  padding:6px 12px;border-radius:999px;cursor:pointer;transition:.18s;
+}
+.chip:hover{border-color:var(--line2);color:#e9f6ff}
+.chip.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0a1018;border-color:transparent;font-weight:700}
+
+.controls{display:grid;gap:16px}
+.control label,.control .row-label{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font-size:13.5px;color:#cfe2f4;margin-bottom:6px;
+}
+.control .val{
+  font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);border:1px solid var(--line);
+  padding:1px 10px;border-radius:8px;font-size:12.5px;min-width:66px;text-align:center;
+}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent2),var(--accent));outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:#eaf8ff;border:3px solid var(--accent);
+  box-shadow:0 0 0 4px var(--accent-soft),0 4px 12px rgba(0,0,0,.5);cursor:pointer;
+}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#eaf8ff;border:3px solid var(--accent)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;background:rgba(5,14,26,.7);padding:5px;border-radius:12px;border:1px solid var(--line)}
+.seg button{
+  flex:1 1 auto;border:0;background:transparent;color:#a5c0d9;font-family:inherit;
+  font-size:12.8px;padding:8px 12px;border-radius:9px;cursor:pointer;transition:.18s;white-space:nowrap;
+}
+.seg button:hover{color:#eaf7ff;background:var(--accent-soft)}
+.seg button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04131f;font-weight:700}
+
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:13px;color:#cfe2f4}
+.toggle{position:relative;width:46px;height:25px;border-radius:99px;background:#1e3350;border:1px solid var(--line2);cursor:pointer;transition:.2s;flex:0 0 auto}
+.toggle::after{content:"";position:absolute;top:2px;right:2px;width:19px;height:19px;border-radius:50%;background:#94a9c0;transition:.22s}
+.toggle.on{background:linear-gradient(135deg,var(--accent2),var(--accent))}
+.toggle.on::after{right:23px;background:#fff}
+
+.lab{display:grid;grid-template-columns:1.35fr .9fr;gap:16px;align-items:start}
+@media (max-width:980px){.lab{grid-template-columns:1fr}}
+.canvas-box{
+  position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(circle at 50% 40%, var(--accent-soft), rgba(3,9,18,.9) 70%);
+}
+.canvas-box svg{display:block;width:100%;height:auto}
+.badge{
+  position:absolute;top:10px;right:12px;font-size:11.5px;color:#d9ecff;
+  background:rgba(4,12,24,.8);border:1px solid var(--line2);border-radius:999px;padding:3px 11px;
+}
+.note{
+  margin-top:12px;font-size:13px;color:#a9c2da;
+  background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:10px 13px;
+}
+.note b{color:var(--accent)}
+.readouts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ro{background:rgba(4,12,24,.7);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.ro .k{font-size:11.5px;color:var(--muted)}
+.ro .v{font-size:15px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin-top:7px}
+.bar > i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .2s}
+.bar.green > i{background:linear-gradient(90deg,#34d399,#10b981)}
+.bar.amber > i{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+.bar.pink > i{background:linear-gradient(90deg,#f472b6,#ec4899)}
+
+.btn{
+  border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:13.5px;
+  padding:10px 20px;border-radius:12px;color:#0a1018;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 10px 24px -10px var(--accent-glow);transition:.2s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line2);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.footer-note{text-align:center;color:#6d87a0;font-size:12px;margin-top:26px}
+
+/* groups / lists for the skeleton */
+.group-title{font-size:12.5px;color:var(--muted);margin:14px 0 6px;letter-spacing:.2px}
+.bone-list{display:flex;flex-wrap:wrap;gap:6px}
+.bone-list .chip{font-size:12px;padding:5px 10px}
+.num-pin{cursor:pointer}
+.num-pin circle{fill:rgba(5,14,26,.9);stroke:var(--accent);stroke-width:1.3}
+.num-pin text{fill:#eaf7ff;font-size:9.5px;font-weight:700;font-family:"Vazirmatn",Tahoma}
+.num-pin:hover circle,.num-pin.hot circle{fill:var(--accent);stroke:#fff}
+.num-pin:hover text,.num-pin.hot text{fill:#0a1018}
+
+/* mini cards */
+.mini-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (max-width:760px){.mini-grid-2{grid-template-columns:1fr}}
+.mini-card{
+  border:1px solid var(--line);border-radius:16px;padding:14px 16px;
+  background:rgba(6,16,30,.66);
+}
+.mini-card h3{margin:0 0 6px;font-size:14.5px;color:#eaf6ff}
+.mini-card p{margin:0;font-size:13px;color:#aec6dd}
+.mini-card .big{font-size:22px;font-weight:800;color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px}
+
+/* ================= brain page ================= */
+body.theme-brain{--accent:#c084fc;--accent2:#a855f7;--accent-soft:rgba(192,132,252,.10);--accent-glow:rgba(192,132,252,.42)}
+.anatomy-svg .hot-region{fill-opacity:.5 !important;stroke:#fff !important;stroke-width:1.6 !important}
+.anatomy-svg .pin2{fill:#0a1018;stroke:var(--accent);stroke-width:1.6}
+.anatomy-svg .lbl{font-size:15.5px}
+.brain-key{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:12px;color:var(--muted)}
+.brain-key span{display:inline-flex;align-items:center;gap:6px}
+.brain-key i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.neuron-stage{background:radial-gradient(circle at 50% 45%, rgba(192,132,252,.12), transparent 62%),linear-gradient(180deg,rgba(4,10,20,.7),rgba(4,10,20,.25));border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.neuron-stage svg{display:block;width:100%;height:auto}
+.neuron-svg text{font-family:"Vazirmatn",Tahoma,sans-serif}
+.reaction-box{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  height:220px;border-radius:16px;border:1px solid var(--line);
+  background:radial-gradient(circle at 50% 50%, rgba(192,132,252,.14), rgba(3,9,18,.92) 72%);
+  cursor:pointer;user-select:none;transition:background .18s, box-shadow .18s;
+  text-align:center;padding:16px;
+}
+.reaction-box.wait{background:radial-gradient(circle at 50% 50%, rgba(239,68,68,.16), rgba(3,9,18,.92) 72%)}
+.reaction-box.go{background:radial-gradient(circle at 50% 50%, rgba(34,197,94,.35), rgba(3,9,18,.92) 72%);box-shadow:inset 0 0 60px rgba(34,197,94,.35)}
+.reaction-box .big-msg{font-size:19px;font-weight:800;color:#eaf6ff}
+.reaction-box .small-msg{font-size:13px;color:var(--muted);margin-top:6px}
+.anatomy-svg .region.hot{fill-opacity:.52;stroke:#fff;stroke-width:1.8}
+.anatomy-svg .region{transition:fill-opacity .2s}
+@media (max-width:760px){
+  .neuron-stage{overflow-x:auto}
+  .neuron-svg{min-width:680px}
+  .neuron-stage::-webkit-scrollbar{height:8px}
+  .neuron-stage::-webkit-scrollbar-thumb{background:var(--accent-glow);border-radius:99px}
+}
+</style>
+</head>
+<body class="theme-brain">
+
+<a href="../index.html" class="home-btn">← بازگشت به صفحه اصلی</a>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">◆ مغز، نخاع و یاخته عصبی</div>
+    <h1>شبیه‌ساز آموزشی مغز انسان</h1>
+    <p class="sub">بخش‌های مغز را با نام درست بشناس، مسیر پیام عصبی را در نورون دنبال کن و با آزمایش زمان واکنش و اثر غلاف میلین را ببین.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-panel="anatomy" role="tab" aria-selected="true">۱. ساختمان مغز</button>
+    <button class="tab" data-panel="neuron" role="tab" aria-selected="false">۲. یاخته عصبی</button>
+    <button class="tab" data-panel="lab" role="tab" aria-selected="false">۳. آزمایشگاه</button>
+  </nav>
+
+  <!-- ============ TAB 1 : anatomy ============ -->
+  <section class="panel active" id="panel-anatomy">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <i class="dot"></i>
+          <h2>نمای کنار مغز</h2>
+          <span class="hint">روی هر بخش یا نام آن کلیک کن</span>
+        </div>
+        <div class="stage">
+          <svg class="anatomy-svg" id="brainSvg" viewBox="0 0 820 720" aria-label="نمای کنار مغز انسان با نام‌گذاری بخش‌ها">
+            <defs>
+              <radialGradient id="cerG" cx="42%" cy="28%" r="78%">
+                <stop offset="0%" stop-color="#f3c9c9"/>
+                <stop offset="55%" stop-color="#d89494"/>
+                <stop offset="100%" stop-color="#a86060"/>
+              </radialGradient>
+              <radialGradient id="cblG" cx="40%" cy="30%" r="75%">
+                <stop offset="0%" stop-color="#e7c7b4"/>
+                <stop offset="60%" stop-color="#c99a83"/>
+                <stop offset="100%" stop-color="#96695a"/>
+              </radialGradient>
+              <linearGradient id="stemG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e9cdb6"/>
+                <stop offset="100%" stop-color="#b08a6d"/>
+              </linearGradient>
+              <linearGradient id="cordG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f3ede2"/>
+                <stop offset="100%" stop-color="#c9bda8"/>
+              </linearGradient>
+              <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="7"/>
+              </filter>
+              <path id="cerPath" d="M150 300 C142 262 152 232 172 208 C168 180 186 156 210 144 C214 120 240 104 268 106 C288 88 320 84 344 96 C368 82 400 82 422 94 C450 78 486 80 508 96 C540 84 574 92 596 112 C630 118 654 142 662 172 C684 196 694 230 688 262 C692 296 686 330 668 356 C664 384 646 404 620 414 C596 434 560 440 528 432 C496 442 458 442 430 432 C398 440 362 436 336 420 C300 416 268 400 250 380 C222 372 196 350 184 322 C162 316 152 310 150 300 Z"/>
+              <clipPath id="cerClip"><use href="#cerPath"/></clipPath>
+            </defs>
+
+            <circle cx="410" cy="286" r="290" fill="none" stroke="rgba(192,132,252,.12)" stroke-width="1" stroke-dasharray="2 9"/>
+            <circle cx="410" cy="286" r="262" fill="none" stroke="rgba(192,132,252,.06)" stroke-width="1"/>
+
+            <!-- brainstem -->
+            <g class="part" data-key="stem">
+              <path d="M424 372 C 404 396 394 426 400 456 C 406 486 422 504 426 530 L 426 574 L 478 574 L 478 530 C 482 504 500 484 504 456 C 510 426 498 396 484 372 Z"
+                    fill="url(#stemG)" stroke="#f0d5c4" stroke-width="2"/>
+              <ellipse cx="452" cy="446" rx="36" ry="28" fill="#f7e2d2" fill-opacity=".4"/>
+            </g>
+            <g class="part" data-key="medulla">
+              <path d="M434 492 L470 492 L470 574 L434 574 Z" fill="#e9b98f" fill-opacity=".55" stroke="#fed7aa" stroke-width="1.3"/>
+            </g>
+
+            <!-- spinal cord -->
+            <g class="part" data-key="cord">
+              <path d="M438 574 L466 574 L463 654 L441 654 Z" fill="url(#cordG)" stroke="#fff7ed" stroke-width="1.6"/>
+              <g stroke="rgba(120,100,80,.45)" stroke-width="1.4">
+                <line x1="440" y1="590" x2="464" y2="590"/>
+                <line x1="440" y1="608" x2="464" y2="608"/>
+                <line x1="441" y1="626" x2="463" y2="626"/>
+              </g>
+            </g>
+
+            <!-- cerebrum base -->
+            <use href="#cerPath" fill="url(#cerG)" stroke="#f3d0d0" stroke-width="2"/>
+
+            <!-- lobes -->
+            <g clip-path="url(#cerClip)">
+              <g class="part region" data-key="frontal">
+                <path d="M30 -70 L346 -70 C330 140 306 220 344 480 L30 480 Z" fill="#38bdf8" fill-opacity=".26" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
+              </g>
+              <g class="part region" data-key="parietal">
+                <path d="M346 -70 L600 -70 L600 220 C516 252 418 238 326 266 C314 198 328 130 346 -70 Z" fill="#a78bfa" fill-opacity=".3" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
+              </g>
+              <g class="part region" data-key="temporal">
+                <path d="M326 266 C418 238 516 252 600 220 L600 480 L344 480 C340 386 336 328 326 266 Z" fill="#34d399" fill-opacity=".24" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
+              </g>
+              <g class="part region" data-key="occipital">
+                <path d="M600 -70 L770 -70 L770 480 L600 480 Z" fill="#f472b6" fill-opacity=".26" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
+              </g>
+
+              <!-- folds -->
+              <g fill="none" stroke="rgba(104,48,48,.42)" stroke-width="2.8" stroke-linecap="round">
+                <path d="M158 268 C 178 244 200 262 216 240 C 230 220 246 238 258 220"/>
+                <path d="M158 318 C 180 300 200 322 222 302 C 240 286 256 300 272 286"/>
+                <path d="M176 360 C 198 346 216 368 240 350 C 258 336 276 348 292 336"/>
+                <path d="M196 200 C 216 182 236 202 258 184 C 276 170 292 184 308 172"/>
+                <path d="M232 244 C 252 228 272 248 294 230 C 312 216 328 230 344 218"/>
+                <path d="M244 296 C 266 278 286 300 310 282 C 328 268 344 282 360 270"/>
+                <path d="M258 344 C 282 328 300 350 326 332 C 344 320 358 332 374 322"/>
+                <path d="M356 132 C 380 112 404 136 430 116 C 450 100 468 116 486 104"/>
+                <path d="M368 186 C 392 166 416 190 442 170 C 462 154 480 170 498 158"/>
+                <path d="M378 240 C 402 220 426 244 452 224 C 472 208 490 224 508 212"/>
+                <path d="M392 292 C 416 272 440 296 466 276 C 486 260 504 276 522 264"/>
+                <path d="M410 340 C 434 322 456 344 482 326 C 500 314 516 326 534 316"/>
+                <path d="M520 148 C 546 130 568 154 592 136 C 608 124 620 134 632 126"/>
+                <path d="M534 202 C 560 184 582 208 606 190 C 622 178 634 188 646 180"/>
+                <path d="M540 262 C 566 244 588 268 612 250 C 628 238 640 248 652 240"/>
+                <path d="M546 318 C 572 300 594 324 618 306 C 634 294 646 304 656 296"/>
+                <path d="M556 372 C 580 356 600 376 622 360 C 636 350 646 358 654 352"/>
+                <path d="M302 388 C 326 374 346 394 370 378"/>
+                <path d="M446 388 C 470 374 492 394 516 378"/>
+              </g>
+            </g>
+
+            <!-- deep structures -->
+            <g class="part" data-key="corpus">
+              <path d="M300 268 C 330 218 424 216 456 262" fill="none" stroke="#f5e6ff" stroke-width="15" stroke-linecap="round" opacity=".8"/>
+              <path d="M300 268 C 330 218 424 216 456 262" fill="none" stroke="#c084fc" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+            </g>
+            <g class="part" data-key="thalamus">
+              <ellipse cx="388" cy="302" rx="42" ry="29" fill="#fca5a5" fill-opacity=".72" stroke="#fecaca" stroke-width="1.6"/>
+            </g>
+            <g class="part" data-key="hypothalamus">
+              <ellipse cx="364" cy="344" rx="24" ry="16" fill="#fdba74" fill-opacity=".8" stroke="#fed7aa" stroke-width="1.5"/>
+            </g>
+
+            <!-- cerebellum -->
+            <g class="part" data-key="cerebellum">
+              <path d="M512 430 C 504 396 532 372 576 372 C 630 372 662 398 668 432 C 674 466 652 490 610 494 C 558 498 520 476 512 430 Z"
+                    fill="url(#cblG)" stroke="#f0d5c4" stroke-width="2"/>
+              <g fill="none" stroke="rgba(92,50,34,.45)" stroke-width="1.8" stroke-linecap="round">
+                <path d="M520 404 C 550 392 616 392 654 408"/>
+                <path d="M516 430 C 550 418 620 418 662 434"/>
+                <path d="M518 456 C 550 444 620 444 664 460"/>
+                <path d="M526 478 C 556 468 618 468 652 482"/>
+              </g>
+              <ellipse cx="584" cy="434" rx="13" ry="52" fill="#b98a72" fill-opacity=".5"/>
+            </g>
+
+            <!-- labels -->
+            <g class="label" data-key="frontal">
+              <line class="leader" x1="232" y1="72" x2="246" y2="140"/>
+              <circle class="pin" cx="246" cy="140" r="3"/>
+              <text class="lbl" x="228" y="64" text-anchor="middle">لوب پیشانی</text>
+            </g>
+            <g class="label" data-key="parietal">
+              <line class="leader" x1="430" y1="70" x2="444" y2="130"/>
+              <circle class="pin" cx="444" cy="130" r="3"/>
+              <text class="lbl" x="430" y="62" text-anchor="middle">لوب آهیانه</text>
+            </g>
+            <g class="label" data-key="occipital">
+              <line class="leader" x1="614" y1="72" x2="606" y2="130"/>
+              <circle class="pin" cx="606" cy="130" r="3"/>
+              <text class="lbl" x="614" y="62" text-anchor="middle">لوب پس‌سری</text>
+            </g>
+            <g class="label" data-key="temporal">
+              <line class="leader" x1="716" y1="288" x2="606" y2="316"/>
+              <circle class="pin" cx="606" cy="316" r="3"/>
+              <text class="lbl" x="722" y="282" text-anchor="middle">لوب گیجگاهی</text>
+            </g>
+            <g class="label" data-key="cerebellum">
+              <line class="leader" x1="710" y1="446" x2="664" y2="436"/>
+              <circle class="pin" cx="664" cy="436" r="3"/>
+              <text class="lbl" x="714" y="440" text-anchor="middle">مخچه</text>
+            </g>
+            <g class="label" data-key="stem">
+              <line class="leader" x1="356" y1="450" x2="398" y2="446"/>
+              <circle class="pin" cx="398" cy="446" r="3"/>
+              <text class="lbl" x="348" y="444" text-anchor="middle">ساقه مغز</text>
+            </g>
+            <g class="label" data-key="medulla">
+              <line class="leader" x1="356" y1="528" x2="432" y2="528"/>
+              <circle class="pin" cx="432" cy="528" r="3"/>
+              <text class="lbl" x="348" y="522" text-anchor="middle">بصل النخاع</text>
+            </g>
+            <g class="label" data-key="cord">
+              <line class="leader" x1="362" y1="612" x2="439" y2="612"/>
+              <circle class="pin" cx="439" cy="612" r="3"/>
+              <text class="lbl" x="354" y="606" text-anchor="middle">نخاع</text>
+            </g>
+            <g class="label" data-key="corpus">
+              <line class="leader" x1="318" y1="190" x2="352" y2="232"/>
+              <circle class="pin" cx="352" cy="232" r="3"/>
+              <text class="lbl" x="306" y="182" text-anchor="middle">جسم پینه‌ای</text>
+            </g>
+            <g class="label" data-key="thalamus">
+              <line class="leader" x1="268" y1="252" x2="350" y2="296"/>
+              <circle class="pin" cx="350" cy="296" r="3"/>
+              <text class="lbl" x="256" y="244" text-anchor="middle">تالاموس</text>
+            </g>
+            <g class="label" data-key="hypothalamus">
+              <line class="leader" x1="264" y1="330" x2="344" y2="342"/>
+              <circle class="pin" cx="344" cy="342" r="3"/>
+              <text class="lbl" x="252" y="324" text-anchor="middle">هیپوتالاموس</text>
+            </g>
+          </svg>
+          <div class="brain-key">
+            <span><i style="background:#38bdf8"></i>پیشانی</span>
+            <span><i style="background:#a78bfa"></i>آهیانه</span>
+            <span><i style="background:#f472b6"></i>پس‌سری</span>
+            <span><i style="background:#34d399"></i>گیجگاهی</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body info-panel">
+          <span class="tag" id="partTag"></span>
+          <h3 class="p-title" id="partTitle"></h3>
+          <p id="partDesc"></p>
+          <ul class="facts" id="partFacts"></ul>
+          <div class="chips" id="partChips"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mini-grid-2" style="margin-top:18px">
+      <div class="mini-card">
+        <h3>مغز در یک نگاه</h3>
+        <p>مغز انسان بالغ حدود یک و نیم کیلوگرم وزن دارد و نزدیک به صد میلیارد یاخته عصبی (نورون) در آن است. مغز درون جمجمه جای دارد و مرکز بررسی و پردازش اطلاعات است.</p>
+      </div>
+      <div class="mini-card">
+        <h3>خاکستری و سفید</h3>
+        <p>سطح مخ خاکستری رنگ و دارای چین‌خوردگی است. چین‌خوردگی بیشتر یعنی نورون بیشتر و کارکرد بهتر. بخش زیرین، سفید و مرکزی است.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 2 : neuron ============ -->
+  <section class="panel" id="panel-neuron">
+    <div class="lab">
+      <div class="card">
+        <div class="card-head"><i class="dot"></i><h2>یاخته عصبی (نورون)</h2><span class="hint">پیام را بفرست و مسیرش را ببین</span></div>
+        <div class="card-body">
+          <div class="neuron-stage">
+            <svg class="neuron-svg" id="neuronSvg" viewBox="60 95 850 330" aria-label="ساختار نورون و سیناپس">
+              <defs>
+                <linearGradient id="somaG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fce7f3"/>
+                  <stop offset="60%" stop-color="#f9a8d4"/>
+                  <stop offset="100%" stop-color="#be185d"/>
+                </linearGradient>
+                <linearGradient id="myeG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fef3c7"/>
+                  <stop offset="100%" stop-color="#f59e0b"/>
+                </linearGradient>
+                <filter id="nGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="6" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+
+              <rect width="900" height="520" fill="none"/>
+
+              <!-- dendrites -->
+              <g fill="none" stroke="#f9a8d4" stroke-linecap="round" stroke-width="7">
+                <path d="M214 236 C 182 210 160 196 138 186"/>
+                <path d="M138 186 C 124 176 112 168 100 164"/>
+                <path d="M138 186 C 132 168 128 154 128 142"/>
+                <path d="M206 262 C 176 258 150 254 126 252"/>
+                <path d="M126 252 C 110 250 96 248 84 248"/>
+                <path d="M216 288 C 190 304 168 318 148 332"/>
+                <path d="M148 332 C 136 340 126 346 116 350"/>
+                <path d="M250 216 C 244 186 240 164 236 146"/>
+                <path d="M236 146 C 232 130 230 118 230 108"/>
+                <path d="M280 226 C 300 200 318 182 338 168"/>
+                <path d="M338 168 C 348 160 356 154 364 148"/>
+                <path d="M276 294 C 296 316 312 332 330 346"/>
+              </g>
+
+              <!-- soma -->
+              <circle cx="250" cy="260" r="46" fill="url(#somaG)" stroke="#fce7f3" stroke-width="2.5"/>
+              <circle cx="238" cy="248" r="19" fill="#7f1d3a" fill-opacity=".55" stroke="#fbcfe8" stroke-width="1.4"/>
+
+              <!-- axon -->
+              <line x1="294" y1="260" x2="700" y2="260" stroke="#fda4af" stroke-width="9" stroke-linecap="round"/>
+              <g id="myelinGroup"></g>
+              <g id="nodeGroup"></g>
+
+              <!-- terminals -->
+              <g fill="none" stroke="#fda4af" stroke-width="6" stroke-linecap="round">
+                <path d="M700 260 C 714 236 720 222 726 210"/>
+                <path d="M700 260 C 716 276 726 288 736 298"/>
+                <path d="M700 260 L 732 260"/>
+              </g>
+              <circle cx="728" cy="206" r="8" fill="#fb7185"/>
+              <circle cx="738" cy="300" r="8" fill="#fb7185"/>
+              <circle cx="734" cy="260" r="8" fill="#fb7185"/>
+
+              <!-- synapse gap -->
+              <rect x="742" y="196" width="26" height="110" rx="6" fill="rgba(192,132,252,.16)" stroke="rgba(192,132,252,.5)" stroke-dasharray="3 3"/>
+              <g id="vesicles" fill="#c084fc"></g>
+              <g id="blockMark" opacity="0">
+                <line x1="748" y1="222" x2="766" y2="282" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+                <line x1="766" y1="222" x2="748" y2="282" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+              </g>
+
+              <!-- second neuron -->
+              <g id="nextNeuron">
+                <g fill="none" stroke="#f9a8d4" stroke-linecap="round" stroke-width="6">
+                  <path d="M802 240 C 790 226 782 216 776 208"/>
+                  <path d="M802 282 C 790 296 782 306 776 314"/>
+                </g>
+                <circle cx="836" cy="260" r="34" fill="url(#somaG)" stroke="#fce7f3" stroke-width="2"/>
+                <circle cx="828" cy="252" r="13" fill="#7f1d3a" fill-opacity=".55"/>
+              </g>
+
+              <!-- signal -->
+              <circle id="signal" cx="294" cy="260" r="10" fill="#fff7ed" filter="url(#nGlow)" opacity="0"/>
+
+              <!-- labels -->
+              <g font-family="Vazirmatn,Tahoma" font-size="16" fill="#cbd5e1">
+                <text x="150" y="112" text-anchor="middle" fill="#f9a8d4">دندریت</text>
+                <text x="250" y="372" text-anchor="middle">جسم سلولی</text>
+                <text x="236" y="248" text-anchor="middle" font-size="11" fill="#fce7f3">هسته</text>
+                <text x="556" y="192" text-anchor="middle" fill="#fbbf24">غلاف میلین</text>
+                <text x="392" y="312" text-anchor="middle" font-size="12.5" fill="#fde68a" id="nodeLbl">گره رانویه</text>
+                <text x="600" y="330" text-anchor="middle">آکسون</text>
+                <text x="756" y="180" text-anchor="middle" font-size="12" fill="#d8b4fe">سیناپس</text>
+                <text x="700" y="392" text-anchor="middle" font-size="12" fill="#fda4af">پایانه آکسون</text>
+                <text x="836" y="360" text-anchor="middle" font-size="12">نورون بعدی</text>
+              </g>
+              <g stroke="rgba(203,213,225,.35)" stroke-width="1.2" stroke-dasharray="3 4">
+                <line x1="530" y1="200" x2="500" y2="248"/>
+                <line x1="404" y1="298" x2="420" y2="266"/>
+                <line x1="250" y1="352" x2="250" y2="312"/>
+                <line x1="600" y1="316" x2="600" y2="272"/>
+                <line x1="716" y1="376" x2="722" y2="286"/>
+              </g>
+            </svg>
+            <span class="badge">نورون و سیناپس</span>
+          </div>
+
+          <div class="controls" style="margin-top:16px">
+            <div class="row">
+              <button class="btn" id="sendBtn">ارسال پیام عصبی</button>
+              <span style="font-size:12.5px;color:var(--muted)" id="sendHint">پیام همیشه از دندریت به جسم سلولی و بعد آکسون می‌رود.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><i class="dot"></i><h2>تنظیم‌ها</h2></div>
+        <div class="card-body">
+          <div class="controls">
+            <div class="switch">
+              <span>غلاف میلین</span>
+              <div class="toggle on" id="myelinToggle" role="switch" aria-checked="true" tabindex="0"></div>
+            </div>
+            <div class="switch">
+              <span>مواد مخدر در سیناپس</span>
+              <div class="toggle" id="drugToggle" role="switch" aria-checked="false" tabindex="0"></div>
+            </div>
+          </div>
+
+          <div class="readouts">
+            <div class="ro"><div class="k">سرعت تقریبی پیام</div><div class="v" id="speedVal">۱۲۰ متر بر ثانیه</div></div>
+            <div class="ro"><div class="k">عبور از سیناپس</div><div class="v" id="synVal">آزاد</div></div>
+          </div>
+
+          <div class="note" id="neuronMsg">غلاف میلین مثل روکش سوسیس، تکه‌تکه روی آکسون را می‌پوشاند. پیام به جای پیمودن همه طول آکسون، از یک گره رانویه به گره بعدی می‌جهد. به همین دلیل سرعت انتقال چندین برابر می‌شود.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mini-grid-2" style="margin-top:18px">
+      <div class="mini-card">
+        <h3>پیام الکتریکی، پل شیمیایی</h3>
+        <p>درون نورون پیام از جنس الکتریسیته ضعیف است. اما برای عبور به نورون بعدی، مواد شیمیایی در فضای سیناپس آزاد می‌شوند و در نورون بعدی دوباره جریان الکتریکی می‌سازند.</p>
+      </div>
+      <div class="mini-card">
+        <h3>مواد مخدر</h3>
+        <p>برخی مواد مخدر در فضای سیناپسی جلوی انتقال پیام را می‌گیرند. پس پیام درد به مغز نمی‌رسد. با رفتن اثر ماده، بدن با شدت بیشتر به حالت قبل برمی‌گردد و فرد دوباره مصرف می‌کند؛ این چرخه اعتیاد است.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 3 : lab ============ -->
+  <section class="panel" id="panel-lab">
+    <div class="lab">
+      <div class="card">
+        <div class="card-head"><i class="dot"></i><h2>آزمایش ۱ — زمان واکنش</h2><span class="hint">وقتی کادر سبز شد، کلیک کن</span></div>
+        <div class="card-body">
+          <div class="reaction-box" id="reactBox" role="button" tabindex="0">
+            <div>
+              <div class="big-msg" id="reactMsg">برای شروع کلیک کن</div>
+              <div class="small-msg" id="reactSub">پس از کلیک، کمی صبر کن تا کادر سبز شود.</div>
+            </div>
+          </div>
+          <div class="row" style="margin-top:14px">
+            <button class="btn" id="reactStart">شروع آزمون</button>
+            <button class="btn ghost" id="reactReset">پاک کردن نتیجه‌ها</button>
+          </div>
+          <div class="readouts">
+            <div class="ro"><div class="k">آخرین پاسخ</div><div class="v" id="lastTime">—</div></div>
+            <div class="ro"><div class="k">بهترین پاسخ</div><div class="v" id="bestTime">—</div></div>
+          </div>
+          <div class="bar amber"><i id="reactBar"></i></div>
+          <div class="note" id="reactNote">زمان واکنش معمول انسان حدود <b>۲۰۰ تا ۳۰۰ هزارم ثانیه</b> است. این عدد به سن، خستگی و توجه بستگی دارد.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><i class="dot"></i><h2>آزمایش ۲ — پاسخ انعکاسی</h2><span class="hint">مقایسه با واکنش ارادی</span></div>
+        <div class="card-body">
+          <div class="canvas-box">
+            <svg viewBox="0 0 420 300" id="reflexSvg" aria-label="مسیر پاسخ انعکاسی از دست به نخاع و بازگشت">
+              <rect width="420" height="300" fill="#050d18"/>
+              <g stroke="rgba(192,132,252,.10)" stroke-width="1">
+                <line x1="0" y1="75" x2="420" y2="75"/><line x1="0" y1="150" x2="420" y2="150"/><line x1="0" y1="225" x2="420" y2="225"/>
+              </g>
+
+              <!-- hand -->
+              <g id="handGroup">
+                <path d="M62 168 C 62 150 72 140 84 140 L 96 140 L 96 122 L 108 122 L 108 140 L 118 140 L 118 118 L 130 118 L 130 140 L 140 140 L 140 126 L 152 126 L 152 142 C 166 146 174 158 174 172 L 174 192 C 174 208 160 218 142 218 L 92 218 C 72 218 62 204 62 190 Z"
+                      fill="#c98a62" stroke="#f0b088" stroke-width="1.6"/>
+                <path d="M62 178 L 40 168 L 34 182 L 58 194 Z" fill="#c98a62" stroke="#f0b088" stroke-width="1.2"/>
+              </g>
+              <g id="needle">
+                <line x1="104" y1="96" x2="112" y2="128" stroke="#e2e8f0" stroke-width="2.4"/>
+                <circle cx="103" cy="93" r="4" fill="#ef4444"/>
+              </g>
+
+              <!-- spinal cord -->
+              <rect x="332" y="60" width="30" height="200" rx="12" fill="#e9cdb6" fill-opacity=".85" stroke="#fff7ed" stroke-width="1.6"/>
+              <g stroke="rgba(120,90,70,.5)" stroke-width="1.3">
+                <line x1="334" y1="100" x2="360" y2="100"/><line x1="334" y1="140" x2="360" y2="140"/>
+                <line x1="334" y1="180" x2="360" y2="180"/><line x1="334" y1="220" x2="360" y2="220"/>
+              </g>
+              <text x="347" y="285" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="Vazirmatn,Tahoma">نخاع</text>
+
+              <!-- sensory path -->
+              <path id="sensoryPath" d="M174 190 C 230 200 290 190 332 180" fill="none" stroke="#38bdf8" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="7 6"/>
+              <text x="250" y="212" text-anchor="middle" font-size="12" fill="#7dd3fc" font-family="Vazirmatn,Tahoma">اعصاب حسی</text>
+
+              <!-- motor path -->
+              <path id="motorPath" d="M332 150 C 288 120 230 96 176 118" fill="none" stroke="#f472b6" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="7 6"/>
+              <text x="250" y="96" text-anchor="middle" font-size="12" fill="#f9a8d4" font-family="Vazirmatn,Tahoma">اعصاب حرکتی</text>
+
+              <circle id="reflexDot" cx="174" cy="190" r="7" fill="#fde68a" opacity="0"/>
+              <text x="210" y="42" text-anchor="middle" font-size="12.5" fill="#64748b" font-family="Vazirmatn,Tahoma">پاسخ در نخاع و بدون رسیدن به مغز ساخته می‌شود</text>
+            </svg>
+            <span class="badge">انعکاس</span>
+          </div>
+          <div class="row" style="margin-top:14px">
+            <button class="btn" id="reflexBtn">سوزن به دست برسد</button>
+            <button class="btn ghost" id="reflexClear">پاک کردن</button>
+          </div>
+          <div class="note" id="reflexMsg"><b>پاسخ انعکاسی:</b> دست را عقب می‌کشی، پیش از آنکه درد را حس کنی. پیام در نخاع به اعصاب حرکتی می‌رود. این پاسخ سریع، غیر ارادی و برای محافظت از بدن است.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mini-grid-2" style="margin-top:18px">
+      <div class="mini-card">
+        <h3>مخچه و تعادل</h3>
+        <p>مخچه حرکات ماهیچه‌ها را هماهنگ و تعادل را تنظیم می‌کند. آسیب آن باعث تلو تلو خوردن و ناتوانی در حرکات دقیق می‌شود.</p>
+      </div>
+      <div class="mini-card">
+        <h3>بصل النخاع، گره حیات</h3>
+        <p>تنفس، ضربان قلب و فشار خون از کارهای غیر ارادی بصل النخاع هستند. به همین دلیل آن را گره حیات می‌نامند.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="footer-note">شبیه‌ساز آموزشی مغز انسان</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var FA = "۰۱۲۳۴۵۶۷۸۹";
+  function fa(n) { return String(n).replace(/[0-9]/g, function (d) { return FA[+d]; }); }
+  function fmt(n) { return fa(Number(n).toLocaleString("en-US")); }
+
+  /* ---------------- tabs ---------------- */
+  $$(".tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      $$(".tab").forEach(function (x) { x.classList.remove("active"); x.setAttribute("aria-selected", "false"); });
+      t.classList.add("active"); t.setAttribute("aria-selected", "true");
+      $$(".panel").forEach(function (p) { p.classList.remove("active"); });
+      var panel = $("panel-" + t.dataset.panel);
+      if (panel) panel.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  /* ---------------- anatomy ---------------- */
+  var PARTS = {
+    cerebrum: {
+      tag: "بخش اصلی", name: "مخ (نیمکره‌های مخ)",
+      desc: "بزرگ‌ترین بخش مغز. دو نیمکره چپ و راست دارد و کارهای پیچیده ذهنی در آن انجام می‌شود.",
+      facts: ["یادگیری، حافظه، صحبت کردن و فکر کردن در آن است.",
+              "کنترل حرکات ارادی با آن است.",
+              "سطح آن خاکستری و چین‌خورده است.",
+              "نیمکره راست کارهای هنری و نیمکره چپ کارهای منطقی را بیشتر می‌پوشاند."]
+    },
+    frontal: {
+      tag: "لوب مخ", name: "لوب پیشانی",
+      desc: "بخش جلویی مخ. کارهای سطح بالای ذهن در آن بررسی می‌شود.",
+      facts: ["استدلال و حل مسئله.", "صحبت کردن و تصمیم‌گیری.", "برنامه‌ریزی برای کارهای روزانه."]
+    },
+    parietal: {
+      tag: "لوب مخ", name: "لوب آهیانه",
+      desc: "بخش بالایی و میانی مخ. حس‌های پوستی در آن بررسی می‌شوند.",
+      facts: ["لمس، فشار و گرما.", "آگاهی از وضعیت بدن.", "هماهنگی بین حواس مختلف."]
+    },
+    occipital: {
+      tag: "لوب مخ", name: "لوب پس‌سری",
+      desc: "بخش پشتی مخ. پیام بینایی در آن تفسیر می‌شود.",
+      facts: ["دیدن رنگ، شکل و حرکت.", "آسیب آن بینایی را کم می‌کند.", "در پشت سر قرار دارد."]
+    },
+    temporal: {
+      tag: "لوب مخ", name: "لوب گیجگاهی",
+      desc: "بخش پایینی و کناری مخ. پیام شنوایی به آن می‌رسد.",
+      facts: ["شنیدن و تفسیر صدا.", "عصب شنوایی گوش به این لوب می‌رود.", "در شکل‌گیری برخی حافظه‌ها نقش دارد."]
+    },
+    thalamus: {
+      tag: "ساختار عمقی", name: "تالاموس",
+      desc: "مرکز ایستگاه پیام‌ها در عمق مخ. بیشتر پیام‌های حسی از آن می‌گذرند.",
+      facts: ["پیام‌های حسی را به قشر مخ می‌فرستد.", "در عمق مخ و بالای هیپوتالاموس است.", "در توجه و هوشیاری نقش دارد."]
+    },
+    hypothalamus: {
+      tag: "ساختار عمقی", name: "هیپوتالاموس",
+      desc: "بخش کوچکی زیر تالاموس که تنظیم درونی بدن را می‌پوشاند.",
+      facts: ["دمای بدن و تشنگی را تنظیم می‌کند.", "با غده هیپوفیز در ارتباط است.", "در احساس گرسنگی نقش دارد."]
+    },
+    corpus: {
+      tag: "ساختار عمقی", name: "جسم پینه‌ای",
+      desc: "دسته‌ای از رشته‌های عصبی که دو نیمکره مخ را به هم وصل می‌کند.",
+      facts: ["پیام بین دو نیمکره جابه‌جا می‌شود.", "زیر قشر مخ و بالای تالاموس است.", "بدون آن هماهنگی دو نیمکره کم می‌شود."]
+    },
+    cerebellum: {
+      tag: "بخش اصلی", name: "مخچه",
+      desc: "پس از مخ بزرگ‌ترین بخش مغز. زیر مخ و پشت ساقه مغز است.",
+      facts: ["حرکات ماهیچه‌ها را هماهنگ می‌کند.", "تعادل بدن را حفظ و تنظیم می‌کند.",
+              "دو نیمکره دارد و بخش میانی آن کرمینه نام دارد.",
+              "آسیب آن باعث تلو تلو خوردن می‌شود."]
+    },
+    stem: {
+      tag: "بخش اصلی", name: "ساقه مغز",
+      desc: "پایین‌ترین بخش مغز که مغز را به نخاع وصل می‌کند.",
+      facts: ["رابط مغز و نخاع است.", "چند بخش دارد.", "بصل النخاع مهم‌ترین بخش آن است."]
+    },
+    medulla: {
+      tag: "بخش ساقه مغز", name: "بصل النخاع",
+      desc: "بخش پایینی ساقه مغز. مرکز کارهای غیر ارادی مهم بدن است.",
+      facts: ["تنفس را تنظیم می‌کند.", "ضربان قلب و فشار خون را کنترل می‌کند.",
+              "مرکز سرفه و عطسه است.", "به آن گره حیات می‌گویند."]
+    },
+    cord: {
+      tag: "بخش مرکزی", name: "نخاع",
+      desc: "طناب سفید رنگی که از پایین مغز تا کمر ادامه دارد و درون ستون مهره‌ها است.",
+      facts: ["حدود ۴۵ سانتی‌متر طول دارد.", "رابط مغز و اندام‌ها است.",
+              "مرکز پاسخ‌های انعکاسی است.", "۳۱ جفت رشته عصبی از آن خارج می‌شود."]
+    }
+  };
+
+  var svg = $("brainSvg"), chipWrap = $("partChips");
+  var ORDER = ["cerebrum", "frontal", "parietal", "temporal", "occipital", "thalamus", "hypothalamus", "corpus", "cerebellum", "stem", "medulla", "cord"];
+
+  function select(key) {
+    var p = PARTS[key]; if (!p) return;
+    $("partTag").textContent = p.tag;
+    $("partTitle").textContent = p.name;
+    $("partDesc").textContent = p.desc;
+    var ul = $("partFacts"); ul.innerHTML = "";
+    p.facts.forEach(function (f) {
+      var li = document.createElement("li"); li.textContent = f; ul.appendChild(li);
+    });
+    $$(".chip", chipWrap).forEach(function (c) { c.classList.toggle("active", c.dataset.key === key); });
+    $$("[data-key]", svg).forEach(function (el) {
+      el.classList.toggle("hot", el.getAttribute("data-key") === key);
+    });
+    $$(".label", svg).forEach(function (el) {
+      el.classList.toggle("hot-lbl", el.getAttribute("data-key") === key);
+    });
+  }
+
+  ORDER.forEach(function (k) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.dataset.key = k;
+    b.textContent = PARTS[k].name;
+    b.addEventListener("click", function () { select(k); });
+    chipWrap.appendChild(b);
+  });
+
+  svg.addEventListener("click", function (e) {
+    var g = e.target.closest("[data-key]");
+    if (g) select(g.getAttribute("data-key"));
+  });
+
+  var mq = window.matchMedia("(max-width:760px)");
+  function fit() { svg.setAttribute("viewBox", mq.matches ? "120 40 620 620" : "0 0 820 720"); }
+  if (mq.addEventListener) mq.addEventListener("change", fit); else mq.addListener(fit);
+  fit();
+  select("cerebrum");
+
+  /* ---------------- neuron ---------------- */
+  var myelinGroup = $("myelinGroup"), nodeGroup = $("nodeGroup");
+  var NODE0 = 334, STEP = 45, COUNT = 9;
+  var nodes = [];
+  for (var i = 0; i < COUNT; i++) {
+    var x0 = 300 + i * STEP;
+    var r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    r.setAttribute("x", x0); r.setAttribute("y", 248);
+    r.setAttribute("width", 34); r.setAttribute("height", 24);
+    r.setAttribute("rx", 12); r.setAttribute("fill", "url(#myeG)");
+    r.setAttribute("stroke", "#fef9c3"); r.setAttribute("stroke-width", "1");
+    r.setAttribute("class", "myelin-seg");
+    myelinGroup.appendChild(r);
+
+    var n = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    n.setAttribute("cx", x0 + 34 + 5.5); n.setAttribute("cy", 260);
+    n.setAttribute("r", 4); n.setAttribute("fill", "#fde68a");
+    n.setAttribute("class", "ranvier");
+    nodeGroup.appendChild(n);
+    nodes.push(x0 + 34 + 5.5);
+  }
+
+  var signal = $("signal"), nextNeuron = $("nextNeuron"), blockMark = $("blockMark");
+  var myelin = true, drug = false, busy = false;
+
+  function refreshNeuron() {
+    $$(".myelin-seg", myelinGroup).forEach(function (s) { s.style.display = myelin ? "" : "none"; });
+    $("speedVal").textContent = myelin ? "۱۲۰ متر بر ثانیه" : "۱ تا ۲ متر بر ثانیه";
+    $("synVal").textContent = drug ? "بسته" : "آزاد";
+    $("nodeLbl").textContent = myelin ? "گره رانویه" : "بدون غلاف";
+    if (drug) {
+      $("neuronMsg").innerHTML = "<b>مواد مخدر در سیناپس:</b> آزاد شدن مواد شیمیایی گرفته می‌شود. پیام درد از نورون اول به نورون بعدی نمی‌رسد، پس فرد درد را حس نمی‌کند.";
+    } else if (myelin) {
+      $("neuronMsg").innerHTML = "غلاف میلین مثل روکش سوسیس، تکه‌تکه روی آکسون را می‌پوشاند. پیام به جای پیمودن همه طول آکسون، از یک گره رانویه به گره بعدی می‌جهد. به همین دلیل سرعت انتقال چندین برابر می‌شود.";
+    } else {
+      $("neuronMsg").innerHTML = "<b>بدون غلاف میلین:</b> پیام باید همه طول آکسون را پیوسته بپیماید. سرعت انتقال بسیار کم می‌شود.";
+    }
+  }
+
+  function setToggle(el, on) {
+    el.classList.toggle("on", on);
+    el.setAttribute("aria-checked", String(on));
+  }
+
+  $("myelinToggle").addEventListener("click", function () {
+    myelin = !myelin; setToggle(this, myelin); refreshNeuron();
+  });
+  $("drugToggle").addEventListener("click", function () {
+    drug = !drug; setToggle(this, drug); refreshNeuron();
+  });
+  ["myelinToggle", "drugToggle"].forEach(function (id) {
+    $(id).addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.click(); }
+    });
+  });
+
+  function resetSignal() {
+    signal.setAttribute("opacity", 0);
+    signal.setAttribute("cx", 294);
+    signal.setAttribute("cy", 260);
+    blockMark.setAttribute("opacity", 0);
+    nextNeuron.style.filter = "";
+  }
+
+  function send() {
+    if (busy) return;
+    busy = true;
+    resetSignal();
+    signal.setAttribute("opacity", 1);
+    $("sendBtn").disabled = true;
+
+    var stops = [294].concat(nodes).concat([700]);
+    var dur = myelin ? 900 : 2400;
+    var t0 = performance.now();
+
+    function frame(now) {
+      var t = Math.min(1, (now - t0) / dur);
+      var x;
+      if (myelin) {
+        var seg = t * (stops.length - 1);
+        var k = Math.min(stops.length - 2, Math.floor(seg));
+        var f = seg - k;
+        x = stops[k] + (stops[k + 1] - stops[k]) * f;
+      } else {
+        x = 294 + 406 * t;
+      }
+      signal.setAttribute("cx", x);
+      if (t < 1) requestAnimationFrame(frame);
+      else cross();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function cross() {
+    setTimeout(function () {
+      if (drug) {
+        signal.setAttribute("cx", 740);
+        signal.setAttribute("opacity", 0);
+        blockMark.setAttribute("opacity", 1);
+        $("sendHint").textContent = "پیام در سیناپس متوقف شد. نورون بعدی پیام را نگرفت.";
+        finish();
+        return;
+      }
+      var x = 740, t0 = performance.now(), dur = 500;
+      function hop(now) {
+        var t = Math.min(1, (now - t0) / dur);
+        signal.setAttribute("cx", 740 + (836 - 740) * t);
+        signal.setAttribute("cy", 260 + (260 - 260) * t);
+        if (t < 1) requestAnimationFrame(hop);
+        else {
+          signal.setAttribute("opacity", 0);
+          nextNeuron.style.filter = "drop-shadow(0 0 12px rgba(244,114,182,.95))";
+          $("sendHint").textContent = "پیام به نورون بعدی رسید. در فضای سیناپس مواد شیمیایی این کار را انجام دادند.";
+          setTimeout(function () { nextNeuron.style.filter = ""; }, 1200);
+          finish();
+        }
+      }
+      requestAnimationFrame(hop);
+    }, 120);
+  }
+
+  function finish() {
+    setTimeout(function () { busy = false; $("sendBtn").disabled = false; }, 900);
+  }
+
+  $("sendBtn").addEventListener("click", send);
+  refreshNeuron();
+
+  /* ---------------- reaction lab ---------------- */
+  var box = $("reactBox"), reactMsg = $("reactMsg"), reactSub = $("reactSub");
+  var lastEl = $("lastTime"), bestEl = $("bestTime"), bar = $("reactBar"), reactNote = $("reactNote");
+  var state = "idle", goAt = 0, timer = null, best = null;
+
+  function setBox(cls) {
+    box.classList.remove("wait", "go");
+    if (cls) box.classList.add(cls);
+  }
+
+  function arm() {
+    clearTimeout(timer);
+    state = "wait";
+    setBox("wait");
+    reactMsg.textContent = "صبر کن…";
+    reactSub.textContent = "به محض سبز شدن، کلیک کن. زودتر کلیک نکن.";
+    var delay = 1200 + Math.random() * 2200;
+    timer = setTimeout(function () {
+      state = "go";
+      goAt = performance.now();
+      setBox("go");
+      reactMsg.textContent = "حالا کلیک کن!";
+      reactSub.textContent = "کادر سبز شد.";
+    }, delay);
+  }
+
+  function showResult(ms) {
+    lastEl.textContent = fmt(ms) + " هزارم ثانیه";
+    if (best === null || ms < best) { best = ms; bestEl.textContent = fmt(Math.round(best)) + " هزارم ثانیه"; }
+    var pct = Math.max(6, Math.min(100, Math.round((300 / ms) * 40)));
+    bar.style.width = pct + "%";
+    var judge = ms < 200 ? "بسیار سریع" : ms < 300 ? "در محدوده معمول" : ms < 450 ? "کمی کند" : "کند";
+    reactNote.innerHTML = "زمان واکنش تو <b>" + fmt(ms) + " هزارم ثانیه</b> بود: " + judge +
+      ". میانگین انسان حدود ۲۰۰ تا ۳۰۰ هزارم ثانیه است. پاسخ انعکاسی نخاع از این هم سریع‌تر است.";
+  }
+
+  box.addEventListener("click", function () {
+    if (state === "go") {
+      var ms = Math.round(performance.now() - goAt);
+      state = "idle";
+      setBox("");
+      reactMsg.textContent = fmt(ms) + " هزارم ثانیه";
+      reactSub.textContent = "دوباره تلاش کن یا نتیجه را ببین.";
+      showResult(ms);
+    } else if (state === "wait") {
+      clearTimeout(timer);
+      state = "idle";
+      setBox("");
+      reactMsg.textContent = "زودتر کلیک کردی";
+      reactSub.textContent = "صبر کن تا کادر سبز شود، بعد کلیک کن.";
+    }
+  });
+  box.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.click(); }
+  });
+  $("reactStart").addEventListener("click", arm);
+  $("reactReset").addEventListener("click", function () {
+    best = null; lastEl.textContent = "—"; bestEl.textContent = "—";
+    bar.style.width = "0%"; reactNote.textContent = "زمان واکنش معمول انسان حدود ۲۰۰ تا ۳۰۰ هزارم ثانیه است. این عدد به سن، خستگی و توجه بستگی دارد.";
+  });
+
+  /* ---------------- reflex ---------------- */
+  var sensory = $("sensoryPath"), motor = $("motorPath"), dot = $("reflexDot");
+  var hand = $("handGroup"), needle = $("needle"), reflexMsg = $("reflexMsg"), reflexBusy = false;
+
+  function along(path, from, to, dur, done) {
+    var L = path.getTotalLength();
+    var t0 = performance.now();
+    dot.setAttribute("opacity", 1);
+    function step(now) {
+      var t = Math.min(1, (now - t0) / dur);
+      var p = path.getPointAtLength(L * (from + (to - from) * t));
+      dot.setAttribute("cx", p.x); dot.setAttribute("cy", p.y);
+      if (t < 1) requestAnimationFrame(step); else done && done();
+    }
+    requestAnimationFrame(step);
+  }
+
+  $("reflexBtn").addEventListener("click", function () {
+    if (reflexBusy) return;
+    reflexBusy = true;
+    hand.setAttribute("transform", "translate(0 0)");
+    dot.setAttribute("opacity", 0);
+    reflexMsg.innerHTML = "<b>مرحله ۱:</b> نوک سوزن پوست را تحریک می‌کند. پیام از اعصاب حسی به سمت نخاع می‌رود.";
+    along(sensory, 0, 1, 900, function () {
+      reflexMsg.innerHTML = "<b>مرحله ۲:</b> پیام به نخاع رسید. نخاع بی‌درنگ پاسخ را می‌سازد؛ لازم نیست پیام تا مغز برود.";
+      setTimeout(function () {
+        reflexMsg.innerHTML = "<b>مرحله ۳:</b> فرمان از نخاع با اعصاب حرکتی به ماهیچه دست می‌رود.";
+        along(motor, 0, 1, 800, function () {
+          dot.setAttribute("opacity", 0);
+          hand.setAttribute("transform", "translate(-16 -22) rotate(-8 100 190)");
+          reflexMsg.innerHTML = "<b>نتیجه:</b> دست عقب کشیده شد. این پاسخ انعکاسی است: سریع، غیر ارادی و برای محافظت از بدن. مغز بعداً از درد آگاه می‌شود.";
+          reflexBusy = false;
+        });
+      }, 500);
+    });
+  });
+
+  $("reflexClear").addEventListener("click", function () {
+    hand.setAttribute("transform", "translate(0 0)");
+    dot.setAttribute("opacity", 0);
+    reflexBusy = false;
+    reflexMsg.innerHTML = "<b>پاسخ انعکاسی:</b> دست را عقب می‌کشی، پیش از آنکه درد را حس کنی. پیام در نخاع به اعصاب حرکتی می‌رود. این پاسخ سریع، غیر ارادی و برای محافظت از بدن است.";
+  });
+})();
+</script>
+<script src="MusicPlayer.js"></script>
+</body>
+</html>

@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZalVerse | زال‌ورس</title>
+    <link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+:root{
+  --bg:#050b16;
+  --card:rgba(13,27,46,.78);
+  --line:rgba(120,190,255,.16);
+  --line2:rgba(120,190,255,.32);
+  --txt:#e8f2ff;
+  --muted:#93a9c4;
+  --accent:#38bdf8;
+  --accent2:#22d3ee;
+  --accent-soft:rgba(56,189,248,.10);
+  --accent-glow:rgba(56,189,248,.45);
+  --radius:20px;
+  --shadow:0 24px 60px -20px rgba(0,0,0,.75);
+}
+body.theme-ear{--accent:#fbbf24;--accent2:#f59e0b;--accent-soft:rgba(251,191,36,.10);--accent-glow:rgba(251,191,36,.42)}
+body.theme-nose{--accent:#34d399;--accent2:#10b981;--accent-soft:rgba(52,211,153,.10);--accent-glow:rgba(52,211,153,.42)}
+body.theme-tongue{--accent:#f472b6;--accent2:#ec4899;--accent-soft:rgba(244,114,182,.10);--accent-glow:rgba(244,114,182,.42)}
+body.theme-bone{--accent:#e2c799;--accent2:#d4a85f;--accent-soft:rgba(226,199,153,.10);--accent-glow:rgba(226,199,153,.40)}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(1100px 620px at 78% -10%, var(--accent-soft), transparent 60%),
+    radial-gradient(900px 520px at 10% 8%, rgba(167,139,250,.13), transparent 60%),
+    radial-gradient(800px 800px at 50% 120%, rgba(14,165,233,.10), transparent 60%),
+    linear-gradient(180deg,#050b16,#03070f 60%,#050b16);
+  color:var(--txt);
+  font-family:"Vazirmatn","Segoe UI",Tahoma,sans-serif;
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:34px 34px;
+  mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 78%);
+}
+a{color:inherit}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:22px 20px 90px}
+
+.home-btn{
+  position:fixed;top:16px;left:0;z-index:9998;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;
+  background:linear-gradient(135deg,#00d2ff,#0066ff);
+  color:#fff;text-decoration:none;font-weight:700;font-size:14px;
+  border-radius:0 15px 15px 0;
+  box-shadow:0 0 15px rgba(0,210,255,.45);
+  transition:padding .25s, box-shadow .25s;
+}
+.home-btn:hover{padding-left:34px;box-shadow:0 0 26px rgba(0,210,255,.85)}
+
+header.hero{text-align:center;padding:12px 0 6px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:999px;
+  border:1px solid var(--line2);
+  background:var(--accent-soft);
+  color:#d9ecff;font-size:12.5px;letter-spacing:.3px;
+}
+h1{
+  margin:16px 0 6px;
+  font-size:clamp(26px,4.4vw,44px);
+  font-weight:800;letter-spacing:-.4px;
+  background:linear-gradient(100deg,#ffffff 10%,var(--accent) 48%,#c4b5fd 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{color:var(--muted);font-size:15px;margin:0 auto;max-width:680px}
+
+.tabs{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  margin:24px auto 22px;padding:8px;border-radius:18px;
+  border:1px solid var(--line);background:rgba(9,20,36,.6);
+  backdrop-filter:blur(10px);width:fit-content;
+}
+.tab{
+  border:0;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;
+  color:#a9c0d8;background:transparent;padding:10px 20px;border-radius:12px;transition:.22s;
+}
+.tab:hover{color:#e6f4ff;background:var(--accent-soft)}
+.tab.active{
+  color:#04121f;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 8px 22px -6px var(--accent-glow);
+}
+.panel{display:none}
+.panel.active{display:block;animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);backdrop-filter:blur(14px);min-width:0;
+}
+.card-head{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.card-head h2{margin:0;font-size:17px;font-weight:700}
+.card-head .hint{margin-inline-start:auto;color:var(--muted);font-size:12.5px;text-align:left}
+.card-body{padding:18px 20px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);flex:0 0 auto}
+
+.grid-2{display:grid;grid-template-columns:1.9fr .95fr;gap:18px;align-items:start}
+.grid-2 > *{min-width:0}
+@media (max-width:980px){.grid-2{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .wrap{padding-top:10px}
+  header.hero{padding-top:46px}
+  .home-btn{padding:9px 15px;font-size:12px;top:8px}
+  .anatomy-svg .label{display:none}
+  .tabs{width:100%;margin-inline:0}
+  .tab{flex:1 1 40%;padding:9px 8px;font-size:13px}
+  .card-body{padding:14px}
+}
+
+.stage{
+  position:relative;padding:6px 4px 0;max-width:100%;
+  background:
+    radial-gradient(circle at 50% 45%, var(--accent-soft), transparent 62%),
+    linear-gradient(180deg, rgba(4,10,20,.65), rgba(4,10,20,.2));
+  border-radius:var(--radius) var(--radius) 0 0;
+  overflow-x:auto;overflow-y:hidden;
+}
+.stage::-webkit-scrollbar{height:8px}
+.stage::-webkit-scrollbar-thumb{background:var(--accent-glow);border-radius:99px}
+.anatomy-svg{display:block;width:100%;height:auto}
+.anatomy-svg .part{cursor:pointer;transition:filter .25s}
+.anatomy-svg .part:hover{filter:drop-shadow(0 0 9px var(--accent-glow))}
+.anatomy-svg .hot{filter:drop-shadow(0 0 13px var(--accent-glow))}
+.anatomy-svg .lbl{
+  font-size:17px;font-family:"Vazirmatn",Tahoma,sans-serif;fill:#d7e7f8;
+  paint-order:stroke;stroke:rgba(3,10,20,.9);stroke-width:3px;
+}
+.anatomy-svg .label{cursor:pointer}
+.anatomy-svg .label:hover .lbl,.anatomy-svg .label.hot-lbl .lbl{fill:var(--accent)}
+.anatomy-svg .leader{stroke:rgba(125,211,252,.5);stroke-width:1.2;stroke-dasharray:3 4;fill:none}
+.anatomy-svg .label:hover .leader,.anatomy-svg .label.hot-lbl .leader{stroke:var(--accent);stroke-dasharray:none}
+.anatomy-svg .pin{fill:var(--accent)}
+.anatomy-svg text{cursor:pointer}
+
+.info-panel .p-title{font-size:20px;font-weight:800;margin:0 0 4px;color:#eaf6ff}
+.tag{
+  display:inline-block;font-size:11.5px;color:var(--accent);
+  border:1px solid var(--line2);background:var(--accent-soft);
+  padding:2px 10px;border-radius:999px;margin-bottom:12px;
+}
+.info-panel p{margin:0 0 12px;color:#c7d9ec;font-size:14px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.facts li{
+  display:flex;gap:9px;font-size:13.3px;color:#aec6dd;
+  background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:8px 11px;
+}
+.facts li::before{content:"◆";color:var(--accent);font-size:9px;line-height:2.4}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.chip{
+  border:1px solid var(--line);background:rgba(11,26,45,.8);
+  color:#b9d3ea;font-family:inherit;font-size:12.5px;
+  padding:6px 12px;border-radius:999px;cursor:pointer;transition:.18s;
+}
+.chip:hover{border-color:var(--line2);color:#e9f6ff}
+.chip.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0a1018;border-color:transparent;font-weight:700}
+
+.controls{display:grid;gap:16px}
+.control label,.control .row-label{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font-size:13.5px;color:#cfe2f4;margin-bottom:6px;
+}
+.control .val{
+  font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);border:1px solid var(--line);
+  padding:1px 10px;border-radius:8px;font-size:12.5px;min-width:66px;text-align:center;
+}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent2),var(--accent));outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:#eaf8ff;border:3px solid var(--accent);
+  box-shadow:0 0 0 4px var(--accent-soft),0 4px 12px rgba(0,0,0,.5);cursor:pointer;
+}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#eaf8ff;border:3px solid var(--accent)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;background:rgba(5,14,26,.7);padding:5px;border-radius:12px;border:1px solid var(--line)}
+.seg button{
+  flex:1 1 auto;border:0;background:transparent;color:#a5c0d9;font-family:inherit;
+  font-size:12.8px;padding:8px 12px;border-radius:9px;cursor:pointer;transition:.18s;white-space:nowrap;
+}
+.seg button:hover{color:#eaf7ff;background:var(--accent-soft)}
+.seg button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04131f;font-weight:700}
+
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:13px;color:#cfe2f4}
+.toggle{position:relative;width:46px;height:25px;border-radius:99px;background:#1e3350;border:1px solid var(--line2);cursor:pointer;transition:.2s;flex:0 0 auto}
+.toggle::after{content:"";position:absolute;top:2px;right:2px;width:19px;height:19px;border-radius:50%;background:#94a9c0;transition:.22s}
+.toggle.on{background:linear-gradient(135deg,var(--accent2),var(--accent))}
+.toggle.on::after{right:23px;background:#fff}
+
+.lab{display:grid;grid-template-columns:1.35fr .9fr;gap:16px;align-items:start}
+@media (max-width:980px){.lab{grid-template-columns:1fr}}
+.canvas-box{
+  position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(circle at 50% 40%, var(--accent-soft), rgba(3,9,18,.9) 70%);
+}
+.canvas-box svg{display:block;width:100%;height:auto}
+.badge{
+  position:absolute;top:10px;right:12px;font-size:11.5px;color:#d9ecff;
+  background:rgba(4,12,24,.8);border:1px solid var(--line2);border-radius:999px;padding:3px 11px;
+}
+.note{
+  margin-top:12px;font-size:13px;color:#a9c2da;
+  background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:10px 13px;
+}
+.note b{color:var(--accent)}
+.readouts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ro{background:rgba(4,12,24,.7);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.ro .k{font-size:11.5px;color:var(--muted)}
+.ro .v{font-size:15px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin-top:7px}
+.bar > i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .2s}
+.bar.green > i{background:linear-gradient(90deg,#34d399,#10b981)}
+.bar.amber > i{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+.bar.pink > i{background:linear-gradient(90deg,#f472b6,#ec4899)}
+
+.btn{
+  border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:13.5px;
+  padding:10px 20px;border-radius:12px;color:#0a1018;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 10px 24px -10px var(--accent-glow);transition:.2s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line2);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.footer-note{text-align:center;color:#6d87a0;font-size:12px;margin-top:26px}
+
+/* groups / lists for the skeleton */
+.group-title{font-size:12.5px;color:var(--muted);margin:14px 0 6px;letter-spacing:.2px}
+.bone-list{display:flex;flex-wrap:wrap;gap:6px}
+.bone-list .chip{font-size:12px;padding:5px 10px}
+.num-pin{cursor:pointer}
+.num-pin circle{fill:rgba(5,14,26,.9);stroke:var(--accent);stroke-width:1.3}
+.num-pin text{fill:#eaf7ff;font-size:9.5px;font-weight:700;font-family:"Vazirmatn",Tahoma}
+.num-pin:hover circle,.num-pin.hot circle{fill:var(--accent);stroke:#fff}
+.num-pin:hover text,.num-pin.hot text{fill:#0a1018}
+
+/* mini cards */
+.mini-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (max-width:760px){.mini-grid-2{grid-template-columns:1fr}}
+.mini-card{
+  border:1px solid var(--line);border-radius:16px;padding:14px 16px;
+  background:rgba(6,16,30,.66);
+}
+.mini-card h3{margin:0 0 6px;font-size:14.5px;color:#eaf6ff}
+.mini-card p{margin:0;font-size:13px;color:#aec6dd}
+.mini-card .big{font-size:22px;font-weight:800;color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px}
+
+/* ---- page specific styles ---- */
+  .zone{cursor:pointer;transition:opacity .25s,filter .25s}
+  .zone-on{filter:drop-shadow(0 0 10px rgba(244,114,182,.95));opacity:1 !important}
+  .bud{transition:r .25s,opacity .25s}
+  .pulse circle{animation:budPulse 1.1s ease-in-out infinite}
+  @keyframes budPulse{0%,100%{opacity:.45}50%{opacity:1}}
+</style>
+</head>
+<body class="theme-tongue">
+
+<a href="../index.html" class="home-btn">← بازگشت به صفحه اصلی</a>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">◆ زبان و چشایی</div>
+    <h1>شبیه‌ساز آموزشی زبان انسان</h1>
+    <p class="sub">جوانه‌های چشایی را ببین، نواحی مختلف زبان را بررسی کن و با آزمایش بفهم چرا زبان خشک مزه را حس نمی‌کند.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-panel="anatomy" role="tab" aria-selected="true">۱. ساختمان زبان</button>
+    <button class="tab" data-panel="lab" role="tab" aria-selected="false">۲. آزمایش چشایی</button>
+  </nav>
+
+  <section class="panel active" id="panel-anatomy">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <i class="dot"></i>
+          <h2>سطح زبان</h2>
+          <span class="hint">روی هر بخش یا نام آن کلیک کن</span>
+        </div>
+        <div class="stage">
+          <svg class="anatomy-svg" id="tongueSvg" viewBox="0 0 900 560" aria-label="سطح زبان با نواحی چشایی و جوانه‌ها">
+            <defs>
+              <linearGradient id="tongueG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fb9fc5"/>
+                <stop offset="45%" stop-color="#e8669f"/>
+                <stop offset="100%" stop-color="#a82a63"/>
+              </linearGradient>
+              <linearGradient id="mouthG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2b101d"/>
+                <stop offset="100%" stop-color="#12060b"/>
+              </linearGradient>
+              <linearGradient id="lipG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f3a6c4"/>
+                <stop offset="100%" stop-color="#b03a6c"/>
+              </linearGradient>
+              <clipPath id="tongueClip">
+                <path d="M450 92 C 350 92 285 162 282 257 C 279 347 340 432 450 450 C 560 432 621 347 618 257 C 615 162 550 92 450 92 Z"/>
+              </clipPath>
+              <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="7" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <circle cx="450" cy="275" r="250" fill="none" stroke="rgba(244,114,182,.13)" stroke-width="1" stroke-dasharray="2 8"/>
+            <circle cx="450" cy="275" r="222" fill="none" stroke="rgba(244,114,182,.06)" stroke-width="1"/>
+
+            <!-- mouth -->
+            <path d="M450 34 C 298 34 176 136 166 268 C 156 400 278 518 450 528 C 622 518 744 400 734 268 C 724 136 602 34 450 34 Z"
+                  fill="url(#mouthG)" stroke="url(#lipG)" stroke-width="16"/>
+
+            <!-- tongue -->
+            <path d="M450 92 C 350 92 285 162 282 257 C 279 347 340 432 450 450 C 560 432 621 347 618 257 C 615 162 550 92 450 92 Z"
+                  fill="url(#tongueG)" stroke="#ffd1e3" stroke-width="2"/>
+
+            <!-- zones -->
+            <g clip-path="url(#tongueClip)">
+              <g class="zone" data-key="tip">
+                <path d="M450 92 C 380 92 338 132 334 178 L 566 178 C 562 132 520 92 450 92 Z" fill="#fb7185" opacity=".35"/>
+              </g>
+              <g class="zone" data-key="sides">
+                <path d="M282 257 C 284 320 303 372 334 404 L 388 360 C 360 330 344 294 344 250 Z" fill="#f59e0b" opacity=".30"/>
+                <path d="M618 257 C 616 320 597 372 566 404 L 512 360 C 540 330 556 294 556 250 Z" fill="#60a5fa" opacity=".28"/>
+              </g>
+              <g class="zone" data-key="back">
+                <path d="M338 392 C 365 428 405 448 450 450 C 495 448 535 428 562 392 L 520 340 L 380 340 Z" fill="#a78bfa" opacity=".34"/>
+              </g>
+              <g class="zone" data-key="center">
+                <ellipse cx="450" cy="285" rx="88" ry="70" fill="#fda4af" opacity=".16"/>
+              </g>
+              <path d="M450 100 L 450 440" stroke="#7f1d3a" stroke-width="2" opacity=".22"/>
+              <path d="M330 250 C 390 268 510 268 570 250" fill="none" stroke="#7f1d3a" stroke-width="2" opacity=".2"/>
+            </g>
+
+            <!-- papillae + buds (filled by JS) -->
+            <g id="papillae" clip-path="url(#tongueClip)"></g>
+            <g id="buds" clip-path="url(#tongueClip)"></g>
+
+            <!-- salivary glands -->
+            <g class="part" data-key="glands">
+              <circle cx="672" cy="392" r="24" fill="#fcd34d" opacity=".8" stroke="#fbbf24" stroke-width="1.4"/>
+              <circle cx="646" cy="446" r="19" fill="#fde68a" opacity=".8" stroke="#fbbf24" stroke-width="1.4"/>
+              <circle cx="596" cy="476" r="16" fill="#fef3c7" opacity=".85" stroke="#fbbf24" stroke-width="1.4"/>
+              <path d="M652 404 C 620 400 590 420 566 440" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4 4" opacity=".8"/>
+              <path d="M632 452 C 600 452 574 458 552 462" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4 4" opacity=".8"/>
+              <path d="M588 478 C 562 476 538 470 520 462" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4 4" opacity=".8"/>
+            </g>
+
+            <!-- labels -->
+            <g class="label" data-key="tip">
+              <line class="leader" x1="450" y1="58" x2="450" y2="106"/>
+              <circle class="pin" cx="450" cy="106" r="3"/>
+              <text class="lbl" x="450" y="52" text-anchor="middle">نوک زبان</text>
+            </g>
+            <g class="label" data-key="sides">
+              <line class="leader" x1="792" y1="214" x2="624" y2="264"/>
+              <circle class="pin" cx="624" cy="264" r="3"/>
+              <text class="lbl" x="860" y="208" text-anchor="start">کناره‌های زبان</text>
+            </g>
+            <g class="label" data-key="center">
+              <line class="leader" x1="792" y1="300" x2="552" y2="292"/>
+              <circle class="pin" cx="552" cy="292" r="3"/>
+              <text class="lbl" x="860" y="294" text-anchor="start">وسط زبان</text>
+            </g>
+            <g class="label" data-key="back">
+              <line class="leader" x1="450" y1="548" x2="450" y2="430"/>
+              <circle class="pin" cx="450" cy="430" r="3"/>
+              <text class="lbl" x="450" y="548" text-anchor="middle">انتهای زبان</text>
+            </g>
+            <g class="label" data-key="papillae">
+              <line class="leader" x1="100" y1="196" x2="338" y2="214"/>
+              <circle class="pin" cx="338" cy="214" r="3"/>
+              <text class="lbl" x="24" y="190" text-anchor="end">پرزهای چشایی</text>
+            </g>
+            <g class="label" data-key="buds">
+              <line class="leader" x1="100" y1="318" x2="360" y2="300"/>
+              <circle class="pin" cx="360" cy="300" r="3"/>
+              <text class="lbl" x="24" y="312" text-anchor="end">جوانه‌های چشایی</text>
+            </g>
+            <g class="label" data-key="glands">
+              <line class="leader" x1="792" y1="432" x2="676" y2="400"/>
+              <circle class="pin" cx="676" cy="400" r="3"/>
+              <text class="lbl" x="860" y="426" text-anchor="start">غدد بزاقی</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card info-panel">
+        <div class="card-head"><i class="dot"></i><h2>شناسنامه بخش</h2></div>
+        <div class="card-body">
+          <span class="tag" id="partTag">بخش</span>
+          <p class="p-title" id="partTitle">نوک زبان</p>
+          <p id="partDesc"></p>
+          <ul class="facts" id="partFacts"></ul>
+          <div class="chips" id="partChips"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mini-grid-2" style="margin-top:18px">
+      <div class="mini-card">
+        <h3>نقشه مزه‌ها</h3>
+        <p>نوک زبان به <b style="color:var(--accent)">شیرین</b>، انتهای آن به <b style="color:var(--accent)">تلخ</b> و کناره‌ها به <b style="color:var(--accent)">شور و ترش</b> حساسیت بیشتری دارند. البته همه نواحی می‌توانند همه مزه‌ها را تا حدی حس کنند؛ فقط حساسیت آن‌ها متفاوت است.</p>
+      </div>
+      <div class="mini-card">
+        <h3>زبان باید مرطوب باشد</h3>
+        <p>جوانه‌های چشایی در محیط مرطوب کار می‌کنند. سه جفت غدد بزاقی (زیرزبانی، بناگوشی و زیرفکی) بزاق را به دهان می‌ریزند. با زبان خشک، پیام چشایی ساخته نمی‌شود.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-lab">
+    <div class="card">
+      <div class="card-head"><i class="dot"></i><h2>آزمایش — حس مزه</h2><span class="hint">یک مزه را انتخاب کن</span></div>
+      <div class="card-body">
+        <div class="seg" id="tasteSeg" style="max-width:620px">
+          <button class="active" data-taste="sweet">شیرین</button>
+          <button data-taste="salty">شور</button>
+          <button data-taste="sour">ترش</button>
+          <button data-taste="bitter">تلخ</button>
+        </div>
+
+        <div class="canvas-box" style="margin-top:14px">
+          <svg viewBox="0 0 820 360" id="tasteSvg" aria-label="نواحی چشایی زبان">
+            <rect width="820" height="360" fill="#050d18"/>
+            <g stroke="rgba(244,114,182,.09)" stroke-width="1">
+              <line x1="0" y1="90" x2="820" y2="90"/><line x1="0" y1="180" x2="820" y2="180"/><line x1="0" y1="270" x2="820" y2="270"/>
+            </g>
+            <path d="M410 30 C 320 30 265 95 262 175 C 259 255 320 325 410 340 C 500 325 561 255 558 175 C 555 95 500 30 410 30 Z"
+                  fill="rgba(244,114,182,.16)" stroke="#f472b6" stroke-width="2"/>
+            <g id="labZones">
+              <path class="zone" data-taste="sweet" d="M410 30 C 350 30 310 62 305 104 L 515 104 C 510 62 470 30 410 30 Z" fill="#fb7185" opacity=".45"/>
+              <path class="zone" data-taste="salty" d="M262 175 C 264 232 282 278 312 306 L 355 262 C 332 238 318 208 318 172 Z" fill="#f59e0b" opacity=".42"/>
+              <path class="zone" data-taste="sour" d="M558 175 C 556 232 538 278 508 306 L 465 262 C 488 238 502 208 502 172 Z" fill="#60a5fa" opacity=".42"/>
+              <path class="zone" data-taste="bitter" d="M312 300 C 338 328 372 340 410 340 C 448 340 482 328 508 300 L 470 260 L 350 260 Z" fill="#a78bfa" opacity=".46"/>
+            </g>
+            <g id="labBuds"></g>
+            <text x="410" y="92" text-anchor="middle" font-size="12.5" fill="#fecdd3" font-family="Vazirmatn,Tahoma">شیرین</text>
+            <text x="292" y="215" text-anchor="middle" font-size="12.5" fill="#fcd34d" font-family="Vazirmatn,Tahoma">شور</text>
+            <text x="528" y="215" text-anchor="middle" font-size="12.5" fill="#93c5fd" font-family="Vazirmatn,Tahoma">ترش</text>
+            <text x="410" y="300" text-anchor="middle" font-size="12.5" fill="#c4b5fd" font-family="Vazirmatn,Tahoma">تلخ</text>
+            <text x="760" y="330" text-anchor="end" font-size="11.5" fill="#64748b" font-family="Vazirmatn,Tahoma" id="labHint">جوانه‌های چشایی</text>
+          </svg>
+          <span class="badge" id="tasteBadge">شیرین</span>
+        </div>
+
+        <div class="controls" style="margin-top:16px;max-width:620px">
+          <div class="control">
+            <label for="tastePower">شدت مزه <span class="val" id="powerVal">۷۰٪</span></label>
+            <input type="range" id="tastePower" min="0" max="100" value="70">
+          </div>
+          <div class="row">
+            <div class="switch" style="flex:1 1 240px">
+              <span>زبان خشک است</span>
+              <span class="toggle" id="dryToggle" role="switch" aria-checked="false" tabindex="0"></span>
+            </div>
+            <button class="btn ghost" id="salivaBtn">بزاق ترشح کن</button>
+          </div>
+        </div>
+
+        <div class="readouts" style="max-width:620px">
+          <div class="ro"><div class="k">پیام چشایی</div><div class="v" id="tasteVal">۷۰٪</div><div class="bar pink"><i id="tasteBar" style="width:70%"></i></div></div>
+          <div class="ro"><div class="k">محل تفسیر</div><div class="v" style="font-size:13px">مغز</div></div>
+        </div>
+        <div class="note" id="tasteMsg">مواد شیمیایی غذا جوانه‌های چشایی را تحریک می‌کنند. پیام آن‌ها به مغز می‌رود و مغز آن را به شکل «شیرین» تفسیر می‌کند.</div>
+      </div>
+    </div>
+
+    <div class="mini-grid-2" style="margin-top:18px">
+      <div class="mini-card">
+        <h3>جوانه چشایی چیست؟</h3>
+        <p>روی زبان هزاران جوانه چشایی وجود دارد و در هر جوانه ده‌ها سلول چشایی است. این سلول‌ها مواد شیمیایی حل‌شده در بزاق را می‌شناسند.</p>
+      </div>
+      <div class="mini-card">
+        <h3>بو و مزه، با هم</h3>
+        <p>حس چشایی با بویایی ارتباط نزدیک دارد. بخش زیادی از آنچه «مزه» می‌نامیم از بو می‌آید؛ به همین دلیل با بینی گرفته، غذا بی‌مزه می‌شود.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="footer-note">شبیه‌ساز آموزشی زبان انسان</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var FA = "۰۱۲۳۴۵۶۷۸۹";
+  function fa(n) { return String(n).replace(/[0-9]/g, function (d) { return FA[+d]; }); }
+
+  function initTabs() {
+    $$(".tab").forEach(function (t) {
+      t.addEventListener("click", function () {
+        $$(".tab").forEach(function (x) { x.classList.remove("active"); x.setAttribute("aria-selected", "false"); });
+        t.classList.add("active"); t.setAttribute("aria-selected", "true");
+        $$(".panel").forEach(function (p) { p.classList.remove("active"); });
+        var panel = $("panel-" + t.dataset.panel);
+        if (panel) panel.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  }
+
+  function initAnatomy(cfg) {
+    var svg = $(cfg.svgId);
+    var chipWrap = $(cfg.chipsId);
+    var parts = cfg.parts;
+    var order = cfg.order;
+    var current = null;
+
+    function select(key) {
+      var p = parts[key]; if (!p) return;
+      current = key;
+      $(cfg.tagId).textContent = p.tag;
+      $(cfg.titleId).textContent = p.name;
+      $(cfg.descId).textContent = p.desc;
+      var ul = $(cfg.factsId); ul.innerHTML = "";
+      p.facts.forEach(function (f) {
+        var li = document.createElement("li"); li.textContent = f; ul.appendChild(li);
+      });
+      $$(".chip", chipWrap).forEach(function (c) { c.classList.toggle("active", c.dataset.key === key); });
+      $$("[data-key]", svg).forEach(function (el) {
+        el.classList.toggle("hot", el.getAttribute("data-key") === key);
+        el.classList.toggle("hot-lbl", el.classList.contains("label") && el.getAttribute("data-key") === key);
+      });
+      $$(".num-pin", svg).forEach(function (el) {
+        el.classList.toggle("hot", el.getAttribute("data-key") === key);
+      });
+      if (typeof cfg.onSelect === "function") cfg.onSelect(key);
+    }
+
+    order.forEach(function (k) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.dataset.key = k;
+      b.textContent = parts[k].name;
+      b.addEventListener("click", function () { select(k); });
+      chipWrap.appendChild(b);
+    });
+
+    svg.addEventListener("click", function (e) {
+      var g = e.target.closest("[data-key]");
+      if (g) select(g.getAttribute("data-key"));
+    });
+
+    if (cfg.mobileViewBox) {
+      var mq = window.matchMedia("(max-width:760px)");
+      function fit() { svg.setAttribute("viewBox", mq.matches ? cfg.mobileViewBox : cfg.viewBox); }
+      if (mq.addEventListener) mq.addEventListener("change", fit); else mq.addListener(fit);
+      fit();
+    }
+
+    select(cfg.defaultKey || order[0]);
+    return { select: select };
+  }
+
+  window.Lesson = { $: $, $$: $$, fa: fa, initTabs: initTabs, initAnatomy: initAnatomy };
+})();
+
+/* ---- page specific logic ---- */
+(function(){
+  "use strict";
+  var $ = Lesson.$, $$ = Lesson.$$, fa = Lesson.fa;
+  Lesson.initTabs();
+
+  var PARTS = {
+    tip:{tag:"ناحیه چشایی", name:"نوک زبان", desc:"بخش جلویی زبان. به مزه شیرین حساسیت بیشتری دارد.", facts:["جوانه‌های چشایی زیادی در آن قرار دارد.","برای چشیدن بستنی و شیرینی مهم است.","همه مزه‌ها را تا حدی حس می‌کند."]},
+    sides:{tag:"ناحیه چشایی", name:"کناره‌های زبان", desc:"دو طرف زبان. به مزه‌های شور و ترش حساسیت بیشتری دارند.", facts:["جوانه‌های چشایی در کناره‌ها فراوان‌اند.","برای چشیدن نمک و آبلیمو مهم‌اند.","همه مزه‌ها را تا حدی حس می‌کنند."]},
+    center:{tag:"ناحیه چشایی", name:"وسط زبان", desc:"بخش میانی زبان. گیرنده‌های چشایی در آن کمتر است و مزه‌ها کمتر حس می‌شوند.", facts:["تراکم جوانه‌ها از نوک و کناره‌ها کمتر است.","برای تشخیص مزه‌های ظریف نقش کمتری دارد."]},
+    back:{tag:"ناحیه چشایی", name:"انتهای زبان", desc:"بخش پشتی زبان. به مزه تلخ حساسیت بیشتری دارد.", facts:["حساسیت به تلخ می‌تواند از بدن محافظت کند.","جوانه‌های چشایی در این ناحیه بزرگ‌ترند."]},
+    papillae:{tag:"ساختار سطح", name:"پرزهای چشایی", desc:"برجستگی‌های ریز سطح زبان که جوانه‌های چشایی در آن‌ها قرار دارند.", facts:["سطح زبان را زبر می‌کنند.","به جابه‌جایی غذا کمک می‌کنند.","جوانه‌های چشایی در اطراف آن‌ها هستند."]},
+    buds:{tag:"سلول حسی", name:"جوانه‌های چشایی", desc:"گروه‌هایی از سلول‌های چشایی که مواد شیمیایی غذا را می‌شناسند.", facts:["در هر جوانه ده‌ها سلول چشایی وجود دارد.","در محیط مرطوب کار می‌کنند.","پیام آن‌ها به مغز می‌رود."]},
+    glands:{tag:"غدد", name:"غدد بزاقی", desc:"سه جفت غدد (زیرزبانی، بناگوشی و زیرفکی) که بزاق را به دهان می‌ریزند.", facts:["بزاق غذا را حل می‌کند تا مزه آن حس شود.","دهان را مرطوب نگه می‌دارد.","به هضم غذا هم کمک می‌کند."]}
+  };
+  Lesson.initAnatomy({
+    svgId:"tongueSvg", chipsId:"partChips", parts:PARTS,
+    order:["tip","sides","center","back","papillae","buds","glands"],
+    tagId:"partTag", titleId:"partTitle", descId:"partDesc", factsId:"partFacts",
+    defaultKey:"tip", viewBox:"0 0 900 560", mobileViewBox:"140 25 620 530"
+  });
+
+  /* papillae + taste buds */
+  var pap = $("papillae"), buds = $("buds");
+  var seed = 7;
+  function rnd(){ seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  for (var i=0;i<260;i++){
+    var a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 0.94;
+    var cx = 450 + Math.cos(a) * 168 * r;
+    var cy = 270 + Math.sin(a) * 176 * r;
+    var c = document.createElementNS("http://www.w3.org/2000/svg","circle");
+    c.setAttribute("cx", cx.toFixed(1)); c.setAttribute("cy", cy.toFixed(1));
+    c.setAttribute("r", (1.2 + rnd()*1.6).toFixed(1));
+    c.setAttribute("fill", "#7f1d3a"); c.setAttribute("opacity", (0.16 + rnd()*0.18).toFixed(2));
+    pap.appendChild(c);
+  }
+  seed = 21;
+  for (var j=0;j<26;j++){
+    var ang = rnd() * Math.PI * 2, rad = Math.sqrt(rnd()) * 0.8;
+    var bx = 450 + Math.cos(ang) * 160 * rad;
+    var by = 270 + Math.sin(ang) * 168 * rad;
+    var g = document.createElementNS("http://www.w3.org/2000/svg","g");
+    g.setAttribute("class","bud");
+    var cc = document.createElementNS("http://www.w3.org/2000/svg","circle");
+    cc.setAttribute("cx",bx.toFixed(1)); cc.setAttribute("cy",by.toFixed(1));
+    cc.setAttribute("r","3.2"); cc.setAttribute("fill","#fff1f2"); cc.setAttribute("opacity",".85");
+    var ring = document.createElementNS("http://www.w3.org/2000/svg","circle");
+    ring.setAttribute("cx",bx.toFixed(1)); ring.setAttribute("cy",by.toFixed(1));
+    ring.setAttribute("r","5.2"); ring.setAttribute("fill","none");
+    ring.setAttribute("stroke","#fda4af"); ring.setAttribute("stroke-width","1");
+    g.appendChild(ring); g.appendChild(cc); buds.appendChild(g);
+  }
+
+  /* ---- taste lab ---- */
+  var taste = "sweet";
+  var NAMES = {sweet:"شیرین", salty:"شور", sour:"ترش", bitter:"تلخ"};
+  var tastePower = $("tastePower"), powerVal = $("powerVal"), tasteVal = $("tasteVal");
+  var tasteBar = $("tasteBar"), tasteMsg = $("tasteMsg"), tasteBadge = $("tasteBadge");
+  var dryToggle = $("dryToggle"), salivaBtn = $("salivaBtn"), labZones = $$("#labZones .zone");
+  var dry = false, labBuds = $("labBuds"), labSeed = 33, pulseTimer = null;
+
+  function lrnd(){ labSeed = (labSeed * 9301 + 49297) % 233280; return labSeed / 233280; }
+  function drawLabBuds(){
+    labBuds.innerHTML = "";
+    for (var k=0;k<34;k++){
+      var ang = lrnd()*Math.PI*2, rad = Math.sqrt(lrnd())*0.82;
+      var bx = 410 + Math.cos(ang)*130*rad, by = 185 + Math.sin(ang)*132*rad;
+      var cc = document.createElementNS("http://www.w3.org/2000/svg","circle");
+      cc.setAttribute("class","bud"); cc.setAttribute("cx",bx.toFixed(1)); cc.setAttribute("cy",by.toFixed(1));
+      cc.setAttribute("r","3"); cc.setAttribute("fill","#fff1f2"); cc.setAttribute("opacity",".75");
+      labBuds.appendChild(cc);
+    }
+  }
+  drawLabBuds();
+
+  function signal(){
+    var v = +tastePower.value;
+    if (dry) v *= 0.22;
+    return Math.round(v);
+  }
+  function paint(){
+    var v = signal();
+    tasteVal.textContent = fa(v) + "٪";
+    tasteBar.style.width = v + "%";
+    labZones.forEach(function(z){ z.classList.toggle("zone-on", z.dataset.taste === taste); });
+    labBuds.querySelectorAll(".bud").forEach(function(b){
+      b.setAttribute("r", (2.2 + v/40).toFixed(1));
+      b.setAttribute("opacity", (0.25 + v/130).toFixed(2));
+    });
+    if (dry){
+      tasteMsg.innerHTML = "<b>زبان خشک است:</b> مواد شیمیایی غذا در بزاق حل نمی‌شوند. جوانه‌های چشایی تحریک نمی‌شوند و پیام چشایی ساخته نمی‌شود. با ترشح بزاق، مزه دوباره حس می‌شود.";
+    } else {
+      var extra = taste === "sweet" ? "نوک زبان بیشترین حساسیت را دارد."
+        : taste === "bitter" ? "انتهای زبان بیشترین حساسیت را دارد."
+        : "کناره‌های زبان بیشترین حساسیت را دارند.";
+      tasteMsg.innerHTML = "<b>مزه " + NAMES[taste] + ":</b> مواد شیمیایی غذا در بزاق حل می‌شوند، جوانه‌های چشایی را تحریک می‌کنند و پیام به مغز می‌رود. " + extra;
+    }
+  }
+  function chooseTaste(t){
+    taste = t; tasteBadge.textContent = NAMES[t];
+    $$("#tasteSeg button").forEach(function(b){ b.classList.toggle("active", b.dataset.taste === t); });
+    paint();
+  }
+  $$("#tasteSeg button").forEach(function(b){
+    b.addEventListener("click", function(){ chooseTaste(b.dataset.taste); });
+  });
+  tastePower.addEventListener("input", function(){ powerVal.textContent = fa(tastePower.value) + "٪"; paint(); });
+  function setDry(on){
+    dry = on;
+    dryToggle.classList.toggle("on", dry);
+    dryToggle.setAttribute("aria-checked", String(dry));
+    paint();
+  }
+  dryToggle.addEventListener("click", function(){ setDry(!dry); });
+  dryToggle.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); setDry(!dry); } });
+  salivaBtn.addEventListener("click", function(){
+    if (!dry){ tasteMsg.innerHTML = "<b>دهان مرطوب است.</b> بزاق کافی است و جوانه‌های چشایی پیام می‌فرستند."; return; }
+    setDry(false);
+    tasteMsg.innerHTML = "<b>بزاق ترشح شد:</b> غذا حل می‌شود و جوانه‌های چشایی دوباره پیام می‌فرستند.";
+  });
+  chooseTaste("sweet");
+})();
+</script>
+<script src="MusicPlayer.js"></script>
+</body>
+</html>

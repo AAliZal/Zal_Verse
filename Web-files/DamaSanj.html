@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <title>ZalVerse | زال‌ورس</title>
+    <link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#07101d; --panel:rgba(16,29,48,.88); --panel2:#0d1a2b;
+      --line:rgba(165,196,231,.13); --text:#edf5ff; --muted:#93a8c1;
+      --cyan:#54e5dc; --blue:#69a9ff; --amber:#ffc56e; --red:#ff617e;
+      --glow:0 18px 55px rgba(0,0,0,.28);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:var(--text);font-family:Tahoma,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 52% 38%,#152846 0,#0a1728 38%,var(--bg) 78%);overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(rgba(140,180,220,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(140,180,220,.12) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+    button,input{font:inherit} button{color:inherit}
+    .app{position:relative;z-index:1;max-width:1440px;margin:auto;padding:24px clamp(16px,3vw,42px) 30px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:25px}
+    .brand{display:flex;align-items:center;gap:13px}.brand-mark{height:46px;width:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#52e5da,#4388ff);box-shadow:0 8px 28px #27b5c451;color:#06131d;font-weight:900;font-size:22px}
+    .brand h1{font-size:19px;margin:0 0 4px;letter-spacing:.2px}.brand p{margin:0;color:var(--muted);font-size:12px}
+    .top-actions{display:flex;align-items:center;gap:10px}.live-pill{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:#0d1a2bc9;color:#c5d6e9;font-size:12px}.live-dot{width:8px;height:8px;border-radius:50%;background:#53e5a0;box-shadow:0 0 12px #53e5a0}
+    .home-btn,.ghost-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#102039;color:#cfe4f7;font-size:12px;transition:.2s;cursor:pointer}.home-btn:hover,.ghost-btn:hover{border-color:#55d9dd88;transform:translateY(-1px);background:#162b48}
+    .layout{display:grid;grid-template-columns:minmax(280px,350px) minmax(0,1fr);gap:20px;align-items:stretch}
+    .panel{background:linear-gradient(145deg,rgba(18,34,55,.94),rgba(10,22,38,.94));border:1px solid var(--line);border-radius:22px;box-shadow:var(--glow)}
+    .controls{padding:22px}.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.section-title h2{font-size:15px;margin:0}.eyebrow{color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+    .readout{padding:17px;border:1px solid rgba(84,229,220,.19);border-radius:17px;background:linear-gradient(125deg,rgba(31,70,83,.36),rgba(16,35,57,.56));margin-bottom:19px}.readout-label{display:flex;align-items:center;justify-content:space-between;color:#a8bdd3;font-size:12px}.main-temp{font-size:40px;font-weight:700;letter-spacing:-1px;color:#f2fbff;margin:8px 0 1px;font-variant-numeric:tabular-nums}.main-temp small{font-size:17px;color:var(--cyan);font-weight:500}.range-labels{display:flex;justify-content:space-between;color:#748ba5;font-size:10px;margin-top:11px}.range-wrap{margin-top:12px}.range-wrap input{width:100%;height:5px;direction:ltr;appearance:none;border-radius:99px;background:linear-gradient(90deg,#58d9d4,#ffc66d,#ff617e);outline:none}.range-wrap input::-webkit-slider-thumb{appearance:none;width:17px;height:17px;border-radius:50%;background:#f4fcff;border:4px solid #55ded8;box-shadow:0 0 0 5px #53e5dc25;cursor:grab}.range-wrap input::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#f4fcff;border:4px solid #55ded8;box-shadow:0 0 0 5px #53e5dc25;cursor:grab}
+    .instrument-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}.metric{min-height:82px;padding:13px;border:1px solid var(--line);border-radius:14px;background:rgba(5,14,26,.42)}.metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.metric-icon{color:var(--cyan);font-size:15px}.metric-value{margin-top:9px;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}.metric-value small{font-size:11px;color:#9cb0c5;font-weight:400}
+    .status{display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:13px;background:#15332855;border:1px solid #54e5a02c;margin-bottom:17px}.status-mark{width:9px;height:9px;border-radius:50%;background:#55e5a0;box-shadow:0 0 13px #55e5a0}.status strong{display:block;font-size:12px;color:#8ef0b8}.status span{display:block;color:#91aa9f;font-size:10px;margin-top:4px}.status.warning{background:#392b1455;border-color:#ffc56e44}.status.warning .status-mark{background:var(--amber);box-shadow:0 0 13px var(--amber)}.status.warning strong{color:var(--amber)}.status.danger{background:#3a172455;border-color:#ff617e55}.status.danger .status-mark{background:var(--red);box-shadow:0 0 13px var(--red);animation:pulse 1s infinite}.status.danger strong{color:#ff879b}
+    @keyframes pulse{50%{opacity:.45}}
+    .button-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.action-btn{border:0;border-radius:12px;padding:12px 10px;background:linear-gradient(135deg,#36cbbf,#4389ff);color:#061621;font-weight:700;font-size:12px;cursor:pointer;transition:.2s}.action-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.action-btn.active{background:linear-gradient(135deg,#ffb85d,#f17870);color:#24120c}.reset-btn{border:1px solid var(--line);border-radius:12px;padding:11px 10px;background:#14243a;color:#d6e5f5;cursor:pointer;font-size:12px}.reset-btn:hover{background:#203653}
+    .visual-panel{min-height:610px;position:relative;overflow:hidden;padding:23px 25px 20px;display:flex;flex-direction:column}.visual-panel::before{content:"";position:absolute;width:410px;height:410px;left:50%;top:45%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#2553742d,transparent 69%);pointer-events:none}.visual-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.visual-head h2{font-size:16px;margin:0 0 6px}.visual-head p{font-size:11px;color:var(--muted);margin:0}.mode-badge{border:1px solid #64dcd63c;background:#17334291;padding:8px 11px;border-radius:999px;font-size:10px;color:#91efdf;white-space:nowrap}
+    .instrument-stage{flex:1;min-height:435px;display:grid;place-items:center;position:relative}.instrument{position:relative;z-index:1;transition:filter .25s,transform .25s}.glass-thermo{width:136px;height:390px;border-radius:26px 26px 52px 52px;border:1px solid rgba(208,233,255,.26);background:linear-gradient(115deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 34%,rgba(106,155,197,.1));box-shadow:inset 8px 0 18px #ffffff08,inset -8px 0 18px #0005,0 24px 55px #0007}.glass-thermo:before{content:"";position:absolute;inset:14px 25px 74px;border-radius:24px 24px 15px 15px;border:1px solid #e8f5ff27;background:linear-gradient(90deg,#d7f2ff10,transparent 40%,#d7f2ff0a)}.glass-tube{position:absolute;left:50%;transform:translateX(-50%);top:36px;width:24px;height:270px;border-radius:20px;border:1px solid #dbf3ff50;background:#a3c8df15;overflow:hidden;box-shadow:inset 0 0 10px #0009}.liquid{position:absolute;bottom:0;left:3px;right:3px;height:25%;border-radius:15px 15px 5px 5px;background:linear-gradient(90deg,#ff4f72,#ffae62 54%,#ffe09a);box-shadow:0 0 20px #ff785a;transition:height .25s,filter .25s}.thermo-bulb{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);height:66px;width:66px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffac86,#ff456c 60%,#ac1c52);box-shadow:inset -8px -9px 14px #590d35,0 0 24px #ff536478}.thermo-ticks{position:absolute;right:15px;top:45px;height:250px;width:28px;background:repeating-linear-gradient(to bottom,transparent 0 23px,#d8edff95 24px 25px,transparent 26px 31px);opacity:.65}.thermo-ticks:after{content:"250°\A 200°\A 150°\A 100°\A 50°\A 0°";white-space:pre;position:absolute;right:34px;top:-7px;line-height:50px;color:#b8cce0;font:9px/50px monospace;text-align:left}
+    .digital-meter{width:min(370px,80vw);padding:21px;border-radius:25px;background:linear-gradient(145deg,#263b50,#101c2a 56%,#0a121e);border:1px solid #91b8d644;box-shadow:inset 0 2px 2px #ffffff14,0 25px 55px #0008;transform:rotate(-2deg)}.digital-screen{min-height:188px;padding:20px 18px 15px;border:1px solid #64e6da42;border-radius:16px;background:radial-gradient(ellipse at 50% 0,#1d514f,#0b2328 74%);box-shadow:inset 0 0 24px #0008;text-align:center;position:relative;overflow:hidden}.digital-screen:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,#fff 4px);opacity:.025;pointer-events:none}.digital-brand{font-size:9px;letter-spacing:2px;color:#92b9b5}.digital-number{font:700 clamp(46px,8vw,68px)/1.2 monospace;color:#7cffe0;text-shadow:0 0 18px #41f1cf88;direction:ltr;margin-top:17px}.digital-number small{font-size:20px}.digital-caption{font-size:9px;letter-spacing:2px;color:#83bdb5;margin-top:7px;direction:ltr}.meter-buttons{display:flex;justify-content:space-between;align-items:center;padding:18px 7px 2px}.meter-buttons span{width:12px;height:12px;border-radius:50%;background:linear-gradient(#ff8f78,#a43540);box-shadow:0 0 12px #ff777655}.meter-buttons i{height:7px;width:48px;border-radius:99px;background:#050a10;box-shadow:inset 0 2px 3px #000}
+    .infrared{width:min(340px,78vw);height:235px;position:relative;transform:rotate(-8deg)}.infrared-grip{position:absolute;left:48%;top:100px;width:92px;height:130px;border-radius:17px 17px 28px 28px;transform:rotate(17deg);background:linear-gradient(100deg,#3a526a,#172538 55%,#0b1522);border:1px solid #a6c6e333;box-shadow:inset 4px 0 10px #ffffff10,0 19px 27px #0006}.infrared-body{position:absolute;left:7%;top:25px;width:83%;height:112px;border-radius:27px 35px 30px 22px;background:linear-gradient(155deg,#435b73,#192b40 65%,#0c1726);border:1px solid #b4d2ed44;box-shadow:inset 4px 3px 12px #ffffff12,0 20px 34px #0007}.infrared-nose{position:absolute;left:0;top:52px;width:56px;height:56px;border-radius:18px 8px 8px 18px;background:linear-gradient(90deg,#111d2d,#384c60);border:1px solid #bdd5ec44}.infrared-lens{position:absolute;left:8px;top:62px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ff896d,#ba344f 26%,#17182b 57%,#06111b 68%);box-shadow:0 0 18px #ff615e75}.infrared-screen{position:absolute;right:19px;top:43px;width:119px;height:61px;border-radius:10px;background:#0d2527;border:1px solid #60cfc188;box-shadow:inset 0 0 12px #000;text-align:center;padding-top:8px;color:#72ffe0;font:700 24px monospace;direction:ltr}.infrared-screen small{font-size:9px;display:block;color:#8bbab4;font-weight:400;margin-top:2px}.trigger{position:absolute;left:55%;top:111px;width:26px;height:34px;border-radius:4px 4px 10px 10px;background:#cf5160;transform:rotate(17deg);box-shadow:0 4px 10px #0006}
+    .dial{width:310px;height:310px;border-radius:50%;position:relative;background:radial-gradient(circle at 50% 48%,#1c3147 0 53%,#0b1624 54% 62%,#9fb9cf22 63% 64%,#101e30 65%);border:1px solid #c3d9ec44;box-shadow:inset 0 0 25px #0009,0 25px 55px #0007}.dial:before{content:"";position:absolute;inset:14px;border-radius:50%;border:1px solid #ffffff13}.dial-face{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 225deg at 50% 50%,#d7e8f4 0deg 1deg,transparent 1.3deg 7.3deg);mask:radial-gradient(circle,transparent 0 67%,black 68% 71%,transparent 72%);opacity:.8}.dial-number{position:absolute;font:11px monospace;color:#c1d3e2}.d1{left:49px;bottom:69px}.d2{left:34px;top:142px}.d3{left:73px;top:68px}.d4{right:69px;top:68px}.d5{right:34px;top:142px}.d6{right:49px;bottom:69px}.dial-center{position:absolute;width:18px;height:18px;border-radius:50%;background:#ffbe6d;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;box-shadow:0 0 12px #ffbe6d88}.needle{position:absolute;width:4px;height:112px;left:calc(50% - 2px);top:43px;border-radius:4px;background:linear-gradient(to top,#ffb667 0 82%,#fff1d8);transform-origin:50% 100%;transform:rotate(-135deg);z-index:2;transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 10px #ffb66766}.dial-readout{position:absolute;left:50%;top:61%;transform:translateX(-50%);text-align:center;font:700 24px monospace;color:#e8f5ff;direction:ltr}.dial-readout small{display:block;color:#90a8bd;font:9px Tahoma;margin-top:2px}
+    .stage-foot{position:relative;z-index:1;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;color:#93a9bf;font-size:10px}.foot-chip{padding:8px 11px;border-radius:999px;background:#0a1728aa;border:1px solid var(--line)}.foot-chip b{color:#d6e8fa;font-weight:500}.selector{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}.type-btn{min-height:55px;text-align:right;padding:10px 12px;border-radius:13px;background:#0b1828aa;border:1px solid var(--line);cursor:pointer;transition:.2s}.type-btn:hover{border-color:#69a9ff66;background:#10233a}.type-btn.selected{border-color:#54e5dc88;background:linear-gradient(120deg,#17404380,#10213a);box-shadow:inset 0 0 16px #54e5dc0b}.type-btn strong{font-size:11px;display:block}.type-btn span{font-size:9px;color:var(--muted);display:block;margin-top:5px}
+    .toast{position:fixed;z-index:5;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#152940;border:1px solid var(--line);padding:11px 16px;border-radius:12px;color:#d9eaff;font-size:12px;transition:.25s;box-shadow:var(--glow)}.toast.show{opacity:1;transform:translate(-50%,0)}
+    .shake{animation:shake .12s infinite}@keyframes shake{25%{transform:translate(2px,-1px)}75%{transform:translate(-2px,1px)}}.incident-overlay{position:absolute;inset:0;background:#ff24351d;z-index:2;pointer-events:none;animation:flash .55s 2}@keyframes flash{50%{background:#ff243555}}
+    @media(max-width:900px){.layout{grid-template-columns:1fr}.visual-panel{min-height:590px}.controls{order:2}.visual-panel{order:1}}
+    @media(max-width:560px){.app{padding:16px 12px 24px}.topbar{align-items:flex-start}.top-actions{gap:6px}.live-pill{display:none}.home-btn{padding:9px 10px;font-size:11px}.brand h1{font-size:16px}.brand-mark{width:40px;height:40px}.visual-panel{padding:18px 14px;min-height:555px}.instrument-stage{min-height:380px}.glass-thermo{transform:scale(.87)}.dial{transform:scale(.85)}.selector{gap:6px}.type-btn{padding:9px 8px}.type-btn strong{font-size:10px}.type-btn span{font-size:8px}.main-temp{font-size:34px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">Z</div>
+        <div><h1>ZalVerse <span style="color:#54e5dc">|</span> آزمایشگاه دما</h1><p>میز کنترل و شبیه‌ساز ابزارهای اندازه‌گیری</p></div>
+      </div>
+      <div class="top-actions">
+        <div class="live-pill"><i class="live-dot"></i> شبیه‌سازی فعال</div>
+        <a class="home-btn" href="../index.html" aria-label="بازگشت به صفحه اصلی">⌂ <span>صفحه اصلی</span></a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="panel controls" aria-label="کنترل‌های آزمایشگاه">
+        <div class="section-title"><h2>میز کنترل</h2><span class="eyebrow">CONTROL DESK</span></div>
+        <section class="readout" aria-live="polite">
+          <div class="readout-label"><span>دمای لحظه‌ای</span><span>● زنده</span></div>
+          <div class="main-temp"><span id="tempText">25</span><small> °C</small></div>
+          <div class="range-wrap"><input id="slider" type="range" min="-50" max="250" value="25" aria-label="تنظیم دما از منفی ۵۰ تا ۲۵۰ درجه"></div>
+          <div class="range-labels"><span>−50°</span><span>100°</span><span>250°</span></div>
+        </section>
+
+        <div class="instrument-grid">
+          <div class="metric"><div class="metric-top"><span>فشار محفظه</span><span class="metric-icon">◉</span></div><div class="metric-value"><span id="pressureText">1.31</span> <small>atm</small></div></div>
+          <div class="metric"><div class="metric-top"><span>تشعشع</span><span class="metric-icon">☢</span></div><div class="metric-value"><span id="radText">0</span> <small>mSv</small></div></div>
+          <div class="metric"><div class="metric-top"><span>رطوبت محیط</span><span class="metric-icon">⌁</span></div><div class="metric-value"><span id="humidityText">42</span> <small>%</small></div></div>
+          <div class="metric"><div class="metric-top"><span>حسگر فعال</span><span class="metric-icon">⌖</span></div><div class="metric-value" style="font-size:14px" id="sensorLabel">شیشه‌ای</div></div>
+        </div>
+
+        <div class="status" id="statusBox" role="status">
+          <i class="status-mark"></i><div><strong id="statusTitle">وضعیت پایدار</strong><span id="statusDetail">همهٔ مقادیر در محدودهٔ عادی هستند.</span></div>
+        </div>
+        <div class="button-row">
+          <button class="action-btn" id="coolBtn" type="button">❄ فعال‌سازی خنک‌کننده</button>
+          <button class="reset-btn" id="resetBtn" type="button">↻ بازنشانی</button>
+        </div>
+      </aside>
+
+      <section class="panel visual-panel" aria-label="نمای ابزار اندازه‌گیری">
+        <div class="visual-head"><div><h2 id="instrumentTitle">دماسنج مایع شیشه‌ای</h2><p id="instrumentDescription">نمایشگر ستونی با مایع رنگی و درجه‌بندی دقیق</p></div><span class="mode-badge" id="modeBadge">حالت: عادی</span></div>
+        <div class="instrument-stage" id="stage">
+          <div class="instrument glass-thermo" id="glassView" aria-hidden="true">
+            <div class="thermo-ticks"></div><div class="glass-tube"><div class="liquid" id="liquid"></div></div><div class="thermo-bulb"></div>
+          </div>
+          <div class="instrument digital-meter" id="digitalView" aria-hidden="true" hidden>
+            <div class="digital-screen"><div class="digital-brand">ZALVERSE • PRECISION</div><div class="digital-number"><span id="digitalTemp">25</span><small>°C</small></div><div class="digital-caption">TEMPERATURE / LIVE</div></div>
+            <div class="meter-buttons"><span></span><i></i><span style="background:linear-gradient(#71c6ff,#3473c9);box-shadow:0 0 12px #70bdff55"></span></div>
+          </div>
+          <div class="instrument infrared" id="infraredView" aria-hidden="true" hidden>
+            <div class="infrared-grip"></div><div class="infrared-body"></div><div class="infrared-nose"></div><div class="infrared-lens"></div><div class="infrared-screen"><span id="infraredTemp">25</span>°<small>IR • LIVE</small></div><div class="trigger"></div>
+          </div>
+          <div class="instrument dial" id="dialView" aria-hidden="true" hidden>
+            <div class="dial-face"></div><span class="dial-number d1">−50</span><span class="dial-number d2">0</span><span class="dial-number d3">50</span><span class="dial-number d4">150</span><span class="dial-number d5">200</span><span class="dial-number d6">250</span><div class="needle" id="needle"></div><div class="dial-center"></div><div class="dial-readout"><span id="dialTemp">25</span><small>°C • ANALOG</small></div>
+          </div>
+        </div>
+        <div class="stage-foot"><span class="foot-chip">دقت حسگر: <b id="accuracyText">±0.5 °C</b></span><span class="foot-chip">آخرین به‌روزرسانی: <b id="clockText">--:--:--</b></span><span class="foot-chip">شناسهٔ آزمایش: <b>ZV-2048</b></span></div>
+        <div class="selector" role="group" aria-label="انتخاب نوع دماسنج">
+          <button class="type-btn selected" data-type="glass" type="button" aria-pressed="true"><strong>🌡 مایع شیشه‌ای</strong><span>سنتی و دقیق</span></button>
+          <button class="type-btn" data-type="digital" type="button" aria-pressed="false"><strong>▰ دیجیتال</strong><span>خوانش سریع</span></button>
+          <button class="type-btn" data-type="infrared" type="button" aria-pressed="false"><strong>◉ مادون‌قرمز</strong><span>بدون تماس</span></button>
+          <button class="type-btn" data-type="dial" type="button" aria-pressed="false"><strong>◴ عقربه‌ای</strong><span>صنعتی / آنالوگ</span></button>
+          <button class="type-btn" data-type="probe" type="button"><strong>⌁ پروبی</strong><span>حسگر میله‌ای</span></button>
+          <button class="type-btn" data-type="ambient" type="button"><strong>☼ محیطی</strong><span>پایش هوای اتاق</span></button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+    (() => {
+      const slider = document.getElementById('slider');
+      const tempText = document.getElementById('tempText');
+      const pressureText = document.getElementById('pressureText');
+      const radText = document.getElementById('radText');
+      const statusBox = document.getElementById('statusBox');
+      const statusTitle = document.getElementById('statusTitle');
+      const statusDetail = document.getElementById('statusDetail');
+      const coolBtn = document.getElementById('coolBtn');
+      const toast = document.getElementById('toast');
+      const views = {glass:'glassView', digital:'digitalView', infrared:'infraredView', dial:'dialView'};
+      const typeInfo = {
+        glass:{title:'دماسنج مایع شیشه‌ای',desc:'نمایشگر ستونی با مایع رنگی و درجه‌بندی دقیق',label:'شیشه‌ای',accuracy:'±0.5 °C'},
+        digital:{title:'دماسنج دیجیتال',desc:'نمایش فوری دما با صفحه‌نمایش خوانا و دقیق',label:'دیجیتال',accuracy:'±0.1 °C'},
+        infrared:{title:'دماسنج مادون‌قرمز',desc:'اندازه‌گیری غیرتماسی با حسگر فروسرخ',label:'مادون‌قرمز',accuracy:'±1.0 °C'},
+        dial:{title:'دماسنج عقربه‌ای صنعتی',desc:'گیج آنالوگ مناسب پایش دمای تجهیزات',label:'عقربه‌ای',accuracy:'±1.5 °C'},
+        probe:{title:'دماسنج پروبی',desc:'حسگر میله‌ای برای اندازه‌گیری مستقیم و نقطه‌ای',label:'پروبی',accuracy:'±0.3 °C'},
+        ambient:{title:'دماسنج محیطی',desc:'پایش دما و شرایط هوای محیط آزمایشگاه',label:'محیطی',accuracy:'±0.8 °C'}
+      };
+      let type = 'glass', cooling = false, incident = false, radTimer = null, coolTimer = null, toastTimer = null;
+
+      function setType(next) {
+        type = next;
+        Object.entries(views).forEach(([key,id]) => { document.getElementById(id).hidden = key !== (next in views ? next : 'glass'); });
+        document.querySelectorAll('.type-btn').forEach(btn => {
+          const selected = btn.dataset.type === next;
+          btn.classList.toggle('selected', selected);
+          btn.setAttribute('aria-pressed', String(selected));
+        });
+        const info = typeInfo[next];
+        document.getElementById('instrumentTitle').textContent = info.title;
+        document.getElementById('instrumentDescription').textContent = info.desc;
+        document.getElementById('sensorLabel').textContent = info.label;
+        document.getElementById('accuracyText').textContent = info.accuracy;
+        update();
+      }
+
+      function update() {
+        const value = Number(slider.value);
+        tempText.textContent = value;
+        document.getElementById('digitalTemp').textContent = value;
+        document.getElementById('infraredTemp').textContent = value;
+        document.getElementById('dialTemp').textContent = value;
+        const fill = Math.max(5, Math.min(100, ((value + 50) / 300) * 100));
+        document.getElementById('liquid').style.height = fill + '%';
+        document.getElementById('needle').style.transform = `rotate(${-135 + ((value + 50) / 300) * 270}deg)`;
+        pressureText.textContent = Math.max(.18, 1 + value / 80).toFixed(2);
+        document.getElementById('humidityText').textContent = Math.max(12, Math.min(85, Math.round(46 - value * .12)));
+        document.body.style.setProperty('--heat', Math.max(0, Math.min(1, value / 250)));
+        const stage = document.getElementById('stage');
+        stage.classList.toggle('shake', value >= 150 && !incident);
+        if (incident) return;
+        const badge = document.getElementById('modeBadge');
+        if (value >= 200) {
+          statusBox.className = 'status danger'; statusTitle.textContent = 'هشدار بحرانی'; statusDetail.textContent = 'دمای آزمایش از حد ایمن عبور کرده است.'; badge.textContent = 'حالت: هشدار';
+          triggerIncident();
+        } else if (value >= 120) {
+          statusBox.className = 'status warning'; statusTitle.textContent = 'افزایش دما'; statusDetail.textContent = 'مقدار دما بالاست؛ سامانه را خنک کنید.'; badge.textContent = 'حالت: احتیاط';
+        } else if (value < 0) {
+          statusBox.className = 'status'; statusTitle.textContent = 'دمای زیر صفر'; statusDetail.textContent = 'سامانه در محدودهٔ سرد قرار دارد.'; badge.textContent = 'حالت: سرد';
+        } else {
+          statusBox.className = 'status'; statusTitle.textContent = 'وضعیت پایدار'; statusDetail.textContent = 'همهٔ مقادیر در محدودهٔ عادی هستند.'; badge.textContent = 'حالت: عادی';
+        }
+      }
+
+      function triggerIncident() {
+        if (incident) return;
+        incident = true;
+        const stage = document.getElementById('stage');
+        const flash = document.createElement('div'); flash.className = 'incident-overlay'; stage.appendChild(flash);
+        setTimeout(() => flash.remove(), 1200);
+        document.getElementById('modeBadge').textContent = 'حالت: توقف اضطراری';
+        statusTitle.textContent = 'توقف اضطراری شبیه‌سازی';
+        statusDetail.textContent = 'برای ادامه، دما را بازنشانی کنید.';
+        document.getElementById('radText').textContent = '5';
+        radTimer = setInterval(() => { const n = Number(radText.textContent); if (n >= 35) return clearInterval(radTimer); radText.textContent = String(n + 5); }, 1100);
+        showToast('هشدار: شبیه‌سازی در حالت توقف اضطراری قرار گرفت.');
+      }
+
+      function showToast(text) {
+        toast.textContent = text; toast.classList.add('show');
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+      }
+      function stopCooling() {
+        cooling = false; clearInterval(coolTimer); coolTimer = null;
+        coolBtn.classList.remove('active'); coolBtn.textContent = '❄ فعال‌سازی خنک‌کننده';
+      }
+      coolBtn.addEventListener('click', () => {
+        if (incident) { showToast('ابتدا سامانه را بازنشانی کنید.'); return; }
+        cooling = !cooling;
+        if (cooling) {
+          coolBtn.classList.add('active'); coolBtn.textContent = '■ خاموش‌کردن خنک‌کننده';
+          coolTimer = setInterval(() => { const next = Math.max(-50, Number(slider.value) - 1); slider.value = next; update(); if (next === -50 || incident) stopCooling(); }, 90);
+        } else stopCooling();
+      });
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        stopCooling(); clearInterval(radTimer); radTimer = null; incident = false; slider.value = 25; radText.textContent = '0';
+        document.getElementById('stage').classList.remove('shake'); document.getElementById('stage').querySelector('.incident-overlay')?.remove();
+        update(); showToast('آزمایشگاه به وضعیت اولیه بازگشت.');
+      });
+      slider.addEventListener('input', update);
+      document.querySelectorAll('.type-btn').forEach(btn => btn.addEventListener('click', () => setType(btn.dataset.type)));
+      function tickClock() { document.getElementById('clockText').textContent = new Date().toLocaleTimeString('fa-IR', {hour12:false}); }
+      setInterval(tickClock, 1000); tickClock(); update();
+    })();
+  </script>
+</body>
+</html>

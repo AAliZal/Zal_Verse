@@ -1,0 +1,26 @@
+﻿آرام - روز.png              →  calm-day.png
+آرام - شب.png               →  calm-night.png
+
+جدی - روز.png               →  serious-day.png
+جدی - شب.png                →  serious-night.png
+
+خوش آمد گو - روز.png        →  welcome-day.png
+خوش آمد گو - شب.png         →  welcome-night.png
+
+دوستانه - روز.png           →  friendly-day.png
+دوستانه - شب.png            →  friendly-night.png
+
+راهنما - روز.png            →  guide-day.png
+راهنما - شب.png             →  guide-night.png
+
+متفکر - روز.png             →  thinker-day.png
+متفکر - شب.png              →  thinker-night.png
+
+مشتاق - روز.png             →  eager-day.png
+مشتاق - شب.png              →  eager-night.png
+
+پیشنهاد دهنده - روز.png     →  offer-day.png
+پیشنهاد دهنده - شب.png      →  offer-night.png
+
+کنجکاو - روز.png            →  curious-day.png
+کنجکاو - شب.png             →  curious-night.png
