@@ -1,887 +1,2467 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#05070d">
+
 <title>ZalVerse | زال‌ورس</title>
-    <link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
+
+<link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
+
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
-:root {
-  --bg: #05070d; --panel: rgba(16,22,34,0.84); --border: rgba(100,130,170,0.16);
-  --border-hi: rgba(0,210,255,0.5); --accent: #00d2ff; --accent-2: #00ff88;
-  --warn: #ffb84d; --err: #ff4d6d; --text: #e8eef7; --muted: #7c8aa0;
+
+/* =========================================================
+   TOKENS
+========================================================= */
+
+:root{
+    --bg:       #05070d;
+    --panel:    rgba(11,17,27,.86);
+    --panel-2:  rgba(8,13,21,.72);
+    --stroke:   rgba(110,150,200,.16);
+    --stroke-hi:rgba(0,210,255,.45);
+
+    --cyan:   #00d2ff;
+    --green:  #2ee6a8;
+    --amber:  #ffc048;
+    --red:    #ff4d6d;
+    --violet: #b18cff;
+
+    --text:   #e9f1fb;
+    --muted:  #8798ae;
+    --dim:    #5d6b7e;
+
+    --r: 16px;
 }
-html, body {
-  height: 100%; overflow: hidden; font-family: Tahoma, sans-serif;
-  background: var(--bg); color: var(--text); overscroll-behavior: none; touch-action: manipulation;
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
 }
-body {
-  background-image:
-    radial-gradient(ellipse at 12% 8%, rgba(0,210,255,.10), transparent 55%),
-    radial-gradient(ellipse at 88% 92%, rgba(255,184,77,.08), transparent 55%);
-  padding: 6px;
+
+html, body{ height: 100%; }
+
+body{
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Vazirmatn","IRANSans","Segoe UI",Tahoma,system-ui,sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    overscroll-behavior: none;
+    touch-action: manipulation;
 }
-body::before {
-  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background-image: linear-gradient(rgba(255,255,255,.012) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.012) 1px, transparent 1px);
-  background-size: 44px 44px;
+
+body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(ellipse at 14% 6%, rgba(0,210,255,.10), transparent 55%),
+        radial-gradient(ellipse at 88% 94%, rgba(255,192,72,.07), transparent 52%),
+        linear-gradient(rgba(255,255,255,.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.012) 1px, transparent 1px);
+    background-size: auto, auto, 46px 46px, 46px 46px;
 }
-.app {
-  display: grid; grid-template-columns: 228px 1fr 300px; gap: 10px;
-  height: calc(100dvh - 12px); position: relative; z-index: 1;
+
+/* =========================================================
+   SHELL
+========================================================= */
+
+.app{
+    position: relative;
+    z-index: 1;
+
+    display: grid;
+    grid-template-columns: 246px minmax(0,1fr) 304px;
+    gap: 10px;
+
+    height: 100dvh;
+    padding: 10px;
 }
-.panel {
-  background: var(--panel); backdrop-filter: blur(16px);
-  border: 1px solid var(--border); border-radius: 14px; padding: 12px;
-  overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,.5);
+
+.panel{
+    min-width: 0;
+    min-height: 0;
+
+    padding: 14px;
+
+    background: var(--panel);
+    border: 1px solid var(--stroke);
+    border-radius: var(--r);
+
+    box-shadow: 0 14px 40px rgba(0,0,0,.45);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0,210,255,.3) transparent;
 }
-.panel::-webkit-scrollbar { width: 5px; }
-.panel::-webkit-scrollbar-thumb { background: rgba(0,210,255,.25); border-radius: 3px; }
-.panel-title {
-  font-size: 11.5px; font-weight: 700; color: var(--accent);
-  margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+
+.panel::-webkit-scrollbar{ width: 5px; }
+.panel::-webkit-scrollbar-thumb{
+    background: rgba(0,210,255,.28);
+    border-radius: 99px;
 }
-.mode-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-.mode-btn {
-  display: flex; align-items: center; gap: 8px; text-align: right;
-  padding: 9px 10px; border-radius: 11px; cursor: pointer; font-family: inherit;
-  background: rgba(8,12,20,.45); border: 1px solid transparent; color: var(--muted); transition: .15s;
+
+.brand{
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--stroke);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: var(--dim);
 }
-.mode-btn:hover { border-color: var(--border); color: var(--text); }
-.mode-btn.on { border-color: rgba(0,210,255,.45); background: rgba(0,60,90,.42); color: var(--accent); }
-.mode-btn .ico {
-  width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
-  background: rgba(255,255,255,.06); font-size: 14px; flex-shrink: 0;
+
+.brand-mark{
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    letter-spacing: 0;
+    color: #02131a;
+    background: linear-gradient(135deg, var(--cyan), #2f7dff);
+    box-shadow: 0 0 18px rgba(0,210,255,.45);
 }
-.mode-btn .nm { font-size: 12px; font-weight: 700; display: block; }
-.mode-btn .ds { font-size: 9px; color: var(--muted); display: block; margin-top: 1px; }
-.hint-box {
-  background: rgba(8,12,20,.5); border: 1px solid var(--border); border-radius: 10px;
-  padding: 9px; font-size: 10.5px; line-height: 1.8; color: var(--muted);
+
+.panel-title{
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: .02em;
 }
-.hint-box b { color: var(--text); }
-.stage { display: flex; flex-direction: column; gap: 8px; min-height: 0; min-width: 0; }
-.canvas-wrap {
-  flex: 1; position: relative; min-height: 0; overflow: hidden; border-radius: 14px;
-  border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(10,14,22,.6), rgba(5,7,13,.92));
-  box-shadow: inset 0 0 80px rgba(0,0,0,.5);
-  display: flex; flex-direction: column;
+
+.panel-sub{
+    margin-bottom: 10px;
+    font-size: 10.5px;
+    color: var(--dim);
 }
-.scene-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px 6px; gap: 8px; z-index: 2; }
-.badge-q {
-  font-size: 10px; color: var(--accent); font-weight: 700;
-  background: rgba(0,40,60,.85); padding: 4px 11px; border-radius: 7px; border: 1px solid rgba(0,210,255,.4);
+
+/* ---------- stations ---------- */
+
+.mode-list{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
-.badge-type-hint {
-  font-size: 10px; color: var(--muted); background: rgba(8,12,20,.75);
-  padding: 4px 9px; border-radius: 7px; border: 1px solid var(--border);
+
+.mode-btn{
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    width: 100%;
+    padding: 8px 9px;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: rgba(8,13,21,.5);
+    color: var(--muted);
+
+    font: inherit;
+    text-align: right;
+    cursor: pointer;
+
+    transition: border-color .2s, background .2s, color .2s, transform .2s;
 }
-.opt-stage { flex: 1; min-height: 0; position: relative; }
-#optCanvas { width: 100%; height: 100%; display: block; cursor: grab; }
-#optCanvas.dragging { cursor: grabbing; }
-.overlay-copy { position: absolute; left: 12px; right: 12px; bottom: 10px; text-align: center; pointer-events: none; z-index: 2; }
-.q-title { font-size: 16px; font-weight: 700; text-shadow: 0 2px 12px #000; }
-.q-sub { font-size: 11.5px; color: var(--muted); line-height: 1.65; text-shadow: 0 2px 10px #000; }
-.readouts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 0 10px 8px; }
-.chip { font-size: 10px; padding: 4px 9px; border-radius: 99px; border: 1px solid var(--border); background: rgba(8,12,20,.72); }
-.chip b { color: var(--accent); }
-.toolbar { display: grid; grid-template-columns: repeat(3,1fr) auto; gap: 8px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 8px 10px; }
-.slider-box { background: rgba(8,12,20,.45); border: 1px solid var(--border); border-radius: 12px; padding: 7px 10px; }
-.slider-box label { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-bottom: 4px; }
-.slider-box label b { color: var(--text); }
-input[type=range] { width: 100%; accent-color: #00d2ff; cursor: pointer; }
-.reset-mini {
-  min-width: 84px; border-radius: 12px; font-family: inherit; font-weight: 700; font-size: 12px;
-  cursor: pointer; padding: 8px; color: var(--text);
-  border: 1px solid rgba(0,210,255,.35);
-  background: linear-gradient(160deg, rgba(0,90,120,.75), rgba(16,22,34,.9));
+
+.mode-btn:hover{
+    color: var(--text);
+    border-color: var(--stroke);
 }
-.teacher-panel-box {
-  background: linear-gradient(160deg, rgba(10,24,40,.75), rgba(16,22,34,.8));
-  border: 1px solid rgba(0,210,255,.3); border-radius: 11px; padding: 12px; margin-bottom: 10px; min-height: 168px;
+
+.mode-btn.on{
+    color: var(--cyan);
+    border-color: var(--stroke-hi);
+    background: linear-gradient(135deg, rgba(0,80,110,.55), rgba(8,20,34,.6));
+    box-shadow: inset 0 0 22px rgba(0,210,255,.10);
 }
-.teacher-panel-box.heat { border-color: rgba(255,140,40,.4); }
-.teacher-panel-box.reaction { border-color: rgba(0,255,136,.4); }
-.teacher-panel-box.water { border-color: rgba(80,180,255,.45); }
-.teacher-panel-box.lens { border-color: rgba(180,160,255,.45); }
-.teacher-panel-box.prism { border-color: rgba(255,160,200,.45); }
-.tp-title { font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 7px; padding-bottom: 6px; border-bottom: 1px solid rgba(0,210,255,.15); }
-.tp-body { font-size: 11px; line-height: 1.9; }
-.tp-body b { color: var(--accent); }
-.info-box { background: linear-gradient(160deg, rgba(33,42,58,.55), rgba(16,22,34,.7)); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 10.5px; line-height: 1.8; margin-bottom: 9px; }
-.info-label { display: block; font-size: 10px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
-.legend-item { padding: 5px 7px; border-radius: 6px; background: rgba(8,12,20,.5); border-right: 3px solid var(--accent); margin-bottom: 4px; }
-.legend-item b { display: block; font-size: 9.5px; }
-.legend-item span { color: var(--muted); font-size: 9px; }
-.reset-btn { width: 100%; padding: 9px 0; background: linear-gradient(135deg,#ff4d6d,#c62828); color: #fff; border: none; border-radius: 9px; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit; }
-.home-btn {
-  position: fixed; bottom: 18px; left: 0; z-index: 9999; padding: 10px 20px 10px 16px;
-  background: linear-gradient(135deg,#00d2ff,#0066ff); color: #fff; text-decoration: none;
-  font-weight: 700; font-size: 12px; border-radius: 0 13px 13px 0;
-  box-shadow: 0 6px 22px rgba(0,210,255,.4); display: flex; align-items: center; gap: 7px;
+
+.mode-btn .ico{
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    background: rgba(255,255,255,.06);
 }
-.home-btn:hover { padding-right: 30px; }
-.home-btn svg { width: 14px; height: 14px; }
-.mobile-info-btn {
-  display: none; position: absolute; bottom: 12px; right: 12px; width: 44px; height: 44px;
-  border-radius: 50%; border: none; color: #fff;
-  background: linear-gradient(135deg, rgba(0,210,255,.9), rgba(0,102,255,.9)); font-size: 20px; cursor: pointer; z-index: 100;
+
+.mode-btn.on .ico{
+    background: rgba(0,210,255,.14);
+    box-shadow: 0 0 16px rgba(0,210,255,.22);
 }
-.modal { display: none; position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,.7); backdrop-filter: blur(6px); padding: 16px; }
-.modal.show { display: flex; align-items: center; justify-content: center; }
-.modal-content { background: var(--panel); border: 1px solid var(--border-hi); border-radius: 16px; padding: 16px; width: 100%; max-width: 460px; max-height: 85vh; overflow-y: auto; }
-.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-.modal-header h3 { font-size: 13px; color: var(--accent); }
-.modal-close { background: rgba(255,77,109,.2); border: 1px solid rgba(255,77,109,.4); color: var(--err); width: 30px; height: 30px; border-radius: 8px; font-size: 16px; cursor: pointer; }
-@media (max-width: 1100px) { .app { grid-template-columns: 180px 1fr 230px; } .toolbar { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 768px) {
-  html, body { padding: 0; }
-  .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; gap: 0; height: 100dvh; }
-  .modes-panel { border-radius: 0 0 14px 14px; padding: 8px 10px; background: rgba(12,18,28,.95); padding-top: max(8px, env(safe-area-inset-top,0px)); }
-  .modes-panel .panel-title, .modes-panel .hint-box { display: none; }
-  .mode-list { flex-direction: row; overflow-x: auto; gap: 6px; scrollbar-width: none; }
-  .mode-btn { flex-shrink: 0; }
-  .mode-btn .ds { display: none; }
-  .stage { padding: 6px; gap: 0; }
-  .canvas-wrap { border-radius: 12px; }
-  .toolbar { border-radius: 14px 14px 0 0; padding-bottom: max(8px, env(safe-area-inset-bottom,0px)); grid-template-columns: 1fr 1fr; }
-  .info-panel { display: none; }
-  .mobile-info-btn { display: flex; align-items: center; justify-content: center; }
-  .home-btn { top: max(8px, env(safe-area-inset-top,0px)); right: 8px; bottom: auto; left: auto; padding: 7px 12px; border-radius: 10px; font-size: 10px; }
+
+.mode-btn .nm{
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
 }
+
+.mode-btn .ds{
+    display: block;
+    margin-top: 1px;
+    font-size: 9.5px;
+    color: var(--dim);
+}
+
+.hint-box{
+    margin-top: 12px;
+    padding: 9px 10px;
+    border: 1px dashed rgba(110,150,200,.2);
+    border-radius: 11px;
+    font-size: 10.5px;
+    line-height: 1.8;
+    color: var(--dim);
+}
+
+.hint-box b{ color: var(--muted); }
+
+/* =========================================================
+   STAGE
+========================================================= */
+
+.stage{
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    min-height: 0;
+}
+
+.viewport{
+    position: relative;
+    flex: 1;
+    min-height: 0;
+
+    border: 1px solid var(--stroke);
+    border-radius: var(--r);
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(0,130,190,.10), transparent 60%),
+        #060a11;
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.55),
+        inset 0 0 90px rgba(0,0,0,.6);
+}
+
+#optCanvas{
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none;
+}
+
+#optCanvas.dragging{ cursor: grabbing; }
+
+.scene-head{
+    position: absolute;
+    inset-block-start: 10px;
+    inset-inline: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    z-index: 3;
+    pointer-events: none;
+}
+
+.badge{
+    padding: 4px 11px;
+    border-radius: 99px;
+
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--cyan);
+
+    background: rgba(0,30,44,.8);
+    border: 1px solid rgba(0,210,255,.34);
+    backdrop-filter: blur(8px);
+}
+
+.badge.ghost{
+    color: var(--muted);
+    font-weight: 600;
+    background: rgba(6,11,19,.78);
+    border-color: var(--stroke);
+}
+
+.overlay-copy{
+    position: absolute;
+    inset-inline: 14px;
+    inset-block-start: 46px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.q-title{
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 2px 14px #000;
+}
+
+.q-sub{
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.7;
+    text-shadow: 0 2px 10px #000;
+    max-width: 44ch;
+}
+
+.readouts{
+    position: absolute;
+    inset-block-end: 10px;
+    inset-inline: 12px;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+
+    z-index: 3;
+    pointer-events: none;
+}
+
+.chip{
+    padding: 4px 10px;
+    border-radius: 99px;
+
+    font-size: 10px;
+    color: var(--muted);
+
+    background: rgba(6,11,19,.8);
+    border: 1px solid var(--stroke);
+    backdrop-filter: blur(8px);
+}
+
+.chip b{
+    color: var(--cyan);
+    font-weight: 700;
+}
+
+.fab{
+    display: none;
+    position: absolute;
+    inset-block-end: 12px;
+    inset-inline-end: 12px;
+    z-index: 5;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid rgba(0,210,255,.4);
+    border-radius: 50%;
+    background: linear-gradient(140deg, rgba(0,210,255,.9), rgba(24,90,255,.85));
+    color: #02131a;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0,150,255,.4);
+}
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.toolbar{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr)) auto;
+    gap: 8px;
+
+    padding: 9px 10px;
+
+    background: var(--panel);
+    border: 1px solid var(--stroke);
+    border-radius: var(--r);
+    backdrop-filter: blur(16px);
+}
+
+.slider-box{
+    min-width: 0;
+    padding: 6px 10px;
+    border: 1px solid var(--stroke);
+    border-radius: 11px;
+    background: rgba(8,13,21,.5);
+}
+
+.slider-box label{
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 3px;
+    font-size: 9.5px;
+    color: var(--dim);
+}
+
+.slider-box label b{
+    color: var(--cyan);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+input[type=range]{
+    width: 100%;
+    height: 4px;
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 99px;
+    background: rgba(255,255,255,.10);
+    cursor: pointer;
+}
+
+input[type=range]::-webkit-slider-thumb{
+    appearance: none;
+    -webkit-appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--cyan);
+    border: 2px solid #04121a;
+    box-shadow: 0 0 10px rgba(0,210,255,.8);
+}
+
+input[type=range]::-moz-range-thumb{
+    width: 13px;
+    height: 13px;
+    border: 2px solid #04121a;
+    border-radius: 50%;
+    background: var(--cyan);
+}
+
+.reset-mini{
+    padding: 0 16px;
+    border: 1px solid var(--stroke-hi);
+    border-radius: 11px;
+    background: linear-gradient(160deg, rgba(0,90,120,.55), rgba(10,18,30,.9));
+    color: var(--text);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.reset-mini:hover{
+    color: var(--cyan);
+    box-shadow: 0 0 22px rgba(0,210,255,.22);
+}
+
+/* =========================================================
+   INFO PANEL / SHEET
+========================================================= */
+
+.teach{
+    padding: 12px;
+    margin-bottom: 10px;
+
+    border: 1px solid rgba(0,210,255,.24);
+    border-radius: 12px;
+    background: linear-gradient(160deg, rgba(9,26,42,.85), rgba(10,16,26,.8));
+
+    transition: border-color .3s;
+}
+
+.teach.heat    { border-color: rgba(255,150,60,.38); }
+.teach.reaction{ border-color: rgba(46,230,168,.38); }
+.teach.water   { border-color: rgba(80,180,255,.38); }
+.teach.lens    { border-color: rgba(177,140,255,.38); }
+.teach.prism   { border-color: rgba(255,160,200,.38); }
+
+.teach-title{
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(0,210,255,.14);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--cyan);
+}
+
+.teach-body{
+    font-size: 11.5px;
+    line-height: 1.95;
+    color: #b8c6d8;
+}
+
+.teach-body b{ color: var(--text); }
+
+.law{
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid var(--stroke);
+    border-radius: 11px;
+    background: rgba(8,13,21,.45);
+    font-size: 10.5px;
+    line-height: 1.85;
+    color: var(--muted);
+}
+
+.law-label{
+    display: block;
+    margin-bottom: 5px;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--cyan);
+}
+
+.legend-item{
+    padding: 4px 8px;
+    margin-bottom: 4px;
+    border-inline-start: 2px solid var(--cyan);
+    border-radius: 6px;
+    background: rgba(255,255,255,.035);
+}
+
+.legend-item b{
+    display: block;
+    font-size: 10px;
+    color: var(--text);
+}
+
+.legend-item span{
+    font-size: 9.5px;
+    color: var(--dim);
+}
+
+.reset-btn{
+    width: 100%;
+    padding: 10px;
+    border: 1px solid rgba(255,77,109,.32);
+    border-radius: 11px;
+    background: linear-gradient(150deg, rgba(120,20,40,.5), rgba(30,12,18,.7));
+    color: #ffc2cf;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.reset-btn:hover{
+    border-color: rgba(255,77,109,.6);
+    color: #fff;
+}
+
+.sheet-head{
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.sheet-close{
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--stroke);
+    border-radius: 9px;
+    background: rgba(255,255,255,.05);
+    color: var(--muted);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* =========================================================
+   HOME
+========================================================= */
+
+.home-btn{
+    position: fixed;
+    inset-block-end: 18px;
+    inset-inline-start: 0;
+    z-index: 90;
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 9px 18px 9px 14px;
+
+    border-radius: 0 12px 12px 0;
+    background: linear-gradient(135deg, var(--cyan), #2f7dff);
+
+    color: #021018;
+    text-decoration: none;
+    font-size: 11.5px;
+    font-weight: 800;
+
+    box-shadow: 0 8px 26px rgba(0,180,255,.4);
+    transition: padding .2s, box-shadow .2s;
+}
+
+.home-btn:hover{
+    padding-inline-end: 26px;
+    box-shadow: 0 10px 32px rgba(0,180,255,.6);
+}
+
+.home-btn svg{ width: 14px; height: 14px; }
+
+/* =========================================================
+   RESPONSIVE — NARROW DESKTOP
+========================================================= */
+
+@media (max-width: 1180px){
+    .app{ grid-template-columns: 210px minmax(0,1fr) 256px; }
+    .teach-body{ font-size: 11px; }
+}
+
+/* =========================================================
+   RESPONSIVE — SHORT LANDSCAPE
+========================================================= */
+
+@media (orientation: landscape) and (max-height: 560px){
+    .app{ padding: 6px; gap: 6px; grid-template-columns: 180px minmax(0,1fr) 220px; }
+    .panel{ padding: 9px; border-radius: 12px; }
+    .brand{ display: none; }
+    .mode-btn{ padding: 6px; }
+    .mode-btn .ds{ display: none; }
+    .teach-body{ font-size: 10px; }
+    .toolbar{ padding: 6px; gap: 6px; }
+    .slider-box{ padding: 4px 8px; }
+    .home-btn{ padding: 6px 12px; font-size: 10px; }
+    .info{ padding-bottom: 44px; }
+    .q-sub{ display: none; }
+}
+
+/* =========================================================
+   RESPONSIVE — PHONE (portrait)
+========================================================= */
+
+@media (max-width: 820px) and (orientation: portrait){
+
+    .app{
+        grid-template-columns: minmax(0,1fr);
+        grid-template-rows: auto minmax(0,1fr);
+        gap: 0;
+        padding: 0;
+        height: 100dvh;
+    }
+
+    .modes{
+        border: none;
+        border-radius: 0;
+        border-bottom: 1px solid var(--stroke);
+        padding: 8px 10px max(8px, env(safe-area-inset-top,0px));
+        padding-top: max(8px, env(safe-area-inset-top,0px));
+        padding-right: 96px;
+        overflow: hidden;
+        background: rgba(9,14,23,.96);
+    }
+
+    .brand,
+    .modes .panel-sub,
+    .modes .hint-box{ display: none; }
+
+    .modes .panel-title{ display: none; }
+
+    .mode-list{
+        flex-direction: row;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .mode-list::-webkit-scrollbar{ display: none; }
+
+    .mode-btn{
+        flex: none;
+        width: auto;
+        padding: 6px 11px 6px 8px;
+        border-radius: 99px;
+        border-color: var(--stroke);
+        background: rgba(10,16,26,.75);
+    }
+
+    .mode-btn .ico{
+        width: 22px;
+        height: 22px;
+        border-radius: 7px;
+        font-size: 12px;
+    }
+
+    .mode-btn .ds{ display: none; }
+
+    .mode-btn .nm{ font-size: 11px; }
+
+    .stage{
+        padding: 6px;
+        gap: 6px;
+        min-height: 0;
+    }
+
+    .viewport{
+        border-radius: 14px;
+        min-height: 0;
+    }
+
+    .scene-head{
+        inset-block-start: 8px;
+        inset-inline: 9px;
+    }
+
+    .overlay-copy{
+        inset-block-start: 40px;
+        inset-inline: 10px;
+    }
+
+    .q-title{ font-size: 13px; }
+    .q-sub{ font-size: 10px; max-width: none; }
+
+    .chip{ font-size: 9px; padding: 3px 8px; }
+
+    .toolbar{
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        padding: 7px;
+        border-radius: 14px;
+    }
+
+    .toolbar .reset-mini{ grid-column: 1 / -1; padding: 8px 0; }
+
+    .slider-box{ padding: 5px 8px; }
+    .slider-box label{ font-size: 9px; }
+
+    .fab{
+        display: grid;
+        place-items: center;
+        inset-block-end: 46px;
+        inset-inline-end: 12px;
+    }
+
+    .info{
+        position: fixed;
+        inset-block-end: 0;
+        inset-inline: 0;
+        z-index: 80;
+
+        max-height: 72dvh;
+        padding: 14px 14px max(14px, env(safe-area-inset-bottom,0px));
+
+        border-radius: 18px 18px 0 0;
+        border-bottom: none;
+
+        transform: translateY(105%);
+        transition: transform .3s ease;
+
+        box-shadow: 0 -20px 50px rgba(0,0,0,.6);
+    }
+
+    .info.open{ transform: none; }
+
+    .sheet-head{ display: flex; }
+    .teach-body{ font-size: 11.5px; }
+
+    .home-btn{
+        top: max(9px, env(safe-area-inset-top,0px));
+        bottom: auto;
+        left: auto;
+        right: 8px;
+
+        padding: 6px 11px;
+        border-radius: 9px;
+        font-size: 10px;
+        z-index: 95;
+    }
+}
+
+@media (max-width: 380px){
+    .overlay-copy .q-sub{ display: none; }
+}
+
 </style>
 </head>
+
 <body>
+
 <div class="app">
-  <aside class="panel modes-panel">
-    <div class="panel-title">🔭 ایستگاه‌ها</div>
-    <div class="mode-list" id="modeList"></div>
-    <div class="hint-box" id="modeHintBox">هر ایستگاه یک سندباکس است.</div>
-  </aside>
-  <main class="stage">
-    <div class="canvas-wrap">
-      <div class="scene-head">
-        <div class="badge-q" id="qBadge">سندباکس نور</div>
-        <div class="badge-type-hint" id="dragHint">بکش و رها کن</div>
-      </div>
-      <div class="opt-stage">
-        <canvas id="optCanvas"></canvas>
-        <div class="overlay-copy">
-          <div class="q-title" id="qTitle"></div>
-          <div class="q-sub" id="qSub"></div>
+
+    <!-- ============ STATIONS ============ -->
+    <aside class="panel modes">
+
+        <div class="panel-title">ایستگاه‌های نور</div>
+        <div class="panel-sub">پنج آزمایشگاه تعاملی</div>
+
+        <div class="mode-list" id="modeList"></div>
+
+        <div class="hint-box" id="modeHint"></div>
+    </aside>
+
+
+    <!-- ============ STAGE ============ -->
+    <main class="stage">
+
+        <div class="viewport" id="viewport">
+
+            <div class="scene-head">
+                <div class="badge" id="qBadge">سندباکس</div>
+                <div class="badge ghost" id="dragHint">بکش و رها کن</div>
+            </div>
+
+            <canvas id="optCanvas"></canvas>
+
+            <div class="overlay-copy">
+                <div class="q-title" id="qTitle"></div>
+                <div class="q-sub" id="qSub"></div>
+            </div>
+
+            <div class="readouts" id="readouts"></div>
+
+            <button class="fab" id="infoFab" aria-label="راهنما">؟</button>
+
         </div>
-      </div>
-      <div class="readouts" id="readouts"></div>
-      <button class="mobile-info-btn" id="mobileInfoBtn">📖</button>
-    </div>
-    <div class="toolbar" id="toolbar"></div>
-  </main>
-  <aside class="panel info-panel">
-    <div class="panel-title">🔦 استاد نور</div>
-    <div class="teacher-panel-box" id="teacherBox">
-      <div class="tp-title" id="tpTitle">راهنما</div>
-      <div class="tp-body" id="tpBody"></div>
-    </div>
-    <div class="info-box" id="lawBox"></div>
-    <button class="reset-btn" onclick="resetStation()">↺ بازنشانی همین ایستگاه</button>
-  </aside>
+
+        <div class="toolbar" id="toolbar"></div>
+
+    </main>
+
+
+    <!-- ============ TEACHER ============ -->
+    <aside class="panel info" id="infoPanel">
+
+        <div class="sheet-head">
+            <span class="panel-title">استاد نور</span>
+            <button class="sheet-close" id="sheetClose" aria-label="بستن">✕</button>
+        </div>
+
+        <div class="teach" id="teachBox">
+            <div class="teach-title" id="teachTitle"></div>
+            <div class="teach-body" id="teachBody"></div>
+        </div>
+
+        <div class="law" id="lawBox"></div>
+
+        <button class="reset-btn" id="resetBtn">↺ بازنشانی همین ایستگاه</button>
+
+    </aside>
+
 </div>
-<div class="modal" id="infoModal">
-  <div class="modal-content">
-    <div class="modal-header"><h3>🔦 استاد نور</h3><button class="modal-close" id="infoModalClose">✕</button></div>
-    <div class="teacher-panel-box" id="teacherBoxMobile">
-      <div class="tp-title" id="tpTitleMobile">راهنما</div>
-      <div class="tp-body" id="tpBodyMobile"></div>
-    </div>
-    <div class="info-box" id="lawBoxMobile"></div>
-  </div>
-</div>
+
 <a href="../index.html" class="home-btn">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-  بازگشت
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    بازگشت
 </a>
+
 <script>
+/* =========================================================
+   ZALVERSE · OPTICS ENGINE
+   ========================================================= */
+
+(function () {
+'use strict';
+
+/* ---------------------------------------------------------
+   STATIONS
+--------------------------------------------------------- */
+
 const STATIONS = [
-  { id:'shadow', ico:'🌑', nm:'سایه', ds:'پرتو راست و سایه',
-    title:'پرتو نور و سایه',
-    sub:'لامپ و جعبه را به هر طرف بکش؛ جعبه بالا و پایین هم می‌رود.',
-    hint:'جعبه را بگیر و بالا ببر',
-    teach:{ t:'🌑 سایه', type:'heat', b:'نور خط راست می‌رود. جسم کدر راه را می‌بندد و سایه در <b>سمت مخالف لامپ</b> می‌افتد. اگر لامپ سمت راست باشد، سایه سمت چپ می‌رود. لامپ نزدیک‌تر یا پایین‌تر سایه را کشیده‌تر می‌کند.' },
-    law:'<span class="info-label">قانون</span><div class="legend-item"><b>پشت به نور</b><span>سایه همیشه آن طرفی است که نور به آن نمی‌رسد.</span></div>' },
-  { id:'mirror', ico:'🪞', nm:'آینه', ds:'بازتاب با تغییر زاویه',
-    title:'بازتاب در آینه تخت',
-    sub:'آینه را بچرخان. زاویه تابش و بازتاب برابر می‌مانند.',
-    hint:'آینه را از دسته بچرخان؛ لامپ را بکش',
-    teach:{ t:'🪞 قانون بازتاب', type:'reaction', b:'خط چین‌چین <b>عمود بر آینه</b> است. زاویه پرتو تابشی با این خط = i و زاویه بازتاب = r. در آینه تخت همیشه <b>i = r</b>.' },
-    law:'<span class="info-label">قانون</span><div class="legend-item"><b>i = r</b><span>زاویه از روی خط عمود اندازه گرفته می‌شود.</span></div>' },
-  { id:'water', ico:'💧', nm:'نور در آب', ds:'شکست در سطح آب',
-    title:'پرتو نور در آب',
-    sub:'لامپ زرد را در هوا بکش و نقطه آبی را روی سطح آب جابه‌جا کن.',
-    hint:'دو دستگیره: لامپ و نقطه ورود',
-    teach:{ t:'💧 شکست نور', type:'water', b:'نور از هوا به آب که می‌رود می‌شکند و به <b>خط عمود نزدیک‌تر</b> می‌شود. نقطه آبی جای ورود پرتو به آب است. ضریب شکست آب را هم می‌توانی عوض کنی. قانون: n₁ sin i = n₂ sin r.' },
-    law:'<span class="info-label">قانون</span><div class="legend-item"><b>هوا → آب</b><span>پرتو به عمود نزدیک می‌شود.</span></div><div class="legend-item"><b>بازتاب ضعیف</b><span>بخشی از نور هم از سطح برمی‌گردد.</span></div>' },
-  { id:'lens', ico:'🔍', nm:'عدسی', ds:'کانون و تصویر',
-    title:'عدسی همگرا',
-    sub:'منبع نور زرد را هر جا سمت چپ عدسی بکش؛ پرتوها با آن حرکت می‌کنند.',
-    hint:'لامپ را کامل بالا، پایین، نزدیک و دور کن',
-    teach:{ t:'🔍 عدسی همگرا', type:'lens', b:'سه پرتو را ببین: موازی با محور از کانون آن طرف رد می‌شود؛ پرتو مرکزی راست می‌رود؛ پرتو عبوری از کانون نزدیک بعد از عدسی موازی می‌شود. اگر جسم بیرون کانون باشد تصویر <b>وارونه و واقعی</b> است. اگر داخل کانون باشد تصویر مجازی و بزرگ‌تر است.' },
-    law:'<span class="info-label">یادآوری</span><div class="legend-item"><b>u > f</b><span>تصویر واقعی، وارونه، آن طرف عدسی.</span></div><div class="legend-item"><b>u < f</b><span>تصویر مجازی، مستقیم، همین طرف.</span></div>' },
-  { id:'prism', ico:'🌈', nm:'منشور', ds:'شکست و رنگین‌کمان',
-    title:'منشور و پاشندگی',
-    sub:'پرتو سفید را بالا و پایین ببر و منشور را بچرخان تا رنگ‌ها جدا شوند.',
-    hint:'ارتفاع پرتو و چرخش منشور',
-    teach:{ t:'🌈 منشور', type:'prism', b:'پرتو سفید دو بار می‌شکند: ورود به شیشه و خروج. بنفش بیشتر از قرمز خم می‌شود؛ برای همین رنگ‌ها از هم باز می‌شوند. اگر زاویه مناسب نباشد پرتو ممکن است از وجه دیگری بیرون برود.' },
-    law:'<span class="info-label">قانون</span><div class="legend-item"><b>پاشندگی</b><span>هر رنگ ضریب شکست کمی متفاوت دارد.</span></div>' }
+    {
+        id: 'shadow', ico: '🌑', nm: 'سایه', ds: 'لامپ، جسم، سایه',
+        title: 'پرتو نور و سایه',
+        sub: 'لامپ و جسم را هر جا می‌خواهی بکش. سایه خودش جابه‌جا می‌شود.',
+        hint: 'لامپ را بکش · جسم را بکش',
+        teach: {
+            t: '🌑 سایه', type: 'heat',
+            b: 'نور روی خط راست پیش می‌رود. جسم کدر جلوی آن می‌ایستد و پشتِ خودش را تاریک می‌کند. اگر لامپ را نزدیک کنی سایه بزرگ‌تر و محو‌تر می‌شود؛ اگر دور کنی کوچک‌تر و تیز‌تر.'
+        },
+        law: '<span class="law-label">قانون</span>' +
+             '<div class="legend-item"><b>سایه پشت جسم است</b><span>سمتی که نور به آن نمی‌رسد.</span></div>' +
+             '<div class="legend-item"><b>نور خط راست می‌رود</b><span>لبهٔ سایه از مماس پرتوها ساخته می‌شود.</span></div>'
+    },
+    {
+        id: 'mirror', ico: '🪞', nm: 'آینه', ds: 'بازتاب و زاویه',
+        title: 'بازتاب در آینهٔ تخت',
+        sub: 'آینه را از دسته بچرخان. پرتو با همان زاویه‌ای که می‌آید برمی‌گردد.',
+        hint: 'آینه را بچرخان · لامپ را بکش',
+        teach: {
+            t: '🪞 قانون بازتاب', type: 'reaction',
+            b: 'خط‌چین سفید عمود بر آینه است و «عمود» نام دارد. زاویهٔ پرتو تابشی با عمود را <b>i</b> و زاویهٔ پرتو بازتابیده را <b>r</b> می‌گویند. در آینهٔ تخت همیشه <b>i = r</b> است.'
+        },
+        law: '<span class="law-label">قانون</span>' +
+             '<div class="legend-item"><b>i = r</b><span>هر دو زاویه از روی عمود اندازه می‌شوند.</span></div>' +
+             '<div class="legend-item"><b>هر دو پرتو یک صفحه‌اند</b><span>پرتوها در یک سطح می‌مانند.</span></div>'
+    },
+    {
+        id: 'water', ico: '💧', nm: 'آب', ds: 'شکست در سطح',
+        title: 'شکست نور در آب',
+        sub: 'نقطهٔ آبی روی سطح آب است. آن را بکش و ضریب شکست را عوض کن.',
+        hint: 'لامپ در هوا · نقطهٔ آبی روی آب',
+        teach: {
+            t: '💧 شکست نور', type: 'water',
+            b: 'وقتی نور از هوا به آب می‌رود سرعتش کم می‌شود و مسیرش می‌شکند. پرتو به خط عمود <b>نزدیک‌تر</b> می‌شود. بخش کمی از نور هم از سطح برمی‌گردد. رابطه: <b>n₁ sin i = n₂ sin r</b>.'
+        },
+        law: '<span class="law-label">قانون</span>' +
+             '<div class="legend-item"><b>هوا ← آب</b><span>پرتو به عمود نزدیک می‌شود.</span></div>' +
+             '<div class="legend-item"><b>آب ← هوا</b><span>پرتو از عمود دور می‌شود.</span></div>'
+    },
+    {
+        id: 'lens', ico: '🔍', nm: 'عدسی', ds: 'کانون و تصویر',
+        title: 'عدسی همگرا',
+        sub: 'شمع را بکش؛ پرتوها می‌شکنند و تصویر ساخته می‌شود.',
+        hint: 'شمع را بکش · فاصلهٔ کانونی را عوض کن',
+        teach: {
+            t: '🔍 عدسی همگرا', type: 'lens',
+            b: 'پرتو موازی با محور بعد از عدسی از کانون می‌گذرد. پرتوی که از مرکز عدسی می‌گذرد راست می‌ماند. اگر جسم بیرون کانون باشد تصویر <b>وارونه و واقعی</b> است. اگر داخل کانون باشد تصویر <b>مجازی، مستقیم و بزرگ‌تر</b> است.'
+        },
+        law: '<span class="law-label">رابطهٔ عدسی</span>' +
+             '<div class="legend-item"><b>1/f = 1/u + 1/v</b><span>u فاصلهٔ جسم، v فاصلهٔ تصویر.</span></div>' +
+             '<div class="legend-item"><b>u &gt; f</b><span>تصویر واقعی و وارونه.</span></div>'
+    },
+    {
+        id: 'prism', ico: '🌈', nm: 'منشور', ds: 'پاشندگی و رنگ',
+        title: 'منشور و رنگین‌کمان',
+        sub: 'پرتو سفید را بالا و پایین ببر و منشور را بچرخان تا رنگ‌ها جدا شوند.',
+        hint: 'ارتفاع پرتو · چرخش منشور',
+        teach: {
+            t: '🌈 پاشندگی', type: 'prism',
+            b: 'هر رنگ ضریب شکست کمی متفاوت دارد. بنفش بیشتر از قرمز می‌شکند، برای همین پرتو سفید داخل منشور به هفت رنگ باز می‌شود. رنگ‌ها روی صفحهٔ مقابل می‌نشینند.'
+        },
+        law: '<span class="law-label">قانون</span>' +
+             '<div class="legend-item"><b>بنفش بیشترین خم</b><span>ضریب شکست بزرگ‌تر.</span></div>' +
+             '<div class="legend-item"><b>قرمز کمترین خم</b><span>ضریب شکست کوچک‌تر.</span></div>'
+    }
 ];
 
+/* ---------------------------------------------------------
+   ELEMENTS
+--------------------------------------------------------- */
+
+const cvs      = document.getElementById('optCanvas');
+const ctx      = cvs.getContext('2d');
+const modeList = document.getElementById('modeList');
+const toolbar  = document.getElementById('toolbar');
+const readouts = document.getElementById('readouts');
+const infoPanel= document.getElementById('infoPanel');
+
+/* ---------------------------------------------------------
+   STATE
+--------------------------------------------------------- */
+
 const S = {
-  mode:'shadow',
-  lamp:{x:110,y:70},
-  box:{x:250,y:180,w:56,h:90},
-  mirror:{x:420,y:170,ang:-20},
-  hitX: 320,
-  nWater: 1.33,
-  lensF: 95,
-  objX: 200,
-  objH: 72,
-  prismAng: 8,
-  beamY: 150,
-  beamX: 40,
-  drag:null,
-  photons:[],
-  live:{}
+    mode: 'shadow',
+    ready: false,
+    lamp: { x: 0, y: 0 },
+    box:  { x: 0, y: 0, w: 58, h: 96 },
+    mirror: { x: 0, y: 0, ang: -22 },
+    hitX: 0,
+    nWater: 1.33,
+    lens: { f: 110, cx: 0, cy: 0 },
+    obj:  { x: 0, h: 56 },
+    prism:{ ang: 0, beamY: 0, beamX: 0 },
+    read: [],
+    drag: null
 };
 
-const canvas = document.getElementById('optCanvas');
-const ctx = canvas.getContext('2d');
-let W=800,H=420;
+let W = 800, H = 420, DPR = 1, T = 0;
 
-function station(){ return STATIONS.find(s=>s.id===S.mode); }
-function resize(){
-  const r=canvas.parentElement.getBoundingClientRect();
-  const dpr=Math.min(2, window.devicePixelRatio||1);
-  W=Math.max(320,r.width); H=Math.max(220,r.height);
-  canvas.width=W*dpr; canvas.height=H*dpr;
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-}
-window.addEventListener('resize', resize);
+/* ---------------------------------------------------------
+   MATH
+--------------------------------------------------------- */
 
-function setTeacher(title,body,type){
-  document.getElementById('teacherBox').className='teacher-panel-box '+(type||'');
-  document.getElementById('teacherBoxMobile').className='teacher-panel-box '+(type||'');
-  document.getElementById('tpTitle').textContent=title;
-  document.getElementById('tpTitleMobile').textContent=title;
-  document.getElementById('tpBody').innerHTML=body;
-  document.getElementById('tpBodyMobile').innerHTML=body;
-}
-function renderModes(){
-  document.getElementById('modeList').innerHTML=STATIONS.map(s=>`
-    <button class="mode-btn ${s.id===S.mode?'on':''}" onclick="setMode('${s.id}')">
-      <span class="ico">${s.ico}</span>
-      <span><span class="nm">${s.nm}</span><span class="ds">${s.ds}</span></span>
-    </button>`).join('');
-}
-function setMode(id){ S.mode=id; S.drag=null; S.photons=[]; applyStation(); }
-function resetStation(){ S.photons=[]; resetDefaults(); applyStation(false); }
-function applyStation(reset=true){
-  if(reset) resetDefaults();
-  const st=station();
-  document.getElementById('qBadge').textContent='سندباکس · '+st.nm;
-  document.getElementById('dragHint').textContent=st.hint;
-  document.getElementById('qTitle').textContent=st.title;
-  document.getElementById('qSub').textContent=st.sub;
-  document.getElementById('modeHintBox').innerHTML='<b>'+st.nm+':</b> '+st.sub;
-  setTeacher(st.teach.t,st.teach.b,st.teach.type);
-  document.getElementById('lawBox').innerHTML=st.law;
-  document.getElementById('lawBoxMobile').innerHTML=st.law;
-  renderModes(); buildToolbar(); resize();
-}
-function resetDefaults(){
-  if(S.mode==='shadow'){ S.lamp={x:120,y:64}; S.box={x:260,y:Math.max(80,H-160),w:56,h:90}; }
-  if(S.mode==='mirror'){ S.lamp={x:100,y:200}; S.mirror={x:Math.max(300,W*0.62),y:H*0.48,ang:-22}; }
-  if(S.mode==='water'){ S.lamp={x:140,y:70}; S.hitX=W*0.5; S.nWater=1.33; }
-  if(S.mode==='lens'){ S.lensF=95; S.lamp={x:Math.max(90,W*0.22),y:H*0.38}; }
-  if(S.mode==='prism'){ S.prismAng=8; S.beamY=H*0.42; S.beamX=36; }
-}
-function sl(id,label,min,max,val,step=1){
-  return `<div class="slider-box"><label>${label} <b id="${id}Val">${val}</b></label>
-    <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"></div>`;
-}
-function buildToolbar(){
-  let html='';
-  if(S.mode==='shadow') html=sl('slLY','ارتفاع لامپ',28,H-50,Math.round(S.lamp.y))+sl('slLX','جای لامپ',40,W-40,Math.round(S.lamp.x))+sl('slBYB','ارتفاع جسم',20,H-80,Math.round(S.box.y));
-  else if(S.mode==='mirror') html=sl('slMA','زاویه آینه',-70,70,Math.round(S.mirror.ang))+sl('slLY','ارتفاع لامپ',40,H-40,Math.round(S.lamp.y))+sl('slLX','جای لامپ',40,240,Math.round(S.lamp.x));
-  else if(S.mode==='water') html=sl('slHX','نقطه ورود',60,W-60,Math.round(S.hitX))+sl('slN','ضریب آب',1.1,1.7,S.nWater.toFixed(2),0.01)+sl('slLX','جای لامپ',40,W-40,Math.round(S.lamp.x));
-  else if(S.mode==='lens') html=sl('slF','فاصله کانونی',50,160,S.lensF)+sl('slLX','جای نور',40,Math.round(W*0.5),Math.round(S.lamp.x))+sl('slLY','ارتفاع نور',30,H-30,Math.round(S.lamp.y));
-  else html=sl('slPA','چرخش منشور',-28,28,S.prismAng)+sl('slBY','ارتفاع پرتو',50,H-50,Math.round(S.beamY))+sl('slBX2','شروع پرتو',16,160,Math.round(S.beamX));
-  html+=`<button class="reset-mini" onclick="resetStation()">بازنشانی</button>`;
-  document.getElementById('toolbar').innerHTML=html;
-  const on=(id,fn)=>{ const el=document.getElementById(id); if(el) el.addEventListener('input',()=>fn(el)); };
-  on('slLY',el=>{ S.lamp.y=+el.value; setTxt(el.id+'Val',Math.round(+el.value)); });
-  on('slLX',el=>{ S.lamp.x=+el.value; setTxt(el.id+'Val',Math.round(+el.value)); });
-  on('slBX',el=>{ S.box.x=+el.value; setTxt('slBXVal',Math.round(+el.value)); });
-  on('slBYB',el=>{ S.box.y=+el.value; setTxt('slBYBVal',Math.round(+el.value)); });
-  on('slMA',el=>{ S.mirror.ang=+el.value; setTxt('slMAVal',Math.round(+el.value)+'°'); });
-  on('slHX',el=>{ S.hitX=+el.value; setTxt('slHXVal',Math.round(+el.value)); });
-  on('slN',el=>{ S.nWater=+el.value; setTxt('slNVal',(+el.value).toFixed(2)); });
-  on('slF',el=>{ S.lensF=+el.value; setTxt('slFVal',Math.round(+el.value)); });
-  on('slOX',el=>{ S.objX=+el.value; setTxt('slOXVal',Math.round(+el.value)); });
-  on('slOH',el=>{ S.objH=+el.value; setTxt('slOHVal',Math.round(+el.value)); });
-  on('slPA',el=>{ S.prismAng=+el.value; setTxt('slPAVal',Math.round(+el.value)+'°'); });
-  on('slBY',el=>{ S.beamY=+el.value; setTxt('slBYVal',Math.round(+el.value)); });
-  on('slBX2',el=>{ S.beamX=+el.value; setTxt('slBX2Val',Math.round(+el.value)); });
-}
-function setTxt(id,t){ const n=document.getElementById(id); if(n) n.textContent=t; }
+const V = (x, y) => ({ x: x, y: y });
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
-function norm(v){ const l=Math.hypot(v.x,v.y)||1; return {x:v.x/l,y:v.y/l}; }
-function dot(a,b){ return a.x*b.x+a.y*b.y; }
-function add(a,b,s=1){ return {x:a.x+b.x*s,y:a.y+b.y*s}; }
-function room(){ return { L:28, R:W-28, T:16, B:H-34 }; }
-
-function glowLine(x1,y1,x2,y2,color,a=0.28,w=2){
-  ctx.strokeStyle=color; ctx.globalAlpha=a; ctx.lineWidth=7;
-  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
-  ctx.globalAlpha=1; ctx.lineWidth=w;
-  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
-}
-function dashLine(x1,y1,x2,y2,color){
-  ctx.save(); ctx.setLineDash([6,6]); ctx.strokeStyle=color; ctx.lineWidth=1.4;
-  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.restore();
-}
-function lamp(x,y){
-  const g=ctx.createRadialGradient(x,y,2,x,y,48);
-  g.addColorStop(0,'rgba(255,220,120,.9)'); g.addColorStop(1,'rgba(255,160,40,0)');
-  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,48,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='#ffd36a'; ctx.beginPath(); ctx.arc(x,y,12,0,Math.PI*2); ctx.fill();
-  ctx.strokeStyle='rgba(255,240,180,.95)'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(x,y,16,0,Math.PI*2); ctx.stroke();
-}
-function handle(x,y,color){
-  ctx.fillStyle=color; ctx.strokeStyle='#fff'; ctx.lineWidth=2;
-  ctx.beginPath(); ctx.arc(x,y,8,0,Math.PI*2); ctx.fill(); ctx.stroke();
-}
-function spawn(x1,y1,x2,y2){
-  if(S.photons.length>30 || Math.random()>0.4) return;
-  S.photons.push({x1,y1,x2,y2,t:Math.random()});
-}
-function drawPhotons(){
-  S.photons.forEach(p=>{
-    p.t+=0.012;
-    const x=p.x1+(p.x2-p.x1)*(p.t%1), y=p.y1+(p.y2-p.y1)*(p.t%1);
-    ctx.fillStyle='rgba(255,255,255,.85)'; ctx.beginPath(); ctx.arc(x,y,2.1,0,Math.PI*2); ctx.fill();
-  });
-  if(S.photons.length>28) S.photons.splice(0,8);
+function nrm(v) {
+    const l = Math.hypot(v.x, v.y) || 1;
+    return V(v.x / l, v.y / l);
 }
 
-function extendToRoom(P, Q){
-  const {L,R,T,B}=room();
-  const D={x:Q.x-P.x,y:Q.y-P.y};
-  let best=1e9, hit=null;
-  const tryX=x=>{
-    if(Math.abs(D.x)<1e-6) return;
-    const t=(x-P.x)/D.x;
-    if(t>1.002){ const y=P.y+t*D.y; if(y>=T&&y<=B&&t<best){ best=t; hit={x,y}; } }
-  };
-  const tryY=y=>{
-    if(Math.abs(D.y)<1e-6) return;
-    const t=(y-P.y)/D.y;
-    if(t>1.002){ const x=P.x+t*D.x; if(x>=L&&x<=R&&t<best){ best=t; hit={x,y}; } }
-  };
-  tryX(L); tryX(R); tryY(T); tryY(B);
-  return hit;
+const dot = (a, b) => a.x * b.x + a.y * b.y;
+
+function angBetween(a, b) {
+    return Math.acos(clamp(dot(nrm(a), nrm(b)), -1, 1)) * 180 / Math.PI;
 }
 
-function drawShadow(){
-  const {L,R,T,B} = room();
-  ctx.fillStyle='#0b1018'; ctx.fillRect(0,0,W,H);
-  ctx.fillStyle='#171e2c'; ctx.fillRect(0,B,W,H-B);
-  ctx.fillStyle='#141a26'; ctx.fillRect(0,T,L,B-T); ctx.fillRect(R,T,W-R,B-T);
-  ctx.strokeStyle='rgba(100,130,170,.28)'; ctx.strokeRect(L,T,R-L,B-T);
+/* Snell: direction d in medium n1, normal N (any side), to n2 */
+function refractD(d, N, n1, n2) {
+    let n = V(N.x, N.y);
+    let cosi = -dot(d, n);
+    if (cosi < 0) { n = V(-n.x, -n.y); cosi = -cosi; }
+    const eta = n1 / n2;
+    const k = 1 - eta * eta * (1 - cosi * cosi);
+    if (k < 0) return null;
+    const b = eta * cosi - Math.sqrt(k);
+    return nrm(V(eta * d.x + b * n.x, eta * d.y + b * n.y));
+}
 
-  // ---- جای‌گذاری جسم ----
-  const b = S.box;
-  b.h = clamp(b.h, 46, 140);
-  if(b.y == null) b.y = B - b.h;
-  const box = {
-    x: clamp(b.x, L+8, R-b.w-8),
-    y: clamp(b.y, T+8, B-b.h-4),
-    w: b.w, h: b.h
-  };
-  S.box.x = box.x; S.box.y = box.y;
+function reflectD(d, N) {
+    let n = V(N.x, N.y);
+    if (dot(d, n) > 0) n = V(-n.x, -n.y);
+    const k = 2 * dot(d, n);
+    return nrm(V(d.x - k * n.x, d.y - k * n.y));
+}
 
-  S.lamp.x = clamp(S.lamp.x, L+16, R-16);
-  S.lamp.y = clamp(S.lamp.y, T+16, B-16);
+/* ray / segment intersection */
+function hitSegment(p, d, a, b, minT) {
+    const s = V(b.x - a.x, b.y - a.y);
+    const den = d.x * s.y - d.y * s.x;
+    if (Math.abs(den) < 1e-9) return null;
+    const qp = V(a.x - p.x, a.y - p.y);
+    const t = (qp.x * s.y - qp.y * s.x) / den;
+    const u = (qp.x * d.y - qp.y * d.x) / den;
+    if (t <= (minT || 0.5) || u < -0.02 || u > 1.02) return null;
+    return { x: p.x + d.x * t, y: p.y + d.y * t, t: t, u: u };
+}
 
-  // ============================================================
-  // فاصلهٔ ایمن: لامپ را حداقل ۳۶ پیکسل از جسم دور نگه دار
-  // و در نزدیک‌ترین جهتِ معتبر (که داخل اتاق است) هل بده
-  // ============================================================
-  const SAFE = 36;
-  const dzX1 = box.x - SAFE;
-  const dzX2 = box.x + box.w + SAFE;
-  const dzY1 = box.y - SAFE;
-  const dzY2 = box.y + box.h + SAFE;
+/* ---------------------------------------------------------
+   COLOR
+--------------------------------------------------------- */
 
-  if(S.lamp.x > dzX1 && S.lamp.x < dzX2 &&
-     S.lamp.y > dzY1 && S.lamp.y < dzY2){
+function rgba(c, a) {
+    if (typeof c !== 'string') return 'rgba(255,255,255,' + a + ')';
 
-    const candidates = [
-      { d: Math.abs(S.lamp.x - dzX1), x: dzX1, y: S.lamp.y },   // چپ
-      { d: Math.abs(S.lamp.x - dzX2), x: dzX2, y: S.lamp.y },   // راست
-      { d: Math.abs(S.lamp.y - dzY1), x: S.lamp.x, y: dzY1 },   // بالا
-      { d: Math.abs(S.lamp.y - dzY2), x: S.lamp.x, y: dzY2 }    // پایین
-    ].filter(c =>
-      c.x >= L+16 && c.x <= R-16 &&
-      c.y >= T+16 && c.y <= B-16
-    );
-
-    if(candidates.length > 0){
-      candidates.sort((a,b) => a.d - b.d);
-      S.lamp.x = candidates[0].x;
-      S.lamp.y = candidates[0].y;
+    if (c.charAt(0) === '#') {
+        const h = c.slice(1);
+        const r = parseInt(h.slice(0, 2), 16);
+        const g = parseInt(h.slice(2, 4), 16);
+        const b = parseInt(h.slice(4, 6), 16);
+        return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
     }
-  }
 
-  // ---- چهار گوشهٔ جسم ----
-  const corners = [
-    {x:box.x,           y:box.y},           // 0: TL
-    {x:box.x+box.w,     y:box.y},           // 1: TR
-    {x:box.x+box.w,     y:box.y+box.h},     // 2: BR
-    {x:box.x,           y:box.y+box.h}      // 3: BL
-  ];
-
-  // ============================================================
-  // تشخیص رأس‌های سیلوئت با بزرگ‌ترین شکاف زاویه‌ای
-  // ============================================================
-  const angles = corners.map((p, i) => ({
-    idx: i,
-    a: Math.atan2(p.y - S.lamp.y, p.x - S.lamp.x)
-  })).sort((u,v) => u.a - v.a);
-
-  let maxGap = -1, gapAfter = 0;
-  for(let i = 0; i < 4; i++){
-    const next = (i + 1) % 4;
-    let gap = angles[next].a - angles[i].a;
-    if(gap < 0) gap += Math.PI * 2;
-    if(gap > maxGap){ maxGap = gap; gapAfter = i; }
-  }
-  const iSilA = angles[(gapAfter + 1) % 4].idx;
-  const iSilB = angles[gapAfter].idx;
-  const silA  = corners[iSilA];
-  const silB  = corners[iSilB];
-
-  // ============================================================
-  // مسیر پشتی جسم (طرف دور از لامپ)
-  // ============================================================
-  const pathFwd = [iSilB];
-  { let i = iSilB; while(i !== iSilA && pathFwd.length <= 5){ i = (i+1)%4; pathFwd.push(i); } }
-  const pathBwd = [iSilB];
-  { let i = iSilB; while(i !== iSilA && pathBwd.length <= 5){ i = (i-1+4)%4; pathBwd.push(i); } }
-
-  const dLamp = c => Math.hypot(c.x - S.lamp.x, c.y - S.lamp.y);
-  const sumD  = p => p.slice(1,-1).reduce((s,i) => s + dLamp(corners[i]), 0);
-  const backPath = sumD(pathFwd) > sumD(pathBwd) ? pathFwd : pathBwd;
-
-  // ============================================================
-  // رسم سایه با کلیپ روی اتاق + امتداد پرتوها تا بی‌نهایت
-  // این روش دیگر نیازی به محاسبهٔ گوشه‌های مخفی اتاق ندارد
-  // ============================================================
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(L, T, R-L, B-T);
-  ctx.clip();
-
-  const FAR = 6000;
-  const dAx = silA.x - S.lamp.x, dAy = silA.y - S.lamp.y;
-  const nA  = Math.hypot(dAx, dAy) || 1;
-  const farAx = silA.x + dAx/nA * FAR;
-  const farAy = silA.y + dAy/nA * FAR;
-
-  const dBx = silB.x - S.lamp.x, dBy = silB.y - S.lamp.y;
-  const nB  = Math.hypot(dBx, dBy) || 1;
-  const farBx = silB.x + dBx/nB * FAR;
-  const farBy = silB.y + dBy/nB * FAR;
-
-  ctx.fillStyle = 'rgba(0,0,0,.55)';
-  ctx.beginPath();
-  ctx.moveTo(silA.x, silA.y);
-  ctx.lineTo(farAx, farAy);
-  ctx.lineTo(farBx, farBy);
-  ctx.lineTo(silB.x, silB.y);
-  for(let k = 1; k < backPath.length - 1; k++){
-    const c = corners[backPath[k]];
-    ctx.lineTo(c.x, c.y);
-  }
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.restore();
-
-  // ============================================================
-  // پرتوهای مرزی (خط‌چین)
-  // ============================================================
-  [silA, silB].forEach(sil => {
-    dashLine(S.lamp.x, S.lamp.y, sil.x, sil.y, 'rgba(255,210,120,.55)');
-  });
-
-  // ============================================================
-  // رسم جسم
-  // ============================================================
-  ctx.save();
-  ctx.shadowColor = 'rgba(127,215,255,.35)';
-  ctx.shadowBlur = 22;
-  ctx.fillStyle = '#2a3348';
-  ctx.strokeStyle = '#7fd7ff';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  const rr = 8;
-  ctx.moveTo(box.x+rr, box.y);
-  ctx.arcTo(box.x+box.w, box.y, box.x+box.w, box.y+box.h, rr);
-  ctx.arcTo(box.x+box.w, box.y+box.h, box.x, box.y+box.h, rr);
-  ctx.arcTo(box.x, box.y+box.h, box.x, box.y, rr);
-  ctx.arcTo(box.x, box.y, box.x+box.w, box.y, rr);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-  ctx.restore();
-
-  // دو مربع تزئینی روی جسم
-  ctx.fillStyle = '#ff7a45';
-  ctx.fillRect(box.x+10, box.y+16, 14, 14);
-  ctx.fillStyle = '#00d2ff';
-  ctx.fillRect(box.x+30, box.y+16, 14, 14);
-
-  // ============================================================
-  // لامپ + فوتون‌ها
-  // ============================================================
-  lamp(S.lamp.x, S.lamp.y);
-  spawn(S.lamp.x, S.lamp.y, box.x + box.w/2, box.y + 10);
-
-  // ============================================================
-  // اطلاعات زنده
-  // ============================================================
-  const boxCx = box.x + box.w/2;
-  const boxCy = box.y + box.h/2;
-  const side  = S.lamp.x < boxCx ? 'راست جسم' : 'چپ جسم';
-  const dist  = Math.hypot(S.lamp.x - boxCx, S.lamp.y - boxCy);
-  const deg   = Math.round(Math.atan2(boxCy - S.lamp.y, boxCx - S.lamp.x) * 180 / Math.PI);
-
-  S.live.read = [
-    ['سایه می‌افتد سمت', side],
-    ['فاصله لامپ', Math.round(dist)],
-    ['زاویه', deg + '°']
-  ];
-}
-
-function refract(I,N,n1,n2){
-  let n={x:N.x,y:N.y};
-  let cosi=clamp(-dot(I,n),-1,1);
-  if(cosi<0){ n={x:-n.x,y:-n.y}; cosi=-cosi; }
-  const eta=n1/n2;
-  const k=1-eta*eta*(1-cosi*cosi);
-  if(k<0) return null;
-  const b=eta*cosi-Math.sqrt(k);
-  return norm({x:eta*I.x+b*n.x, y:eta*I.y+b*n.y});
-}
-function reflectVec(I,N){
-  let n={x:N.x,y:N.y};
-  if(dot(I,n)>0) n={x:-n.x,y:-n.y};
-  const d=dot(I,n);
-  return norm({x:I.x-2*d*n.x, y:I.y-2*d*n.y});
-}
-function angFrom(a,b){
-  return Math.abs(Math.acos(clamp(dot(norm(a),norm(b)),-1,1))*180/Math.PI);
-}
-
-function drawMirror(){
-  const {L,R,T,B}=room();
-  ctx.fillStyle='#070b14'; ctx.fillRect(0,0,W,H);
-  ctx.fillStyle='#121826'; ctx.fillRect(0,B,W,H-B);
-  const m=S.mirror;
-  m.x=clamp(m.x,260,R-40); m.y=clamp(m.y,T+50,B-50);
-  const rad=m.ang*Math.PI/180, len=96;
-  const A={x:m.x-Math.cos(rad)*len,y:m.y-Math.sin(rad)*len};
-  const C={x:m.x+Math.cos(rad)*len,y:m.y+Math.sin(rad)*len};
-  let N={x:Math.sin(rad),y:-Math.cos(rad)};
-  ctx.strokeStyle='rgba(200,230,255,.95)'; ctx.lineWidth=7; ctx.lineCap='round';
-  ctx.shadowColor='#7fd7ff'; ctx.shadowBlur=16;
-  ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(C.x,C.y); ctx.stroke(); ctx.shadowBlur=0;
-  dashLine(m.x-N.x*50,m.y-N.y*50,m.x+N.x*70,m.y+N.y*70,'rgba(255,255,255,.35)');
-  ctx.fillStyle='#9eb0c8'; ctx.font='10px Tahoma'; ctx.textAlign='center';
-  ctx.fillText('عمود', m.x+N.x*82, m.y+N.y*82);
-  const I=norm({x:m.x-S.lamp.x,y:m.y-S.lamp.y});
-  if(dot(I,N)>0) N={x:-N.x,y:-N.y};
-  const Rdir=reflectVec(I,N);
-  glowLine(S.lamp.x,S.lamp.y,m.x,m.y,'#00d2ff');
-  glowLine(m.x,m.y,m.x+Rdir.x*560,m.y+Rdir.y*560,'#00ff88');
-  const iAng=angFrom({x:-I.x,y:-I.y},N);
-  const rAng=angFrom(Rdir,N);
-  lamp(S.lamp.x,S.lamp.y);
-  handle(m.x,m.y,'#7fd7ff');
-  ctx.fillStyle='#c8e8ff'; ctx.font='11px Tahoma'; ctx.fillText('آینه', m.x, Math.min(A.y,C.y)-14);
-  spawn(S.lamp.x,S.lamp.y,m.x,m.y); spawn(m.x,m.y,m.x+Rdir.x*180,m.y+Rdir.y*180);
-  S.live.read=[['تابش i',iAng.toFixed(0)+'°'],['بازتاب r',rAng.toFixed(0)+'°'],['آینه',Math.round(m.ang)+'°']];
-}
-
-function drawWater(){
-  const surf=H*0.48;
-  ctx.fillStyle='#071018'; ctx.fillRect(0,0,W,H);
-  const wg=ctx.createLinearGradient(0,surf,0,H);
-  wg.addColorStop(0,'rgba(30,110,180,.42)'); wg.addColorStop(1,'rgba(8,28,58,.78)');
-  ctx.fillStyle=wg; ctx.fillRect(0,surf,W,H-surf);
-  ctx.strokeStyle='rgba(140,210,255,.75)'; ctx.lineWidth=2;
-  ctx.beginPath(); ctx.moveTo(0,surf); ctx.lineTo(W,surf); ctx.stroke();
-  ctx.fillStyle='rgba(190,230,255,.8)'; ctx.font='11px Tahoma'; ctx.textAlign='right';
-  ctx.fillText('هوا', W-14, surf-8);
-  ctx.fillText('آب', W-14, surf+18);
-
-  S.lamp.y=clamp(S.lamp.y,24,surf-18);
-  S.lamp.x=clamp(S.lamp.x,30,W-30);
-  S.hitX=clamp(S.hitX,50,W-50);
-  const hit={x:S.hitX,y:surf};
-
-  dashLine(hit.x, surf-78, hit.x, surf+96, 'rgba(255,255,255,.28)');
-  ctx.fillStyle='#9eb0c8'; ctx.font='10px Tahoma'; ctx.textAlign='left';
-  ctx.fillText('عمود', hit.x+8, surf-64);
-
-  const I=norm({x:hit.x-S.lamp.x,y:hit.y-S.lamp.y});
-  const Nair={x:0,y:-1};
-  const T=refract(I,Nair,1,S.nWater);
-  const Rfl=reflectVec(I,Nair);
-  glowLine(S.lamp.x,S.lamp.y,hit.x,hit.y,'#ffd27a',0.32,3);
-  glowLine(hit.x,hit.y, hit.x+Rfl.x*120, hit.y+Rfl.y*120, 'rgba(255,255,255,.7)',0.14,1.5);
-  if(T){
-    glowLine(hit.x,hit.y, hit.x+T.x*340, hit.y+T.y*340, '#4db7ff',0.34,3);
-    spawn(hit.x,hit.y,hit.x+T.x*180,hit.y+T.y*180);
-  }
-  spawn(S.lamp.x,S.lamp.y,hit.x,hit.y);
-  lamp(S.lamp.x,S.lamp.y);
-  handle(hit.x,hit.y,'#4db7ff');
-
-  const iAng=angFrom({x:-I.x,y:-I.y},Nair);
-  const rAng=T?angFrom(T,{x:0,y:1}):0;
-  S.live.read=[['تابش i',iAng.toFixed(0)+'°'],['شکست r',T?rAng.toFixed(0)+'°':'—'],['n آب',S.nWater.toFixed(2)]];
-}
-
-function lineIntersect(p,d,q,s){
-  const rxs=d.x*s.y-d.y*s.x;
-  if(Math.abs(rxs)<1e-8) return null;
-  const qp={x:q.x-p.x,y:q.y-p.y};
-  const t=(qp.x*s.y-qp.y*s.x)/rxs;
-  const u=(qp.x*d.y-qp.y*d.x)/rxs;
-  if(t>0.4 && u>=-0.02 && u<=1.02) return {x:p.x+d.x*t,y:p.y+d.y*t,t};
-  return null;
-}
-
-function drawLens(){
-  const {L,R,T,B}=room();
-  ctx.fillStyle='#080c16'; ctx.fillRect(0,0,W,H);
-  ctx.fillStyle='#121826'; ctx.fillRect(0,B,W,H-B);
-  const cx=W*0.56, cy=H*0.50, f=S.lensF, ap=80;
-  dashLine(L,cy,R,cy,'rgba(180,200,255,.28)');
-  ctx.strokeStyle='rgba(200,215,255,.9)'; ctx.lineWidth=3;
-  ctx.beginPath();
-  ctx.moveTo(cx,cy-ap); ctx.quadraticCurveTo(cx+20,cy,cx,cy+ap); ctx.quadraticCurveTo(cx-20,cy,cx,cy-ap);
-  ctx.stroke();
-  ctx.fillStyle='rgba(160,190,255,.10)';
-  ctx.beginPath();
-  ctx.moveTo(cx,cy-ap); ctx.quadraticCurveTo(cx+20,cy,cx,cy+ap); ctx.quadraticCurveTo(cx-20,cy,cx,cy-ap);
-  ctx.fill();
-  ctx.fillStyle='#ffb84d';
-  [[cx-f,cy,'F'],[cx+f,cy,'F'],[cx-2*f,cy,'2F'],[cx+2*f,cy,'2F']].forEach(p=>{
-    if(p[0]>L+8 && p[0]<R-8){
-      ctx.beginPath(); ctx.arc(p[0],p[1],4,0,Math.PI*2); ctx.fill();
-      ctx.font='10px Tahoma'; ctx.textAlign='center'; ctx.fillText(p[2], p[0], p[1]+16);
+    const m = c.match(/rgba?\(([^)]+)\)/);
+    if (m) {
+        const p = m[1].split(',').map(Number);
+        return 'rgba(' + (p[0] || 0) + ',' + (p[1] || 0) + ',' + (p[2] || 0) + ',' + a + ')';
     }
-  });
 
-  S.lamp.x=clamp(S.lamp.x, L+24, cx-40);
-  S.lamp.y=clamp(S.lamp.y, T+20, B-20);
-  const u=cx-S.lamp.x;
-  let v=null;
-  if(Math.abs(u-f)>1.5) v=(u*f)/(u-f);
-  else v=4000;
-  const m=-v/u;
-  const img={x:cx+v, y:cy + m*(S.lamp.y-cy)};
+    return c;
+}
 
-  const ys=[-60,-30,0,30,60].map(d=>cy+d);
-  const cols=['#00d2ff','#7fd7ff','#e8eef7','#7fd7ff','#00d2ff'];
-  ys.forEach((yL,i)=>{
-    glowLine(S.lamp.x,S.lamp.y, cx,yL, cols[i], 0.2, 1.8);
-    let d={x:img.x-cx, y:img.y-yL};
-    if(d.x<0) d={x:-d.x,y:-d.y};
-    d=norm(d);
-    glowLine(cx,yL, cx+d.x*640, yL+d.y*640, '#00ff88', 0.2, 1.8);
-    spawn(S.lamp.x,S.lamp.y,cx,yL);
-  });
+/* wavelength (nm) to rgb */
+function wlColor(wl) {
+    let r = 0, g = 0, b = 0;
+    if (wl < 440) { r = -(wl - 440) / 60; b = 1; }
+    else if (wl < 490) { g = (wl - 440) / 50; b = 1; }
+    else if (wl < 510) { g = 1; b = -(wl - 510) / 20; }
+    else if (wl < 580) { r = (wl - 510) / 70; g = 1; }
+    else if (wl < 645) { r = 1; g = -(wl - 645) / 65; }
+    else { r = 1; }
+    let f = 1;
+    if (wl < 420) f = 0.35 + 0.65 * (wl - 380) / 40;
+    else if (wl > 700) f = 0.35 + 0.65 * (780 - wl) / 80;
+    const q = v => Math.round(255 * Math.pow(clamp(v * f, 0, 1), 0.8));
+    return 'rgb(' + q(r) + ',' + q(g) + ',' + q(b) + ')';
+}
 
-  if(Math.abs(v)<3000){
-    if(v>0){
-      ctx.fillStyle='#00ff88'; ctx.strokeStyle='#00ff88';
-      ctx.beginPath(); ctx.arc(img.x,img.y,6,0,Math.PI*2); ctx.fill();
-      ctx.font='10px Tahoma'; ctx.textAlign='center';
-      ctx.fillText('تصویر', img.x, img.y-12);
-    } else {
-      ctx.save(); ctx.setLineDash([5,4]);
-      ctx.strokeStyle='rgba(0,255,136,.55)'; ctx.lineWidth=1.4;
-      ys.forEach(yL=>{ ctx.beginPath(); ctx.moveTo(cx,yL); ctx.lineTo(img.x,img.y); ctx.stroke(); });
-      ctx.restore();
-      ctx.fillStyle='#00ff88';
-      ctx.beginPath(); ctx.arc(img.x,img.y,6,0,Math.PI*2); ctx.fill();
-      ctx.font='10px Tahoma'; ctx.textAlign='center';
-      ctx.fillText('تصویر مجازی', img.x, img.y-12);
+/* Cauchy for flint glass, wavelength in nm */
+function cauchy(wl) {
+    const um = wl / 1000;
+    return 1.7485 + 0.0126 / (um * um);
+}
+
+/* ---------------------------------------------------------
+   DRAW PRIMITIVES
+--------------------------------------------------------- */
+
+function line(x1, y1, x2, y2) {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+}
+
+function dashLine(x1, y1, x2, y2, color, dash, width) {
+    ctx.save();
+    ctx.setLineDash(dash || [5, 6]);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width || 1.2;
+    line(x1, y1, x2, y2);
+    ctx.restore();
+}
+
+function glowLine(x1, y1, x2, y2, color, alpha, width) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+    const g = ctx.createLinearGradient(x1, y1, x2, y2);
+    g.addColorStop(0, rgba(color, (alpha == null ? 0.9 : alpha)));
+    g.addColorStop(1, rgba(color, (alpha == null ? 0.9 : alpha) * 0.55));
+    ctx.strokeStyle = g;
+
+    ctx.globalAlpha = 0.16;
+    ctx.lineWidth = (width || 2) * 7;
+    line(x1, y1, x2, y2);
+
+    ctx.globalAlpha = 0.42;
+    ctx.lineWidth = (width || 2) * 2.6;
+    line(x1, y1, x2, y2);
+
+    ctx.globalAlpha = 1;
+    ctx.lineWidth = (width || 2) * 0.7;
+    ctx.strokeStyle = 'rgba(255,255,255,.85)';
+    line(x1, y1, x2, y2);
+
+    ctx.restore();
+}
+
+/* animated light beam */
+function beam(x1, y1, x2, y2, color, o) {
+    o = o || {};
+    const alpha = o.alpha == null ? 0.95 : o.alpha;
+    const width = o.w == null ? 2.2 : o.w;
+    const speed = o.speed == null ? 0.055 : o.speed;
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+
+    const g = ctx.createLinearGradient(x1, y1, x2, y2);
+    g.addColorStop(0, rgba(color, alpha));
+    g.addColorStop(0.72, rgba(color, alpha));
+    g.addColorStop(1, rgba(color, alpha * 0.45));
+
+    ctx.strokeStyle = g;
+    ctx.lineWidth = width * 8;
+    ctx.globalAlpha = 0.10;
+    line(x1, y1, x2, y2);
+
+    ctx.lineWidth = width * 3.2;
+    ctx.globalAlpha = 0.30;
+    line(x1, y1, x2, y2);
+
+    ctx.lineWidth = width;
+    ctx.globalAlpha = 0.95;
+    line(x1, y1, x2, y2);
+
+    if (o.pulse !== false) {
+        ctx.setLineDash([9, 30]);
+        ctx.lineDashOffset = -T * speed;
+        ctx.strokeStyle = 'rgba(255,255,255,.9)';
+        ctx.lineWidth = Math.max(1, width * 0.75);
+        ctx.globalAlpha = 0.8;
+        line(x1, y1, x2, y2);
     }
-  }
 
-  lamp(S.lamp.x,S.lamp.y);
-  ctx.fillStyle='#e8eef7'; ctx.font='11px Tahoma'; ctx.textAlign='center';
-  ctx.fillText('عدسی همگرا', cx, cy-ap-12);
-  ctx.fillText('منبع نور را کامل بکش', S.lamp.x, S.lamp.y+28);
-  S.live.read=[
-    ['u فاصله نور', Math.round(u)],
-    ['v تصویر', Math.abs(v)>2000?'∞':Math.round(v)],
-    ['نوع', Math.abs(v)>2000?'در کانون':(v>0?'واقعی':'مجازی')]
-  ];
+    ctx.restore();
 }
 
-function prismPts(){
-  const cx=W*0.50, cy=H*0.52, rot=S.prismAng*Math.PI/180, size=100;
-  const raw=[{x:0,y:-size},{x:size*0.92,y:size*0.62},{x:-size*0.92,y:size*0.62}];
-  const pts=raw.map(p=>({
-    x:cx+p.x*Math.cos(rot)-p.y*Math.sin(rot),
-    y:cy+p.x*Math.sin(rot)+p.y*Math.cos(rot)
-  }));
-  const edges=[[0,1],[1,2],[2,0]].map(([i,j])=>{
-    const a=pts[i], b=pts[j];
-    const t=norm({x:b.x-a.x,y:b.y-a.y});
-    let N={x:t.y,y:-t.x};
-    const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
-    if(dot(N,{x:mid.x-cx,y:mid.y-cy})<0) N={x:-N.x,y:-N.y};
-    return {a,b,N};
-  });
-  return {pts,edges,cx,cy};
-}
-function firstHit(P,D,edges,skip){
-  let best=null;
-  edges.forEach((e,i)=>{
-    if(i===skip) return;
-    const s={x:e.b.x-e.a.x,y:e.b.y-e.a.y};
-    const h=lineIntersect(P,D,e.a,s);
-    if(h && (!best || h.t<best.t)) best={...h, edge:i, N:e.N};
-  });
-  return best;
+function softDot(x, y, r, color, alpha) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, rgba(color, alpha));
+    g.addColorStop(1, rgba(color, 0));
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
 }
 
-function drawPrism(){
-  ctx.fillStyle='#070910'; ctx.fillRect(0,0,W,H);
-  const {pts,edges,cx,cy}=prismPts();
-  ctx.fillStyle='rgba(180,220,255,.12)';
-  ctx.strokeStyle='rgba(210,235,255,.9)'; ctx.lineWidth=2.5;
-  ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y); pts.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));
-  ctx.closePath(); ctx.fill(); ctx.stroke();
+function lampDraw(x, y, color) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    softDot(x, y, 62, color || '#ffd36a', 0.55);
+    ctx.restore();
 
-  const start={x:S.beamX,y:clamp(S.beamY,40,H-40)};
-  const dir0={x:1,y:0};
-  glowLine(start.x,start.y, start.x+90, start.y, '#f4f7ff',0.35,4);
+    ctx.save();
+    ctx.fillStyle = '#fff6d8';
+    ctx.shadowColor = rgba(color || '#ffd36a', 0.95);
+    ctx.shadowBlur = 26;
+    ctx.beginPath();
+    ctx.arc(x, y, 9.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
 
-  const colors=[
-    ['#ff4d4d',1.514],['#ff8a2a',1.517],['#ffe14d',1.522],
-    ['#4dff88',1.526],['#4db7ff',1.531],['#6a7bff',1.536],['#c06bff',1.541]
-  ];
-  const inHit=firstHit(start,dir0,edges,-1);
-  if(inHit){
-    glowLine(start.x,start.y,inHit.x,inHit.y,'#f4f7ff',0.4,3);
-    colors.forEach(c=>{
-      const T1=refract(dir0,inHit.N,1,c[1]);
-      if(!T1) return;
-      const h2=firstHit({x:inHit.x+T1.x*2,y:inHit.y+T1.y*2},T1,edges,inHit.edge);
-      if(!h2){
-        glowLine(inHit.x,inHit.y,inHit.x+T1.x*220,inHit.y+T1.y*220,c[0],0.25,2);
-        return;
-      }
-      glowLine(inHit.x,inHit.y,h2.x,h2.y,c[0],0.28,2);
-      const T2=refract(T1,h2.N,c[1],1);
-      const out=T2 || reflectVec(T1,h2.N);
-      glowLine(h2.x,h2.y,h2.x+out.x*420,h2.y+out.y*420,c[0],0.4,2.3);
+    ctx.strokeStyle = 'rgba(255,240,190,.55)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.arc(x, y, 17, 0, Math.PI * 2);
+    ctx.stroke();
+}
+
+function handleDraw(x, y, color) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    softDot(x, y, 26, color, 0.32);
+    ctx.restore();
+
+    ctx.fillStyle = color;
+    ctx.strokeStyle = 'rgba(255,255,255,.9)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(x, y, 7.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+}
+
+function label(text, x, y, o) {
+    o = o || {};
+    ctx.save();
+    ctx.font = (o.size || 10.5) + 'px "Vazirmatn", Tahoma, sans-serif';
+    ctx.textAlign = o.align || 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = 'rgba(4,7,12,.85)';
+    ctx.fillStyle = o.color || 'rgba(190,210,232,.9)';
+    ctx.strokeText(text, x, y);
+    ctx.fillText(text, x, y);
+    ctx.restore();
+}
+
+/* subtle room + floor */
+function backdrop(room) {
+    const g = ctx.createRadialGradient(W * 0.5, H * 0.1, 20, W * 0.5, H * 0.3, H * 1.05);
+    g.addColorStop(0, '#0b1421');
+    g.addColorStop(1, '#04070d');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    if (!room) return;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(room.L, room.T, room.R - room.L, room.B - room.T);
+    ctx.clip();
+
+    ctx.strokeStyle = 'rgba(120,170,230,.05)';
+    ctx.lineWidth = 1;
+    const step = 42;
+    for (let x = room.L; x < room.R; x += step) line(x, room.T, x, room.B);
+    for (let y = room.T; y < room.B; y += step) line(room.L, y, room.R, y);
+    ctx.restore();
+}
+
+function vignette() {
+    const g = ctx.createRadialGradient(W * 0.5, H * 0.5, Math.min(W, H) * 0.35, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
+    g.addColorStop(0, 'rgba(0,0,0,0)');
+    g.addColorStop(1, 'rgba(0,0,0,.55)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+}
+
+function room() {
+    return {
+        L: Math.round(W * 0.045),
+        R: Math.round(W * 0.955),
+        T: Math.round(H * 0.10),
+        B: Math.round(H * 0.90)
+    };
+}
+
+/* ---------------------------------------------------------
+   STATION 1 · SHADOW
+--------------------------------------------------------- */
+
+function drawShadow() {
+    backdrop();
+    const R = room();
+
+    /* floor + back wall */
+    const fg = ctx.createLinearGradient(0, R.B - 40, 0, H);
+    fg.addColorStop(0, 'rgba(20,30,46,.9)');
+    fg.addColorStop(1, 'rgba(8,12,20,.95)');
+    ctx.fillStyle = fg;
+    ctx.fillRect(0, R.B, W, H - R.B);
+
+    ctx.strokeStyle = 'rgba(110,160,220,.22)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(R.L, R.T);
+    ctx.lineTo(R.R, R.T);
+    ctx.lineTo(R.R, R.B);
+    ctx.lineTo(R.L, R.B);
+    ctx.closePath();
+    ctx.stroke();
+
+    /* body */
+    const b = S.box;
+    b.h = clamp(b.h, 44, Math.min(150, R.B - R.T - 60));
+    b.x = clamp(b.x, R.L + 10, R.R - b.w - 10);
+    b.y = clamp(b.y, R.T + 12, R.B - b.h - 4);
+
+    const box = { x: b.x, y: b.y, w: b.w, h: b.h };
+
+    S.lamp.x = clamp(S.lamp.x, R.L + 18, R.R - 18);
+    S.lamp.y = clamp(S.lamp.y, R.T + 18, R.B - 18);
+
+    /* keep the lamp out of the body */
+    const SAFE = 34;
+    if (S.lamp.x > box.x - SAFE && S.lamp.x < box.x + box.w + SAFE &&
+        S.lamp.y > box.y - SAFE && S.lamp.y < box.y + box.h + SAFE) {
+        const cands = [
+            { d: Math.abs(S.lamp.x - (box.x - SAFE)), x: box.x - SAFE, y: S.lamp.y },
+            { d: Math.abs(S.lamp.x - (box.x + box.w + SAFE)), x: box.x + box.w + SAFE, y: S.lamp.y },
+            { d: Math.abs(S.lamp.y - (box.y - SAFE)), x: S.lamp.x, y: box.y - SAFE },
+            { d: Math.abs(S.lamp.y - (box.y + box.h + SAFE)), x: S.lamp.x, y: box.y + box.h + SAFE }
+        ].filter(c => c.x >= R.L + 18 && c.x <= R.R - 18 && c.y >= R.T + 18 && c.y <= R.B - 18);
+        if (cands.length) {
+            cands.sort((a, b2) => a.d - b2.d);
+            S.lamp.x = cands[0].x;
+            S.lamp.y = cands[0].y;
+        }
+    }
+
+    const corners = [
+        V(box.x, box.y),
+        V(box.x + box.w, box.y),
+        V(box.x + box.w, box.y + box.h),
+        V(box.x, box.y + box.h)
+    ];
+
+    /* silhouette corners: largest angular gap around the lamp */
+    const angles = corners.map((p, i) => ({ i: i, a: Math.atan2(p.y - S.lamp.y, p.x - S.lamp.x) }))
+                          .sort((u, v) => u.a - v.a);
+
+    let maxGap = -1, gapAfter = 0;
+    for (let i = 0; i < 4; i++) {
+        let gap = angles[(i + 1) % 4].a - angles[i].a;
+        if (gap < 0) gap += Math.PI * 2;
+        if (gap > maxGap) { maxGap = gap; gapAfter = i; }
+    }
+
+    const iA = angles[(gapAfter + 1) % 4].i;
+    const iB = angles[gapAfter].i;
+    const silA = corners[iA];
+    const silB = corners[iB];
+
+    const pathF = [iB];
+    { let i = iB; while (i !== iA && pathF.length < 5) { i = (i + 1) % 4; pathF.push(i); } }
+    const pathB = [iB];
+    { let i = iB; while (i !== iA && pathB.length < 5) { i = (i - 1 + 4) % 4; pathB.push(i); } }
+
+    const distL = c => Math.hypot(c.x - S.lamp.x, c.y - S.lamp.y);
+    const sumPath = p => p.slice(1, -1).reduce((s, i) => s + distL(corners[i]), 0);
+    const backPath = sumPath(pathF) > sumPath(pathB) ? pathF : pathB;
+
+    /* light cone */
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(R.L, R.T, R.R - R.L, R.B - R.T);
+    ctx.clip();
+
+    const coneG = ctx.createRadialGradient(S.lamp.x, S.lamp.y, 8, S.lamp.x, S.lamp.y, Math.max(W, H) * 0.8);
+    coneG.addColorStop(0, 'rgba(255,205,110,.16)');
+    coneG.addColorStop(1, 'rgba(255,205,110,0)');
+    ctx.fillStyle = coneG;
+    ctx.beginPath();
+    ctx.moveTo(S.lamp.x, S.lamp.y);
+    ctx.lineTo(silA.x + (silA.x - S.lamp.x) * 12, silA.y + (silA.y - S.lamp.y) * 12);
+    ctx.lineTo(silB.x + (silB.x - S.lamp.x) * 12, silB.y + (silB.y - S.lamp.y) * 12);
+    ctx.closePath();
+    ctx.fill();
+
+    /* shadow */
+    const FAR = 5000;
+    const dA = nrm(V(silA.x - S.lamp.x, silA.y - S.lamp.y));
+    const dB = nrm(V(silB.x - S.lamp.x, silB.y - S.lamp.y));
+
+    ctx.beginPath();
+    ctx.moveTo(silA.x, silA.y);
+    ctx.lineTo(silA.x + dA.x * FAR, silA.y + dA.y * FAR);
+    ctx.lineTo(silB.x + dB.x * FAR, silB.y + dB.y * FAR);
+    ctx.lineTo(silB.x, silB.y);
+    for (let k = 1; k < backPath.length - 1; k++) {
+        const c = corners[backPath[k]];
+        ctx.lineTo(c.x, c.y);
+    }
+    ctx.closePath();
+
+    ctx.save();
+    ctx.filter = 'blur(9px)';
+    ctx.fillStyle = 'rgba(0,0,0,.5)';
+    ctx.fill();
+    ctx.restore();
+
+    ctx.fillStyle = 'rgba(0,0,0,.62)';
+    ctx.fill();
+    ctx.restore();
+
+    /* edge rays */
+    dashLine(S.lamp.x, S.lamp.y, silA.x, silA.y, 'rgba(255,214,130,.5)', [5, 6], 1);
+    dashLine(S.lamp.x, S.lamp.y, silB.x, silB.y, 'rgba(255,214,130,.5)', [5, 6], 1);
+
+    /* body */
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,210,255,.35)';
+    ctx.shadowBlur = 26;
+    const bg2 = ctx.createLinearGradient(box.x, box.y, box.x + box.w, box.y + box.h);
+    bg2.addColorStop(0, '#2b3a52');
+    bg2.addColorStop(1, '#161f2e');
+    ctx.fillStyle = bg2;
+    ctx.strokeStyle = 'rgba(140,220,255,.85)';
+    ctx.lineWidth = 1.6;
+    roundRect(box.x, box.y, box.w, box.h, 9);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = 'rgba(255,150,80,.55)';
+    roundRect(box.x + 9, box.y + 12, 13, 13, 3); ctx.fill();
+    ctx.fillStyle = 'rgba(0,210,255,.55)';
+    roundRect(box.x + box.w - 22, box.y + 12, 13, 13, 3); ctx.fill();
+    ctx.restore();
+
+    /* shadow label */
+    const sd = nrm(V((box.x + box.w / 2) - S.lamp.x, (box.y + box.h / 2) - S.lamp.y));
+    label('سایه',
+        clamp(box.x + box.w / 2 + sd.x * 150, R.L + 40, R.R - 40),
+        clamp(box.y + box.h / 2 + sd.y * 150, R.T + 26, R.B - 26),
+        { color: 'rgba(160,180,205,.75)', size: 11 });
+
+    lampDraw(S.lamp.x, S.lamp.y);
+
+    const dist = Math.round(Math.hypot(S.lamp.x - (box.x + box.w / 2), S.lamp.y - (box.y + box.h / 2)));
+    const deg = Math.round(Math.atan2((box.y + box.h / 2) - S.lamp.y, (box.x + box.w / 2) - S.lamp.x) * 180 / Math.PI);
+
+    S.read = [
+        ['سمت سایه', S.lamp.x < box.x + box.w / 2 ? 'راست جسم' : 'چپ جسم'],
+        ['فاصلهٔ لامپ', dist + ' px'],
+        ['زاویه', deg + '°']
+    ];
+}
+
+function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+}
+
+/* ---------------------------------------------------------
+   STATION 2 · MIRROR
+--------------------------------------------------------- */
+
+function drawMirror() {
+    backdrop();
+    const R = room();
+    const m = S.mirror;
+
+    m.x = clamp(m.x, W * 0.42, R.R - 50);
+    m.y = clamp(m.y, R.T + 60, R.B - 60);
+
+    const rad = m.ang * Math.PI / 180;
+    const len = Math.min(W, H) * 0.24;
+
+    const A = V(m.x - Math.cos(rad) * len, m.y - Math.sin(rad) * len);
+    const C = V(m.x + Math.cos(rad) * len, m.y + Math.sin(rad) * len);
+
+    let N = V(Math.sin(rad), -Math.cos(rad));
+
+    /* mirror body */
+    ctx.save();
+    ctx.lineCap = 'round';
+
+    ctx.strokeStyle = 'rgba(6,11,18,.96)';
+    ctx.lineWidth = 18;
+    line(A.x, A.y, C.x, C.y);
+
+    ctx.strokeStyle = 'rgba(44,64,86,.96)';
+    ctx.lineWidth = 13;
+    line(A.x + N.x * 2, A.y + N.y * 2, C.x + N.x * 2, C.y + N.y * 2);
+
+    const mg = ctx.createLinearGradient(A.x, A.y, C.x, C.y);
+    mg.addColorStop(0, 'rgba(120,205,255,.65)');
+    mg.addColorStop(0.5, 'rgba(242,252,255,1)');
+    mg.addColorStop(1, 'rgba(120,205,255,.65)');
+    ctx.strokeStyle = mg;
+    ctx.lineWidth = 8;
+    line(A.x, A.y, C.x, C.y);
+
+    ctx.strokeStyle = 'rgba(255,255,255,.85)';
+    ctx.lineWidth = 2;
+    line(A.x, A.y, C.x, C.y);
+    ctx.restore();
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = 'rgba(120,210,255,.35)';
+    ctx.lineWidth = 14;
+    ctx.filter = 'blur(8px)';
+    line(A.x, A.y, C.x, C.y);
+    ctx.restore();
+
+    /* normal */
+    dashLine(m.x - N.x * 70, m.y - N.y * 70, m.x + N.x * 90, m.y + N.y * 90, 'rgba(255,255,255,.35)', [5, 6], 1.2);
+    label('عمود', m.x + N.x * 100, m.y + N.y * 100, { color: 'rgba(170,190,215,.85)', size: 9.5 });
+
+    /* incident */
+    const I = nrm(V(m.x - S.lamp.x, m.y - S.lamp.y));
+    if (dot(I, N) > 0) N = V(-N.x, -N.y);
+    const Rdir = reflectD(I, N);
+
+    beam(S.lamp.x, S.lamp.y, m.x, m.y, '#ffc048', { w: 2.2 });
+    beam(m.x, m.y, m.x + Rdir.x * Math.max(W, H) * 1.3, m.y + Rdir.y * Math.max(W, H) * 1.3, '#2ee6a8', { w: 2.2 });
+
+    /* angle arcs */
+    const iAng = angBetween(V(-I.x, -I.y), N);
+    const rAng = angBetween(Rdir, N);
+    const arcR = 46;
+    const a0 = Math.atan2(N.y, N.x);
+    const aIn = Math.atan2(-I.y, -I.x);
+    const aOut = Math.atan2(Rdir.y, Rdir.x);
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,192,72,.55)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.arc(m.x, m.y, arcR, Math.min(a0, aIn), Math.max(a0, aIn));
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(46,230,168,.55)';
+    ctx.beginPath();
+    ctx.arc(m.x, m.y, arcR, Math.min(a0, aOut), Math.max(a0, aOut));
+    ctx.stroke();
+    ctx.restore();
+
+    label('i = ' + Math.round(iAng) + '°', m.x - N.x * (arcR + 22), m.y - N.y * (arcR + 22), { color: 'rgba(255,200,90,.95)', size: 10 });
+    label('r = ' + Math.round(rAng) + '°', m.x + N.x * (arcR + 24), m.y + N.y * (arcR + 24), { color: 'rgba(70,240,180,.95)', size: 10 });
+
+    lampDraw(S.lamp.x, S.lamp.y);
+    handleDraw(m.x, m.y, '#7fd7ff');
+
+    label('آینهٔ تخت', m.x - Math.cos(rad) * (len + 22), m.y - Math.sin(rad) * (len + 22), { size: 10 });
+
+    S.read = [
+        ['تابش i', iAng.toFixed(0) + '°'],
+        ['بازتاب r', rAng.toFixed(0) + '°'],
+        ['زاویهٔ آینه', Math.round(m.ang) + '°']
+    ];
+}
+
+/* ---------------------------------------------------------
+   STATION 3 · WATER
+--------------------------------------------------------- */
+
+function drawWater() {
+    backdrop();
+    const R = room();
+    const surf = H * 0.46;
+
+    /* air / water */
+    const wg = ctx.createLinearGradient(0, surf, 0, H);
+    wg.addColorStop(0, 'rgba(24,105,175,.38)');
+    wg.addColorStop(0.55, 'rgba(14,62,120,.55)');
+    wg.addColorStop(1, 'rgba(6,24,48,.85)');
+    ctx.fillStyle = wg;
+    ctx.fillRect(0, surf, W, H - surf);
+
+    /* surface */
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(0, surf);
+    for (let x = 0; x <= W; x += 8) {
+        ctx.lineTo(x, surf + Math.sin(x * 0.02 + T * 0.0012) * 2.2);
+    }
+    ctx.strokeStyle = 'rgba(150,220,255,.8)';
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = 'rgba(60,170,255,.18)';
+    ctx.lineWidth = 12;
+    ctx.filter = 'blur(10px)';
+    ctx.beginPath();
+    ctx.moveTo(0, surf);
+    ctx.lineTo(W, surf);
+    ctx.stroke();
+    ctx.restore();
+
+    label('هوا', W - 22, surf - 20, { align: 'right', size: 10.5, color: 'rgba(180,205,230,.8)' });
+    label('آب', W - 22, surf + 24, { align: 'right', size: 10.5, color: 'rgba(140,200,255,.9)' });
+
+    /* props */
+    S.lamp.y = clamp(S.lamp.y, R.T + 16, surf - 30);
+    S.lamp.x = clamp(S.lamp.x, R.L + 20, R.R - 20);
+    S.hitX = clamp(S.hitX, R.L + 40, R.R - 40);
+
+    const hit = V(S.hitX, surf);
+    const N = V(0, -1);
+
+    dashLine(hit.x, surf - 76, hit.x, surf + 104, 'rgba(255,255,255,.3)', [4, 6], 1.1);
+    label('عمود', hit.x + 24, surf - 60, { size: 9, color: 'rgba(180,200,225,.8)' });
+
+    const I = nrm(V(hit.x - S.lamp.x, hit.y - S.lamp.y));
+    const Tr = refractD(I, N, 1, S.nWater);
+    const Rf = reflectD(I, N);
+
+    /* incident */
+    beam(S.lamp.x, S.lamp.y, hit.x, hit.y, '#ffc048', { w: 2.4 });
+
+    /* reflected */
+    beam(hit.x, hit.y, hit.x + Rf.x * 190, hit.y + Rf.y * 190, '#ffd27a', { w: 1.3, alpha: 0.42 });
+
+    /* refracted */
+    if (Tr) {
+        beam(hit.x, hit.y, hit.x + Tr.x * Math.max(W, H), hit.y + Tr.y * Math.max(W, H), '#4db7ff', { w: 2.6 });
+    }
+
+    /* caustic */
+    if (Tr) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        softDot(hit.x + Tr.x * 120, hit.y + Tr.y * 120, 60, '#3aa0ff', 0.16);
+        ctx.restore();
+    }
+
+    /* angle arcs */
+    const iAng = angBetween(V(-I.x, -I.y), N);
+    const rAng = Tr ? angBetween(Tr, V(0, 1)) : 0;
+    const arcR = 44;
+    const aN = Math.atan2(N.y, N.x);
+    const aI = Math.atan2(-I.y, -I.x);
+    const aT = Tr ? Math.atan2(Tr.y, Tr.x) : 0;
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,192,72,.5)';
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.arc(hit.x, hit.y, arcR, Math.min(aN, aI), Math.max(aN, aI));
+    ctx.stroke();
+    if (Tr) {
+        ctx.strokeStyle = 'rgba(77,183,255,.5)';
+        ctx.beginPath();
+        ctx.arc(hit.x, hit.y, arcR * 0.8, Math.min(-aN, -aT) , Math.max(-aN, -aT));
+        ctx.stroke();
+    }
+    ctx.restore();
+
+    label('i = ' + Math.round(iAng) + '°', hit.x - 40, surf - 44, { color: 'rgba(255,200,90,.95)', size: 9.5 });
+    if (Tr) label('r = ' + Math.round(rAng) + '°', hit.x - 40, surf + 52, { color: 'rgba(90,190,255,.95)', size: 9.5 });
+
+    lampDraw(S.lamp.x, S.lamp.y);
+    handleDraw(hit.x, hit.y, '#4db7ff');
+
+    S.read = [
+        ['تابش i', iAng.toFixed(0) + '°'],
+        ['شکست r', Tr ? rAng.toFixed(0) + '°' : '—'],
+        ['n آب', S.nWater.toFixed(2)]
+    ];
+}
+
+/* ---------------------------------------------------------
+   STATION 4 · LENS
+--------------------------------------------------------- */
+
+function drawLens() {
+    backdrop();
+    const R = room();
+
+    const cx = W * 0.57;
+    const cy = H * 0.53;
+    const f = S.lens.f;
+    const ap = Math.min(H * 0.26, 92);
+
+    S.lens.cx = cx;
+    S.lens.cy = cy;
+
+    /* axis */
+    dashLine(R.L, cy, R.R, cy, 'rgba(150,180,220,.22)', [7, 7], 1);
+
+    /* focal marks */
+    [[cx - f, 'F'], [cx + f, "F'"], [cx - 2 * f, '2F'], [cx + 2 * f, "2F'"]].forEach(p => {
+        if (p[0] < R.L + 6 || p[0] > R.R - 6) return;
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        softDot(p[0], cy, 12, '#ffc048', 0.3);
+        ctx.restore();
+        ctx.fillStyle = 'rgba(255,192,72,.85)';
+        ctx.beginPath();
+        ctx.arc(p[0], cy, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        label(p[1], p[0], cy + 18, { size: 9, color: 'rgba(255,200,110,.85)' });
     });
-  } else {
-    glowLine(start.x,start.y,W-20,start.y,'#f4f7ff',0.25,3);
-  }
-  handle(start.x+10,start.y,'#fff');
-  ctx.fillStyle='#e8eef7'; ctx.font='11px Tahoma'; ctx.textAlign='center';
-  ctx.fillText('منشور شیشه‌ای', cx, Math.min(...pts.map(p=>p.y))-12);
-  ctx.fillStyle='#9eb0c8'; ctx.font='10px Tahoma'; ctx.textAlign='left';
-  ctx.fillText('نور سفید', start.x, start.y-12);
-  S.live.read=[['چرخش',S.prismAng+'°'],['بیشترین خم', 'بنفش'],['کم‌ترین خم','قرمز']];
+
+    /* lens body */
+    ctx.save();
+    const lg = ctx.createLinearGradient(cx - 22, cy - ap, cx + 22, cy + ap);
+    lg.addColorStop(0, 'rgba(120,200,255,.20)');
+    lg.addColorStop(0.5, 'rgba(200,235,255,.34)');
+    lg.addColorStop(1, 'rgba(120,200,255,.18)');
+    ctx.fillStyle = lg;
+    ctx.strokeStyle = 'rgba(190,230,255,.85)';
+    ctx.lineWidth = 1.8;
+
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - ap);
+    ctx.quadraticCurveTo(cx + 26, cy, cx, cy + ap);
+    ctx.quadraticCurveTo(cx - 26, cy, cx, cy - ap);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,.5)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(cx - 8, cy - ap + 20);
+    ctx.quadraticCurveTo(cx + 8, cy - 6, cx - 4, cy + 22);
+    ctx.stroke();
+    ctx.restore();
+
+    label('عدسی همگرا', cx, cy - ap - 16, { size: 10.5, color: 'rgba(200,225,255,.95)' });
+
+    /* object */
+    S.obj.h = clamp(S.obj.h, 18, cy - R.T - 20);
+    const ox = clamp(S.obj.x, R.L + 30, cx - 34);
+    S.obj.x = ox;
+    const oy = cy - S.obj.h;
+    const tip = V(ox, oy);
+
+    /* candle: body + flame */
+    const cw = 12;
+    ctx.save();
+    const cg = ctx.createLinearGradient(ox - cw / 2, oy, ox + cw / 2, cy);
+    cg.addColorStop(0, '#f2f6ff');
+    cg.addColorStop(1, '#c4cfe0');
+    ctx.fillStyle = cg;
+    roundRect(ox - cw / 2, oy + 12, cw, S.obj.h - 12, 3);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    softDot(ox, oy, 22, '#ffc048', 0.45);
+    ctx.restore();
+    ctx.fillStyle = '#ffdf8a';
+    ctx.beginPath();
+    ctx.ellipse(ox, oy, 4.4, 8.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    handleDraw(ox, oy, '#ffc048');
+
+    /* rays */
+    const u = cx - ox;
+    const yTip = oy;
+
+    /* ray 1: parallel to the axis, then through F' */
+    const r1a = V(cx, yTip);
+    const d1 = nrm(V((cx + f) - cx, cy - yTip));
+    /* ray 2: through the centre */
+    const d2 = nrm(V(cx - ox, cy - yTip));
+    /* ray 3: through F, then parallel */
+    let y3 = null;
+    if (Math.abs(ox - (cx - f)) > 2) {
+        const k = (cy - yTip) / ((cx - f) - ox);
+        y3 = cy + k * (cx - ox);
+        if (y3 > cy - ap * 2.1 && y3 < cy + ap * 2.1) {
+            /* ok */
+        } else {
+            y3 = null;
+        }
+    }
+
+    const XR = R.R;
+
+    /* incoming */
+    beam(ox, yTip, cx, yTip, '#ffd27a', { w: 1.7, pulse: false, alpha: 0.55 });
+    beam(ox, yTip, cx, cy, '#7fd7ff', { w: 1.7, pulse: false, alpha: 0.5 });
+    if (y3 !== null) beam(ox, yTip, cx, y3, '#c8a6ff', { w: 1.5, pulse: false, alpha: 0.4 });
+
+    /* outgoing */
+    beam(cx, yTip, cx + d1.x * (XR - cx) * 1.4, yTip + d1.y * (XR - cx) * 1.4, '#ffd27a', { w: 1.7, alpha: 0.7 });
+    beam(cx, cy, cx + d2.x * (XR - cx) * 1.4, cy + d2.y * (XR - cx) * 1.4, '#7fd7ff', { w: 1.7, alpha: 0.7 });
+    if (y3 !== null) beam(cx, y3, XR + 40, y3, '#c8a6ff', { w: 1.5, alpha: 0.6 });
+
+    /* image */
+    let v = null;
+    if (Math.abs(u - f) > 1.6) {
+        v = (u * f) / (u - f);
+    }
+
+    if (v !== null && Math.abs(v) < 4000) {
+        const m = -v / u;
+        const ix = cx + v;
+        const iy = cy + m * (yTip - cy);
+
+        if (ix > R.L + 8 && ix < R.R - 8) {
+            const real = v > 0;
+
+            ctx.save();
+            ctx.strokeStyle = real ? 'rgba(46,230,168,.95)' : 'rgba(46,230,168,.7)';
+            ctx.lineWidth = 2.4;
+            if (!real) ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(ix, cy);
+            ctx.lineTo(ix, iy);
+            ctx.stroke();
+            /* arrow head */
+            const s = iy > cy ? 1 : -1;
+            ctx.beginPath();
+            ctx.moveTo(ix - 5, iy - s * 9);
+            ctx.lineTo(ix, iy);
+            ctx.lineTo(ix + 5, iy - s * 9);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            softDot(ix, iy, 16, '#2ee6a8', 0.5);
+            ctx.restore();
+
+            label(real ? 'تصویر واقعی' : 'تصویر مجازی', ix, iy + (iy > cy ? 20 : -20), { size: 9.5, color: 'rgba(90,240,190,.95)' });
+
+            if (!real) {
+                ctx.save();
+                ctx.setLineDash([4, 6]);
+                ctx.strokeStyle = 'rgba(46,230,168,.35)';
+                ctx.lineWidth = 1;
+                line(cx, yTip, ix, iy);
+                line(cx, cy, ix, iy);
+                ctx.restore();
+            }
+        }
+    }
+
+    lampDraw(ox, oy, '#ffd36a');
+
+    S.read = [
+        ['u فاصله', Math.round(u) + ' px'],
+        ['v تصویر', v === null ? '∞' : (Math.abs(v) > 4000 ? '∞' : Math.round(v) + ' px')],
+        ['نوع', v === null ? 'پرتوها موازی' : (v > 0 ? 'واقعی' : 'مجازی')]
+    ];
 }
 
-function drawReadouts(){
-  document.getElementById('readouts').innerHTML=(S.live.read||[]).map(p=>`<span class="chip">${p[0]}: <b>${p[1]}</b></span>`).join('');
-}
-function draw(){
-  if(S.mode==='shadow') drawShadow();
-  else if(S.mode==='mirror') drawMirror();
-  else if(S.mode==='water') drawWater();
-  else if(S.mode==='lens') drawLens();
-  else drawPrism();
-  drawPhotons(); drawReadouts();
-}
-function loop(){ draw(); requestAnimationFrame(loop); }
+/* ---------------------------------------------------------
+   STATION 5 · PRISM
+--------------------------------------------------------- */
 
-function canvasPos(e){
-  const r=canvas.getBoundingClientRect();
-  const p=e.touches?e.touches[0]:e;
-  return {x:p.clientX-r.left,y:p.clientY-r.top};
+function prismGeom() {
+    const cx = W * 0.43;
+    const cy = H * 0.40;
+    const size = Math.min(H * 0.26, 94);
+    const rot = S.prism.ang * Math.PI / 180;
+
+    /* 45 degree apex: the ray leaves the second face toward the screen */
+    const base = [
+        V(0, -size * 1.55),
+        V(size * 0.90, size * 0.62),
+        V(-size * 0.90, size * 0.62)
+    ];
+
+    const pts = base.map(p => V(
+        cx + p.x * Math.cos(rot) - p.y * Math.sin(rot),
+        cy + p.x * Math.sin(rot) + p.y * Math.cos(rot)
+    ));
+
+    const edges = [];
+    for (let i = 0; i < 3; i++) {
+        const a = pts[i], b = pts[(i + 1) % 3];
+        const t = nrm(V(b.x - a.x, b.y - a.y));
+        let N = V(t.y, -t.x);
+        const mid = V((a.x + b.x) / 2, (a.y + b.y) / 2);
+        if (dot(N, V(mid.x - cx, mid.y - cy)) < 0) N = V(-N.x, -N.y);
+        edges.push({ a: a, b: b, N: N });
+    }
+
+    return { pts: pts, edges: edges, cx: cx, cy: cy, size: size };
 }
-function near(a,b,d){ return Math.hypot(a.x-b.x,a.y-b.y)<d; }
-function pick(p){
-  if(S.mode==='shadow'){
-    if(near(p,S.lamp,26)) return 'lamp';
-    const bx=S.box;
-    if(p.x>bx.x-10&&p.x<bx.x+bx.w+10&&p.y>bx.y-10&&p.y<bx.y+bx.h+10) return 'box';
-  } else if(S.mode==='mirror'){
-    if(near(p,S.lamp,26)) return 'lamp';
-    if(near(p,S.mirror,42)) return 'mirror';
-  } else if(S.mode==='water'){
-    if(near(p,S.lamp,26)) return 'lampAir';
-    if(Math.abs(p.x-S.hitX)<18 && Math.abs(p.y-H*0.48)<22) return 'hit';
-  } else if(S.mode==='lens'){
-    if(near(p,S.lamp,34)) return 'lamp';
-  } else if(S.mode==='prism'){
-    if(p.x<W*0.32) return 'beam';
-    return 'prismRot';
-  }
-  return null;
+
+function firstFaceHit(p, d, edges, skip) {
+    let best = null;
+    for (let i = 0; i < edges.length; i++) {
+        if (i === skip) continue;
+        const e = edges[i];
+        const h = hitSegment(p, d, e.a, e.b, 0.4);
+        if (h && (!best || h.t < best.t)) {
+            best = { x: h.x, y: h.y, t: h.t, edge: i, N: e.N };
+        }
+    }
+    return best;
 }
-canvas.addEventListener('pointerdown',e=>{
-  S.drag=pick(canvasPos(e));
-  if(S.drag){ canvas.classList.add('dragging'); canvas.setPointerCapture(e.pointerId); }
+
+function traceWavelength(wl, geom, start, dir) {
+    const n = cauchy(wl);
+    const entry = firstFaceHit(start, dir, geom.edges, -1);
+    if (!entry) return null;
+
+    const T1 = refractD(dir, entry.N, 1, n);
+    if (!T1) return { pts: [start, entry], out: dir, n: n };
+
+    const pts = [start, entry];
+    let p = V(entry.x + T1.x * 1.5, entry.y + T1.y * 1.5);
+    let d = T1;
+    let cur = entry.edge;
+
+    for (let k = 0; k < 4; k++) {
+        const h = firstFaceHit(p, d, geom.edges, cur);
+        if (!h) {
+            pts.push(V(p.x + d.x * 1600, p.y + d.y * 1600));
+            return { pts: pts, out: d, n: n };
+        }
+        pts.push(V(h.x, h.y));
+
+        const T2 = refractD(d, h.N, n, 1);
+        if (T2) {
+            pts.push(V(h.x + T2.x * 1600, h.y + T2.y * 1600));
+            return { pts: pts, out: T2, n: n, exit: V(h.x, h.y) };
+        }
+
+        d = reflectD(d, h.N);
+        p = V(h.x + d.x * 1.5, h.y + d.y * 1.5);
+        cur = h.edge;
+    }
+
+    return { pts: pts, out: d, n: n };
+}
+
+function screenCurveX(y) {
+    const cy = H * 0.54;
+    const span = H * 0.46;
+    const t = clamp((y - cy) / span, -1, 1);
+    return W * 0.87 + Math.min(W * 0.05, 52) * (1 - Math.sqrt(Math.max(0, 1 - t * t)));
+}
+
+function drawPrism() {
+    backdrop();
+
+    const geom = prismGeom();
+
+    /* ---- screen ---- */
+    ctx.save();
+    const ys = H * 0.08, ye = H * 0.98;
+    const band = 26;
+
+    ctx.beginPath();
+    ctx.moveTo(screenCurveX(ys), ys);
+    for (let y = ys; y <= ye; y += 6) ctx.lineTo(screenCurveX(y), y);
+    for (let y = ye; y >= ys; y -= 6) ctx.lineTo(screenCurveX(y) + band, y);
+    ctx.closePath();
+
+    const sg = ctx.createLinearGradient(W * 0.78, 0, W * 0.98, 0);
+    sg.addColorStop(0, 'rgba(34,48,68,.92)');
+    sg.addColorStop(1, 'rgba(9,14,22,.75)');
+    ctx.fillStyle = sg;
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(120,175,230,.35)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(screenCurveX(ys), ys);
+    for (let y = ys; y <= ye; y += 6) ctx.lineTo(screenCurveX(y), y);
+    ctx.strokeStyle = 'rgba(160,215,255,.55)';
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+    ctx.restore();
+
+    label('صفحه', screenCurveX(H * 0.52) + 22, H * 0.52, { size: 9.5, color: 'rgba(150,175,205,.7)' });
+
+    /* ---- prism (3D) ---- */
+    const off = V(-16, -13);
+    const back = geom.pts.map(p => V(p.x + off.x, p.y + off.y));
+
+    ctx.save();
+    ctx.fillStyle = 'rgba(90,150,200,.10)';
+    ctx.strokeStyle = 'rgba(150,200,240,.35)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(back[0].x, back[0].y);
+    for (let i = 1; i < 3; i++) ctx.lineTo(back[i].x, back[i].y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(geom.pts[0].x, geom.pts[0].y);
+    ctx.lineTo(back[0].x, back[0].y);
+    for (let i = 2; i >= 0; i--) {
+        ctx.moveTo(geom.pts[i].x, geom.pts[i].y);
+        ctx.lineTo(back[i].x, back[i].y);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.save();
+    const pg = ctx.createLinearGradient(geom.cx - geom.size, geom.cy - geom.size, geom.cx + geom.size, geom.cy + geom.size);
+    pg.addColorStop(0, 'rgba(120,200,255,.22)');
+    pg.addColorStop(0.45, 'rgba(200,235,255,.30)');
+    pg.addColorStop(1, 'rgba(110,180,240,.16)');
+    ctx.fillStyle = pg;
+    ctx.strokeStyle = 'rgba(205,235,255,.85)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(geom.pts[0].x, geom.pts[0].y);
+    ctx.lineTo(geom.pts[1].x, geom.pts[1].y);
+    ctx.lineTo(geom.pts[2].x, geom.pts[2].y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    /* inner highlights */
+    ctx.strokeStyle = 'rgba(255,255,255,.35)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(geom.pts[2].x * 0.72 + geom.pts[0].x * 0.28, geom.pts[2].y * 0.72 + geom.pts[0].y * 0.28);
+    ctx.lineTo(geom.pts[1].x * 0.8 + geom.pts[2].x * 0.2, geom.pts[1].y * 0.8 + geom.pts[2].y * 0.2);
+    ctx.stroke();
+    ctx.restore();
+
+    label('منشور شیشه‌ای', geom.cx, Math.min.apply(null, geom.pts.map(p => p.y)) - 18, { size: 10, color: 'rgba(200,225,255,.9)' });
+
+    /* ---- beam ---- */
+    const R = room();
+    S.prism.beamY = clamp(S.prism.beamY, H * 0.12, H * 0.88);
+    S.prism.beamX = clamp(S.prism.beamX, R.L + 6, W * 0.3);
+
+    const start = V(S.prism.beamX, S.prism.beamY);
+    const dir = V(1, 0);
+
+    const entryHit = firstFaceHit(start, dir, geom.edges, -1);
+
+    /* incoming white beam */
+    if (entryHit) {
+        beam(start.x, start.y, entryHit.x, entryHit.y, '#ffffff', { w: 2.4, alpha: 0.95 });
+    } else {
+        beam(start.x, start.y, R.R, start.y, '#ffffff', { w: 2.2, alpha: 0.7 });
+    }
+
+    /* wavelength fan */
+    const WLS = [400, 430, 460, 490, 520, 550, 580, 610, 640, 670, 700];
+    const hits = [];
+    let maxDev = 0, minDev = 999;
+
+    if (entryHit) {
+        WLS.forEach(wl => {
+            const tr = traceWavelength(wl, geom, start, dir);
+            if (!tr) return;
+            const col = wlColor(wl);
+
+            /* inside prism: first two points after entry */
+            let i0 = 1;
+            for (let i = 1; i < tr.pts.length - 1; i++) {
+                const a = tr.pts[i], b = tr.pts[i + 1];
+                const len = Math.hypot(b.x - a.x, b.y - a.y);
+                const ux = (b.x - a.x) / (len || 1);
+                const uy = (b.y - a.y) / (len || 1);
+                const lim = Math.min(len, i === 1 ? 4200 : 4200);
+                beam(a.x, a.y, a.x + ux * lim, a.y + uy * lim, col, {
+                    w: i === 1 ? 1.5 : 2,
+                    alpha: i === 1 ? 0.5 : 0.85,
+                    speed: 0.05
+                });
+            }
+
+            /* screen hit */
+            const out = tr.out;
+            if (out && out.x > 0.05) {
+                const p0 = tr.pts[tr.pts.length - 2];
+                let y = p0.y + out.y / out.x * (screenCurveX(p0.y) - p0.x);
+                for (let k = 0; k < 2; k++) {
+                    y = p0.y + out.y / out.x * (screenCurveX(y) - p0.x);
+                }
+
+                const sx = screenCurveX(y);
+                const dev = Math.abs(Math.atan2(out.y, out.x) * 180 / Math.PI);
+
+                if (dev > maxDev) maxDev = dev;
+                if (dev < minDev) minDev = dev;
+
+                if (y > H * 0.06 && y < H * 0.96) {
+                    hits.push({ y: y, col: col });
+
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'lighter';
+                    softDot(sx, y, 16, col, 0.85);
+                    ctx.fillStyle = col;
+                    ctx.globalAlpha = 0.95;
+                    ctx.fillRect(sx - 2.5, y - 7, 5, 14);
+                    ctx.restore();
+
+                }
+            }
+        });
+
+        /* smooth band between the colour spots */
+        if (hits.length > 1) {
+            hits.sort(function (a, b) { return a.y - b.y; });
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.lineCap = 'round';
+            for (let i = 0; i < hits.length - 1; i++) {
+                const p1 = hits[i], p2 = hits[i + 1];
+                const g2 = ctx.createLinearGradient(screenCurveX(p1.y), p1.y, screenCurveX(p2.y), p2.y);
+                g2.addColorStop(0, rgba(p1.col, .55));
+                g2.addColorStop(1, rgba(p2.col, .55));
+                ctx.strokeStyle = g2;
+                ctx.lineWidth = 9;
+                ctx.beginPath();
+                ctx.moveTo(screenCurveX(p1.y), p1.y);
+                ctx.lineTo(screenCurveX(p2.y), p2.y);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+    }
+
+    /* source marker */
+    handleDraw(start.x, start.y, '#ffffff');
+    label('نور سفید', start.x + 34, start.y - 16, { size: 9.5, color: 'rgba(220,232,246,.9)' });
+
+    S.read = [
+        ['چرخش', Math.round(S.prism.ang) + '°'],
+        ['n سبز', cauchy(550).toFixed(3)],
+        ['پهنای رنگ', maxDev > 0 ? Math.round(maxDev - minDev) + '°' : '—']
+    ];
+}
+
+/* ---------------------------------------------------------
+   FRAME
+--------------------------------------------------------- */
+
+function drawOnce() {
+    if (S.mode === 'shadow') drawShadow();
+    else if (S.mode === 'mirror') drawMirror();
+    else if (S.mode === 'water') drawWater();
+    else if (S.mode === 'lens') drawLens();
+    else drawPrism();
+
+    vignette();
+    drawReadouts();
+}
+
+function frame(ts) {
+    T = ts || 0;
+    drawOnce();
+    requestAnimationFrame(frame);
+}
+
+/* one frame on demand (used by tests and by tabs that pause rAF) */
+window.__render = function () {
+    T = performance.now();
+    drawOnce();
+};
+
+function drawReadouts() {
+    readouts.innerHTML = (S.read || []).map(function (p) {
+        return '<span class="chip">' + p[0] + ': <b>' + p[1] + '</b></span>';
+    }).join('');
+}
+
+/* ---------------------------------------------------------
+   SIZING
+--------------------------------------------------------- */
+
+let sized = false;
+
+function resize(force) {
+    const host = cvs.parentElement.getBoundingClientRect();
+    const nW = Math.max(280, Math.round(host.width));
+    const nH = Math.max(200, Math.round(host.height));
+
+    if (!force && sized && Math.abs(nW - W) < 2 && Math.abs(nH - H) < 2) return;
+
+    W = nW;
+    H = nH;
+    sized = true;
+
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    cvs.width = Math.round(W * DPR);
+    cvs.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    if (S.ready) {
+        resetDefaults();
+        buildToolbar();
+    }
+}
+
+/* ---------------------------------------------------------
+   DEFAULTS
+--------------------------------------------------------- */
+
+function resetDefaults() {
+    const R = room();
+
+    if (S.mode === 'shadow') {
+        S.lamp = V(W * 0.22, H * 0.22);
+        S.box = { x: W * 0.62, y: R.B - Math.min(120, H * 0.34), w: 58, h: Math.min(120, H * 0.34) };
+    }
+    else if (S.mode === 'mirror') {
+        S.lamp = V(W * 0.20, H * 0.42);
+        S.mirror = { x: W * 0.66, y: H * 0.54, ang: -20 };
+    }
+    else if (S.mode === 'water') {
+        S.lamp = V(W * 0.26, H * 0.18);
+        S.hitX = W * 0.52;
+        S.nWater = 1.33;
+    }
+    else if (S.mode === 'lens') {
+        S.lens.f = Math.round(Math.min(130, W * 0.12));
+        S.obj = { x: W * 0.28, h: Math.min(64, H * 0.16) };
+    }
+    else if (S.mode === 'prism') {
+        const size = Math.min(H * 0.30, 108);
+        S.prism = { ang: 6, beamY: H * 0.40 - 8, beamX: W * 0.08 };
+    }
+}
+
+/* ---------------------------------------------------------
+   UI
+--------------------------------------------------------- */
+
+function station() {
+    return STATIONS.find(s => s.id === S.mode) || STATIONS[0];
+}
+
+function renderModes() {
+    modeList.innerHTML = STATIONS.map(function (s) {
+        return '<button class="mode-btn ' + (s.id === S.mode ? 'on' : '') + '" onclick="setMode(\'' + s.id + '\')">' +
+            '<span class="ico">' + s.ico + '</span>' +
+            '<span><span class="nm">' + s.nm + '</span><span class="ds">' + s.ds + '</span></span>' +
+            '</button>';
+    }).join('');
+}
+
+function applyStation() {
+    const st = station();
+
+    document.getElementById('qBadge').textContent = 'ایستگاه · ' + st.nm;
+    document.getElementById('dragHint').textContent = st.hint;
+    document.getElementById('qTitle').textContent = st.title;
+    document.getElementById('qSub').textContent = st.sub;
+    document.getElementById('modeHint').innerHTML = '<b>' + st.nm + ':</b> ' + st.sub;
+
+    const box = document.getElementById('teachBox');
+    box.className = 'teach ' + (st.teach.type || '');
+    document.getElementById('teachTitle').textContent = st.teach.t;
+    document.getElementById('teachBody').innerHTML = st.teach.b;
+    document.getElementById('lawBox').innerHTML = st.law;
+
+    renderModes();
+    buildToolbar();
+    S.read = [];
+}
+
+function sliderHTML(id, labelText, min, max, val, step) {
+    return '<div class="slider-box"><label>' + labelText + ' <b id="' + id + 'Val">' + val + '</b></label>' +
+        '<input type="range" id="' + id + '" min="' + min + '" max="' + max + '" step="' + (step || 1) + '" value="' + val + '"></div>';
+}
+
+function buildToolbar() {
+    let html = '';
+    const R = room();
+
+    if (S.mode === 'shadow') {
+        html = sliderHTML('slLY', 'ارتفاع لامپ', Math.round(R.T + 20), Math.round(R.B - 30), Math.round(S.lamp.y)) +
+               sliderHTML('slLX', 'جای لامپ', Math.round(R.L + 20), Math.round(R.R - 20), Math.round(S.lamp.x)) +
+               sliderHTML('slBH', 'ارتفاع جسم', 44, Math.round(Math.min(150, R.B - R.T - 60)), Math.round(S.box.h));
+    } else if (S.mode === 'mirror') {
+        html = sliderHTML('slMA', 'زاویهٔ آینه', -70, 70, Math.round(S.mirror.ang)) +
+               sliderHTML('slLY', 'ارتفاع لامپ', Math.round(R.T + 20), Math.round(R.B - 20), Math.round(S.lamp.y)) +
+               sliderHTML('slLX', 'جای لامپ', Math.round(R.L + 20), Math.round(W * 0.4), Math.round(S.lamp.x));
+    } else if (S.mode === 'water') {
+        html = sliderHTML('slHX', 'نقطهٔ ورود', Math.round(R.L + 40), Math.round(R.R - 40), Math.round(S.hitX)) +
+               sliderHTML('slN', 'ضریب شکست', 1.1, 1.7, S.nWater.toFixed(2), 0.01) +
+               sliderHTML('slLX', 'جای لامپ', Math.round(R.L + 20), Math.round(R.R - 20), Math.round(S.lamp.x));
+    } else if (S.mode === 'lens') {
+        html = sliderHTML('slF', 'فاصلهٔ کانونی', 50, 170, Math.round(S.lens.f)) +
+               sliderHTML('slOX', 'جای شمع', Math.round(R.L + 30), Math.round(W * 0.42), Math.round(S.obj.x)) +
+               sliderHTML('slOH', 'ارتفاع شمع', 18, Math.round(Math.min(110, H * 0.30)), Math.round(S.obj.h));
+    } else {
+        html = sliderHTML('slPA', 'چرخش منشور', -45, 45, Math.round(S.prism.ang)) +
+               sliderHTML('slBY', 'ارتفاع پرتو', Math.round(H * 0.12), Math.round(H * 0.88), Math.round(S.prism.beamY)) +
+               sliderHTML('slBX', 'شروع پرتو', Math.round(R.L + 6), Math.round(W * 0.3), Math.round(S.prism.beamX));
+    }
+
+    html += '<button class="reset-mini" id="miniReset">بازنشانی</button>';
+    toolbar.innerHTML = html;
+
+    function bind(id, fn) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', function () { fn(+el.value); });
+    }
+    function setVal(id, v) {
+        const n = document.getElementById(id + 'Val');
+        if (n) n.textContent = v;
+    }
+
+    bind('slLY', function (v) { S.lamp.y = v; setVal('slLY', Math.round(v)); });
+    bind('slLX', function (v) { S.lamp.x = v; setVal('slLX', Math.round(v)); });
+    bind('slBH', function (v) { S.box.h = v; setVal('slBH', Math.round(v)); });
+    bind('slMA', function (v) { S.mirror.ang = v; setVal('slMA', Math.round(v) + '°'); });
+    bind('slHX', function (v) { S.hitX = v; setVal('slHX', Math.round(v)); });
+    bind('slN', function (v) { S.nWater = v; setVal('slN', v.toFixed(2)); });
+    bind('slF', function (v) { S.lens.f = v; setVal('slF', Math.round(v)); });
+    bind('slOX', function (v) { S.obj.x = v; setVal('slOX', Math.round(v)); });
+    bind('slOH', function (v) { S.obj.h = v; setVal('slOH', Math.round(v)); });
+    bind('slPA', function (v) { S.prism.ang = v; setVal('slPA', Math.round(v) + '°'); });
+    bind('slBY', function (v) { S.prism.beamY = v; setVal('slBY', Math.round(v)); });
+    bind('slBX', function (v) { S.prism.beamX = v; setVal('slBX', Math.round(v)); });
+
+    const mr = document.getElementById('miniReset');
+    if (mr) mr.addEventListener('click', resetStation);
+}
+
+/* ---------------------------------------------------------
+   ACTIONS
+--------------------------------------------------------- */
+
+window.setMode = function (id) {
+    S.mode = id;
+    S.drag = null;
+    S.ready = true;
+    resetDefaults();
+    applyStation();
+};
+
+window.resetStation = function () {
+    resetDefaults();
+    buildToolbar();
+    S.read = [];
+};
+
+/* ---------------------------------------------------------
+   INPUT
+--------------------------------------------------------- */
+
+function pos(e) {
+    const r = cvs.getBoundingClientRect();
+    return V(e.clientX - r.left, e.clientY - r.top);
+}
+
+function near(a, b, d) {
+    return Math.hypot(a.x - b.x, a.y - b.y) < d;
+}
+
+function pick(p) {
+    if (S.mode === 'shadow') {
+        if (near(p, S.lamp, 28)) return 'lamp';
+        const b = S.box;
+        if (p.x > b.x - 12 && p.x < b.x + b.w + 12 && p.y > b.y - 12 && p.y < b.y + b.h + 12) return 'box';
+    } else if (S.mode === 'mirror') {
+        if (near(p, S.lamp, 28)) return 'lamp';
+        if (near(p, S.mirror, 60)) return 'mirror';
+    } else if (S.mode === 'water') {
+        if (near(p, S.lamp, 28)) return 'lamp';
+        if (Math.abs(p.x - S.hitX) < 26 && Math.abs(p.y - H * 0.46) < 34) return 'hit';
+        if (p.y < H * 0.46) return 'lamp';
+    } else if (S.mode === 'lens') {
+        const tip = V(S.obj.x, S.lens.cy - S.obj.h);
+        if (near(p, tip, 34)) return 'obj';
+        if (Math.abs(p.x - S.obj.x) < 26 && p.y > tip.y) return 'obj';
+        if (near(p, S.lamp, 28)) return 'obj';
+    } else {
+        if (p.x < W * 0.30) return 'beam';
+        return 'prism';
+    }
+    return null;
+}
+
+cvs.addEventListener('pointerdown', function (e) {
+    const p = pos(e);
+    S.drag = pick(p);
+    if (S.drag) {
+        cvs.classList.add('dragging');
+        try { cvs.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+    }
 });
-canvas.addEventListener('pointermove',e=>{
-  if(!S.drag) return;
-  const p=canvasPos(e);
-  if(S.drag==='lamp' || S.drag==='lampAir'){ S.lamp.x=p.x; S.lamp.y=p.y; }
-  if(S.drag==='box'){ S.box.x=p.x-S.box.w/2; S.box.y=p.y-S.box.h/2; }
-  if(S.drag==='mirror') S.mirror.ang=clamp(Math.atan2(p.y-S.mirror.y,p.x-S.mirror.x)*180/Math.PI,-70,70);
-  if(S.drag==='hit') S.hitX=p.x;
-  if(S.drag==='obj') S.objX=p.x;
-  if(S.drag==='beam'){ S.beamY=p.y; S.beamX=clamp(p.x,16,160); }
-  if(S.drag==='prismRot') S.prismAng=clamp((p.y-H*0.52)*0.2,-28,28);
+
+cvs.addEventListener('pointermove', function (e) {
+    if (!S.drag) return;
+    const p = pos(e);
+
+    if (S.drag === 'lamp') {
+        S.lamp.x = p.x;
+        S.lamp.y = p.y;
+    } else if (S.drag === 'box') {
+        S.box.x = p.x - S.box.w / 2;
+        S.box.y = p.y - S.box.h / 2;
+    } else if (S.drag === 'mirror') {
+        S.mirror.ang = clamp(Math.atan2(p.y - S.mirror.y, p.x - S.mirror.x) * 180 / Math.PI, -70, 70);
+    } else if (S.drag === 'hit') {
+        S.hitX = p.x;
+    } else if (S.drag === 'obj') {
+        S.obj.x = clamp(p.x, 40, S.lens.cx - 34);
+        S.obj.h = clamp(S.lens.cy - p.y, 18, S.lens.cy - room().T - 20);
+    } else if (S.drag === 'beam') {
+        S.prism.beamY = p.y;
+        S.prism.beamX = clamp(p.x, room().L + 6, W * 0.3);
+    } else if (S.drag === 'prism') {
+        S.prism.ang = clamp((p.y - H * 0.40) * 0.18, -45, 45);
+    }
+    e.preventDefault();
 });
-canvas.addEventListener('pointerup',()=>{ S.drag=null; canvas.classList.remove('dragging'); });
-canvas.addEventListener('pointercancel',()=>{ S.drag=null; canvas.classList.remove('dragging'); });
 
-document.getElementById('mobileInfoBtn').onclick=()=>document.getElementById('infoModal').classList.add('show');
-document.getElementById('infoModalClose').onclick=()=>document.getElementById('infoModal').classList.remove('show');
-document.getElementById('infoModal').onclick=e=>{ if(e.target.id==='infoModal') e.target.classList.remove('show'); };
+function endDrag() {
+    S.drag = null;
+    cvs.classList.remove('dragging');
+}
 
+cvs.addEventListener('pointerup', endDrag);
+cvs.addEventListener('pointercancel', endDrag);
+cvs.addEventListener('pointerleave', endDrag);
+
+/* ---------------------------------------------------------
+   PANELS
+--------------------------------------------------------- */
+
+document.getElementById('infoFab').addEventListener('click', function () {
+    infoPanel.classList.add('open');
+});
+
+document.getElementById('sheetClose').addEventListener('click', function () {
+    infoPanel.classList.remove('open');
+});
+
+document.getElementById('resetBtn').addEventListener('click', function () {
+    window.resetStation();
+});
+
+/* ---------------------------------------------------------
+   BOOT
+--------------------------------------------------------- */
+
+let rTimer = null;
+window.addEventListener('resize', function () {
+    clearTimeout(rTimer);
+    rTimer = setTimeout(function () { resize(true); }, 140);
+});
+
+window.addEventListener('orientationchange', function () {
+    setTimeout(function () { resize(true); }, 260);
+});
+
+if (window.ResizeObserver) {
+    new ResizeObserver(function () { resize(); }).observe(cvs.parentElement);
+}
+
+resize(true);
+S.ready = true;
+resetDefaults();
 applyStation();
-requestAnimationFrame(loop);
+requestAnimationFrame(function () {
+    resize(true);
+    requestAnimationFrame(frame);
+});
+
+
+})();
+
 </script>
+
 <script src="MusicPlayer.js"></script>
+
 </body>
 </html>

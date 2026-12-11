@@ -667,7 +667,7 @@ ${cardCount} کارت
 و بیش از
 
 <span class="highlight">
-39000 خط کد
+42000 خط کد
 </span>
 
 تشکیل شده است.
@@ -3183,3 +3183,48 @@ if (skyMeteor) {
     // شروع اولین شهاب بعد از ۳ ثانیه
     setTimeout(triggerMeteor, 3000);
 }
+// =============================
+// SAVE & RESTORE SCROLL POSITION
+// =============================
+(function () {
+    // کلید یکتا برای هر صفحه (بر اساس مسیر)
+    const scrollKey = "scrollPos_" + location.pathname;
+
+    function saveScroll() {
+        try {
+            sessionStorage.setItem(scrollKey, window.scrollY);
+        } catch (e) {}
+    }
+
+    // ذخیره هنگام ترک صفحه
+    window.addEventListener("pagehide", saveScroll);
+    window.addEventListener("beforeunload", saveScroll);
+    document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "hidden") saveScroll();
+    });
+
+    // ذخیره‌ی پشتیبان هنگام اسکرول (برای موبایل که pagehide همیشه مطمئن نیست)
+    let scrollTimer = null;
+    window.addEventListener("scroll", function () {
+        if (scrollTimer) return;
+        scrollTimer = setTimeout(function () {
+            saveScroll();
+            scrollTimer = null;
+        }, 300);
+    }, { passive: true });
+
+    // بازیابی هنگام بارگذاری
+    window.addEventListener("load", function () {
+        const y = sessionStorage.getItem(scrollKey);
+        if (y !== null && Number(y) > 0) {
+            window.scrollTo(0, Number(y));
+            requestAnimationFrame(function () {
+                window.scrollTo(0, Number(y));
+            });
+            // یک بار دیگر برای اطمینان (صفحات با محتوای دیرلود)
+            setTimeout(function () {
+                window.scrollTo(0, Number(y));
+            }, 200);
+        }
+    });
+})();

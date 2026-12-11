@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0,user-scalable=no">
+<title>ZalVerse | زال‌ورس</title>
+<link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:tahoma, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: radial-gradient(circle at top, #0a1c2e, #050505 70%);
+    color:white;
+    overflow-x:hidden;
+}
+
+.lab{
+    width:100%;
+    max-width:1400px;
+    margin:auto;
+    padding:56px 20px 20px;
+}
+
+/* عنوان */
+.header{
+    background:linear-gradient(145deg,#0e1a2b,#090e17);
+    border:1px solid #1f3a5c;
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 0 25px #00d2ff40;
+    margin-bottom:20px;
+}
+
+.header h1{
+    color:#00e5ff;
+    font-size:32px;
+    text-shadow: 0 0 10px #00e5ff80;
+}
+
+.header p{
+    color:#a0c4d8;
+    margin-top:10px;
+}
+
+/* چیدمان اصلی */
+.layout{
+    display:grid;
+    grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);
+    gap:20px;
+    align-items:start;
+}
+
+/* شبیه ساز */
+.simulation{
+    background:#0b111a;
+    padding:15px;
+    border-radius:20px;
+    border:1px solid #1f3a5c;
+}
+
+.fiber-box{
+    position:relative;
+    height:clamp(340px,62vh,560px);
+    background: radial-gradient(circle at 50% 50%, #0a111a, #020305 80%);
+    border-radius:18px;
+    overflow:hidden;
+    border:1px solid #1f3a5c;
+    isolation:isolate;
+}
+
+#fiberCanvas{
+    display:block;
+    width:100%;
+    height:100%;
+    touch-action:none; /* جلوگیری از اسکرول در موبایل */
+    cursor:grab;
+}
+
+#fiberCanvas:active{
+    cursor:grabbing;
+}
+
+/* اطلاعات روی تصویر */
+.fiber-info{
+    position:absolute;
+    top:10px;
+    right:10px;
+    left:10px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    justify-content:flex-end;
+    pointer-events:none;
+    direction:rtl;
+}
+
+.fiber-info .chip{
+    background:rgba(0,0,0,.66);
+    border:1px solid #1f3a5c;
+    border-radius:999px;
+    padding:4px 10px;
+    font-size:12.5px;
+    line-height:1.5;
+    white-space:nowrap;
+    backdrop-filter:blur(6px);
+}
+
+.fiber-info span b{
+    color:#00e5ff;
+    font-weight:bold;
+}
+
+.hint{
+    position:absolute;
+    bottom:10px;
+    left:12px;
+    right:12px;
+    text-align:center;
+    font-size:12px;
+    color:#8cb5cc;
+    background:#0007;
+    border-radius:10px;
+    padding:6px;
+    pointer-events:none;
+}
+
+.gl-fail{
+    position:absolute;
+    inset:0;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:24px;
+    background:#0a0706;
+    color:#ffab91;
+    font-size:15px;
+    line-height:2;
+}
+
+/* کنترل ها */
+.controls{
+    background:#0e1621;
+    margin-top:15px;
+    padding:20px;
+    border-radius:18px;
+}
+
+.controls h2{
+    color:#00e5ff;
+    margin-bottom:10px;
+}
+
+.controls label{
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+    color:#ddd;
+}
+
+#intensityText{
+    color:#00e5ff;
+}
+
+input[type="range"]{
+    width:100%;
+    margin-top:12px;
+    accent-color:#00e5ff;
+    height:26px;
+}
+
+select{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    background:#05080c;
+    color:white;
+    border-radius:10px;
+    border:1px solid #1f3a5c;
+    font-size:16px;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    margin-top:20px;
+}
+
+button{
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:linear-gradient(135deg,#005c99,#00e5ff);
+    color:#000;
+    font-weight:bold;
+    font-size:16px;
+    transition:.3s;
+    touch-action:manipulation;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px #00e5ff;
+}
+
+button.ghost{
+    background:linear-gradient(135deg,#1a2a3a,#2a3a4a);
+    color:#fff;
+}
+
+/* پنل علمی */
+.science{
+    background:linear-gradient(145deg,#0e1621,#070a0f);
+    padding:20px;
+    border-radius:20px;
+    border:1px solid #1f3a5c;
+    max-height:calc(62vh + 260px);
+    overflow:auto;
+}
+
+.science h2{
+    color:#00e5ff;
+    margin-bottom:15px;
+}
+
+.step{
+    background:#0b111a;
+    border-right:4px solid #00e5ff;
+    padding:12px;
+    margin-bottom:12px;
+    border-radius:12px;
+}
+
+.step h3{
+    color:#66d9ff;
+    margin-bottom:8px;
+    font-size:16px;
+}
+
+.step p{
+    color:#aaa;
+    line-height:1.8;
+    font-size:14px;
+}
+
+.facts{
+    margin-top:20px;
+    line-height:2;
+    color:#ccc;
+    font-size:14px;
+}
+
+.facts h3{
+    color:#00e5ff;
+}
+
+ul{
+    padding-right:20px;
+}
+
+.home-btn{
+    position:fixed;
+    top:15px;
+    left:0;
+    z-index:9999;
+    padding:12px 22px;
+    background:linear-gradient(135deg,#00d2ff,#0066ff);
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    border-radius:0 15px 15px 0;
+    box-shadow:0 0 15px rgba(0,210,255,.5);
+    transition:.3s;
+    font-size:14px;
+}
+
+.home-btn:hover{
+    padding-right:32px;
+    box-shadow:0 0 25px rgba(0,210,255,.9);
+}
+
+/* تبلت و گوشی */
+@media(max-width:1000px){
+    .layout{
+        grid-template-columns:1fr;
+    }
+    .fiber-box{
+        height:clamp(320px,52vh,470px);
+    }
+    .science{
+        max-height:none;
+    }
+}
+
+@media(max-width:600px){
+    .lab{ padding:10px; }
+    .header h1{ font-size:23px; }
+    .header p{ font-size:13px; }
+    .fiber-info{ top:7px; right:7px; left:7px; gap:4px; }
+    .fiber-info .chip{ font-size:10.5px; padding:3px 7px; }
+    .fiber-box{ height:clamp(300px,46vh,400px); }
+    .controls{ padding:15px; }
+    .buttons{ flex-direction:column; }
+    .hint{ font-size:11px; }
+    .home-btn{
+        position:static;
+        display:inline-block;
+        padding:9px 16px;
+        font-size:12px;
+        border-radius:12px;
+        margin:0 10px 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="lab">
+
+<header class="header">
+    <h1>💡 آزمایشگاه فیبر نوری</h1>
+    <p>شبیه‌سازی سه‌بعدی بازتاب کلی داخلی و انتقال نور</p>
+</header>
+
+<main class="layout">
+
+    <section class="simulation">
+        <div class="fiber-box" id="stage">
+            <canvas id="fiberCanvas"></canvas>
+            
+            <div class="fiber-info">
+                <span class="chip">📡 <b id="status">انتقال داده</b></span>
+                <span class="chip">💡 <b id="intensityDisplay">100%</b></span>
+                <span class="chip">📐 <b id="angleDisplay">زاویه بحرانی</b></span>
+            </div>
+
+            <div class="hint" id="hint">برای چرخش، صحنه را بکشید • با دو انگشت بزرگ‌نمایی کنید</div>
+
+            <div class="gl-fail" id="glFail">
+                مرورگر شما WebGL را اجرا نکرد.<br>
+                مرورگر تازه‌تری را باز کنید یا شتاب سخت‌افزاری را روشن کنید.
+            </div>
+        </div>
+
+        <!-- کنترل -->
+        <div class="controls">
+            <h2>🎛 کنترل نور</h2>
+            
+            <label>
+                💡 شدت نور ورودی
+                <span id="intensityText">100%</span>
+            </label>
+            <input type="range" id="intensitySlider" min="10" max="100" value="100">
+
+            <label>
+                🌈 نوع پرتو
+            </label>
+            <select id="raySelect">
+                <option value="all">ترکیبی (چند رنگ)</option>
+                <option value="cyan">فیروزه‌ای (سیان)</option>
+                <option value="pink">صورتی (مجنتا)</option>
+                <option value="yellow">زرد (طلایی)</option>
+            </select>
+
+            <div class="buttons">
+                <button id="pulseBtn">✨ ارسال پالس</button>
+                <button id="resetBtn" class="ghost">🔄 بازنشانی</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- اطلاعات علمی -->
+    <aside class="science">
+        <h2>📚 آموزش فیزیک نور</h2>
+        
+        <div class="step">
+            <h3>1- ساختار فیبر نوری</h3>
+            <p>فیبر نوری از دو بخش اصلی تشکیل شده است: <b>هسته (Core)</b> با ضریب شکست بالا و <b>غلاف (Cladding)</b> با ضریب شکست پایین‌تر.</p>
+        </div>
+        
+        <div class="step">
+            <h3>2- بازتاب کلی داخلی</h3>
+            <p>وقتی نور از محیط غلیظ (هسته) به محیط رقیق‌تر (غلاف) وارد می‌شود، اگر زاویه برخورد بزرگ‌تر از "زاویه بحرانی" باشد، نور به جای شکست، کاملاً منعکس می‌شود. این پدیده باعث گیر افتادن نور درون هسته می‌شود.</p>
+        </div>
+        
+        <div class="step">
+            <h3>3- مسیر حرکت نور</h3>
+            <p>نور درون فیبر به صورت زیگزاگ حرکت می‌کند و با برخورد به دیواره‌ها بازتاب می‌شود. این کار باعث می‌شود نور مسافت‌های طولانی را با تلفات بسیار کم طی کند.</p>
+        </div>
+
+        <div class="step">
+            <h3>4- کاربردها</h3>
+            <p>فیبرهای نوری در مخابرات (اینترنت پرسرعت)، آندوسکوپی پزشکی، حسگرها و سیستم‌های لیزر استفاده می‌شوند.</p>
+        </div>
+
+        <div class="facts">
+            <h3>🔬 اطلاعات علمی</h3>
+            <p>🌡 سرعت نور در فیبر: حدود ۲۰۰,۰۰۰ کیلومتر بر ثانیه</p>
+        </div>
+    </aside>
+
+</main>
+</div>
+
+<a href="../index.html" class="home-btn">بازگشت به صفحه اصلی</a>
+
+<script src="three.min.js"></script>
+<script>
+if(!window.THREE){
+    document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.min.js"><\/script>');
+}
+</script>
+
+<script>
+(function(){
+"use strict";
+
+var canvas = document.getElementById("fiberCanvas");
+var stage = document.getElementById("stage");
+var failEl = document.getElementById("glFail");
+
+if(!window.THREE){
+    failEl.style.display = "flex";
+    failEl.innerHTML = "کتابخانهٔ سه‌بعدی بارگذاری نشد.<br>فایل three.min.js باید کنار این صفحه باشد.";
+    return;
+}
+
+/* =====================================
+   تنظیمات پایه
+   ===================================== */
+var intensitySlider = document.getElementById("intensitySlider");
+var intensityText = document.getElementById("intensityText");
+var intensityDisplay = document.getElementById("intensityDisplay");
+var statusDisplay = document.getElementById("status");
+var raySelect = document.getElementById("raySelect");
+var pulseBtn = document.getElementById("pulseBtn");
+var resetBtn = document.getElementById("resetBtn");
+var hintEl = document.getElementById("hint");
+
+var lightIntensity = 1.0;
+var selectedRay = "all";
+var isPulsing = false;
+var pulseSpeedBoost = 0;
+
+// تشخیص دستگاه برای بهینه‌سازی
+var smallScreen = window.matchMedia("(max-width: 820px)").matches;
+var coarse = window.matchMedia("(pointer: coarse)").matches;
+var mobile = smallScreen || coarse;
+
+var HINT_DEFAULT = mobile
+    ? "بکشید تا بچرخد • دو انگشت برای بزرگ‌نمایی"
+    : "برای چرخش، صحنه را بکشید • با چرخ ماوس بزرگ‌نمایی کنید";
+
+hintEl.textContent = HINT_DEFAULT;
+
+var clock = new THREE.Clock();
+
+/* =====================================
+   صحنه و دوربین
+   ===================================== */
+var scene = new THREE.Scene();
+scene.background = new THREE.Color(0x030508);
+scene.fog = new THREE.FogExp2(0x030508, 0.015);
+
+var camera = new THREE.PerspectiveCamera(50, 1, 0.1, 300);
+
+var renderer = new THREE.WebGLRenderer({
+    canvas: canvas,
+    antialias: !mobile,
+    powerPreference: "high-performance"
+});
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.3;
+
+/* =====================================
+   نورها
+   ===================================== */
+scene.add(new THREE.AmbientLight(0x223344, 1.5));
+var keyLight = new THREE.DirectionalLight(0xffffff, 1.0);
+keyLight.position.set(-10, 20, 10);
+scene.add(keyLight);
+var rimLight = new THREE.DirectionalLight(0x00e5ff, 0.8);
+rimLight.position.set(10, -10, -10);
+scene.add(rimLight);
+
+/* =====================================
+   مسیر فیبر (منحنی)
+   ===================================== */
+var fiberPoints = [
+    new THREE.Vector3(-25, -5, -10),
+    new THREE.Vector3(-15, 5, -5),
+    new THREE.Vector3(-5, -5, 5),
+    new THREE.Vector3(5, 8, 10),
+    new THREE.Vector3(15, -2, 5),
+    new THREE.Vector3(25, 5, -5),
+    new THREE.Vector3(35, -2, -15)
+];
+
+var fiberCurve = new THREE.CatmullRomCurve3(fiberPoints);
+var tubeSegments = mobile ? 100 : 200;
+var radiusCore = 1.8;
+var radiusClad = 2.4;
+
+var frenetFrames = fiberCurve.computeFrenetFrames(tubeSegments, false);
+
+/* =====================================
+   ساخت لوله‌ها (هسته و غلاف)
+   ===================================== */
+// غلاف (Cladding)
+var cladGeo = new THREE.TubeGeometry(fiberCurve, tubeSegments, radiusClad, 32, false);
+var cladMat = new THREE.MeshPhysicalMaterial({
+    color: 0x88ccff,
+    transparent: true,
+    opacity: 0.15,
+    roughness: 0.1,
+    metalness: 0.1,
+    transmission: 0.9,
+    thickness: 0.5,
+    side: THREE.DoubleSide,
+    depthWrite: false
+});
+var cladding = new THREE.Mesh(cladGeo, cladMat);
+scene.add(cladding);
+
+// هسته (Core)
+var coreGeo = new THREE.TubeGeometry(fiberCurve, tubeSegments, radiusCore, 32, false);
+var coreMat = new THREE.MeshPhysicalMaterial({
+    color: 0x113355,
+    transparent: true,
+    opacity: 0.2,
+    roughness: 0.3,
+    metalness: 0.2,
+    transmission: 0.5,
+    side: THREE.DoubleSide,
+    depthWrite: false
+});
+var core = new THREE.Mesh(coreGeo, coreMat);
+scene.add(core);
+
+/* =====================================
+   سیستم پرتوهای نور و پالس‌های متحرک
+   ===================================== */
+
+var raysGroup = new THREE.Group();
+scene.add(raysGroup);
+
+var rayColors = {
+    cyan: 0x00ffff,
+    pink: 0xff00ff,
+    yellow: 0xffff00
+};
+
+var activeRays = []; // برای ذخیره اطلاعات مسیرها و پالس‌ها
+
+function createGlowTexture() {
+    var c = document.createElement("canvas");
+    c.width = c.height = 64;
+    var g = c.getContext("2d");
+    var grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grd.addColorStop(0, "rgba(255,255,255,1)");
+    grd.addColorStop(0.3, "rgba(255,255,255,0.7)");
+    grd.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 64, 64);
+    return new THREE.CanvasTexture(c);
+}
+
+var glowTex = createGlowTexture();
+
+// تابع ساخت مسیر زیگزاگ و پالس‌های آن
+function createRayPath(colorHex, colorName, bounces, phaseOffset) {
+    
+    // 1. تولید نقاط برخورد (زیگزاگ واقعی)
+    var bouncePoints = [];
+    var segments = 100;
+    
+    for (var b = 0; b <= bounces; b++) {
+        var t = b / bounces;
+        
+        // پیدا کردن نقطه مرکزی در طول منحنی
+        var center = fiberCurve.getPointAt(t);
+        
+        // پیدا کردن فریم (بالا/پایین و چپ/راست) در آن نقطه
+        var frameIdx = Math.min(Math.floor(t * tubeSegments), tubeSegments - 1);
+        var normal = frenetFrames.normals[frameIdx];
+        var binormal = frenetFrames.binormals[frameIdx];
+        
+        // محاسبه نقطه برخورد روی دیواره داخلی (با کمی فاصله از لبه)
+        var angle = phaseOffset + (b % 2 === 0 ? 0 : Math.PI); // یکی بالا، یکی پایین
+        var offsetDir = normal.clone().multiplyScalar(Math.cos(angle)).add(binormal.clone().multiplyScalar(Math.sin(angle)));
+        
+        var p = center.clone().add(offsetDir.multiplyScalar(radiusCore * 0.9));
+        
+        // برای اینکه گوشه‌ها کمی گرد شوند و توپوگرافی طبیعی‌تری بگیرند
+        if (b > 0 && b < bounces) {
+            // نویز ملایم
+            p.x += (Math.random() - 0.5) * 0.1;
+            p.y += (Math.random() - 0.5) * 0.1;
+            p.z += (Math.random() - 0.5) * 0.1;
+        }
+        
+        bouncePoints.push(p);
+    }
+    
+    // 2. رسم خطوط نور (به صورت لوله‌های نازک)
+    for (var i = 0; i < bouncePoints.length - 1; i++) {
+        var p1 = bouncePoints[i];
+        var p2 = bouncePoints[i + 1];
+        
+        var lineCurve = new THREE.LineCurve3(p1, p2);
+        var lineGeo = new THREE.TubeGeometry(lineCurve, 1, 0.06, 4, false);
+        var lineMat = new THREE.MeshBasicMaterial({
+            color: colorHex,
+            transparent: true,
+            opacity: 0.4 * lightIntensity,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+        });
+        var lineMesh = new THREE.Mesh(lineGeo, lineMat);
+        lineMesh.userData = { type: colorName, isRayLine: true };
+        raysGroup.add(lineMesh);
+    }
+    
+    // 3. افزودن نقاط درخشان روی برخوردها
+    bouncePoints.forEach(function(bp) {
+        var spriteMat = new THREE.SpriteMaterial({
+            map: glowTex,
+            color: colorHex,
+            transparent: true,
+            opacity: 0.6 * lightIntensity,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+        });
+        var sprite = new THREE.Sprite(spriteMat);
+        sprite.position.copy(bp);
+        sprite.scale.set(1.2, 1.2, 1);
+        sprite.userData = { type: colorName, isBounceGlow: true, baseScale: 1.2 };
+        raysGroup.add(sprite);
+    });
+
+    // 4. ساخت پالس‌های متحرک (نورهایی که جلو می‌روند)
+    var pulses = [];
+    var pulseCount = mobile ? 2 : 4; // تعداد پالس‌های همزمان در هر مسیر
+    
+    for (var pIdx = 0; pIdx < pulseCount; pIdx++) {
+        var pulseMat = new THREE.SpriteMaterial({
+            map: glowTex,
+            color: colorHex,
+            transparent: true,
+            opacity: 1.0,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+        });
+        var pulseSprite = new THREE.Sprite(pulseMat);
+        pulseSprite.scale.set(2.5, 2.5, 1); // بزرگتر از نقاط برخورد
+        pulseSprite.userData = { type: colorName, isPulse: true };
+        raysGroup.add(pulseSprite);
+        
+        pulses.push({
+            sprite: pulseSprite,
+            progress: pIdx / pulseCount // شروع از نقاط مختلف
+        });
+    }
+
+    activeRays.push({
+        name: colorName,
+        points: bouncePoints,
+        pulses: pulses,
+        color: colorHex
+    });
+}
+
+// ساخت سه مسیر با تعداد بازتاب و فازهای متفاوت
+createRayPath(rayColors.cyan, "cyan", 10, 0);
+createRayPath(rayColors.pink, "pink", 14, Math.PI / 2);
+createRayPath(rayColors.yellow, "yellow", 12, Math.PI);
+
+/* =====================================
+   ستاره‌های پس‌زمینه
+   ===================================== */
+(function stars(){
+    var n = mobile ? 300 : 600;
+    var pos = new Float32Array(n * 3);
+    for(var i = 0; i < n; i++){
+        var v = new THREE.Vector3(
+            Math.random() * 2 - 1,
+            Math.random() * 2 - 1,
+            Math.random() * 2 - 1
+        ).normalize().multiplyScalar(100 + Math.random() * 50);
+        pos[i * 3] = v.x;
+        pos[i * 3 + 1] = v.y;
+        pos[i * 3 + 2] = v.z;
+    }
+    var g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    var m = new THREE.PointsMaterial({
+        color: 0x99bbff,
+        size: 0.8,
+        sizeAttenuation: true,
+        transparent: true,
+        opacity: 0.6,
+        depthWrite: false
+    });
+    scene.add(new THREE.Points(g, m));
+})();
+
+/* =====================================
+   دوربین مداری + کنترل لمسی
+   ===================================== */
+var orbit = {
+    theta: 0.0,
+    phi: 1.1,
+    dist: 45,
+    auto: true,
+    idle: 0
+};
+
+var drag = { on: false, x: 0, y: 0, moved: 0 };
+var pinch = { on: false, d: 0 };
+
+function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+
+function applyCamera(){
+    var t = orbit.theta;
+    var p = clamp(orbit.phi, 0.3, 1.5);
+    var d = orbit.dist;
+
+    var cx = Math.sin(p) * Math.sin(t) * d;
+    var cy = Math.cos(p) * d;
+    var cz = Math.sin(p) * Math.cos(t) * d;
+
+    camera.position.set(cx + 5, cy + 2, cz);
+    camera.lookAt(5, 2, 0);
+}
+
+canvas.addEventListener("pointerdown", function(e){
+    drag.on = true; drag.moved = 0; drag.x = e.clientX; drag.y = e.clientY;
+    orbit.auto = false; orbit.idle = 0;
+    if(canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+});
+
+canvas.addEventListener("pointermove", function(e){
+    if(!drag.on) return;
+    var dx = e.clientX - drag.x;
+    var dy = e.clientY - drag.y;
+    drag.x = e.clientX; drag.y = e.clientY;
+    drag.moved += Math.abs(dx) + Math.abs(dy);
+    orbit.theta -= dx * 0.006;
+    orbit.phi -= dy * 0.004;
+    orbit.phi = clamp(orbit.phi, 0.3, 1.5);
+});
+
+function endDrag(e){
+    drag.on = false; orbit.idle = 0;
+    if(e && canvas.releasePointerCapture && e.pointerId !== undefined){
+        try { canvas.releasePointerCapture(e.pointerId); } catch(err){}
+    }
+}
+
+canvas.addEventListener("pointerup", endDrag);
+canvas.addEventListener("pointercancel", endDrag);
+canvas.addEventListener("pointerleave", endDrag);
+
+canvas.addEventListener("wheel", function(e){
+    e.preventDefault();
+    orbit.dist = clamp(orbit.dist + e.deltaY * 0.03, 20, 80);
+}, { passive: false });
+
+canvas.addEventListener("touchstart", function(e){
+    if(e.touches.length === 2){
+        pinch.on = true;
+        pinch.d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    }
+}, { passive: true });
+
+canvas.addEventListener("touchmove", function(e){
+    if(e.touches.length === 2 && pinch.on){
+        e.preventDefault();
+        var d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        orbit.dist = clamp(orbit.dist - (d - pinch.d) * 0.05, 20, 80);
+        pinch.d = d; orbit.idle = 0;
+    }
+}, { passive: false });
+
+canvas.addEventListener("touchend", function(){ pinch.on = false; });
+
+/* =====================================
+   تنظیم اندازه صفحه
+   ===================================== */
+function resize(){
+    var w = stage.clientWidth;
+    var h = stage.clientHeight;
+    if(w < 2 || h < 2) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+}
+
+if(window.ResizeObserver){
+    new ResizeObserver(resize).observe(stage);
+} else {
+    window.addEventListener("resize", resize);
+}
+
+/* =====================================
+   کنترل‌های UI
+   ===================================== */
+function updateUI() {
+    intensityText.textContent = Math.round(lightIntensity * 100) + "%";
+    intensityDisplay.textContent = Math.round(lightIntensity * 100) + "%";
+
+    if (isPulsing) {
+        statusDisplay.textContent = "🔴 پالس در حال ارسال";
+    } else {
+        statusDisplay.textContent = "🟢 انتقال داده پایدار";
+    }
+
+    // اعمال شفافیت و رنگ‌ها روی خطوط و نقاط
+    raysGroup.children.forEach(function(child) {
+        var isVisible = (selectedRay === "all" || child.userData.type === selectedRay);
+        child.visible = isVisible;
+        
+        if (isVisible) {
+            if (child.userData.isRayLine) {
+                child.material.opacity = 0.4 * lightIntensity;
+            } else if (child.userData.isBounceGlow) {
+                child.material.opacity = 0.6 * lightIntensity;
+            } else if (child.userData.isPulse) {
+                child.material.opacity = 1.0 * lightIntensity;
+            }
+        }
+    });
+}
+
+intensitySlider.addEventListener("input", function(){
+    lightIntensity = Number(this.value) / 100;
+    updateUI();
+});
+
+raySelect.addEventListener("change", function(){
+    selectedRay = this.value;
+    updateUI();
+});
+
+pulseBtn.addEventListener("click", function(){
+    isPulsing = true;
+    pulseSpeedBoost = 2.5; // افزایش سرعت پالس‌ها
+    updateUI();
+    hintEl.textContent = "پالس نوری با سرعت بالا در حال حرکت است...";
+    
+    // بازگرداندن سرعت به حالت عادی بعد از ۳ ثانیه
+    setTimeout(function() {
+        isPulsing = false;
+        pulseSpeedBoost = 0;
+        updateUI();
+        hintEl.textContent = HINT_DEFAULT;
+    }, 3000);
+});
+
+resetBtn.addEventListener("click", function(){
+    lightIntensity = 1.0;
+    intensitySlider.value = 100;
+    selectedRay = "all";
+    raySelect.value = "all";
+    isPulsing = false;
+    pulseSpeedBoost = 0;
+    updateUI();
+    hintEl.textContent = HINT_DEFAULT;
+});
+
+/* =====================================
+   حلقه انیمیشن
+   ===================================== */
+var time = 0;
+
+function frame(){
+    requestAnimationFrame(frame);
+    var dt = Math.min(clock.getDelta(), 0.05);
+    time += dt;
+
+    // چرخش خودکار دوربین
+    if(orbit.auto){
+        orbit.theta += dt * 0.1;
+    } else {
+        orbit.idle += dt;
+        if(orbit.idle > 8) orbit.auto = true;
+    }
+    applyCamera();
+
+    // انیمیشن پالس‌های نوری (حرکت جلو به عقب)
+    var baseSpeed = 0.15; // سرعت پایه
+    var currentSpeed = baseSpeed + pulseSpeedBoost;
+    
+    activeRays.forEach(function(ray) {
+        if (selectedRay !== "all" && selectedRay !== ray.name) return;
+        
+        var totalSegments = ray.points.length - 1;
+        
+        ray.pulses.forEach(function(pulse) {
+            // افزایش پیشرفت پالس
+            pulse.progress += dt * currentSpeed;
+            
+            // اگر به انتها رسید، به ابتدا برگردد
+            if (pulse.progress >= 1.0) {
+                pulse.progress -= 1.0;
+            }
+            
+            // محاسبه موقعیت دقیق پالس روی خطوط زیگزاگ
+            var exactProgress = pulse.progress * totalSegments;
+            var segmentIndex = Math.floor(exactProgress);
+            var localProgress = exactProgress - segmentIndex;
+            
+            // جلوگیری از خطای خروج از محدوده
+            if (segmentIndex >= totalSegments) {
+                segmentIndex = totalSegments - 1;
+                localProgress = 1.0;
+            }
+            
+            var p1 = ray.points[segmentIndex];
+            var p2 = ray.points[segmentIndex + 1];
+            
+            // درون‌یابی خطی (Lerp) بین دو نقطه
+            var currentPos = p1.clone().lerp(p2, localProgress);
+            
+            pulse.sprite.position.copy(currentPos);
+            
+            // افکت بزرگ و کوچک شدن ملایم
+            var scale = 2.0 + Math.sin(time * 15 + segmentIndex) * 0.5;
+            if (isPulsing) scale *= 1.5; // بزرگتر شدن در حالت پالس سریع
+            pulse.sprite.scale.set(scale, scale, 1);
+        });
+    });
+
+    // افکت نفس کشیدن برای نقاط برخورد
+    raysGroup.children.forEach(function(child) {
+        if (child.userData.isBounceGlow && child.visible) {
+            var baseScale = child.userData.baseScale || 1.2;
+            var scale = baseScale + Math.sin(time * 3 + child.position.x) * 0.2;
+            child.scale.set(scale, scale, 1);
+        }
+    });
+
+    renderer.render(scene, camera);
+}
+
+/* =====================================
+   شروع
+   ===================================== */
+if(!renderer || !renderer.getContext()){
+    failEl.style.display = "flex";
+    return;
+}
+
+updateUI();
+resize();
+applyCamera();
+frame();
+
+window.addEventListener("orientationchange", function(){
+    setTimeout(resize, 250);
+});
+
+})();
+</script>
+<script src="MusicPlayer.js"></script>
+
+</body>
+</html>

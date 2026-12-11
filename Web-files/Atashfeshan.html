@@ -5,11 +5,11 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0">
 
 <title>ZalVerse | زال‌ورس</title>
-    <link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
 
+<link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
 
 <style>
 
@@ -19,7 +19,6 @@
     box-sizing:border-box;
     font-family:tahoma, sans-serif;
 }
-
 
 body{
 
@@ -34,8 +33,9 @@ body{
 
     color:white;
 
-}
+    overflow-x:hidden;
 
+}
 
 
 .lab{
@@ -43,26 +43,15 @@ body{
     width:100%;
     max-width:1400px;
     margin:auto;
-    padding:20px;
+    padding:56px 20px 20px;
 
 }
 
-
-
-
-
 /* عنوان */
-
 
 .header{
 
-    background:
-    linear-gradient(
-    145deg,
-    #222,
-    #111
-    );
-
+    background:linear-gradient(145deg,#222,#111);
 
     border:1px solid #444;
 
@@ -72,14 +61,11 @@ body{
 
     text-align:center;
 
-    box-shadow:
-    0 0 25px #ff572240;
+    box-shadow:0 0 25px #ff572240;
 
     margin-bottom:20px;
 
 }
-
-
 
 .header h1{
 
@@ -89,8 +75,6 @@ body{
 
 }
 
-
-
 .header p{
 
     color:#ccc;
@@ -99,43 +83,23 @@ body{
 
 }
 
-
-
-
-
-
-
 /* چیدمان اصلی */
-
 
 .layout{
 
-
     display:grid;
 
-    grid-template-columns:
-
-    minmax(500px,2fr)
-
-    minmax(300px,1fr);
-
+    grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);
 
     gap:20px;
 
+    align-items:start;
 
 }
 
-
-
-
-
-
-
 /* شبیه ساز */
 
-
 .simulation{
-
 
     background:#151515;
 
@@ -147,108 +111,154 @@ body{
 
 }
 
-
-
-
-
-
 .volcano-box{
-
 
     position:relative;
 
-    height:520px;
+    height:clamp(340px,62vh,560px);
 
     background:
-
-
-    linear-gradient(
-    to bottom,
-    #111c25,
-    #050505
-    );
-
+    radial-gradient(circle at 50% 80%, #1b0d08, #050505 70%);
 
     border-radius:18px;
 
     overflow:hidden;
 
-
     border:1px solid #333;
 
+    isolation:isolate;
 
 }
 
-
-
-
 #volcanoCanvas{
+
+    display:block;
 
     width:100%;
 
     height:100%;
 
+    touch-action:none;
+
+    cursor:grab;
+
 }
 
+#volcanoCanvas:active{
 
+    cursor:grabbing;
 
-
-
-
+}
 
 /* اطلاعات روی تصویر */
 
-
 .volcano-info{
-
 
     position:absolute;
 
-    top:15px;
+    top:10px;
 
-    left:15px;
+    right:10px;
 
+    left:10px;
 
-    background:#000b;
+    display:flex;
 
-    padding:15px;
+    flex-wrap:wrap;
 
-    border-radius:15px;
+    gap:6px;
 
+    justify-content:flex-end;
 
-    border:1px solid #555;
+    pointer-events:none;
 
-
-    line-height:2;
-
-    font-size:15px;
-
+    direction:rtl;
 
 }
 
+.volcano-info .chip{
 
+    background:rgba(0,0,0,.66);
 
+    border:1px solid #5a4a42;
 
-.volcano-info span{
+    border-radius:999px;
 
+    padding:4px 10px;
 
-    color:#ff9800;
+    font-size:12.5px;
+
+    line-height:1.5;
+
+    white-space:nowrap;
+
+    backdrop-filter:blur(6px);
+
+}
+
+.volcano-info span b{
+
+    color:#ffb74d;
 
     font-weight:bold;
 
 }
 
+.hint{
 
+    position:absolute;
 
+    bottom:10px;
 
+    left:12px;
 
+    right:12px;
 
+    text-align:center;
+
+    font-size:12px;
+
+    color:#c9b6a8;
+
+    background:#0007;
+
+    border-radius:10px;
+
+    padding:6px;
+
+    pointer-events:none;
+
+}
+
+.gl-fail{
+
+    position:absolute;
+
+    inset:0;
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding:24px;
+
+    background:#0a0706;
+
+    color:#ffab91;
+
+    font-size:15px;
+
+    line-height:2;
+
+}
 
 /* کنترل ها */
 
-
 .controls{
-
 
     background:#1c1c1c;
 
@@ -256,33 +266,23 @@ body{
 
     padding:20px;
 
-
     border-radius:18px;
 
-
 }
-
-
 
 .controls h2{
 
-
     color:#ff7043;
 
-    margin-bottom:20px;
+    margin-bottom:10px;
 
 }
 
-
-
-
 .controls label{
-
 
     display:flex;
 
     justify-content:space-between;
-
 
     margin-top:15px;
 
@@ -290,71 +290,45 @@ body{
 
 }
 
-
-
-
-
 #pressureText{
-
 
     color:#ff9800;
 
 }
 
-
-
-
-
 input[type="range"]{
-
 
     width:100%;
 
     margin-top:12px;
 
-
     accent-color:#ff5722;
 
+    height:26px;
 
 }
 
-
-
-
-
 select{
-
 
     width:100%;
 
     padding:12px;
 
-
     margin-top:10px;
-
 
     background:#111;
 
     color:white;
 
-
     border-radius:10px;
-
 
     border:1px solid #555;
 
-
     font-size:16px;
-
 
 }
 
-
-
-
-
 .buttons{
-
 
     display:flex;
 
@@ -362,172 +336,107 @@ select{
 
     margin-top:20px;
 
-
 }
-
-
-
 
 button{
 
-
     flex:1;
-
 
     padding:14px;
 
-
     border:none;
-
 
     border-radius:12px;
 
-
     cursor:pointer;
 
-
-    background:
-
-    linear-gradient(
-    135deg,
-    #d84315,
-    #ff7043
-    );
-
+    background:linear-gradient(135deg,#d84315,#ff7043);
 
     color:white;
 
-
     font-size:16px;
-
 
     transition:.3s;
 
+    touch-action:manipulation;
 
 }
-
-
-
 
 button:hover{
 
-
     transform:scale(1.05);
 
-
-    box-shadow:
-    0 0 20px #ff5722;
-
+    box-shadow:0 0 20px #ff5722;
 
 }
 
+button.ghost{
 
+    background:linear-gradient(135deg,#333,#4a4a4a);
 
-
-
-
+}
 
 /* پنل علمی */
 
-
 .science{
 
-
-    background:
-
-    linear-gradient(
-    145deg,
-    #202020,
-    #101010
-    );
-
+    background:linear-gradient(145deg,#202020,#101010);
 
     padding:20px;
 
-
     border-radius:20px;
-
 
     border:1px solid #444;
 
-
-    max-height:750px;
+    max-height:calc(62vh + 260px);
 
     overflow:auto;
 
-
 }
 
-
-
 .science h2{
-
 
     color:#ff7043;
 
     margin-bottom:15px;
 
-
 }
-
-
-
-
 
 .step{
 
-
     background:#191919;
 
-
-    border-right:
-
-    4px solid #ff5722;
-
+    border-right:4px solid #ff5722;
 
     padding:12px;
 
-
     margin-bottom:12px;
-
 
     border-radius:12px;
 
-
 }
-
-
 
 .step h3{
 
-
     color:#ff9800;
-
 
     margin-bottom:8px;
 
+    font-size:16px;
 
 }
-
-
 
 .step p{
 
-
     color:#ccc;
-
 
     line-height:1.8;
 
+    font-size:14px;
 
 }
 
-
-
-
-
 .facts{
-
 
     margin-top:20px;
 
@@ -535,41 +444,63 @@ button:hover{
 
     color:#ddd;
 
+    font-size:14px;
 
 }
-
-
-
 
 .facts h3{
 
-
     color:#ff7043;
-
 
 }
 
-
-
-
-
-
 ul{
-
 
     padding-right:20px;
 
 }
 
+.home-btn{
 
+    position:fixed;
 
+    top:15px;
 
+    left:0;
 
-/* نمایش بهتر در لپ تاپ و موبایل */
+    z-index:9999;
 
+    padding:12px 22px;
+
+    background:linear-gradient(135deg,#00d2ff,#0066ff);
+
+    color:white;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+    border-radius:0 15px 15px 0;
+
+    box-shadow:0 0 15px rgba(0,210,255,.5);
+
+    transition:.3s;
+
+    font-size:14px;
+
+}
+
+.home-btn:hover{
+
+    padding-right:32px;
+
+    box-shadow:0 0 25px rgba(0,210,255,.9);
+
+}
+
+/* تبلت و گوشی */
 
 @media(max-width:1000px){
-
 
 .layout{
 
@@ -577,22 +508,21 @@ ul{
 
 }
 
-
-
 .volcano-box{
 
-    height:450px;
+    height:clamp(320px,52vh,470px);
 
 }
 
+.science{
+
+    max-height:none;
 
 }
 
-
-
+}
 
 @media(max-width:600px){
-
 
 .lab{
 
@@ -600,13 +530,49 @@ ul{
 
 }
 
-
 .header h1{
 
-    font-size:24px;
+    font-size:23px;
 
 }
 
+.header p{
+
+    font-size:13px;
+
+}
+
+.volcano-info{
+
+    top:7px;
+
+    right:7px;
+
+    left:7px;
+
+    gap:4px;
+
+}
+
+.volcano-info .chip{
+
+    font-size:10.5px;
+
+    padding:3px 7px;
+
+}
+
+.volcano-box{
+
+    height:clamp(300px,46vh,400px);
+
+}
+
+.controls{
+
+    padding:15px;
+
+}
 
 .buttons{
 
@@ -614,163 +580,91 @@ ul{
 
 }
 
+.hint{
 
-
-.volcano-info{
-
-    font-size:13px;
+    font-size:11px;
 
 }
 
-
-}
 .home-btn{
-    position:fixed;
-    top:15px;
-    left:0;
-    z-index:9999;
 
-    padding:12px 25px;
-    background:linear-gradient(135deg,#00d2ff,#0066ff);
-    color:white;
-    text-decoration:none;
-    font-weight:bold;
-    border-radius:0 15px 15px 0;
+    position:static;
 
-    box-shadow:0 0 15px rgba(0,210,255,.5);
-    transition:.3s;
+    display:inline-block;
+
+    padding:9px 16px;
+
+    font-size:12px;
+
+    border-radius:12px;
+
+    margin:0 10px 10px;
+
 }
 
-.home-btn:hover{
-    padding-right:35px;
-    box-shadow:0 0 25px rgba(0,210,255,.9);
 }
+
 </style>
-
 
 </head>
 
-
 <body>
-
-
 
 <div class="lab">
 
-
 <header class="header">
 
-<h1>
-🌋 آزمایشگاه آتشفشان
-</h1>
+<h1>🌋 آزمایشگاه آتشفشان</h1>
 
-
-<p>
-شبیه‌سازی حرکت ماگما، افزایش فشار و فوران
-</p>
-
+<p>شبیه‌سازی سه‌بعدی حرکت ماگما، افزایش فشار و فوران</p>
 
 </header>
 
-
-
-
 <main class="layout">
-
-
-
-
-
-<!-- بخش اصلی شبیه سازی -->
-
 
 <section class="simulation">
 
-
-
-<div class="volcano-box">
-
+<div class="volcano-box" id="stage">
 
 <canvas id="volcanoCanvas"></canvas>
 
-
-
 <div class="volcano-info">
 
+<span class="chip">🌡 <b id="temperature">700°C</b></span>
 
-<div>
-🌡 دما:
-<span id="temperature">
-700°C
-</span>
-</div>
+<span class="chip">🔥 <b id="pressure">0%</b></span>
 
-
-<div>
-🔥 فشار:
-<span id="pressure">
-0%
-</span>
-</div>
-
-
-
-<div>
-⚠ وضعیت:
-<span id="status">
-آتشفشان خاموش
-</span>
-</div>
-
-
+<span class="chip">⚠ <b id="status">آتشفشان خاموش</b></span>
 
 </div>
 
+<div class="hint" id="hint">برای چرخش، صحنه را بکشید • با چرخ ماوس یا دو انگشت بزرگ‌نمایی کنید</div>
+
+<div class="gl-fail" id="glFail">
+
+مرورگر شما WebGL را اجرا نکرد.<br>
+
+مرورگر تازه‌تری را باز کنید یا شتاب سخت‌افزاری را روشن کنید.
 
 </div>
 
+</div>
 
-
-
-
-
-
-<!-- کنترل ساده -->
-
+<!-- کنترل -->
 
 <div class="controls">
 
-
-
-<h2>
-🎛 کنترل آتشفشان
-</h2>
-
-
-
+<h2>🎛 کنترل آتشفشان</h2>
 
 <label>
 
 🔥 فشار ماگما
 
-<span id="pressureText">
-0%
-</span>
+<span id="pressureText">0%</span>
 
 </label>
 
-
-<input 
-type="range"
-id="pressureSlider"
-min="0"
-max="100"
-value="0"
->
-
-
-
-
+<input type="range" id="pressureSlider" min="0" max="100" value="0">
 
 <label>
 
@@ -778,1644 +672,1314 @@ value="0"
 
 </label>
 
-
 <select id="powerSelect">
 
-<option value="1">
-کم
-</option>
+<option value="1">کم</option>
 
+<option value="2" selected>متوسط</option>
 
-<option value="2">
-متوسط
-</option>
+<option value="3">زیاد</option>
 
-
-<option value="3">
-زیاد
-</option>
-
-
-<option value="4">
-بسیار شدید
-</option>
-
+<option value="4">بسیار شدید</option>
 
 </select>
 
-
-
-
-
 <div class="buttons">
 
+<button id="eruptionBtn">🌋 شروع فوران</button>
 
-<button id="eruptionBtn">
-
-🌋 شروع فوران
-
-</button>
-
-
-
-<button id="resetBtn">
-
-🔄 بازنشانی
-
-</button>
-
+<button id="resetBtn" class="ghost">🔄 بازنشانی</button>
 
 </div>
 
-
-
 </div>
-
-
 
 </section>
 
-
-
-
-
-
-
 <!-- اطلاعات علمی -->
-
 
 <aside class="science">
 
-
-
-<h2>
-📚 آموزش زمین‌شناسی
-</h2>
-
-
+<h2>📚 آموزش زمین‌شناسی</h2>
 
 <div class="step">
 
+<h3>1- تجمع ماگما</h3>
 
-<h3>
-1- تجمع ماگما
-</h3>
-
-
-<p>
-
-ماگما در اعماق زمین جمع شده و فشار گازهای
-داخل آن افزایش پیدا می‌کند.
-
-</p>
-
+<p>ماگما در اعماق زمین جمع شده و فشار گازهای داخل آن افزایش پیدا می‌کند.</p>
 
 </div>
-
-
-
-
 
 <div class="step">
 
+<h3>2- افزایش فشار</h3>
 
-<h3>
-2- افزایش فشار
-</h3>
-
-
-<p>
-
-گازهای حل شده در ماگما باعث حرکت آن
-به سمت سطح زمین می‌شوند.
-
-</p>
-
+<p>گازهای حل شده در ماگما باعث حرکت آن به سمت سطح زمین می‌شوند.</p>
 
 </div>
-
-
-
-
-
 
 <div class="step">
 
+<h3>3- شکستن سنگ‌ها</h3>
 
-<h3>
-3- شکستن سنگ‌ها
-</h3>
-
-
-<p>
-
-فشار زیاد باعث ایجاد ترک در پوسته زمین
-و باز شدن مسیر خروج می‌شود.
-
-</p>
-
+<p>فشار زیاد باعث ایجاد ترک در پوسته زمین و باز شدن مسیر خروج می‌شود.</p>
 
 </div>
-
-
-
-
-
-
 
 <div class="step">
 
+<h3>4- فوران</h3>
 
-<h3>
-4- فوران
-</h3>
-
-
-<p>
-
-ماگما، خاکستر و گازها از دهانه خارج می‌شوند.
-
-</p>
-
+<p>ماگما، خاکستر و گازها از دهانه خارج می‌شوند.</p>
 
 </div>
-
-
-
-
-
-
 
 <div class="step">
 
+<h3>5- سرد شدن گدازه</h3>
 
-<h3>
-5- سرد شدن گدازه
-</h3>
-
-
-<p>
-
-مواد مذاب سرد شده و سنگ‌های آذرین تشکیل می‌دهند.
-
-</p>
-
+<p>مواد مذاب سرد شده و سنگ‌های آذرین تشکیل می‌دهند.</p>
 
 </div>
-
-
-
-
-
-
 
 <div class="facts">
 
+<h3>🔬 اطلاعات علمی</h3>
 
-<h3>
-🔬 اطلاعات علمی
-</h3>
+<p>🌡 دمای ماگما: ۷۰۰ تا ۱۳۰۰ درجه سانتی‌گراد</p>
 
-
-<p>
-🌡 دمای ماگما:
-700 تا 1300 درجه سانتی‌گراد
-</p>
-
-
-<p>
-ترکیبات:
-</p>
-
+<p>در این صحنه سه‌بعدی چه می‌بینید؟</p>
 
 <ul>
 
-<li>
-سیلیکات‌ها
-</li>
+<li>مخروط آتشفشان با دامنه‌های سنگی</li>
 
-<li>
-گازهای محلول
-</li>
+<li>دهانهٔ باز و حوضچهٔ گدازه</li>
 
-<li>
-مواد معدنی
-</li>
+<li>چهار مسیر گدازه روی دامنه</li>
+
+<li>ستون خاکستر و بمب‌های گدازه‌ای</li>
 
 </ul>
 
-
-
-
-<p>
-انواع فوران:
-</p>
-
+<p>ترکیبات ماگما:</p>
 
 <ul>
 
-<li>
-آرام (Effusive)
-</li>
+<li>سیلیکات‌ها</li>
 
-<li>
-انفجاری (Explosive)
-</li>
+<li>گازهای محلول</li>
+
+<li>مواد معدنی</li>
 
 </ul>
 
+<p>انواع فوران:</p>
+
+<ul>
+
+<li>آرام (Effusive)</li>
+
+<li>انفجاری (Explosive)</li>
+
+</ul>
 
 </div>
-
-
-
-
-
 
 </aside>
 
-
-
 </main>
 
-
-
-
 </div>
 
+<a href="../index.html" class="home-btn">بازگشت به صفحه اصلی</a>
 
+<script src="three.min.js"></script>
 
-<div style="text-align:center;margin-top:15px;">
-    <a href="../index.html" class="home-btn">
-        بازگشت به صفحه اصلی
-    </a>
-</div>
 <script>
 
-// =====================================
-// آماده سازی Canvas
-// =====================================
+if(!window.THREE){
 
-const canvas =
-document.getElementById("volcanoCanvas");
-
-
-const ctx =
-canvas.getContext("2d");
-
-
-
-function resizeCanvas(){
-
-    canvas.width =
-    canvas.clientWidth;
-
-    canvas.height =
-    canvas.clientHeight;
+    document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.min.js"><\/script>');
 
 }
-
-
-resizeCanvas();
-
-window.addEventListener(
-"resize",
-resizeCanvas
-);
-
-
-
-
-
-// =====================================
-// متغیرهای شبیه سازی
-// =====================================
-
-
-let pressure = 0;
-
-let temperature = 700;
-
-let eruption = false;
-
-let intensity = 1;
-
-let shake = 0;
-
-let magmaHeight = 0;
-
-
-
-
-
-
-
-// عناصر صفحه
-
-
-const pressureSlider =
-document.getElementById(
-"pressureSlider"
-);
-
-
-const pressureText =
-document.getElementById(
-"pressureText"
-);
-
-
-
-const pressureDisplay =
-document.getElementById(
-"pressure"
-);
-
-
-
-const temperatureDisplay =
-document.getElementById(
-"temperature"
-);
-
-
-
-const statusDisplay =
-document.getElementById(
-"status"
-);
-
-
-
-const powerSelect =
-document.getElementById(
-"powerSelect"
-);
-
-
-
-
-
-// =====================================
-// تغییر فشار
-// =====================================
-
-
-pressureSlider.oninput=function(){
-
-
-    pressure =
-    Number(this.value);
-
-
-
-    updateSystem();
-
-
-};
-
-
-
-
-
-
-
-function updateSystem(){
-
-
-    // دما
-
-    temperature =
-    700 +
-    pressure*6;
-
-
-
-    temperatureDisplay.innerHTML =
-    Math.floor(temperature)
-    +"°C";
-
-
-
-
-    pressureText.innerHTML =
-    pressure+"%";
-
-
-
-    pressureDisplay.innerHTML =
-    pressure+"%";
-
-
-
-
-    // وضعیت
-
-
-    if(pressure < 30){
-
-        statusDisplay.innerHTML =
-        "🟢 آتشفشان خاموش";
-
-    }
-
-
-    else if(pressure < 60){
-
-        statusDisplay.innerHTML =
-        "🟡 گازهای زیرزمینی فعال";
-
-    }
-
-
-    else if(pressure < 80){
-
-        statusDisplay.innerHTML =
-        "🟠 آماده فوران";
-
-    }
-
-
-    else{
-
-        statusDisplay.innerHTML =
-        "🔴 فوران شدید";
-
-    }
-
-
-
-
-    // لرزش
-
-    shake =
-    pressure / 12;
-
-
-
-    // ارتفاع ماگما
-
-    magmaHeight =
-    pressure / 2;
-
-
-
-}
-
-
-
-
-
-
-
-
-
-// =====================================
-// شدت فوران
-// =====================================
-
-
-powerSelect.onchange=function(){
-
-
-    intensity =
-    Number(this.value);
-
-
-};
-
-
-
-
-
-
-
-
-
-// =====================================
-// دکمه فوران
-// =====================================
-
-
-document
-.getElementById("eruptionBtn")
-.onclick=function(){
-
-
-    eruption=true;
-
-
-    if(pressure<60){
-
-        pressure=60;
-
-        pressureSlider.value=60;
-
-        updateSystem();
-
-    }
-
-
-};
-
-
-
-
-
-
-
-// بازنشانی
-
-
-document
-.getElementById("resetBtn")
-.onclick=function(){
-
-
-    pressure=0;
-
-    pressureSlider.value=0;
-
-
-    eruption=false;
-
-
-    particles=[];
-
-    lava=[];
-
-
-    updateSystem();
-
-
-};
-
-
-
-
-
-
-
-
-
-// =====================================
-// رسم آتشفشان
-// =====================================
-
-function drawVolcano(){
-
-ctx.clearRect(
-0,
-0,
-canvas.width,
-canvas.height
-);
-
-
-let w=canvas.width;
-let h=canvas.height;
-
-
-
-ctx.save();
-
-
-// لرزش
-
-ctx.translate(
-Math.random()*shake-shake/2,
-Math.random()*shake-shake/2
-);
-
-
-
-// آسمان
-
-let sky =
-ctx.createLinearGradient(
-0,0,0,h
-);
-
-sky.addColorStop(0,"#16222b");
-sky.addColorStop(1,"#050505");
-
-
-ctx.fillStyle=sky;
-
-ctx.fillRect(0,0,w,h);
-
-
-
-
-// زمین
-
-
-ctx.fillStyle="#241811";
-
-ctx.fillRect(
-0,
-h-60,
-w,
-60
-);
-
-
-
-
-// -------------------------
-// کوه اصلی
-// -------------------------
-
-
-ctx.beginPath();
-
-
-ctx.moveTo(
-w/2,
-70
-);
-
-
-// سمت چپ کوه
-
-ctx.bezierCurveTo(
-w*.42,
-170,
-w*.25,
-300,
-w*.12,
-h-60
-);
-
-
-// پایین
-
-ctx.lineTo(
-w*.88,
-h-60
-);
-
-
-// سمت راست
-
-ctx.bezierCurveTo(
-w*.75,
-300,
-w*.58,
-170,
-w/2,
-70
-);
-
-
-ctx.closePath();
-
-
-
-let mountain =
-ctx.createLinearGradient(
-0,
-0,
-w,
-0
-);
-
-
-mountain.addColorStop(
-0,
-"#292421"
-);
-
-
-mountain.addColorStop(
-0.5,
-"#665448"
-);
-
-
-mountain.addColorStop(
-1,
-"#211c19"
-);
-
-
-
-ctx.fillStyle=mountain;
-
-ctx.fill();
-
-
-
-
-
-// -------------------------
-// لایه های سنگ
-// -------------------------
-
-
-ctx.strokeStyle="#8b7665";
-
-ctx.lineWidth=3;
-
-
-for(let i=0;i<5;i++){
-
-
-ctx.beginPath();
-
-
-ctx.moveTo(
-w*.15+i*20,
-h-100-i*35
-);
-
-
-ctx.lineTo(
-w*.85-i*20,
-h-100-i*35
-);
-
-
-ctx.stroke();
-
-
-}
-
-
-
-
-
-// -------------------------
-// ترک های کوه
-// -------------------------
-
-
-if(pressure>50){
-
-
-ctx.strokeStyle="#16100d";
-
-ctx.lineWidth=3;
-
-
-ctx.beginPath();
-
-ctx.moveTo(
-w*.35,
-250
-);
-
-
-ctx.lineTo(
-w*.42,
-300
-);
-
-
-ctx.lineTo(
-w*.38,
-350
-);
-
-
-ctx.stroke();
-
-
-
-ctx.beginPath();
-
-ctx.moveTo(
-w*.65,
-250
-);
-
-
-ctx.lineTo(
-w*.58,
-310
-);
-
-
-ctx.lineTo(
-w*.62,
-360
-);
-
-
-ctx.stroke();
-
-
-
-}
-
-
-
-
-
-
-
-// -------------------------
-// دودکش اصلی
-// -------------------------
-
-
-ctx.fillStyle="#130b08";
-
-
-ctx.beginPath();
-
-
-ctx.roundRect(
-w/2-35,
-150,
-70,
-260,
-20
-);
-
-
-ctx.fill();
-
-
-
-// دیواره روشن دودکش
-
-
-ctx.strokeStyle="#7a5540";
-
-ctx.lineWidth=5;
-
-
-ctx.stroke();
-
-
-
-
-
-
-
-
-// -------------------------
-// دودکش های فرعی
-// -------------------------
-
-
-ctx.strokeStyle="#21100c";
-
-ctx.lineWidth=18;
-
-
-ctx.beginPath();
-
-ctx.moveTo(
-w/2-10,
-300
-);
-
-ctx.lineTo(
-w*.35,
-390
-);
-
-
-ctx.moveTo(
-w/2+10,
-300
-);
-
-ctx.lineTo(
-w*.65,
-390
-);
-
-
-ctx.stroke();
-
-
-
-
-
-
-
-
-// -------------------------
-// اتاقک ماگما
-// -------------------------
-
-
-ctx.beginPath();
-
-
-ctx.ellipse(
-w/2,
-430,
-150,
-80,
-0,
-0,
-Math.PI*2
-);
-
-
-
-let magma =
-ctx.createRadialGradient(
-w/2,
-400,
-10,
-w/2,
-430,
-160
-);
-
-
-
-magma.addColorStop(
-0,
-"#ffff33"
-);
-
-
-magma.addColorStop(
-0.3,
-"#ff9800"
-);
-
-
-magma.addColorStop(
-1,
-"#b32000"
-);
-
-
-
-ctx.fillStyle=magma;
-
-
-ctx.fill();
-
-
-
-
-
-
-
-// حباب سطح ماگما
-
-
-ctx.beginPath();
-
-
-ctx.arc(
-w/2,
-420-magmaHeight,
-100,
-Math.PI,
-0
-);
-
-
-ctx.fillStyle="#ff5722";
-
-
-ctx.fill();
-
-
-
-
-
-
-
-
-// -------------------------
-// دهانه آتشفشان
-// -------------------------
-
-
-
-ctx.beginPath();
-
-
-ctx.ellipse(
-w/2,
-80,
-85,
-35,
-0,
-0,
-Math.PI*2
-);
-
-
-
-ctx.fillStyle="#0b0807";
-
-ctx.fill();
-
-
-
-ctx.strokeStyle="#9b7660";
-
-ctx.lineWidth=6;
-
-ctx.stroke();
-
-
-
-
-
-ctx.restore();
-
-}
-// =====================================
-// حلقه انیمیشن
-// =====================================
-
-
-function animate(){
-
-
-    drawVolcano();
-
-
-    drawParticles();
-
-
-    updateParticles();
-
-
-    requestAnimationFrame(
-    animate
-    );
-
-
-}
-
-// =====================================
-// سیستم ذرات آتشفشان
-// =====================================
-
-
-let particles = [];
-
-let lava = [];
-
-let bubbles = [];
-
-
-
-
-
-// =====================================
-// ساخت ذرات فوران
-// =====================================
-
-
-function createParticles(){
-
-
-    let amount =
-    2 + intensity * 5;
-
-
-
-    for(let i=0;i<amount;i++){
-
-
-        particles.push({
-
-            x:
-            canvas.width/2,
-
-
-            y:
-            80,
-
-
-            vx:
-            (Math.random()-0.5)
-            *
-            (2+intensity),
-
-
-
-            vy:
-            -(
-            Math.random()
-            *
-            (4+intensity*2)
-            ),
-
-
-
-            size:
-            Math.random()*5+3,
-
-
-
-            type:
-            Math.random()>0.75?
-            "rock":
-            "lava"
-
-
-        });
-
-
-    }
-
-
-}
-
-
-
-
-
-
-
-
-// =====================================
-// دود آتشفشان
-// =====================================
-
-
-function createSmoke(){
-
-
-    for(let i=0;i<intensity+2;i++){
-
-
-        particles.push({
-
-            x:
-            canvas.width/2+
-            Math.random()*80-40,
-
-
-            y:70,
-
-
-            vx:
-            Math.random()-0.5,
-
-
-            vy:
-            -Math.random()*2,
-
-
-            size:
-            Math.random()*20+10,
-
-
-            type:"smoke"
-
-
-        });
-
-
-    }
-
-
-
-}
-
-
-
-
-
-
-
-
-
-// =====================================
-// حرکت ذرات
-// =====================================
-
-
-function updateParticles(){
-
-
-    for(let i=particles.length-1;i>=0;i--){
-
-
-
-        let p=particles[i];
-
-
-
-        p.x+=p.vx;
-
-        p.y+=p.vy;
-
-
-        p.vy+=0.08;
-
-
-
-        if(
-        p.y>canvas.height ||
-        p.size<0
-        ){
-
-
-            particles.splice(i,1);
-
-
-        }
-
-
-
-    }
-
-
-
-}
-
-
-
-
-
-
-
-
-
-// =====================================
-// رسم ذرات
-// =====================================
-
-
-function drawParticles(){
-
-
-    particles.forEach(p=>{
-
-
-        ctx.beginPath();
-
-
-
-        if(p.type=="lava"){
-
-
-            ctx.fillStyle="#ff4500";
-
-
-        }
-
-
-        else if(p.type=="rock"){
-
-
-            ctx.fillStyle="#333";
-
-
-        }
-
-
-        else{
-
-
-            ctx.fillStyle=
-            "rgba(180,180,180,.25)";
-
-
-        }
-
-
-
-
-        ctx.arc(
-
-        p.x,
-
-        p.y,
-
-        p.size,
-
-        0,
-
-        Math.PI*2
-
-        );
-
-
-
-        ctx.fill();
-
-
-
-    });
-
-
-
-}
-
-
-
-
-
-
-
-
-
-// =====================================
-// حرکت گدازه روی کوه
-// =====================================
-
-
-function createLava(){
-
-
-    lava.push({
-
-
-        x:
-        canvas.width/2,
-
-
-        y:100,
-
-
-        speed:
-        1+intensity/2
-
-
-    });
-
-
-}
-
-
-
-
-function drawLava(){
-
-
-
-    ctx.strokeStyle="#ff5722";
-
-
-    ctx.lineWidth=9;
-
-
-    ctx.lineCap="round";
-
-
-
-    lava.forEach(l=>{
-
-
-        ctx.beginPath();
-
-
-
-        ctx.moveTo(
-
-        canvas.width/2,
-
-        100
-
-        );
-
-
-        ctx.lineTo(
-
-        l.x,
-
-        l.y
-
-        );
-
-
-
-        ctx.stroke();
-
-
-
-        l.y+=l.speed;
-
-
-
-        l.x +=
-        (Math.random()-0.5)
-        *2;
-
-
-
-
-        if(
-        l.y>
-        canvas.height-80
-        ){
-
-
-            l.y=100;
-
-
-        }
-
-
-
-    });
-
-
-
-}
-
-
-
-
-
-
-
-
-
-// =====================================
-// حباب های گاز در ماگما
-// =====================================
-
-
-function createBubbles(){
-
-
-    if(pressure<20)
-    return;
-
-
-
-    for(let i=0;i<pressure/20;i++){
-
-
-        bubbles.push({
-
-
-            x:
-            canvas.width/2+
-            Math.random()*120-60,
-
-
-            y:420,
-
-
-            size:
-            Math.random()*5+3
-
-
-        });
-
-
-
-    }
-
-
-}
-
-
-
-
-
-
-function drawBubbles(){
-
-
-
-    bubbles.forEach((b,index)=>{
-
-
-        ctx.beginPath();
-
-
-
-        ctx.fillStyle=
-        "rgba(255,255,150,.8)";
-
-
-
-        ctx.arc(
-
-        b.x,
-
-        b.y,
-
-        b.size,
-
-        0,
-
-        Math.PI*2
-
-        );
-
-
-        ctx.fill();
-
-
-
-        b.y-=1.5;
-
-
-
-        if(b.y<330){
-
-
-            bubbles.splice(index,1);
-
-
-        }
-
-
-    });
-
-
-
-}
-
-
-
-
-
-
-
-
-// =====================================
-// اجرای فوران
-// =====================================
-
-
-setInterval(()=>{
-
-
-    if(eruption){
-
-
-
-        createParticles();
-
-        createSmoke();
-
-        createLava();
-
-        createBubbles();
-
-
-
-    }
-
-
-
-},150);
-
-
-
-
-
-
-
-
-
-// =====================================
-// اضافه کردن به رسم اصلی
-// =====================================
-
-
-let oldDrawVolcano =
-drawVolcano;
-
-
-
-drawVolcano=function(){
-
-
-    oldDrawVolcano();
-
-
-
-    drawParticles();
-
-
-    drawLava();
-
-
-    drawBubbles();
-
-
-
-    updateParticles();
-
-
-
-};
-
-animate();
-
-
-updateSystem();
 
 </script>
 
+<script>
 
+(function(){
 
+"use strict";
 
+var canvas = document.getElementById("volcanoCanvas");
+var stage = document.getElementById("stage");
+var failEl = document.getElementById("glFail");
+
+if(!window.THREE){
+
+    failEl.style.display = "flex";
+    failEl.innerHTML = "کتابخانهٔ سه‌بعدی بارگذاری نشد.<br>فایل three.min.js باید کنار این صفحه باشد.";
+    return;
+
+}
+
+/* =====================================
+   تنظیمات پایه
+   ===================================== */
+
+var pressureSlider = document.getElementById("pressureSlider");
+var pressureText = document.getElementById("pressureText");
+var pressureDisplay = document.getElementById("pressure");
+var temperatureDisplay = document.getElementById("temperature");
+var statusDisplay = document.getElementById("status");
+var powerSelect = document.getElementById("powerSelect");
+var eruptionBtn = document.getElementById("eruptionBtn");
+var resetBtn = document.getElementById("resetBtn");
+var hintEl = document.getElementById("hint");
+
+var pressure = 0;
+var intensity = 2;
+var eruption = false;
+var activity = 0;
+var shake = 0;
+
+var smallScreen = window.matchMedia("(max-width: 820px)").matches;
+var coarse = window.matchMedia("(pointer: coarse)").matches;
+var mobile = smallScreen || coarse;
+
+var HINT_DEFAULT = mobile
+    ? "بکشید تا بچرخد • دو انگشت برای بزرگ‌نمایی"
+    : "برای چرخش، صحنه را بکشید • با چرخ ماوس یا دو انگشت بزرگ‌نمایی کنید";
+
+hintEl.textContent = HINT_DEFAULT;
+var QUALITY = mobile ? 0.55 : 1;
+
+var clock = new THREE.Clock();
+
+/* =====================================
+   صحنه و دوربین
+   ===================================== */
+
+var scene = new THREE.Scene();
+scene.background = new THREE.Color(0x07060a);
+scene.fog = new THREE.FogExp2(0x07060a, 0.012);
+
+var camera = new THREE.PerspectiveCamera(52, 1, 0.1, 300);
+
+var renderer = new THREE.WebGLRenderer({
+    canvas: canvas,
+    antialias: !mobile,
+    powerPreference: "high-performance"
+});
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.6 : 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.25;
+
+/* =====================================
+   نور
+   ===================================== */
+
+scene.add(new THREE.AmbientLight(0x4a4f66, 1.15));
+
+var moon = new THREE.DirectionalLight(0x9fb0d8, 1.05);
+moon.position.set(-16, 26, 14);
+scene.add(moon);
+
+var rim = new THREE.DirectionalLight(0x6b3a2a, 0.5);
+rim.position.set(14, 8, -18);
+scene.add(rim);
+
+var warmFill = new THREE.PointLight(0xff8a4a, 0.45, 40, 2);
+warmFill.position.set(6, 7, 12);
+scene.add(warmFill);
+
+var craterLight = new THREE.PointLight(0xff5a14, 0.0, 60, 2);
+craterLight.position.set(0, 11.4, 0);
+scene.add(craterLight);
+
+/* =====================================
+   ابزارهای کوچک
+   ===================================== */
+
+function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+
+function vnoise(a, t){
+
+    return Math.sin(a * 3.1 + t * 2.3) * 0.5
+         + Math.sin(a * 7.3 - t * 4.1) * 0.3
+         + Math.sin(a * 13.7 + t * 9.7) * 0.2;
+
+}
+
+function glowTexture(){
+
+    var c = document.createElement("canvas");
+    c.width = c.height = 128;
+    var g = c.getContext("2d");
+    var grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    grd.addColorStop(0.0, "rgba(255,245,215,1)");
+    grd.addColorStop(0.22, "rgba(255,170,60,0.8)");
+    grd.addColorStop(0.55, "rgba(226,70,10,0.24)");
+    grd.addColorStop(1.0, "rgba(0,0,0,0)");
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(c);
+
+}
+
+function lavaTexture(){
+
+    var c = document.createElement("canvas");
+    c.width = 64;
+    c.height = 256;
+    var g = c.getContext("2d");
+
+    g.fillStyle = "#150600";
+    g.fillRect(0, 0, 64, 256);
+
+    for(var i = 0; i < 90; i++){
+
+        var y = Math.random() * 256;
+        var w = 6 + Math.random() * 26;
+        var al = 0.25 + Math.random() * 0.7;
+        var grd = g.createLinearGradient(0, y, 0, y + w);
+        grd.addColorStop(0, "rgba(255,220,120,0)");
+        grd.addColorStop(0.5, "rgba(255,190,70," + al + ")");
+        grd.addColorStop(1, "rgba(255,90,10,0)");
+        g.fillStyle = grd;
+        g.fillRect(0, y, 64, w);
+
+    }
+
+    var tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(1, 2);
+    return tex;
+
+}
+
+var GLOW = glowTexture();
+
+/* =====================================
+   زمین
+   ===================================== */
+
+var ground = new THREE.Mesh(
+    new THREE.CircleGeometry(60, 72),
+    new THREE.MeshStandardMaterial({ color: 0x161113, roughness: 1, metalness: 0 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -0.12;
+scene.add(ground);
+
+/* هالهٔ گرم دور پای کوه */
+
+var baseGlow = new THREE.Mesh(
+    new THREE.RingGeometry(2, 20, 64),
+    new THREE.MeshBasicMaterial({
+        color: 0xff4a08,
+        transparent: true,
+        opacity: 0.0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide
+    })
+);
+baseGlow.rotation.x = -Math.PI / 2;
+baseGlow.position.y = 0.01;
+scene.add(baseGlow);
+
+/* =====================================
+   ساخت مخروط آتشفشان
+   ===================================== */
+
+var R0 = 10.5;      // شعاع پایه
+var H = 12.5;       // ارتفاع
+var CR = 2.9;       // شعاع دهانه
+var CD = 3.0;       // عمق دهانه
+
+function profile(t){
+
+    return CR + (R0 - CR) * Math.pow(1 - t, 1.28);
+
+}
+
+function buildVolcano(){
+
+    var SEG_A = Math.round((mobile ? 108 : 152));
+    var SEG_Y = Math.round((mobile ? 40 : 56));
+
+    var positions = [];
+    var colors = [];
+    var indices = [];
+
+    var rows = [];
+
+    // دامن پایه
+    rows.push({ y: -0.55, r: R0 * 1.34, hot: -1 });
+    rows.push({ y: -0.10, r: R0 * 1.12, hot: -1 });
+
+    for(var i = 0; i <= SEG_Y; i++){
+
+        var t = i / SEG_Y;
+        rows.push({ y: H * t, r: profile(t), hot: 0, t: t });
+
+    }
+
+    // دیوارهٔ داخلی دهانه
+    for(var k = 1; k <= 8; k++){
+
+        var u = k / 8;
+        rows.push({
+            y: H - CD * Math.sin(u * Math.PI / 2),
+            r: CR * (1 - 0.55 * u),
+            hot: 1,
+            u: u
+        });
+
+    }
+
+    var dark = new THREE.Color();
+    var A = SEG_A + 1;
+
+    for(var ri = 0; ri < rows.length; ri++){
+
+        var row = rows[ri];
+
+        for(var j = 0; j <= SEG_A; j++){
+
+            var a = (j / SEG_A) * Math.PI * 2;
+            var t = row.t !== undefined ? row.t : 0;
+
+            var r = row.r;
+            var y = row.y;
+
+            if(row.hot === 0){
+
+                var nn = vnoise(a * 2.1, t * 3.4) * 0.075
+                       + vnoise(a * 5.7, t * 8.1) * 0.035
+                       + vnoise(a * 9.3, t * 2.1) * 0.018;
+
+                r *= 1 + nn * (0.4 + t * 1.1);
+                y += vnoise(a * 3.3, t * 5.2) * 0.42 * t;
+
+            }
+
+            positions.push(Math.cos(a) * r, y, Math.sin(a) * r);
+
+            if(row.hot === 0){
+
+                var ridge = 0.5 + 0.5 * Math.sin(a * 6 + t * 3.2);
+                var grain = 0.5 + 0.5 * vnoise(a * 3.4, t * 11.0);
+                var band = 0.5 + 0.5 * Math.sin(t * 26 + vnoise(a * 1.7, 0) * 2.4);
+
+                var shade = clamp(0.16 + 0.30 * ridge + 0.30 * grain + 0.16 * band, 0, 1);
+                var top = Math.pow(clamp((t - 0.55) / 0.45, 0, 1), 2.0);
+
+                dark.setRGB(
+                    0.105 + 0.46 * shade + 0.34 * top * 0.7,
+                    0.085 + 0.325 * shade + 0.13 * top,
+                    0.078 + 0.255 * shade + 0.03 * top
+                );
+
+            }
+            else if(row.hot === -1){
+
+                dark.setRGB(0.055, 0.048, 0.047);
+
+            }
+            else {
+
+                var h = Math.pow(row.u, 1.7);
+
+                dark.setRGB(
+                    0.10 + 1.05 * h,
+                    0.055 + 0.30 * h,
+                    0.04 + 0.06 * h
+                );
+
+            }
+
+            colors.push(dark.r, dark.g, dark.b);
+
+        }
+
+    }
+
+    for(var rr = 0; rr < rows.length - 1; rr++){
+
+        for(var jj = 0; jj < SEG_A; jj++){
+
+            var a0 = rr * A + jj;
+            var a1 = a0 + 1;
+            var b0 = a0 + A;
+            var b1 = b0 + 1;
+
+            indices.push(a0, b0, a1);
+            indices.push(a1, b0, b1);
+
+        }
+
+    }
+
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+
+    var mat = new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: 0.94,
+        metalness: 0.06,
+        flatShading: true,
+        side: THREE.DoubleSide
+    });
+
+    return new THREE.Mesh(geo, mat);
+
+}
+
+var volcano = buildVolcano();
+scene.add(volcano);
+
+/* =====================================
+   حوضچهٔ گدازه در دهانه
+   ===================================== */
+
+var poolY = H - CD * 0.97;
+
+var pool = new THREE.Mesh(
+    new THREE.CircleGeometry(CR * 0.44, 40),
+    new THREE.MeshBasicMaterial({ color: 0xffa21a })
+);
+pool.rotation.x = -Math.PI / 2;
+pool.position.y = poolY + 0.06;
+pool.visible = false;
+scene.add(pool);
+
+/* =====================================
+   مسیرهای گدازه روی دامنه
+   ===================================== */
+
+var lavaTex = lavaTexture();
+
+lavaTex.repeat.set(1, 3);
+
+var lavaMat = new THREE.MeshBasicMaterial({
+    map: lavaTex,
+    color: 0xffa040,
+    transparent: true,
+    opacity: 0.0,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    side: THREE.DoubleSide
+});
+
+var lavaHaloMat = lavaMat.clone();
+lavaHaloMat.color = new THREE.Color(0xff4a08);
+lavaHaloMat.opacity = 0.0;
+
+var CHANNELS = [0.55, 1.9, 3.45, 5.2];
+var flowCurves = [];
+
+function ribbonGeometry(curve, segs, wFn, lift){
+
+    var pts = curve.getPoints(segs);
+    var pos = [];
+    var uvs = [];
+    var idx = [];
+
+    var tan = new THREE.Vector3();
+    var out = new THREE.Vector3();
+    var side = new THREE.Vector3();
+
+    for(var i = 0; i <= segs; i++){
+
+        var p = pts[i];
+        var pa = pts[Math.max(0, i - 1)];
+        var pb = pts[Math.min(segs, i + 1)];
+
+        tan.subVectors(pb, pa).normalize();
+
+        out.set(p.x, 0, p.z);
+        if(out.lengthSq() < 1e-5) out.set(1, 0, 0);
+        out.normalize();
+
+        side.crossVectors(tan, out).normalize();
+
+        var u = i / segs;
+        var w = wFn(u) * Math.min(1, (1 - u) / 0.07 + 0.08);
+
+        var ox = out.x * lift;
+        var oz = out.z * lift;
+
+        pos.push(p.x + side.x * w + ox, p.y + lift * 0.5, p.z + side.z * w + oz);
+        pos.push(p.x - side.x * w + ox, p.y + lift * 0.5, p.z - side.z * w + oz);
+
+        uvs.push(0, u * 3, 1, u * 3);
+
+        if(i < segs){
+            var ai = i * 2;
+            idx.push(ai, ai + 1, ai + 2, ai + 1, ai + 3, ai + 2);
+        }
+
+    }
+
+    var g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+    g.setIndex(idx);
+
+    return g;
+
+}
+
+CHANNELS.forEach(function(base, idx){
+
+    var pts = [];
+    var N = 24;
+
+    for(var s = 0; s <= N; s++){
+
+        var u = s / N;
+        var t = 1 - u * 0.965;
+        var rad = profile(t) * 1.004;
+        var ang = base + Math.sin(u * 5.5 + idx * 1.7) * 0.10 + u * 0.12;
+
+        pts.push(new THREE.Vector3(
+            Math.cos(ang) * rad,
+            H * t + 0.07,
+            Math.sin(ang) * rad
+        ));
+
+    }
+
+    var endAng = base + 0.18;
+
+    pts.push(new THREE.Vector3(Math.cos(endAng) * R0 * 1.06, 0.16, Math.sin(endAng) * R0 * 1.06));
+    pts.push(new THREE.Vector3(Math.cos(endAng) * R0 * 1.42, 0.03, Math.sin(endAng) * R0 * 1.42));
+
+    var curve = new THREE.CatmullRomCurve3(pts);
+    flowCurves.push(curve);
+
+    var tube = new THREE.Mesh(
+        ribbonGeometry(curve, 110, function(u){
+            return 0.10 + 0.52 * Math.pow(u, 1.5);
+        }, 0.03),
+        lavaMat
+    );
+
+    var halo = new THREE.Mesh(
+        ribbonGeometry(curve, 80, function(u){
+            return 0.30 + 1.05 * Math.pow(u, 1.3);
+        }, 0.05),
+        lavaHaloMat
+    );
+
+    scene.add(tube);
+    scene.add(halo);
+
+    // حوضچهٔ گدازه پای کوه
+    var poolMat = new THREE.MeshBasicMaterial({
+        map: GLOW,
+        color: 0xff6a18,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide
+    });
+
+    var foot = new THREE.Mesh(new THREE.CircleGeometry(2.3, 24), poolMat);
+    foot.rotation.x = -Math.PI / 2;
+    foot.position.set(Math.cos(endAng) * R0 * 1.5, 0.06, Math.sin(endAng) * R0 * 1.5);
+    scene.add(foot);
+
+    if(!window.__lavaFeet) window.__lavaFeet = [];
+    window.__lavaFeet.push(poolMat);
+
+});
+
+/* =====================================
+   ترک‌های درخشان روی دامنه
+   ===================================== */
+
+var crackMat = new THREE.MeshBasicMaterial({
+    color: 0xff5510,
+    transparent: true,
+    opacity: 0,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+});
+
+var crackGroup = new THREE.Group();
+scene.add(crackGroup);
+
+for(var ci = 0; ci < 7; ci++){
+
+    var baseA = (ci / 7) * Math.PI * 2 + Math.random() * 0.4;
+    var cp = [];
+
+    for(var cs = 0; cs <= 6; cs++){
+
+        var ct = 0.95 - cs * 0.055;
+        var cr = profile(ct) * 1.008;
+        var ca = baseA + Math.sin(cs * 1.3 + ci) * 0.05;
+
+        cp.push(new THREE.Vector3(
+            Math.cos(ca) * cr,
+            H * ct + 0.09,
+            Math.sin(ca) * cr
+        ));
+
+    }
+
+    var crackCurve = new THREE.CatmullRomCurve3(cp);
+    var crack = new THREE.Mesh(
+        new THREE.TubeGeometry(crackCurve, 24, 0.055, 4, false),
+        crackMat
+    );
+    crackGroup.add(crack);
+
+}
+
+/* =====================================
+   درخشش دهانه
+   ===================================== */
+
+function makeGlow(size, color, op){
+
+    var sp = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: GLOW,
+        color: color,
+        transparent: true,
+        opacity: op,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+    }));
+
+    sp.scale.set(size, size, 1);
+    return sp;
+
+}
+
+var craterGlow = makeGlow(9, 0xff6a18, 0);
+craterGlow.position.set(0, H - 0.6, 0);
+scene.add(craterGlow);
+
+var coreGlow = makeGlow(3.6, 0xffd07a, 0);
+coreGlow.position.set(0, H - 1.6, 0);
+scene.add(coreGlow);
+
+/* =====================================
+   ستاره‌های آسمان
+   ===================================== */
+
+(function stars(){
+
+    var n = mobile ? 260 : 520;
+    var pos = new Float32Array(n * 3);
+
+    for(var i = 0; i < n; i++){
+
+        var v = new THREE.Vector3(
+            Math.random() * 2 - 1,
+            Math.random() * 0.9 + 0.02,
+            Math.random() * 2 - 1
+        ).normalize().multiplyScalar(90 + Math.random() * 40);
+
+        pos[i * 3] = v.x;
+        pos[i * 3 + 1] = v.y;
+        pos[i * 3 + 2] = v.z;
+
+    }
+
+    var g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+
+    var m = new THREE.PointsMaterial({
+        color: 0xbfd0ff,
+        size: 0.7,
+        sizeAttenuation: true,
+        transparent: true,
+        opacity: 0.8,
+        depthWrite: false
+    });
+
+    scene.add(new THREE.Points(g, m));
+
+})();
+
+/* =====================================
+   سیستم ذرات (شیدر)
+   ===================================== */
+
+function Field(count, blending, gravity, drag){
+
+    var n = Math.max(1, Math.floor(count * (mobile ? 0.55 : 1)));
+
+    this.n = n;
+    this.i = 0;
+    this.gravity = gravity;
+    this.drag = drag;
+
+    this.pos = new Float32Array(n * 3);
+    this.col = new Float32Array(n * 3);
+    this.alp = new Float32Array(n);
+    this.siz = new Float32Array(n);
+
+    this.vel = new Float32Array(n * 3);
+    this.life = new Float32Array(n);
+    this.max = new Float32Array(n);
+    this.spin = new Float32Array(n);
+
+    for(var k = 0; k < n; k++) this.pos[k * 3 + 1] = -999;
+
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(this.pos, 3));
+    geo.setAttribute("aColor", new THREE.BufferAttribute(this.col, 3));
+    geo.setAttribute("aAlpha", new THREE.BufferAttribute(this.alp, 1));
+    geo.setAttribute("aSize", new THREE.BufferAttribute(this.siz, 1));
+
+    var mat = new THREE.ShaderMaterial({
+
+        uniforms: { uScale: { value: 600 } },
+        vertexShader: [
+            "attribute float aSize;",
+            "attribute float aAlpha;",
+            "attribute vec3 aColor;",
+            "uniform float uScale;",
+            "varying float vAlpha;",
+            "varying vec3 vColor;",
+            "void main(){",
+            "  vAlpha = aAlpha;",
+            "  vColor = aColor;",
+            "  vec4 mv = modelViewMatrix * vec4(position, 1.0);",
+            "  gl_PointSize = clamp(aSize * uScale / max(1.0, -mv.z), 0.0, 160.0);",
+            "  gl_Position = projectionMatrix * mv;",
+            "}"
+        ].join("\n"),
+        fragmentShader: [
+            "varying float vAlpha;",
+            "varying vec3 vColor;",
+            "void main(){",
+            "  float d = length(gl_PointCoord - vec2(0.5));",
+            "  if(d > 0.5) discard;",
+            "  float a = smoothstep(0.5, 0.04, d) * vAlpha;",
+            "  gl_FragColor = vec4(vColor, a);",
+            "}"
+        ].join("\n"),
+        transparent: true,
+        depthWrite: false,
+        blending: blending
+    });
+
+    this.geo = geo;
+    this.mat = mat;
+
+    var pts = new THREE.Points(geo, mat);
+    pts.frustumCulled = false;
+    scene.add(pts);
+
+    this.emit = function(x, y, z, vx, vy, vz, size, life, r, g, b){
+
+        var k = this.i;
+        this.i = (this.i + 1) % this.n;
+
+        this.pos[k * 3] = x;
+        this.pos[k * 3 + 1] = y;
+        this.pos[k * 3 + 2] = z;
+
+        this.vel[k * 3] = vx;
+        this.vel[k * 3 + 1] = vy;
+        this.vel[k * 3 + 2] = vz;
+
+        this.siz[k] = size;
+        this.life[k] = life;
+        this.max[k] = life;
+        this.alp[k] = 1;
+
+        this.col[k * 3] = r;
+        this.col[k * 3 + 1] = g;
+        this.col[k * 3 + 2] = b;
+
+    };
+
+    this.update = function(dt){
+
+        var p = this.pos, v = this.vel;
+
+        for(var k = 0; k < this.n; k++){
+
+            if(this.life[k] <= 0) continue;
+
+            this.life[k] -= dt;
+
+            if(this.life[k] <= 0){
+                this.alp[k] = 0;
+                p[k * 3 + 1] = -999;
+                continue;
+            }
+
+            v[k * 3 + 1] += this.gravity * dt;
+
+            var d = Math.pow(1 - this.drag, dt * 60);
+            v[k * 3] *= d;
+            v[k * 3 + 1] *= d;
+            v[k * 3 + 2] *= d;
+
+            p[k * 3] += v[k * 3] * dt;
+            p[k * 3 + 1] += v[k * 3 + 1] * dt;
+            p[k * 3 + 2] += v[k * 3 + 2] * dt;
+
+            var u = this.life[k] / this.max[k];
+            this.alp[k] = Math.min(1, u * 2.4) * Math.min(1, (1 - u) * 8 + 0.15);
+
+            if(p[k * 3 + 1] < 0.05){
+                p[k * 3 + 1] = -999;
+                this.alp[k] = 0;
+                this.life[k] = 0;
+            }
+
+        }
+
+        this.geo.attributes.position.needsUpdate = true;
+        this.geo.attributes.aColor.needsUpdate = true;
+        this.geo.attributes.aAlpha.needsUpdate = true;
+        this.geo.attributes.aSize.needsUpdate = true;
+
+    };
+
+}
+
+var plume = new Field(mobile ? 900 : 1700, THREE.NormalBlending, 0.55, 0.022);
+var embers = new Field(mobile ? 420 : 800, THREE.AdditiveBlending, -9.8, 0.006);
+
+/* =====================================
+   دوربین مداری + لمس
+   ===================================== */
+
+var orbit = {
+    theta: 0.55,
+    phi: 1.16,
+    dist: 28,
+    auto: true,
+    idle: 0
+};
+
+var drag = { on: false, x: 0, y: 0, moved: 0 };
+var pinch = { on: false, d: 0 };
+
+function applyCamera(){
+
+    var t = orbit.theta;
+    var p = clamp(orbit.phi, 0.62, 1.42);
+    var d = orbit.dist;
+
+    var cx = Math.sin(p) * Math.sin(t) * d;
+    var cy = Math.cos(p) * d;
+    var cz = Math.sin(p) * Math.cos(t) * d;
+
+    camera.position.set(cx, cy + 6.4, cz);
+
+    if(shake > 0){
+        camera.position.x += (Math.random() - 0.5) * shake;
+        camera.position.y += (Math.random() - 0.5) * shake;
+    }
+
+    camera.lookAt(0, 5.6, 0);
+
+}
+
+function pointerPos(e){
+    return { x: e.clientX, y: e.clientY };
+}
+
+canvas.addEventListener("pointerdown", function(e){
+
+    drag.on = true;
+    drag.moved = 0;
+    drag.x = e.clientX;
+    drag.y = e.clientY;
+    orbit.auto = false;
+    orbit.idle = 0;
+
+    if(canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+
+});
+
+canvas.addEventListener("pointermove", function(e){
+
+    if(!drag.on) return;
+
+    var dx = e.clientX - drag.x;
+    var dy = e.clientY - drag.y;
+
+    drag.x = e.clientX;
+    drag.y = e.clientY;
+    drag.moved += Math.abs(dx) + Math.abs(dy);
+
+    orbit.theta -= dx * 0.006;
+    orbit.phi -= dy * 0.004;
+
+    orbit.phi = clamp(orbit.phi, 0.62, 1.42);
+
+});
+
+function endDrag(e){
+
+    drag.on = false;
+    orbit.idle = 0;
+
+    if(e && canvas.releasePointerCapture && e.pointerId !== undefined){
+        try { canvas.releasePointerCapture(e.pointerId); } catch(err){}
+    }
+
+}
+
+canvas.addEventListener("pointerup", endDrag);
+canvas.addEventListener("pointercancel", endDrag);
+canvas.addEventListener("pointerleave", endDrag);
+
+canvas.addEventListener("wheel", function(e){
+
+    e.preventDefault();
+    orbit.dist = clamp(orbit.dist + e.deltaY * 0.02, 16, 44);
+
+}, { passive: false });
+
+canvas.addEventListener("touchstart", function(e){
+
+    if(e.touches.length === 2){
+        pinch.on = true;
+        pinch.d = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+        );
+    }
+
+}, { passive: true });
+
+canvas.addEventListener("touchmove", function(e){
+
+    if(e.touches.length === 2 && pinch.on){
+
+        e.preventDefault();
+
+        var d = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+        );
+
+        orbit.dist = clamp(orbit.dist - (d - pinch.d) * 0.05, 16, 44);
+        pinch.d = d;
+        orbit.idle = 0;
+
+    }
+
+}, { passive: false });
+
+canvas.addEventListener("touchend", function(){ pinch.on = false; });
+
+/* =====================================
+   اندازه
+   ===================================== */
+
+function resize(){
+
+    var w = stage.clientWidth;
+    var h = stage.clientHeight;
+
+    if(w < 2 || h < 2) return;
+
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+
+    var scale = canvas.height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2));
+
+    plume.mat.uniforms.uScale.value = scale;
+    embers.mat.uniforms.uScale.value = scale;
+
+}
+
+if(window.ResizeObserver){
+    new ResizeObserver(resize).observe(stage);
+}
+else {
+    window.addEventListener("resize", resize);
+}
+
+/* =====================================
+   وضعیت سیستم
+   ===================================== */
+
+function updateSystem(){
+
+    var temp = 700 + pressure * 6;
+
+    temperatureDisplay.textContent = Math.floor(temp) + "°C";
+    pressureText.textContent = Math.round(pressure) + "%";
+    pressureDisplay.textContent = Math.round(pressure) + "%";
+
+    if(eruption || pressure >= 80){
+        statusDisplay.textContent = "🔴 فوران شدید";
+    }
+    else if(pressure >= 60){
+        statusDisplay.textContent = "🟠 آماده فوران";
+    }
+    else if(pressure >= 30){
+        statusDisplay.textContent = "🟡 گازهای زیرزمینی فعال";
+    }
+    else if(pressure > 3){
+        statusDisplay.textContent = "🟢 فعالیت کم";
+    }
+    else {
+        statusDisplay.textContent = "⚫ آتشفشان خاموش";
+    }
+
+    shake = (pressure / 100) * 0.24 + (eruption ? 0.12 : 0);
+
+    // گدازه و دهانه
+    var p = pressure / 100;
+
+    pool.visible = pressure > 8;
+    pool.scale.setScalar(0.55 + p * 0.9);
+    pool.material.color.setRGB(1, 0.42 + p * 0.32, 0.06 + p * 0.16);
+
+    lavaMat.opacity = pressure > 12 ? 0.45 + p * 0.5 : 0;
+    lavaHaloMat.opacity = pressure > 12 ? 0.03 + p * 0.18 : 0;
+
+    (window.__lavaFeet || []).forEach(function(m){
+        m.opacity = pressure > 12 ? p * 0.6 : 0;
+    });
+
+    crackMat.opacity = clamp((pressure - 45) / 35, 0, 1) * 0.85;
+
+    craterGlow.material.opacity = 0.05 + p * 0.55;
+    craterGlow.scale.setScalar(5 + p * 5);
+    coreGlow.material.opacity = 0.04 + p * 0.7;
+    coreGlow.scale.setScalar(2 + p * 2.6);
+
+    craterLight.intensity = 0.5 + p * 13 + (eruption ? 4 : 0);
+
+    baseGlow.material.opacity = p * 0.09;
+
+}
+
+/* =====================================
+   کنترل‌ها
+   ===================================== */
+
+pressureSlider.addEventListener("input", function(){
+
+    pressure = Number(this.value);
+    updateSystem();
+
+});
+
+powerSelect.addEventListener("change", function(){
+
+    intensity = Number(this.value);
+
+});
+
+eruptionBtn.addEventListener("click", function(){
+
+    eruption = true;
+
+    if(pressure < 60){
+        pressure = 60;
+        pressureSlider.value = 60;
+    }
+
+    updateSystem();
+
+    hintEl.textContent = "فوران در جریان است • برای توقف، بازنشانی را بزنید";
+
+});
+
+resetBtn.addEventListener("click", function(){
+
+    pressure = 0;
+    pressureSlider.value = 0;
+    eruption = false;
+    activity = 0;
+
+    updateSystem();
+
+    hintEl.textContent = HINT_DEFAULT;
+
+});
+
+/* =====================================
+   حلقهٔ انیمیشن
+   ===================================== */
+
+var accPlume = 0;
+var accEmber = 0;
+var time = 0;
+
+function frame(){
+
+    requestAnimationFrame(frame);
+
+    var dt = Math.min(clock.getDelta(), 0.05);
+    time += dt;
+
+    var p = pressure / 100;
+    var target = eruption ? 1 : Math.pow(p, 1.4);
+    activity += (target - activity) * Math.min(1, dt * 2.4);
+
+    updateSystem();
+
+    // جریان گدازه
+    lavaTex.offset.y -= dt * (0.35 + activity * 0.55);
+
+    // دوربین
+    if(orbit.auto){
+        orbit.theta += dt * 0.06;
+    }
+    else {
+        orbit.idle += dt;
+        if(orbit.idle > 9) orbit.auto = true;
+    }
+
+    applyCamera();
+
+    // ذرات
+    var plumeRate = (6 + activity * 380 + p * 40) * (0.7 + intensity * 0.12);
+    var emberRate = (2 + activity * 260) * (0.55 + intensity * 0.22);
+
+    accPlume += plumeRate * dt;
+    accEmber += emberRate * dt;
+
+    while(accPlume >= 1){
+
+        accPlume -= 1;
+
+        var a = Math.random() * Math.PI * 2;
+        var rr2 = Math.random() * 1.5;
+        var heat = Math.random();
+
+        plume.emit(
+            Math.cos(a) * rr2,
+            H - 0.2 + Math.random() * 0.8,
+            Math.sin(a) * rr2,
+            Math.cos(a) * (0.4 + Math.random() * 1.6),
+            3.4 + Math.random() * 4.2 + activity * 2.4,
+            Math.sin(a) * (0.4 + Math.random() * 1.8),
+            0.9 + Math.random() * 2.0,
+            5.0 + Math.random() * 4.5,
+            0.28 + heat * 0.26,
+            0.245 + heat * 0.19,
+            0.225 + heat * 0.16
+        );
+
+    }
+
+    while(accEmber >= 1){
+
+        accEmber -= 1;
+
+        var a2 = Math.random() * Math.PI * 2;
+        var sp = 2.2 + Math.random() * (3.2 + intensity);
+        var up = 6.5 + Math.random() * (3.2 + intensity * 1.5) + activity * 2.5;
+
+        embers.emit(
+            Math.cos(a2) * 0.5,
+            H - 0.4,
+            Math.sin(a2) * 0.5,
+            Math.cos(a2) * sp,
+            up,
+            Math.sin(a2) * sp,
+            0.16 + Math.random() * 0.40,
+            1.5 + Math.random() * 1.6,
+            1.0,
+            0.60 + Math.random() * 0.32,
+            0.10 + Math.random() * 0.18
+        );
+
+    }
+
+    // گدازهٔ سرازیر روی دامنه
+    if(activity > 0.12 && Math.random() < 0.92){
+
+        var fi = Math.floor(Math.random() * flowCurves.length);
+        var pt = flowCurves[fi].getPointAt(Math.random());
+        var jitter = 0.16;
+
+        embers.emit(
+            pt.x + (Math.random() - 0.5) * jitter,
+            pt.y + 0.1,
+            pt.z + (Math.random() - 0.5) * jitter,
+            (Math.random() - 0.5) * 0.45,
+            0.35 + Math.random() * 0.7,
+            (Math.random() - 0.5) * 0.45,
+            0.16 + Math.random() * 0.28,
+            0.7 + Math.random() * 0.9,
+            1.0,
+            0.5 + Math.random() * 0.3,
+            0.05
+        );
+
+    }
+
+    plume.update(dt);
+    embers.update(dt);
+
+    // لرزش دهانه و نور
+    var pulse = 1 + Math.sin(time * 5.2) * 0.10 * activity;
+
+    craterGlow.scale.setScalar((5 + p * 5) * pulse);
+    craterLight.intensity = (0.5 + p * 13 + activity * 5) * pulse;
+
+    pool.material.color.offsetHSL(0, 0, Math.sin(time * 2.2) * 0.02);
+
+    // چرخش بسیار آرام گدازه
+    lavaTex.offset.x = Math.sin(time * 0.2) * 0.02;
+
+    renderer.render(scene, camera);
+
+}
+
+/* =====================================
+   شروع
+   ===================================== */
+
+if(!renderer || !renderer.getContext()){
+
+    failEl.style.display = "flex";
+    return;
+
+}
+
+updateSystem();
+resize();
+applyCamera();
+frame();
+
+window.addEventListener("orientationchange", function(){
+    setTimeout(resize, 250);
+});
+
+/*
+   اگر WebGL در دسترس نبود، پیام جایگزین نشان داده شود.
+*/
+if(!renderer.getContext()){
+
+    failEl.style.display = "flex";
+
+}
+
+})();
+
+</script>
 <script src="MusicPlayer.js"></script>
+
 </body>
 
 </html>

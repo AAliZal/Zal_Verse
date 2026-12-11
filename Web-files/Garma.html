@@ -120,6 +120,72 @@
         .stat b { display: block; margin-top: 4px; font-size: 18px; }
         .note { margin-top: 12px; color: #c5ced8; font-size: 13px; line-height: 1.9; text-align: justify; }
         @media (max-width: 700px) { .stats { grid-template-columns: 1fr; } }
+
+        /* Visual refresh: responsive, high-contrast laboratory interface */
+        :root { color-scheme: dark; --iron:#aab8c5; --panel:rgba(20,27,38,.88); --line:rgba(159,181,210,.16); }
+        body { background: radial-gradient(ellipse at 78% -8%,rgba(255,114,45,.2),transparent 38%),radial-gradient(ellipse at 12% 35%,rgba(17,119,208,.13),transparent 35%),#080c13; }
+        .topbar { max-width:1120px; margin:auto; padding:24px 24px 20px; }
+        h1 {font-size:clamp(21px,3vw,30px);letter-spacing:-.4px}
+        .topbar p {font-size:14px}
+        .home-btn {transition:transform .2s,filter .2s; box-shadow:0 8px 28px #0077ff38}
+        .home-btn:hover {transform:translateY(-2px);filter:brightness(1.12)}
+        .wrap {max-width:1040px;padding:0 20px 44px}
+        #dashboard,.stat,.note {background:linear-gradient(145deg,rgba(25,33,46,.96),rgba(15,20,29,.96));border:1px solid var(--line);box-shadow:0 14px 40px #0003,inset 0 1px #ffffff08;backdrop-filter:blur(12px)}
+        #dashboard {border-radius:20px;padding:18px;gap:14px;margin-bottom:18px;align-items:end}
+        label {font-size:13px;color:#c2d0e1}
+        select,input[type=color] {height:46px;border-color:#344256;background:#0e1520;transition:border-color .2s,box-shadow .2s}
+        select:focus,input[type=color]:focus,button:focus-visible,a:focus-visible {outline:2px solid #55c8ff;outline-offset:3px}
+        select {min-width:190px;padding:0 14px}
+        input[type=color] {width:72px}
+        button {height:46px;transition:transform .18s,filter .18s;}
+        button:hover {transform:translateY(-2px);filter:brightness(1.12)}
+        #btn-fire {background:linear-gradient(135deg,#fa6947,#c92f43);box-shadow:0 8px 22px #e8493c35}
+        #btn-fire.on {background:linear-gradient(135deg,#27b87c,#148253)}
+        #btn-reset {background:#303d50}
+        #scene {height:clamp(270px,42vw,390px);border-radius:24px;border:1px solid #7b91ac25;background:radial-gradient(ellipse at 19% 72%,#ff68251c,transparent 25%),linear-gradient(180deg,#182231 0%,#111923 54%,#0c1119 100%);box-shadow:0 24px 60px #0006,inset 0 1px #ffffff0b}
+        #scene:before {content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(transparent,#000 25%,#000 80%,transparent);pointer-events:none}
+        .bench {height:15px;bottom:48px;background:linear-gradient(#697789,#303b4b 48%,#171e29);box-shadow:0 10px 22px #0008,inset 0 2px #ffffff30}
+        .stand {bottom:62px;width:11px;height:90px;background:linear-gradient(90deg,#273344,#8998aa 45%,#344153);box-shadow:0 4px 10px #0007}
+        .clamp {width:30px;height:12px;background:linear-gradient(#b2bdc8,#556477);box-shadow:0 2px 6px #0008}
+        #rod-container {bottom:142px;filter:drop-shadow(0 7px 10px #0008)}
+        #temp-gauge {top:-39px;background:#111a27cc;border:1px solid #ffffff18;border-radius:999px;padding:5px 12px;color:#ffd178;box-shadow:0 4px 14px #0004}
+        #rod {height:38px;border:1px solid #ffffff38;background:linear-gradient(180deg,color-mix(in srgb,var(--rod-color,#8d9aa0),white 45%),var(--rod-color,#8d9aa0) 42%,color-mix(in srgb,var(--rod-color,#8d9aa0),black 35%) 68%,color-mix(in srgb,var(--rod-color,#8d9aa0),white 18%));box-shadow:inset 0 4px 5px #fff7,inset 0 -5px 8px #101820a8;}
+        #heat-map {mix-blend-mode:screen;filter:saturate(1.35)}
+        #stove {bottom:62px;width:clamp(76px,10vw,104px);height:52px;background:linear-gradient(90deg,#202a38,#68788c 45%,#303c4c);border:1px solid #ffffff20;box-shadow:0 8px 20px #0008,inset 0 2px #ffffff25}
+        #stove:before {background:linear-gradient(#070a0e,#263344);box-shadow:inset 0 2px 5px #000}
+        .flame-outer {background:radial-gradient(ellipse at 50% 75%,#fff4a6 0%,#ffb332 22%,#ff6429 58%,#e52e20 100%);filter:blur(2px);box-shadow:0 0 28px #ff5b24aa}
+        .flame-core {background:linear-gradient(#fff,#fff7b0 45%,#ffad36);filter:blur(1px);box-shadow:0 0 15px #fff4a0}
+        .stats {gap:12px;margin-top:16px}
+        .stat {border-radius:18px;padding:16px 18px;position:relative;overflow:hidden}
+        .stat:before {content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#61c8ff,transparent);opacity:.55}
+        .stat small {font-size:13px;color:#aebdd0}
+        .stat b {font-size:clamp(18px,2.5vw,23px);font-variant-numeric:tabular-nums}
+        #hot-end {color:#ffad67} #cold-end {color:#83d5ff} #state {color:#d5c4ff;font-size:17px}
+        .note {border-radius:18px;padding:16px 20px;color:#c5d1df;font-size:14px;line-height:2;margin-top:14px}
+        @media(max-width:700px) {
+          .topbar {padding:18px 16px;align-items:flex-start;flex-direction:column;gap:14px}
+          .home-btn {display:inline-flex;justify-content:center;width:100%;padding:12px}
+          .wrap {padding:0 14px 30px}
+          #dashboard {display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
+          #dashboard>div:first-child {grid-column:1/-1}
+          select {width:100%;min-width:0}
+          input[type=color] {width:100%}
+          #dashboard button {width:100%;padding:0 8px;font-size:13px}
+          #scene {height:285px;border-radius:19px}
+          #rod-container {left:14%;right:10%;bottom:132px}
+          .stand.a {left:22%}.stand.b {left:73%}
+          #stove {left:12%;width:76px}
+          .flame {left:calc(12% + 23px)}
+          .stats {grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+          .stat {padding:12px 8px;text-align:center;border-radius:14px}
+          .stat small {font-size:11px;line-height:1.5;display:block;min-height:32px}
+          .stat b {font-size:15px;white-space:nowrap}
+          #state {font-size:12px!important;white-space:normal}
+          .note {font-size:13px;padding:14px 15px}
+        }
+        @media(max-width:380px) { .stats {grid-template-columns:1fr}.stat {text-align:right}.stat small{min-height:0}.stat b{font-size:18px} }
+        @media(prefers-reduced-motion:reduce) { *,*:before,*:after {animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important} }
+
     </style>
 </head>
 <body>
@@ -196,7 +262,7 @@
 
     function updateRodColor() {
         if (!burned && !melted) {
-            rod.style.backgroundColor = document.getElementById("baseColor").value;
+            rod.style.setProperty("--rod-color", document.getElementById("baseColor").value);
         }
     }
 
