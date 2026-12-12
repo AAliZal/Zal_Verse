@@ -8,6 +8,8 @@ Instead of simply reading scientific concepts, users can discover them through i
 
 Our goal is to make science more understandable, engaging, and exciting for everyone.
 
+🌐 **[Visit ZalVerse](https://aalizal.github.io/Zal_Verse/)**
+
 ---
 
 ## 🔬 Explore Science
