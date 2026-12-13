@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0">
+
+<title>ZalVerse | غار آهکی</title>
+
+<link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:tahoma, sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:
+    radial-gradient(
+    circle at top,
+    #0a1a22,
+    #04070a 70%
+    );
+
+    color:white;
+
+    overflow-x:hidden;
+
+}
+
+.lab{
+
+    width:100%;
+    max-width:1400px;
+    margin:auto;
+    padding:56px 20px 20px;
+
+}
+
+/* عنوان */
+
+.header{
+
+    background:linear-gradient(145deg,#102a30,#070d10);
+    border:1px solid #2b5158;
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 0 25px #14b8a640;
+    margin-bottom:20px;
+
+}
+
+.header h1{
+
+    color:#5eead4;
+    font-size:32px;
+
+}
+
+.header p{
+
+    color:#c3dcd8;
+    margin-top:10px;
+    font-size:14px;
+    line-height:1.9;
+
+}
+
+/* چیدمان اصلی */
+
+.layout{
+
+    display:grid;
+    grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);
+    gap:20px;
+    align-items:start;
+
+}
+
+/* شبیه ساز */
+
+.simulation{
+
+    background:#081115;
+    padding:15px;
+    border-radius:20px;
+    border:1px solid #1f3b40;
+
+}
+
+.cave-box{
+
+    position:relative;
+    height:clamp(340px,62vh,560px);
+    background:
+    radial-gradient(circle at 50% 55%, #061015, #020507 80%);
+    border-radius:18px;
+    overflow:hidden;
+    border:1px solid #173035;
+
+}
+
+#caveCanvas{
+
+    display:block;
+    width:100%;
+    height:100%;
+    touch-action:none;
+
+}
+
+/* اطلاعات روی تصویر */
+
+.cave-info{
+
+    position:absolute;
+    top:10px;
+    right:10px;
+    left:10px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    justify-content:flex-end;
+    pointer-events:none;
+    direction:rtl;
+
+}
+
+.cave-info .chip{
+
+    background:rgba(0,0,0,.66);
+    border:1px solid #2f5d63;
+    border-radius:999px;
+    padding:4px 10px;
+    font-size:12.5px;
+    line-height:1.5;
+    white-space:nowrap;
+    backdrop-filter:blur(6px);
+
+}
+
+.cave-info span b{
+
+    color:#7ff2e0;
+    font-weight:bold;
+
+}
+
+.hint{
+
+    position:absolute;
+    bottom:10px;
+    left:12px;
+    right:12px;
+    text-align:center;
+    font-size:12px;
+    color:#a7c8c6;
+    background:#0007;
+    border-radius:10px;
+    padding:6px;
+    pointer-events:none;
+
+}
+
+/* کنترل ها */
+
+.controls{
+
+    background:#0b1b1f;
+    margin-top:15px;
+    padding:20px;
+    border-radius:18px;
+    border:1px solid #1a3238;
+
+}
+
+.controls h2{
+
+    color:#5eead4;
+    margin-bottom:10px;
+    font-size:20px;
+
+}
+
+.controls label{
+
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+    color:#d9eeeb;
+    font-size:14px;
+
+}
+
+.controls label span{
+
+    color:#7ff2e0;
+
+}
+
+input[type="range"]{
+
+    width:100%;
+    margin-top:12px;
+    accent-color:#14b8a6;
+    height:26px;
+
+}
+
+select{
+
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    background:#061215;
+    color:white;
+    border-radius:10px;
+    border:1px solid #2f5a60;
+    font-size:16px;
+
+}
+
+.buttons{
+
+    display:flex;
+    gap:15px;
+    margin-top:20px;
+
+}
+
+button{
+
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:linear-gradient(135deg,#0d7d72,#2dd4bf);
+    color:#04140f;
+    font-size:16px;
+    font-weight:bold;
+    transition:.3s;
+    touch-action:manipulation;
+
+}
+
+button:hover{
+
+    transform:scale(1.04);
+    box-shadow:0 0 20px #2dd4bf;
+
+}
+
+button.ghost{
+
+    background:linear-gradient(135deg,#2a3a3d,#42585c);
+    color:#e6fbf8;
+
+}
+
+/* پنل علمی */
+
+.science{
+
+    background:linear-gradient(145deg,#0c1f22,#060d0f);
+    padding:20px;
+    border-radius:20px;
+    border:1px solid #1e3d41;
+    max-height:calc(62vh + 260px);
+    overflow:auto;
+
+}
+
+.science h2{
+
+    color:#5eead4;
+    margin-bottom:15px;
+    font-size:20px;
+
+}
+
+.step{
+
+    background:#0a1a1d;
+    border-right:4px solid #14b8a6;
+    padding:12px;
+    margin-bottom:12px;
+    border-radius:12px;
+
+}
+
+.step h3{
+
+    color:#7ff2e0;
+    margin-bottom:8px;
+    font-size:15px;
+
+}
+
+.step p{
+
+    color:#c4dcda;
+    line-height:1.9;
+    font-size:13.5px;
+
+}
+
+.facts{
+
+    margin-top:20px;
+    line-height:2;
+    color:#c9e2e0;
+    font-size:13.5px;
+
+}
+
+.facts h3{
+
+    color:#5eead4;
+    font-size:16px;
+    margin-bottom:6px;
+
+}
+
+ul{
+
+    padding-right:20px;
+
+}
+
+.home-btn{
+
+    position:fixed;
+    top:15px;
+    left:0;
+    z-index:9999;
+    padding:12px 22px;
+    background:linear-gradient(135deg,#00d2ff,#0066ff);
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    border-radius:0 15px 15px 0;
+    box-shadow:0 0 15px rgba(0,210,255,.5);
+    transition:.3s;
+    font-size:14px;
+
+}
+
+.home-btn:hover{
+
+    padding-right:32px;
+    box-shadow:0 0 25px rgba(0,210,255,.9);
+
+}
+
+/* تبلت و گوشی */
+
+@media(max-width:1000px){
+
+.layout{
+    grid-template-columns:1fr;
+}
+
+.cave-box{
+    height:clamp(320px,52vh,470px);
+}
+
+.science{
+    max-height:none;
+}
+
+}
+
+@media(max-width:600px){
+
+.lab{
+    padding:10px;
+}
+
+.header h1{
+    font-size:22px;
+}
+
+.header p{
+    font-size:13px;
+}
+
+.cave-info{
+    top:7px;
+    right:7px;
+    left:7px;
+    gap:4px;
+}
+
+.cave-info .chip{
+    font-size:10.5px;
+    padding:3px 7px;
+}
+
+.cave-box{
+    height:clamp(300px,48vh,410px);
+}
+
+.controls{
+    padding:15px;
+}
+
+.buttons{
+    flex-direction:column;
+}
+
+.hint{
+    font-size:11px;
+}
+
+.home-btn{
+    position:static;
+    display:inline-block;
+    padding:9px 16px;
+    font-size:12px;
+    border-radius:12px;
+    margin:0 10px 10px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="lab">
+
+<header class="header">
+
+<h1>🕳 آزمایشگاه غار آهکی</h1>
+
+<p>شدت آب و سختی آب را تغییر بده و ببین چکنده‌ها، چکیده‌ها و ستون‌های آهکی چگونه ساخته می‌شوند</p>
+
+</header>
+
+<main class="layout">
+
+<section class="simulation">
+
+<div class="cave-box" id="stage">
+
+<canvas id="caveCanvas"></canvas>
+
+<div class="cave-info">
+
+<span class="chip">💧 چکیدن <b id="dripChip">۰ قطره در دقیقه</b></span>
+
+<span class="chip">📏 بلندترین چکنده <b id="lenChip">0 cm</b></span>
+
+<span class="chip">📍 <b id="stateChip">در حال ساخت</b></span>
+
+</div>
+
+<div class="hint" id="hint">آب از سقف می‌چکد و آهک را رسوب می‌دهد • منتظر بمان تا ستون ساخته شود</div>
+
+</div>
+
+<!-- کنترل -->
+
+<div class="controls">
+
+<h2>🎛 کنترل غار</h2>
+
+<label>
+
+💧 شدت آب (چکیدن)
+
+<span id="waterText">60%</span>
+
+</label>
+
+<input type="range" id="waterRange" min="0" max="100" value="60">
+
+<label>
+
+🧪 سختی آب (آهک محلول)
+
+<span id="hardText">50%</span>
+
+</label>
+
+<input type="range" id="hardRange" min="0" max="100" value="50">
+
+<label>
+
+⏩ سرعت شبیه‌سازی</label>
+
+<select id="speedSelect">
+
+<option value="1">کم</option>
+
+<option value="2" selected>متوسط</option>
+
+<option value="4">زیاد</option>
+
+<option value="8">بسیار زیاد</option>
+
+</select>
+
+<div class="buttons">
+
+<button id="runBtn">⏸ توقف</button>
+
+<button id="resetBtn" class="ghost">🔄 بازنشانی</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- اطلاعات علمی -->
+
+<aside class="science">
+
+<h2>📚 آموزش زمین‌شناسی</h2>
+
+<div class="step">
+
+<h3>1- انحلال سنگ آهک</h3>
+
+<p>آب هنگام فرو رفتن در زمین، مقداری گاز کربن‌دی‌اکسید و مواد دیگر را در خود حل می‌کند. این آب خاصیت اسیدی ضعیف پیدا می‌کند.</p>
+
+</div>
+
+<div class="step">
+
+<h3>2- فرسایش درون زمین</h3>
+
+<p>عبور این آب اسیدی از لایه‌های آهکی، آن‌ها را می‌کَند. در دراز مدت شکاف‌ها بزرگ می‌شوند و غار آهکی پدید می‌آید.</p>
+
+</div>
+
+<div class="step">
+
+<h3>3- استالاکتیت (چکنده)</h3>
+
+<p>آب آهک‌دار از سقف می‌چکد. مقداری از آهک همان‌جا روی سقف می‌ماند و کم‌کم ستونی از سقف به پایین آویزان می‌شود.</p>
+
+</div>
+
+<div class="step">
+
+<h3>4- استالاگمیت (چکیده)</h3>
+
+<p>قطره روی کف غار می‌افتد و آهک خود را همان‌جا می‌گذارد. پس ستونی از کف غار به بالا رشد می‌کند.</p>
+
+</div>
+
+<div class="step">
+
+<h3>5- ستون آهکی</h3>
+
+<p>اگر چکنده و چکیده به هم برسند، یک ستون کامل از سقف تا کف ساخته می‌شود.</p>
+
+</div>
+
+<div class="facts">
+
+<h3>🔬 اطلاعات علمی</h3>
+
+<p>💧 آب‌های زیرزمینی بیشترین آب شیرین در دسترس ما هستند.</p>
+
+<p>🌧 به این‌ها بستگی دارد:</p>
+
+<ul>
+
+<li>جنس زمین و نفوذپذیری آن</li>
+
+<li>شیب زمین</li>
+
+<li>مدت و شدت بارندگی</li>
+
+<li>پوشش گیاهی</li>
+</ul>
+
+<p>🪨 آب در منافذ خاک فرو می‌رود تا به لایه نفوذناپذیر برسد. این بخش پر از آب را آبخوان یا سفره آب زیرزمینی می‌گویند.</p>
+
+<p>📏 بالاترین سطح این بخش، سطح ایستابی است. چاه را باید تا زیر سطح ایستابی حفر کرد.</p>
+
+<p>⛲ اگر آب‌های زیرزمینی راهی به سطح زمین پیدا کنند، چشمه پدید می‌آید.</p>
+
+<p>🚇 قنات یک تونل زیرزمینی ایرانی است که آب را با شیب کم جابه‌جا می‌کند.</p>
+
+<p>🏛 تعداد ستون‌های ساخته‌شده: <b id="colChip">0</b></p>
+
+</div>
+
+</aside>
+
+</main>
+
+</div>
+
+<a href="../index.html" class="home-btn">بازگشت به صفحه اصلی</a>
+
+<script>
+
+(function(){
+
+"use strict";
+
+var canvas = document.getElementById("caveCanvas");
+var stage  = document.getElementById("stage");
+var ctx    = canvas.getContext("2d");
+
+var waterRange  = document.getElementById("waterRange");
+var hardRange   = document.getElementById("hardRange");
+var speedSelect = document.getElementById("speedSelect");
+var runBtn      = document.getElementById("runBtn");
+var resetBtn    = document.getElementById("resetBtn");
+var hintEl      = document.getElementById("hint");
+
+var dripChip  = document.getElementById("dripChip");
+var lenChip   = document.getElementById("lenChip");
+var stateChip = document.getElementById("stateChip");
+var colChip   = document.getElementById("colChip");
+var waterText = document.getElementById("waterText");
+var hardText  = document.getElementById("hardText");
+
+/* =====================================
+   تنظیمات پایه
+   ===================================== */
+
+var water = 0.6;        // شدت چکیدن
+var hardness = 0.5;     // آهک محلول در آب
+var running = true;
+var timeScale = 2;
+
+var W = 0, H = 0, DPR = 1;
+
+var FOCAL = 300, CAM_Z = 180;
+var ZN = 55, ZF = 185, ZMID = 120;
+var TILT = -0.85;
+var SCALE = 1;
+
+var sites = [];
+var drops = [];
+var ripples = [];
+var spawnAcc = 0;
+var colCount = 0;
+var stateTimer = 0;
+var clock = 0;
+
+/* =====================================
+   ابزارهای کوچک
+   ===================================== */
+
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+
+function ceilY(x){
+    return 56 - Math.pow(Math.abs(x)/95, 2.2) * 22;
+}
+
+function floorY(x){
+    return -44 + Math.pow(Math.abs(x)/95, 2.4) * 16;
+}
+
+function fa(n){
+    return String(n).replace(/[0-9]/g, function(d){
+        return "۰۱۲۳۴۵۶۷۸۹"[Number(d)];
+    });
+}
+
+/* =====================================
+   دوربین
+   ===================================== */
+
+function proj(x,y,z){
+
+    var f = FOCAL / (z + CAM_Z);
+
+    return {
+        x: W/2 + x * f * SCALE,
+        y: H*0.5 - y * f * SCALE + (z - ZMID) * TILT,
+        s: f * SCALE
+    };
+
+}
+
+function computeScale(){
+
+    var fNear = FOCAL / (ZN + CAM_Z);
+    var fMid  = FOCAL / (ZMID + CAM_Z);
+
+    var byH = (H * 0.80) / (100 * fNear);
+    var byW = (W * 0.97) / (190 * fMid);
+
+    SCALE = Math.min(byH, byW);
+
+}
+
+function resize(){
+
+    var w = stage.clientWidth;
+    var h = stage.clientHeight;
+
+    if(w < 2 || h < 2) return;
+
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width  = Math.round(w*DPR);
+    canvas.height = Math.round(h*DPR);
+    canvas.style.width  = w + "px";
+    canvas.style.height = h + "px";
+
+    W = w;
+    H = h;
+
+    computeScale();
+
+}
+
+/* =====================================
+   ساخت غار
+   ===================================== */
+
+function initCave(){
+
+    sites = [];
+    drops = [];
+    ripples = [];
+    spawnAcc = 0;
+    colCount = 0;
+    stateTimer = 0;
+    clock = 0;
+
+    var n = 9;
+
+    for(var i=0;i<n;i++){
+
+        var x = -78 + 156 * i / (n-1) + (Math.random()-0.5) * 10;
+        var z = ZN + 15 + Math.random() * (ZF - ZN - 30);
+
+        sites.push({
+            x: x,
+            z: z,
+            sta: 0.14 + Math.random()*0.20,
+            stag: 0.10 + Math.random()*0.16,
+            col: false,
+            rA: 5.4 + Math.random()*2.4,
+            rB: 6.4 + Math.random()*2.4,
+            ph: Math.random()*6.28,
+            maxS: 58 + Math.random()*8,
+            maxG: 50 + Math.random()*8
+        });
+
+    }
+
+    sites.sort(function(a,b){ return b.z - a.z; });
+
+
+
+    colChip.textContent = fa(0);
+
+    updateReadouts();
+
+}
+
+function stalaLen(s){ return s.sta * s.maxS; }
+function stalagLen(s){ return s.stag * s.maxG; }
+
+/* =====================================
+   شبیه‌سازی
+   ===================================== */
+
+function spawnDrop(){
+
+    if(!sites.length) return;
+
+    var s = sites[Math.floor(Math.random() * sites.length)];
+
+    drops.push({
+        s: s,
+        y: ceilY(s.x) - stalaLen(s) + 1,
+        vy: 4 + Math.random()*6,
+        w: 0.8 + Math.random()*0.5
+    });
+
+}
+
+function land(dr){
+
+    var s = dr.s;
+
+    var add = 0.011 + 0.030 * hardness;
+
+    s.sta  = Math.min(1, s.sta  + add * 0.85);
+    s.stag = Math.min(1, s.stag + add);
+
+    ripples.push({
+        x: s.x + (Math.random()-0.5)*3,
+        y: floorY(s.x) - stalagLen(s) + 0.6,
+        z: s.z,
+        r: 1.2,
+        life: 1
+    });
+
+    stateTimer = Math.max(stateTimer, 0.7);
+
+    checkColumn(s);
+
+}
+
+function checkColumn(s){
+
+    if(s.col) return;
+
+    var avail = ceilY(s.x) - floorY(s.x) - 2;
+
+    if(stalaLen(s) + stalagLen(s) >= avail){
+
+        s.col = true;
+        colCount++;
+        colChip.textContent = fa(colCount);
+        stateTimer = 3.2;
+
+    }
+
+}
+
+function step(dt){
+
+    if(dt <= 0) return;
+
+    spawnAcc += dt * water * 3.5;
+
+    var guard = 0;
+
+    while(spawnAcc >= 1 && guard < 40){
+        spawnAcc -= 1;
+        spawnDrop();
+        guard++;
+    }
+
+    for(var i=drops.length-1;i>=0;i--){
+
+        var d = drops[i];
+
+        d.vy += 220 * dt;
+        d.y -= d.vy * dt;
+
+        var s = d.s;
+        var top = floorY(s.x) + (s.col ? 0 : stalagLen(s)) + 0.8;
+
+        if(d.y <= top){
+            land(d);
+            drops.splice(i,1);
+        }
+
+    }
+
+    for(i=ripples.length-1;i>=0;i--){
+
+        ripples[i].r += dt * 10;
+        ripples[i].life -= dt * 0.75;
+
+        if(ripples[i].life <= 0) ripples.splice(i,1);
+
+    }
+
+}
+
+/* =====================================
+   پس‌زمینه
+   ===================================== */
+
+var speckles = [];
+
+function initSpeckles(){
+
+    speckles = [];
+
+    for(var i=0;i<150;i++){
+
+        speckles.push({
+            x: Math.random(),
+            y: Math.random(),
+            r: Math.random()*1.3 + 0.2,
+            a: 0.08 + Math.random()*0.35
+        });
+
+    }
+
+}
+
+function caveHull(){
+
+    var pts = [], i;
+
+    for(i=0;i<=18;i++){
+
+        var x = -95 + 190*i/18;
+
+        pts.push(proj(x, ceilY(x),  ZN));
+        pts.push(proj(x, floorY(x), ZN));
+        pts.push(proj(x, ceilY(x),  ZF));
+        pts.push(proj(x, floorY(x), ZF));
+
+    }
+
+    pts.sort(function(a,b){ return (a.x - b.x) || (a.y - b.y); });
+
+    function cr(o,a,b){
+        return (a.x-o.x)*(b.y-o.y) - (a.y-o.y)*(b.x-o.x);
+    }
+
+    var lower = [], upper = [];
+
+    for(i=0;i<pts.length;i++){
+        while(lower.length >= 2 && cr(lower[lower.length-2], lower[lower.length-1], pts[i]) <= 0) lower.pop();
+        lower.push(pts[i]);
+    }
+
+    for(i=pts.length-1;i>=0;i--){
+        while(upper.length >= 2 && cr(upper[upper.length-2], upper[upper.length-1], pts[i]) <= 0) upper.pop();
+        upper.push(pts[i]);
+    }
+
+    lower.pop();
+    upper.pop();
+
+    return lower.concat(upper);
+
+}
+
+function addCavePath(){
+
+    var h = caveHull();
+
+    ctx.moveTo(h[0].x, h[0].y);
+
+    for(var i=1;i<h.length;i++) ctx.lineTo(h[i].x, h[i].y);
+
+    ctx.closePath();
+
+}
+
+function cavePath(){
+
+    ctx.beginPath();
+    addCavePath();
+
+}
+
+function drawBackdrop(){
+
+    ctx.fillStyle = "#03060a";
+    ctx.fillRect(0,0,W,H);
+
+    for(var i=0;i<speckles.length;i++){
+
+        var s = speckles[i];
+
+        ctx.beginPath();
+        ctx.arc(s.x*W, s.y*H, s.r, 0, Math.PI*2);
+        ctx.fillStyle = "rgba(170,210,215," + s.a + ")";
+        ctx.fill();
+
+    }
+
+}
+
+function drawBackWall(){
+
+    var g = ctx.createLinearGradient(0, 0, 0, H*0.78);
+
+    g.addColorStop(0, "#04080a");
+    g.addColorStop(0.42, "#08201f");
+    g.addColorStop(0.75, "#0c3334");
+    g.addColorStop(1, "#104444");
+
+    ctx.fillStyle = g;
+    ctx.fillRect(0,0,W,H);
+
+    // تابش نور از کف
+    var c = proj(0, -44, ZMID);
+
+    var g2 = ctx.createRadialGradient(c.x, c.y, 6, c.x, c.y, W*0.7);
+
+    g2.addColorStop(0, "rgba(90,220,210,0.16)");
+    g2.addColorStop(1, "rgba(0,0,0,0)");
+
+    ctx.fillStyle = g2;
+    ctx.fillRect(0,0,W,H);
+
+}
+
+function drawCeiling(){
+
+    var NX = 12, NZ = 7;
+    var xs = [], zs = [];
+
+    for(var i=0;i<=NX;i++) xs.push(-95 + 190*i/NX);
+    for(var j=0;j<=NZ;j++) zs.push(ZN + (ZF-ZN)*j/NZ);
+
+    for(i=0;i<NX;i++){
+
+        for(j=0;j<NZ;j++){
+
+            var a = proj(xs[i],   ceilY(xs[i]),   zs[j]);
+            var b = proj(xs[i+1], ceilY(xs[i+1]), zs[j]);
+            var c = proj(xs[i+1], ceilY(xs[i+1]), zs[j+1]);
+            var d = proj(xs[i],   ceilY(xs[i]),   zs[j+1]);
+
+            var n = Math.sin(i*2.1 + j*1.3) * 0.5 + 0.5;
+            var near = j / NZ;
+            var v = Math.round(26 + n*16 + near*20);
+
+            ctx.beginPath();
+            ctx.moveTo(a.x,a.y);
+            ctx.lineTo(b.x,b.y);
+            ctx.lineTo(c.x,c.y);
+            ctx.lineTo(d.x,d.y);
+            ctx.closePath();
+
+            var col = "rgb(" + v + "," + Math.round(v*0.94) + "," + Math.round(v*0.82) + ")";
+
+            ctx.fillStyle = col;
+            ctx.strokeStyle = col;
+            ctx.lineWidth = 0.6;
+            ctx.fill();
+            ctx.stroke();
+
+        }
+
+    }
+
+    // تاریکی بالای سقف
+    var top = proj(0, ceilY(0), ZF);
+
+    var g = ctx.createLinearGradient(0, 0, 0, top.y + 60);
+
+    g.addColorStop(0, "rgba(2,4,6,0.95)");
+    g.addColorStop(1, "rgba(2,4,6,0)");
+
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, top.y + 60);
+
+}
+
+/* =====================================
+   کف غار: آب آبی
+   ===================================== */
+
+function drawFloor(){
+
+    var NX = 10, NZ = 8;
+    var xs = [], zs = [];
+
+    for(var i=0;i<=NX;i++) xs.push(-95 + 190*i/NX);
+    for(var j=0;j<=NZ;j++) zs.push(ZN + (ZF-ZN)*j/NZ);
+
+    for(i=0;i<NX;i++){
+
+        for(j=0;j<NZ;j++){
+
+            var a = proj(xs[i],   -44, zs[j]);
+            var b = proj(xs[i+1], -44, zs[j]);
+            var c = proj(xs[i+1], -44, zs[j+1]);
+            var d = proj(xs[i],   -44, zs[j+1]);
+
+            var t = j / NZ;
+            var n = Math.sin(i*1.7 + j*0.9)*0.5 + 0.5;
+
+            var r = Math.round(16 + 14*t + n*6);
+            var g = Math.round(118 + 34*t + n*10);
+            var bl = Math.round(120 + 34*t + n*10);
+
+            ctx.beginPath();
+            ctx.moveTo(a.x,a.y);
+            ctx.lineTo(b.x,b.y);
+            ctx.lineTo(c.x,c.y);
+            ctx.lineTo(d.x,d.y);
+            ctx.closePath();
+
+            var col = "rgb(" + r + "," + g + "," + bl + ")";
+
+            ctx.fillStyle = col;
+            ctx.strokeStyle = col;
+            ctx.lineWidth = 0.6;
+            ctx.fill();
+            ctx.stroke();
+
+        }
+
+    }
+
+    // درخشش مرکزی آب
+    var c0 = proj(0, -44, ZMID);
+
+    var g2 = ctx.createRadialGradient(c0.x, c0.y, 4, c0.x, c0.y, W*0.55);
+
+    g2.addColorStop(0, "rgba(160,255,240,0.20)");
+    g2.addColorStop(0.5, "rgba(60,220,210,0.10)");
+    g2.addColorStop(1, "rgba(0,0,0,0)");
+
+    ctx.fillStyle = g2;
+    ctx.fillRect(0,0,W,H);
+
+}
+
+function drawRipples(){
+
+    for(var i=0;i<ripples.length;i++){
+
+        var r = ripples[i];
+        var p = proj(r.x, r.y, r.z);
+
+        var rx = r.r * p.s;
+        var ry = rx * 0.28;
+
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, rx, ry, 0, 0, Math.PI*2);
+
+        ctx.strokeStyle = "rgba(190,255,250," + (0.45 * r.life) + ")";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+    }
+
+}
+
+/* =====================================
+   چکنده و چکیده
+   ===================================== */
+
+function rockCone(x, yBase, yTip, z, rBase, moist){
+
+    var b = proj(x, yBase, z);
+    var t = proj(x, yTip, z);
+
+    var rx = Math.max(1.1, rBase * b.s);
+    var ry = Math.max(0.7, rx * 0.30);
+
+    // ستون بدنه
+    ctx.beginPath();
+    ctx.moveTo(b.x - rx, b.y);
+    ctx.quadraticCurveTo(t.x - rx*0.4, (b.y + t.y)/2, t.x, t.y);
+    ctx.quadraticCurveTo(t.x + rx*0.4, (b.y + t.y)/2, b.x + rx, b.y);
+    ctx.closePath();
+
+    var g = ctx.createLinearGradient(b.x - rx, 0, b.x + rx, 0);
+
+    g.addColorStop(0, "#4d4a3f");
+    g.addColorStop(0.32, "#a99f85");
+    g.addColorStop(0.55, "#d3c8ac");
+    g.addColorStop(0.82, "#948b74");
+    g.addColorStop(1, "#4a473c");
+
+    ctx.fillStyle = g;
+    ctx.fill();
+
+    // نوارهای آهکی
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(b.x - rx, b.y);
+    ctx.quadraticCurveTo(t.x - rx*0.4, (b.y + t.y)/2, t.x, t.y);
+    ctx.quadraticCurveTo(t.x + rx*0.4, (b.y + t.y)/2, b.x + rx, b.y);
+    ctx.closePath();
+    ctx.clip();
+
+    for(var k=1;k<=4;k++){
+
+        var f = k/5;
+        var yy = b.y + (t.y - b.y) * f;
+        var rr = rx * (1 - f) * 1.02;
+
+        ctx.beginPath();
+        ctx.ellipse(b.x, yy, rr, Math.max(1, rr*0.28), 0, 0, Math.PI*2);
+        ctx.strokeStyle = "rgba(120,96,58,0.30)";
+        ctx.lineWidth = Math.max(1, rx*0.10);
+        ctx.stroke();
+
+    }
+
+    ctx.restore();
+
+    // حلقهٔ پایه
+    ctx.beginPath();
+    ctx.ellipse(b.x, b.y, rx, ry, 0, Math.PI, Math.PI*2);
+    ctx.fillStyle = "rgba(30,28,22,0.55)";
+    ctx.fill();
+
+    // نوک مرطوب
+    if(moist){
+
+        ctx.beginPath();
+        ctx.arc(t.x, t.y, Math.max(1.4, rBase*b.s*0.20), 0, Math.PI*2);
+        ctx.fillStyle = "rgba(190,245,255,0.75)";
+        ctx.fill();
+
+    }
+
+}
+
+function drawSite(s){
+
+    var cy = ceilY(s.x);
+    var fy = floorY(s.x);
+
+    var ls = stalaLen(s);
+    var lg = stalagLen(s);
+
+    // چکیده (کف)
+    if(lg > 1){
+        rockCone(s.x, fy - 1, fy + lg, s.z, s.rB * (0.35 + 0.65*s.stag), false);
+    }
+
+    // چکنده (سقف)
+    if(ls > 1){
+        rockCone(s.x, cy + 1, cy - ls, s.z, s.rA * (0.35 + 0.65*s.sta), true);
+    }
+
+}
+
+/* =====================================
+   قطره‌ها
+   ===================================== */
+
+function drawDrops(){
+
+    for(var i=0;i<drops.length;i++){
+
+        var d = drops[i];
+        var p = proj(d.s.x, d.y, d.s.z);
+
+        var len = Math.max(3, 2.6 * p.s * d.w);
+
+        ctx.save();
+        ctx.shadowColor = "rgba(140,240,255,0.95)";
+        ctx.shadowBlur = 14;
+
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p.x, p.y - len);
+
+        ctx.strokeStyle = "rgba(235,255,255,0.95)";
+        ctx.lineWidth = Math.max(2, p.s * 1.5);
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        ctx.restore();
+
+        // دنبالهٔ ضعیف بالای قطره
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y - len * 1.1);
+        ctx.lineTo(p.x, p.y - len * 6);
+        ctx.strokeStyle = "rgba(150,235,255,0.26)";
+        ctx.lineWidth = Math.max(1.2, p.s * 0.8);
+        ctx.stroke();
+
+    }
+
+}
+
+/* =====================================
+   قاب سنگی بیرون دهانه
+   ===================================== */
+
+function drawRockFrame(){
+
+    ctx.save();
+
+    ctx.beginPath();
+    ctx.rect(0,0,W,H);
+    addCavePath();
+
+    ctx.fillStyle = "#020406";
+    ctx.fill("evenodd");
+
+    ctx.restore();
+
+    // لکه‌های سنگ بیرون
+    for(var i=0;i<26;i++){
+
+        var ang = i/26 * Math.PI*2;
+        var rx = W*0.52, ry = H*0.56;
+        var x = W/2 + Math.cos(ang)*rx;
+        var y = H*0.5 + Math.sin(ang)*ry;
+
+        if(x < -20 || x > W+20 || y < -20 || y > H+20) continue;
+
+        ctx.beginPath();
+        ctx.arc(x, y, 1.2 + Math.random()*1.6, 0, Math.PI*2);
+        ctx.fillStyle = "rgba(120,160,170,0.14)";
+        ctx.fill();
+
+    }
+
+}
+
+/* =====================================
+   نمایش
+   ===================================== */
+
+function draw(){
+
+    if(stage.clientWidth > 2 && (stage.clientWidth !== W || stage.clientHeight !== H)) resize();
+
+    computeScale();
+
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+
+    drawBackdrop();
+
+    ctx.save();
+    cavePath();
+    ctx.clip();
+
+    drawBackWall();
+    drawFloor();
+    drawCeiling();
+    drawRipples();
+
+    for(var i=0;i<sites.length;i++) drawSite(sites[i]);
+
+    drawDrops();
+
+    ctx.restore();
+
+    drawRockFrame();
+
+}
+
+/* =====================================
+   خواندن‌ها
+   ===================================== */
+
+function updateReadouts(){
+
+    var perMin = Math.round(water * 3.5 * 60);
+
+    dripChip.textContent = fa(perMin) + " قطره در دقیقه";
+
+    var best = 0;
+
+    for(var i=0;i<sites.length;i++){
+        best = Math.max(best, stalaLen(sites[i]));
+    }
+
+    lenChip.textContent = fa((best * 6).toFixed(0)) + " cm";
+
+    if(water < 0.06){
+        stateChip.textContent = "غار خشک، ساخت کند";
+        stateChip.style.color = "#9fb4b8";
+    }
+    else if(stateTimer > 0 && colCount > 0){
+        stateChip.textContent = "🏛 ستون ساخته شد!";
+        stateChip.style.color = "#ffd166";
+    }
+    else if(stateTimer > 0){
+        stateChip.textContent = "💧 قطره در حال رسوب";
+        stateChip.style.color = "#7ff2e0";
+    }
+    else if(colCount > 0){
+        stateChip.textContent = "🏛 " + fa(colCount) + " ستون آهکی";
+        stateChip.style.color = "#ffd166";
+    }
+    else{
+        stateChip.textContent = "در حال ساخت";
+        stateChip.style.color = "#7ff2e0";
+    }
+
+    waterText.textContent = fa(Math.round(water*100)) + "%";
+    hardText.textContent = fa(Math.round(hardness*100)) + "%";
+
+}
+
+/* =====================================
+   کنترل‌ها
+   ===================================== */
+
+waterRange.addEventListener("input", function(){
+    water = Number(this.value) / 100;
+    updateReadouts();
+});
+
+hardRange.addEventListener("input", function(){
+    hardness = Number(this.value) / 100;
+    updateReadouts();
+});
+
+speedSelect.addEventListener("change", function(){
+    timeScale = Number(this.value);
+});
+
+runBtn.addEventListener("click", function(){
+
+    running = !running;
+
+    runBtn.textContent = running ? "⏸ توقف" : "▶ شروع";
+
+    hintEl.textContent = running
+        ? "آب از سقف می‌چکد و آهک را رسوب می‌دهد • منتظر بمان تا ستون ساخته شود"
+        : "شبیه‌سازی متوقف است • برای ادامه، شروع را بزنید";
+
+});
+
+resetBtn.addEventListener("click", function(){
+
+    initCave();
+
+    running = true;
+    runBtn.textContent = "⏸ توقف";
+
+    hintEl.textContent = "آب از سقف می‌چکد و آهک را رسوب می‌دهد • منتظر بمان تا ستون ساخته شود";
+
+});
+
+/* =====================================
+   حلقهٔ انیمیشن
+   ===================================== */
+
+var lastT = 0;
+var hudTick = 0;
+
+function frame(ts){
+
+    requestAnimationFrame(frame);
+
+    if(!lastT) lastT = ts;
+
+    var dt = Math.min((ts - lastT) / 1000, 0.05);
+    lastT = ts;
+
+    if(running){
+
+        var sub = Math.min(8, Math.max(1, Math.round(timeScale)));
+        var sdt = dt * timeScale / sub;
+
+        for(var k=0;k<sub;k++) step(sdt);
+
+        clock += dt * timeScale;
+
+        if(stateTimer > 0) stateTimer -= dt;
+
+    }
+
+    draw();
+
+    hudTick++;
+    if(hudTick % 6 === 0) updateReadouts();
+
+}
+
+/* =====================================
+   شروع
+   ===================================== */
+
+if(!ctx){
+
+    hintEl.textContent = "مرورگر شما از canvas پشتیبانی نمی‌کند.";
+
+    return;
+
+}
+
+initSpeckles();
+initCave();
+
+if(window.ResizeObserver){
+    new ResizeObserver(function(){ resize(); }).observe(stage);
+}
+else{
+    window.addEventListener("resize", resize);
+}
+
+resize();
+requestAnimationFrame(frame);
+
+window.addEventListener("orientationchange", function(){
+    setTimeout(resize, 250);
+});
+
+})();
+
+</script>
+
+<script src="MusicPlayer.js"></script>
+
+</body>
+
+</html>

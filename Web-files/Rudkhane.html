@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0">
+
+<title>ZalVerse | پیچان‌رود</title>
+
+<link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:tahoma, sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:
+    radial-gradient(
+    circle at top,
+    #0d2438,
+    #05080c 70%
+    );
+
+    color:white;
+
+    overflow-x:hidden;
+
+}
+
+.lab{
+
+    width:100%;
+    max-width:1400px;
+    margin:auto;
+    padding:56px 20px 20px;
+
+}
+
+/* عنوان */
+
+.header{
+
+    background:linear-gradient(145deg,#12283a,#080d13);
+    border:1px solid #2c4a63;
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 0 25px #0ea5e940;
+    margin-bottom:20px;
+
+}
+
+.header h1{
+
+    color:#4fc3f7;
+    font-size:32px;
+
+}
+
+.header p{
+
+    color:#c3d7e4;
+    margin-top:10px;
+    font-size:14px;
+    line-height:1.9;
+
+}
+
+/* چیدمان اصلی */
+
+.layout{
+
+    display:grid;
+    grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);
+    gap:20px;
+    align-items:start;
+
+}
+
+/* شبیه ساز */
+
+.simulation{
+
+    background:#0b141c;
+    padding:15px;
+    border-radius:20px;
+    border:1px solid #26404f;
+
+}
+
+.river-box{
+
+    position:relative;
+    height:clamp(340px,62vh,560px);
+    background:
+    radial-gradient(circle at 50% 45%, #0a1a26, #03060a 78%);
+    border-radius:18px;
+    overflow:hidden;
+    border:1px solid #1b3140;
+    isolation:isolate;
+
+}
+
+#riverCanvas{
+
+    display:block;
+    width:100%;
+    height:100%;
+    touch-action:none;
+    cursor:grab;
+
+}
+
+#riverCanvas:active{
+
+    cursor:grabbing;
+
+}
+
+/* اطلاعات روی تصویر */
+
+.river-info{
+
+    position:absolute;
+    top:10px;
+    right:10px;
+    left:10px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    justify-content:flex-end;
+    pointer-events:none;
+    direction:rtl;
+
+}
+
+.river-info .chip{
+
+    background:rgba(0,0,0,.66);
+    border:1px solid #35607a;
+    border-radius:999px;
+    padding:4px 10px;
+    font-size:12.5px;
+    line-height:1.5;
+    white-space:nowrap;
+    backdrop-filter:blur(6px);
+
+}
+
+.river-info span b{
+
+    color:#7bd6ff;
+    font-weight:bold;
+
+}
+
+.hint{
+
+    position:absolute;
+    bottom:10px;
+    left:12px;
+    right:12px;
+    text-align:center;
+    font-size:12px;
+    color:#a9c6d6;
+    background:#0007;
+    border-radius:10px;
+    padding:6px;
+    pointer-events:none;
+
+}
+
+/* کنترل ها */
+
+.controls{
+
+    background:#0e1a24;
+    margin-top:15px;
+    padding:20px;
+    border-radius:18px;
+    border:1px solid #1d3341;
+
+}
+
+.controls h2{
+
+    color:#4fc3f7;
+    margin-bottom:10px;
+    font-size:20px;
+
+}
+
+.controls label{
+
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+    color:#dbeaf2;
+    font-size:14px;
+
+}
+
+.controls label span{
+
+    color:#7bd6ff;
+
+}
+
+input[type="range"]{
+
+    width:100%;
+    margin-top:12px;
+    accent-color:#2aa9e0;
+    height:26px;
+
+}
+
+select{
+
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    background:#08131b;
+    color:white;
+    border-radius:10px;
+    border:1px solid #35576b;
+    font-size:16px;
+
+}
+
+.buttons{
+
+    display:flex;
+    gap:15px;
+    margin-top:20px;
+
+}
+
+button{
+
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:linear-gradient(135deg,#0b7bb5,#38bdf8);
+    color:#04121b;
+    font-size:16px;
+    font-weight:bold;
+    transition:.3s;
+    touch-action:manipulation;
+
+}
+
+button:hover{
+
+    transform:scale(1.04);
+    box-shadow:0 0 20px #38bdf8;
+
+}
+
+button.ghost{
+
+    background:linear-gradient(135deg,#2a3b48,#41586a);
+    color:#e6f4ff;
+
+}
+
+/* پنل علمی */
+
+.science{
+
+    background:linear-gradient(145deg,#0f1f2b,#070d12);
+    padding:20px;
+    border-radius:20px;
+    border:1px solid #23404f;
+    max-height:calc(62vh + 260px);
+    overflow:auto;
+
+}
+
+.science h2{
+
+    color:#4fc3f7;
+    margin-bottom:15px;
+    font-size:20px;
+
+}
+
+.step{
+
+    background:#0d1a24;
+    border-right:4px solid #2aa9e0;
+    padding:12px;
+    margin-bottom:12px;
+    border-radius:12px;
+
+}
+
+.step h3{
+
+    color:#7bd6ff;
+    margin-bottom:8px;
+    font-size:15px;
+
+}
+
+.step p{
+
+    color:#c9dce7;
+    line-height:1.9;
+    font-size:13.5px;
+
+}
+
+.facts{
+
+    margin-top:20px;
+    line-height:2;
+    color:#cfe2ec;
+    font-size:13.5px;
+
+}
+
+.facts h3{
+
+    color:#4fc3f7;
+    font-size:16px;
+    margin-bottom:6px;
+
+}
+
+ul{
+
+    padding-right:20px;
+
+}
+
+.home-btn{
+
+    position:fixed;
+    top:15px;
+    left:0;
+    z-index:9999;
+    padding:12px 22px;
+    background:linear-gradient(135deg,#00d2ff,#0066ff);
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    border-radius:0 15px 15px 0;
+    box-shadow:0 0 15px rgba(0,210,255,.5);
+    transition:.3s;
+    font-size:14px;
+
+}
+
+.home-btn:hover{
+
+    padding-right:32px;
+    box-shadow:0 0 25px rgba(0,210,255,.9);
+
+}
+
+/* تبلت و گوشی */
+
+@media(max-width:1000px){
+
+.layout{
+    grid-template-columns:1fr;
+}
+
+.river-box{
+    height:clamp(320px,52vh,470px);
+}
+
+.science{
+    max-height:none;
+}
+
+}
+
+@media(max-width:600px){
+
+.lab{
+    padding:10px;
+}
+
+.header h1{
+    font-size:23px;
+}
+
+.header p{
+    font-size:13px;
+}
+
+.river-info{
+    top:7px;
+    right:7px;
+    left:7px;
+    gap:4px;
+}
+
+.river-info .chip{
+    font-size:10.5px;
+    padding:3px 7px;
+}
+
+.river-box{
+    height:clamp(300px,46vh,400px);
+}
+
+.controls{
+    padding:15px;
+}
+
+.buttons{
+    flex-direction:column;
+}
+
+.hint{
+    font-size:11px;
+}
+
+.home-btn{
+    position:static;
+    display:inline-block;
+    padding:9px 16px;
+    font-size:12px;
+    border-radius:12px;
+    margin:0 10px 10px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="lab">
+
+<header class="header">
+
+<h1>🌊 آزمایشگاه پیچان‌رود</h1>
+
+<p>شدت آب و شیب زمین را تغییر بده و ببین رود چگونه مارپیچ می‌شود و چگونه میان‌بر می‌زند</p>
+
+</header>
+
+<main class="layout">
+
+<section class="simulation">
+
+<div class="river-box" id="stage">
+
+<canvas id="riverCanvas"></canvas>
+
+<div class="river-info">
+
+<span class="chip">💧 سرعت آب <b id="speedChip">1.0 m/s</b></span>
+
+<span class="chip">🌀 پیچانگی <b id="sinoChip">1.00</b></span>
+
+<span class="chip">📍 <b id="stateChip">در حال جریان</b></span>
+
+</div>
+
+<div class="hint" id="hint">برای چرخاندن صحنه بکشید • با چرخ ماوس یا دو انگشت بزرگ‌نمایی کنید</div>
+
+</div>
+
+<!-- کنترل -->
+
+<div class="controls">
+
+<h2>🎛 کنترل رودخانه</h2>
+
+<label>
+
+💧 شدت آب (دبی)
+
+<span id="waterText">60%</span>
+
+</label>
+
+<input type="range" id="waterRange" min="20" max="100" value="60">
+
+<label>
+
+⛰ شیب زمین
+
+<span id="slopeText">8 در هزار</span>
+
+</label>
+
+<input type="range" id="slopeRange" min="1" max="30" value="8">
+
+<label>
+
+⏩ سرعت شبیه‌سازی</label>
+
+<select id="speedSelect">
+
+<option value="1">کم</option>
+
+<option value="2" selected>متوسط</option>
+
+<option value="4">زیاد</option>
+
+<option value="8">بسیار زیاد</option>
+
+</select>
+
+<div class="buttons">
+
+<button id="runBtn">⏸ توقف</button>
+
+<button id="resetBtn" class="ghost">🔄 بازنشانی</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- اطلاعات علمی -->
+
+<aside class="science">
+
+<h2>📚 آموزش زمین‌شناسی</h2>
+
+<div class="step">
+
+<h3>1- آبرفت</h3>
+
+<p>رود با انرژی خود خاک و سنگ بستر را می‌کند و با خود می‌برد. این مواد آبرفت نام دارد.</p>
+
+</div>
+
+<div class="step">
+
+<h3>2- فرسایش ساحل بیرونی</h3>
+
+<p>در هر قوس، آب در سمت بیرونی تندتر حرکت می‌کند. پس آن ساحل را می‌کَند و قوس بزرگ‌تر می‌شود.</p>
+
+</div>
+
+<div class="step">
+
+<h3>3- رسوب‌گذاری ساحل درونی</h3>
+
+<p>در سمت درونی، آب کندتر است. پس ماسه و آبرفت همان‌جا می‌نشیند و ساحل کم‌شیب می‌سازد.</p>
+
+</div>
+
+<div class="step">
+
+<h3>4- مارپیچ شدن</h3>
+
+<p>هرچه قوس بزرگ‌تر شود، فرسایش آن تندتر می‌شود. رود کم‌کم پرپیچ و خم می‌شود.</p>
+
+</div>
+
+<div class="step">
+
+<h3>5- قطع میان‌بر</h3>
+
+<p>دو قوس آنقدر به هم نزدیک می‌شوند که آب میان‌بر می‌زند. مسیر کوتاه و مستقیم می‌شود و حلقهٔ جدا مانده، دریاچهٔ شاخ‌گاوی است.</p>
+
+</div>
+
+<div class="facts">
+
+<h3>🔬 اطلاعات علمی</h3>
+
+<p>🚰 مقدار آب رود به این‌ها بستگی دارد:</p>
+
+<ul>
+
+<li>میزان، شدت و مدت بارش</li>
+
+<li>شیب زمین</li>
+
+<li>جنس زمین و پوشش گیاهی</li>
+
+</ul>
+
+<p>🌊 رود کوهستانی:</p>
+
+<ul>
+
+<li>شیب و سرعت زیاد</li>
+
+<li>درهٔ V شکل و عمیق</li>
+
+<li>آب زلال و مسیر مستقیم</li>
+
+</ul>
+
+<p>🏞 رود دشتی:</p>
+
+<ul>
+
+<li>شیب و سرعت کم</li>
+
+<li>درهٔ U شکل و کم‌عمق</li>
+
+<li>آب گل‌آلود و بسیار پرپیچ و خم</li>
+
+</ul>
+
+<p>📐 اگر شیب زمین زیاد شود، آب تندتر می‌شود ولی فرصت پیچیدن کم می‌شود.</p>
+
+<p>لیست خم‌ها و شاخ‌گاوی‌ها: <b id="oxbowChip">0</b></p>
+
+</div>
+
+</aside>
+
+</main>
+
+</div>
+
+<a href="../index.html" class="home-btn">بازگشت به صفحه اصلی</a>
+
+<script>
+
+(function(){
+
+"use strict";
+
+var canvas = document.getElementById("riverCanvas");
+var stage  = document.getElementById("stage");
+var ctx    = canvas.getContext("2d");
+
+var waterRange = document.getElementById("waterRange");
+var slopeRange = document.getElementById("slopeRange");
+var speedSelect = document.getElementById("speedSelect");
+var runBtn = document.getElementById("runBtn");
+var resetBtn = document.getElementById("resetBtn");
+var hintEl = document.getElementById("hint");
+
+var speedChip = document.getElementById("speedChip");
+var sinoChip = document.getElementById("sinoChip");
+var stateChip = document.getElementById("stateChip");
+var oxbowChip = document.getElementById("oxbowChip");
+var waterText = document.getElementById("waterText");
+var slopeText = document.getElementById("slopeText");
+
+/* =====================================
+   تنظیمات پایه
+   ===================================== */
+
+var X0 = -46, X1 = 46, LEN = X1 - X0;
+var N = 110;                 // تعداد گره‌های مسیر رود
+var GX = 30, GZ = 22;        // شبکهٔ زمین
+
+var discharge = 0.6;         // 0 تا 1
+var slope = 0.08;            // 0 تا 1 (یک‌سی‌ام از 30 در هزار)
+var running = true;
+var timeScale = 2;
+
+var W = 0, H = 0, DPR = 1, scale = 8;
+
+var view = { theta: 0.42, zoom: 1 };
+
+var wallStart = 23;
+
+var pts = [];
+var oxbows = [];
+var oxbowCount = 0;
+var stateTimer = 0;
+
+/* =====================================
+   ابزارهای کوچک
+   ===================================== */
+
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+
+function lerp(a,b,t){ return a+(b-a)*t; }
+
+function smoothstep(a,b,x){
+
+    var t = clamp((x-a)/(b-a),0,1);
+    return t*t*(3-2*t);
+
+}
+
+function noise2(x,z){
+
+    return Math.sin(x*1.7+z*0.9)*0.5 + Math.sin(x*0.53-z*1.31)*0.3 + Math.sin(x*3.1+z*2.7)*0.2;
+
+}
+
+/* =====================================
+   زمین
+   ===================================== */
+
+function tiltAmount(){ return 0.02 + slope * 0.15; }
+
+function bankHeight(){ return 5 + slope * 11; }
+
+function heightAt(x,z){
+
+    var aw = Math.abs(z);
+    var wall = smoothstep(wallStart, wallStart + 15, aw);
+    var h = -(x - X0) * tiltAmount() - 6;
+    h += wall * bankHeight();
+    h += Math.sin(x*0.21 + 1.3) * Math.cos(z*0.19) * 0.55 * (1 - wall*0.85);
+    return h;
+
+}
+
+/* =====================================
+   مسیر رود
+   ===================================== */
+
+function initRiver(){
+
+    pts = [];
+
+    for(var i=0;i<N;i++){
+
+        var x = X0 + LEN * i / (N-1);
+        pts.push({
+            x: x,
+            z: (Math.random()-0.5)*1.1 + Math.sin(i*0.7)*0.25
+        });
+
+    }
+
+    pts[0] = { x: X0, z: 0 };
+    pts[N-1] = { x: X1, z: 0 };
+
+    oxbows = [];
+    oxbowCount = 0;
+    oxbowChip.textContent = "0";
+
+}
+
+function halfWidth(){ return 3.0 * (0.8 + 0.5 * discharge); }
+
+function arcTable(){
+
+    var cum = [0];
+    for(var i=1;i<pts.length;i++){
+        cum[i] = cum[i-1] + Math.hypot(pts[i].x-pts[i-1].x, pts[i].z-pts[i-1].z);
+    }
+    return cum;
+
+}
+
+function resample(){
+
+    var cum = arcTable();
+    var total = cum[cum.length-1];
+    var out = [];
+    var k = 0;
+
+    for(var i=0;i<N;i++){
+
+        var target = total * i / (N-1);
+
+        while(k < cum.length-2 && cum[k+1] < target) k++;
+
+        var seg = Math.max(1e-6, cum[k+1]-cum[k]);
+        var t = clamp((target-cum[k])/seg, 0, 1);
+
+        out.push({
+            x: lerp(pts[k].x, pts[k+1].x, t),
+            z: lerp(pts[k].z, pts[k+1].z, t)
+        });
+
+    }
+
+    out[0] = { x: X0, z: 0 };
+    out[N-1] = { x: X1, z: 0 };
+
+    pts = out;
+
+}
+
+function curvatureOf(){
+
+    var n = pts.length;
+    var c = new Float32Array(n);
+
+    for(var i=1;i<n-1;i++){
+
+        var ax = pts[i].x-pts[i-1].x, az = pts[i].z-pts[i-1].z;
+        var bx = pts[i+1].x-pts[i].x, bz = pts[i+1].z-pts[i].z;
+        var cr = ax*bz - az*bx;
+        var ds = (Math.hypot(ax,az) + Math.hypot(bx,bz)) * 0.5 + 1e-6;
+
+        c[i] = (cr/ds) / ds * 1.6;
+
+    }
+
+    c[0] = c[1];
+    c[n-1] = c[n-2];
+
+    return c;
+
+}
+
+/* =====================================
+   شبیه‌سازی: فرسایش و رسوب
+   ===================================== */
+
+function simulate(dt){
+
+    if(dt <= 0) return;
+
+    var rate = 1.5 * (0.25 + discharge) * (1.15 - 0.8 * slope);
+    var limit = wallStart - 6;
+
+    for(var i=1;i<N-1;i++){
+
+        var ax = pts[i].x-pts[i-1].x, az = pts[i].z-pts[i-1].z;
+        var bx = pts[i+1].x-pts[i].x, bz = pts[i+1].z-pts[i].z;
+
+        var cr = ax*bz - az*bx;
+        var ds = (Math.hypot(ax,az) + Math.hypot(bx,bz)) * 0.5 + 1e-6;
+        var curv = (cr/ds)/ds;
+
+        var mag = Math.min(Math.abs(curv), 0.32);
+        if(mag < 1e-4) continue;
+
+        var tx = pts[i+1].x-pts[i-1].x, tz = pts[i+1].z-pts[i-1].z;
+        var tl = Math.hypot(tx,tz) || 1;
+        tx /= tl; tz /= tl;
+
+        // نرمال سمت چپ
+        var nx = -tz, nz = tx;
+
+        // جهت بیرونی قوس = خلاف مرکز انحنا
+        var side = cr > 0 ? -1 : 1;
+        var d = rate * mag * side * dt;
+
+        pts[i].x += nx * d;
+        pts[i].z += nz * d;
+
+        if(pts[i].z >  limit) pts[i].z =  limit;
+        if(pts[i].z < -limit) pts[i].z = -limit;
+
+    }
+
+    resample();
+
+    checkCutoff();
+
+}
+
+function checkCutoff(){
+
+    var cum = arcTable();
+    var n = pts.length;
+    var hw = halfWidth();
+
+    for(var i=0;i<n-4;i++){
+
+        for(var j=i+4;j<n;j++){
+
+            if(cum[j]-cum[i] < hw*8) continue;
+
+            var dx = pts[i].x-pts[j].x, dz = pts[i].z-pts[j].z;
+
+            if(dx*dx+dz*dz < (hw*1.5)*(hw*1.5)){
+
+                var loop = pts.slice(i, j+1);
+
+                if(loop.length > 4){
+
+                    oxbows.push({ pts: loop, life: 1 });
+                    oxbowCount++;
+                    oxbowChip.textContent = oxbowCount;
+                    stateTimer = 3.2;
+                    if(oxbows.length > 7) oxbows.shift();
+
+                }
+
+                pts = pts.slice(0, i+1).concat(pts.slice(j));
+                resample();
+
+                return;
+
+            }
+
+        }
+
+    }
+
+}
+
+/* =====================================
+   دوربین و اندازه
+   ===================================== */
+
+var projS = 8, projC = 1, projN = 0;
+
+function applyProjection(){
+
+    projC = Math.cos(view.theta);
+    projN = Math.sin(view.theta);
+
+    var ac = Math.abs(projC), an = Math.abs(projN);
+
+    var wideX = 2*(46*ac + 40*an) + 8;
+    var deepZ = 2*(46*an + 40*ac);
+
+    var byWidth  = (W*0.98) / wideX;
+    var byHeight = (H*0.96) / (deepZ*0.58 + 24*0.62);
+
+    scale = Math.min(byWidth, byHeight);
+
+    projS = scale * view.zoom;
+
+}
+
+function px(x,y,z){ return W/2 + (x*projC + z*projN) * projS; }
+
+function py(x,y,z){
+    return H/2 + (-x*projN + z*projC) * projS * 0.58 - y * projS * 0.62;
+}
+
+function pdepth(x,z){ return -x*projN + z*projC; }
+
+function resize(){
+
+    var w = stage.clientWidth;
+    var h = stage.clientHeight;
+
+    if(w < 2 || h < 2) return;
+
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width  = Math.round(w*DPR);
+    canvas.height = Math.round(h*DPR);
+    canvas.style.width  = w + "px";
+    canvas.style.height = h + "px";
+
+    W = w;
+    H = h;
+
+}
+
+/* =====================================
+   شبکهٔ زمین
+   ===================================== */
+
+var gxs = [], gzs = [], gh = [], colors = [], cells = [];
+
+function buildGrid(){
+
+    gxs = []; gzs = []; gh = []; colors = [];
+
+    for(var i=0;i<GX;i++) gxs.push(X0 - 8 + (LEN + 16) * i / (GX-1));
+    for(var j=0;j<GZ;j++) gzs.push(-38 + 76 * j / (GZ-1));
+
+    for(i=0;i<GX;i++){
+
+        gh[i] = [];
+        for(j=0;j<GZ;j++) gh[i].push(heightAt(gxs[i], gzs[j]));
+
+    }
+
+    var lx = -0.45, ly = 0.82, lz = 0.36;
+    var ll = Math.hypot(lx,ly,lz);
+    lx/=ll; ly/=ll; lz/=ll;
+
+    var dx = (gxs[1]-gxs[0]);
+
+    for(i=0;i<GX-1;i++){
+
+        colors[i] = [];
+
+        var dz = (gzs[1]-gzs[0]);
+
+        for(j=0;j<GZ-1;j++){
+
+            var cx = (gxs[i]+gxs[i+1])*0.5;
+            var cz = (gzs[j]+gzs[j+1])*0.5;
+
+            var dhx = (gh[i+1][j] - gh[i][j]) / dx;
+            var dhz = (gh[i][j+1] - gh[i][j]) / dz;
+
+            var nx = -dhx, ny = 1, nz = -dhz;
+            var nl = Math.hypot(nx,ny,nz);
+            nx/=nl; ny/=nl; nz/=nl;
+
+            var dif = Math.max(0, nx*lx + ny*ly + nz*lz);
+            var shade = 0.62 + 0.62 * dif;
+
+            var wall = smoothstep(wallStart, wallStart + 14, Math.abs(cz));
+            var n = noise2(cx, cz) * 0.5 + 0.5;
+
+            var r = (86 + 46*wall) * shade * (0.9 + n*0.22);
+            var g = (140 - 34*wall) * shade * (0.9 + n*0.18);
+            var b = (64 + 22*wall) * shade * (0.9 + n*0.2);
+
+            colors[i][j] = "rgb(" + Math.round(clamp(r,0,255)) + ","
+                                  + Math.round(clamp(g,0,255)) + ","
+                                  + Math.round(clamp(b,0,255)) + ")";
+
+        }
+
+    }
+
+}
+
+var GXp = new Float32Array(1), GYp = new Float32Array(1), GDp = new Float32Array(1);
+
+function projectGrid(){
+
+    if(GXp.length !== GX*GZ){
+        GXp = new Float32Array(GX*GZ);
+        GYp = new Float32Array(GX*GZ);
+        GDp = new Float32Array(GX*GZ);
+    }
+
+    for(var i=0;i<GX;i++){
+        for(var j=0;j<GZ;j++){
+
+            var k = i*GZ + j;
+            var x = gxs[i], z = gzs[j], y = gh[i][j];
+            GXp[k] = W/2 + (x*projC + z*projN)*projS;
+            GYp[k] = H/2 + (-x*projN + z*projC)*projS*0.58 - y*projS*0.62;
+            GDp[k] = -x*projN + z*projC;
+
+        }
+    }
+
+}
+
+function drawTerrain(){
+
+    cells.length = 0;
+
+    for(var i=0;i<GX-1;i++){
+        for(var j=0;j<GZ-1;j++){
+
+            var a = i*GZ + j;
+            var b = a + GZ;
+
+            cells.push({
+                i: i, j: j,
+                d: (GDp[a] + GDp[a+1] + GDp[b] + GDp[b+1]) * 0.25
+            });
+
+        }
+    }
+
+    cells.sort(function(p,q){ return p.d - q.d; });
+
+    for(var c=0;c<cells.length;c++){
+
+        var cell = cells[c];
+        var i0 = cell.i, j0 = cell.j;
+        var a1 = i0*GZ + j0;
+        var b1 = (i0+1)*GZ + j0;
+
+        ctx.beginPath();
+        ctx.moveTo(GXp[a1], GYp[a1]);
+        ctx.lineTo(GXp[a1+1], GYp[a1+1]);
+        ctx.lineTo(GXp[b1+1], GYp[b1+1]);
+        ctx.lineTo(GXp[b1], GYp[b1]);
+        ctx.closePath();
+
+        var col = colors[i0][j0];
+        ctx.fillStyle = col;
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 0.7;
+        ctx.fill();
+        ctx.stroke();
+
+    }
+
+}
+
+/* درخت‌ها */
+
+var trees = [];
+
+function buildTrees(){
+
+    trees = [];
+
+    var tries = 0;
+
+    while(trees.length < 190 && tries < 4000){
+
+        tries++;
+
+        var x = X0 - 10 + Math.random() * (LEN + 20);
+        var zc = (wallStart + 2 + Math.random() * 11);
+        var z = Math.random() < 0.5 ? zc : -zc;
+
+        trees.push({
+            x: x, z: z,
+            s: 0.9 + Math.random() * 0.9,
+            h: Math.random()
+        });
+
+    }
+
+}
+
+function drawTrees(){
+
+    var list = trees.map(function(t){
+        return { t: t, d: pdepth(t.x, t.z) };
+    });
+
+    list.sort(function(a,b){ return a.d - b.d; });
+
+    for(var i=0;i<list.length;i++){
+
+        var t = list[i].t;
+        var gy = heightAt(t.x, t.z);
+        var sx = px(t.x, gy, t.z);
+        var sy = py(t.x, gy, t.z);
+        var s = t.s * projS * 0.85;
+
+        if(s < 0.7) continue;
+
+        var green = 62 + Math.floor(t.h * 42);
+
+        ctx.fillStyle = "rgba(28,58,26,0.85)";
+        ctx.beginPath();
+        ctx.ellipse(sx, sy + s*0.1, s*0.75, s*0.3, 0, 0, Math.PI*2);
+        ctx.fill();
+
+        ctx.fillStyle = "rgb(46," + green + ",48)";
+        ctx.beginPath();
+        ctx.moveTo(sx, sy - s*2.1);
+        ctx.lineTo(sx - s*0.78, sy + s*0.05);
+        ctx.lineTo(sx + s*0.78, sy + s*0.05);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(120,190,110,0.25)";
+        ctx.beginPath();
+        ctx.moveTo(sx, sy - s*2.1);
+        ctx.lineTo(sx - s*0.3, sy - s*0.4);
+        ctx.lineTo(sx + s*0.15, sy - s*0.5);
+        ctx.closePath();
+        ctx.fill();
+
+    }
+
+}
+
+/* =====================================
+   دریاچه‌های شاخ‌گاوی
+   ===================================== */
+
+function drawOxbows(){
+
+    for(var k=0;k<oxbows.length;k++){
+
+        var ob = oxbows[k];
+        var n = ob.pts.length;
+        if(n < 3) continue;
+
+        var hw = halfWidth() * 0.75 * ob.life;
+
+        ctx.beginPath();
+
+        for(var i=0;i<n;i++){
+            var s = ob.pts[i];
+            var y = heightAt(s.x, s.z);
+            var x1 = px(s.x, y, s.z);
+            var y1 = py(s.x, y, s.z);
+            if(i === 0) ctx.moveTo(x1, y1);
+            else ctx.lineTo(x1, y1);
+        }
+
+        ctx.strokeStyle = "rgba(52,104,128," + (0.3 + 0.3*ob.life) + ")";
+        ctx.lineWidth = Math.max(2, hw * projS * 1.4);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(120,200,220," + (0.1 + 0.18*ob.life) + ")";
+        ctx.lineWidth = Math.max(1, hw * projS * 0.6);
+        ctx.stroke();
+
+    }
+
+}
+
+/* =====================================
+   ساحل شنی و دیوارهٔ بیرونی
+   ===================================== */
+
+function drawBanks(curv){
+
+    var hw = halfWidth();
+    var n = pts.length;
+
+    for(var pass=0;pass<2;pass++){
+
+        for(var i=1;i<n-1;i++){
+
+            var c = curv[i];
+            if(Math.abs(c) < 0.05) continue;
+
+            var ax = pts[i].x-pts[i-1].x, az = pts[i].z-pts[i-1].z;
+            var al = Math.hypot(ax,az) || 1;
+            var nx = -az/al, nz = ax/al;
+
+            var inner = c > 0 ? 1 : -1;
+            var side = pass === 0 ? inner : -inner;
+            var dist = pass === 0 ? hw*1.05 : hw*1.02;
+
+            var x1 = pts[i].x   + nx*dist*side;
+            var z1 = pts[i].z   + nz*dist*side;
+            var x2 = pts[i+1].x + nx*dist*side;
+            var z2 = pts[i+1].z + nz*dist*side;
+
+            var y1 = heightAt(x1,z1) - 0.15;
+            var y2 = heightAt(x2,z2) - 0.15;
+
+            ctx.beginPath();
+            ctx.moveTo(px(x1,y1,z1), py(x1,y1,z1));
+            ctx.lineTo(px(x2,y2,z2), py(x2,y2,z2));
+
+            if(pass === 0){
+                ctx.strokeStyle = "rgba(212,194,138,0.6)";
+                ctx.lineWidth = Math.max(2, hw * projS * 1.15);
+            }
+            else{
+                ctx.strokeStyle = "rgba(82,62,38,0.6)";
+                ctx.lineWidth = Math.max(1, hw * projS * 0.55);
+            }
+
+            ctx.lineCap = "round";
+            ctx.stroke();
+
+        }
+
+    }
+
+}
+
+/* =====================================
+   آب
+   ===================================== */
+
+function riverEdges(hw){
+
+    var n = pts.length;
+    var L = [], R = [];
+
+    for(var i=0;i<n;i++){
+
+        var a = pts[Math.max(0,i-1)];
+        var b = pts[Math.min(n-1,i+1)];
+
+        var tx = b.x-a.x, tz = b.z-a.z;
+        var tl = Math.hypot(tx,tz) || 1;
+        tx /= tl; tz /= tl;
+
+        var nx = -tz, nz = tx;
+
+        L.push({
+            x: pts[i].x + nx*hw,
+            z: pts[i].z + nz*hw,
+            y: heightAt(pts[i].x, pts[i].z) - 0.1
+        });
+
+        R.push({
+            x: pts[i].x - nx*hw,
+            z: pts[i].z - nz*hw,
+            y: heightAt(pts[i].x, pts[i].z) - 0.1
+        });
+
+    }
+
+    return { L: L, R: R };
+
+}
+
+function waterPath(edges){
+
+    var n = edges.L.length;
+
+    ctx.beginPath();
+    ctx.moveTo(px(edges.L[0].x, edges.L[0].y, edges.L[0].z), py(edges.L[0].x, edges.L[0].y, edges.L[0].z));
+
+    for(var i=1;i<n;i++){
+        ctx.lineTo(px(edges.L[i].x, edges.L[i].y, edges.L[i].z), py(edges.L[i].x, edges.L[i].y, edges.L[i].z));
+    }
+
+    for(i=n-1;i>=0;i--){
+        ctx.lineTo(px(edges.R[i].x, edges.R[i].y, edges.R[i].z), py(edges.R[i].x, edges.R[i].y, edges.R[i].z));
+    }
+
+    ctx.closePath();
+
+}
+
+var particles = [];
+
+function initParticles(){
+
+    particles = [];
+
+    for(var i=0;i<240;i++){
+
+        particles.push({
+            t: Math.random() * 200,
+            off: Math.random()*2 - 1,
+            r: 0.55 + Math.random()*1.5,
+            a: 0.3 + Math.random()*0.7,
+            sp: 0.75 + Math.random()*0.6
+        });
+
+    }
+
+}
+
+function sampleAt(t, hw, off){
+
+    var n = pts.length;
+    var cum = arcTable();
+    var total = cum[n-1];
+
+    t = ((t % total) + total) % total;
+
+    var lo = 0, hi = n-1;
+
+    while(lo < hi-1){
+        var mid = (lo+hi) >> 1;
+        if(cum[mid] <= t) lo = mid;
+        else hi = mid;
+    }
+
+    var seg = Math.max(1e-6, cum[hi]-cum[lo]);
+    var f = (t-cum[lo]) / seg;
+
+    var x = lerp(pts[lo].x, pts[hi].x, f);
+    var z = lerp(pts[lo].z, pts[hi].z, f);
+
+    var tx = pts[hi].x-pts[lo].x, tz = pts[hi].z-pts[lo].z;
+    var tl = Math.hypot(tx,tz) || 1;
+    tx /= tl; tz /= tl;
+
+    return {
+        x: x - tz*off*hw,
+        z: z + tx*off*hw
+    };
+
+}
+
+function flowSpeed(){
+
+    return (6 + 46*slope) * (0.45 + 0.95*discharge);
+
+}
+
+function updateParticles(dt){
+
+    var v = flowSpeed();
+
+    for(var i=0;i<particles.length;i++){
+        particles[i].t += v * particles[i].sp * dt;
+    }
+
+}
+
+function drawWater(){
+
+    var hw = halfWidth();
+
+    var e = riverEdges(hw * 1.22);
+    ctx.save();
+    ctx.translate(0, 3);
+    waterPath(e);
+    ctx.fillStyle = "rgba(18,12,4,0.55)";
+    ctx.fill();
+    ctx.restore();
+
+    e = riverEdges(hw);
+    waterPath(e);
+
+    var grd = ctx.createLinearGradient(0, H*0.25, 0, H*0.85);
+    grd.addColorStop(0, "#0a3550");
+    grd.addColorStop(0.45, "#1b6fa8");
+    grd.addColorStop(1, "#2f9fd6");
+    ctx.fillStyle = grd;
+    ctx.fill();
+
+    ctx.strokeStyle = "rgba(150,225,255,0.45)";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    var inner = riverEdges(hw*0.55);
+    waterPath(inner);
+    ctx.fillStyle = "rgba(80,200,245,0.28)";
+    ctx.fill();
+
+}
+
+function drawParticles(){
+
+    var hw = halfWidth();
+
+    for(var i=0;i<particles.length;i++){
+
+        var p = particles[i];
+        var s = sampleAt(p.t, hw * 0.86, p.off);
+        var y = heightAt(s.x, s.z) - 0.1;
+
+        var sx = px(s.x, y, s.z);
+        var sy = py(s.x, y, s.z);
+
+        ctx.beginPath();
+        ctx.arc(sx, sy, p.r, 0, Math.PI*2);
+        ctx.fillStyle = "rgba(215,250,255," + p.a + ")";
+        ctx.fill();
+
+    }
+
+}
+
+/* =====================================
+   آسمان
+   ===================================== */
+
+var stars = [];
+
+function initStars(){
+
+    stars = [];
+
+    for(var i=0;i<110;i++){
+        stars.push({
+            x: Math.random(),
+            y: Math.random()*0.5,
+            r: Math.random()*1.2 + 0.2,
+            a: 0.25 + Math.random()*0.6
+        });
+    }
+
+}
+
+function drawSky(){
+
+    ctx.fillStyle = "#050a0f";
+    ctx.fillRect(0,0,W,H);
+
+    for(var i=0;i<stars.length;i++){
+
+        var s = stars[i];
+        ctx.beginPath();
+        ctx.arc(s.x*W, s.y*H, s.r, 0, Math.PI*2);
+        ctx.fillStyle = "rgba(200,225,255," + s.a + ")";
+        ctx.fill();
+
+    }
+
+}
+
+/* =====================================
+   چرخش و بزرگ‌نمایی
+   ===================================== */
+
+var drag = { on: false, x: 0, y: 0 };
+var pinch = { on: false, d: 0 };
+
+function pointerXY(e){ return { x: e.clientX, y: e.clientY }; }
+
+canvas.addEventListener("pointerdown", function(e){
+
+    drag.on = true;
+    drag.x = e.clientX;
+    drag.y = e.clientY;
+
+    if(canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+
+});
+
+canvas.addEventListener("pointermove", function(e){
+
+    if(!drag.on) return;
+
+    var dx = e.clientX - drag.x;
+    drag.x = e.clientX;
+    drag.y = e.clientY;
+
+    view.theta -= dx * 0.006;
+
+});
+
+function endDrag(e){
+
+    drag.on = false;
+
+    if(e && canvas.releasePointerCapture && e.pointerId !== undefined){
+        try { canvas.releasePointerCapture(e.pointerId); } catch(err){}
+    }
+
+}
+
+canvas.addEventListener("pointerup", endDrag);
+canvas.addEventListener("pointercancel", endDrag);
+canvas.addEventListener("pointerleave", endDrag);
+
+canvas.addEventListener("wheel", function(e){
+
+    e.preventDefault();
+    view.zoom = clamp(view.zoom - e.deltaY * 0.0009, 0.65, 1.9);
+
+}, { passive: false });
+
+canvas.addEventListener("touchstart", function(e){
+
+    if(e.touches.length === 2){
+        pinch.on = true;
+        pinch.d = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+        );
+    }
+
+}, { passive: true });
+
+canvas.addEventListener("touchmove", function(e){
+
+    if(e.touches.length === 2 && pinch.on){
+
+        e.preventDefault();
+
+        var d = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+        );
+
+        view.zoom = clamp(view.zoom + (d - pinch.d) * 0.006, 0.65, 1.9);
+        pinch.d = d;
+
+    }
+
+}, { passive: false });
+
+canvas.addEventListener("touchend", function(){ pinch.on = false; });
+
+/* =====================================
+   لوله‌کشی کنترل‌ها
+   ===================================== */
+
+function updateReadouts(){
+
+    var v = (0.4 + slope*4.4) * (0.5 + 0.85*discharge);
+
+    speedChip.textContent = v.toFixed(1) + " m/s";
+    speedChip.style.color = v > 3 ? "#ffb74d" : "#7bd6ff";
+
+    var cum = arcTable();
+    var total = cum[cum.length-1];
+    var sino = total / LEN;
+
+    sinoChip.textContent = sino.toFixed(2);
+
+    if(stateTimer > 0){
+        stateChip.textContent = "✂ میان‌بر زد (شاخ‌گاوی)";
+        stateChip.style.color = "#ffd166";
+    }
+    else if(slope > 0.62){
+        stateChip.textContent = "🏔 رود کوهستانی، کم‌پیچ";
+        stateChip.style.color = "#9ad0ff";
+    }
+    else if(sino > 1.75){
+        stateChip.textContent = "🌀 پیچانگی شدید";
+        stateChip.style.color = "#ff9e6d";
+    }
+    else{
+        stateChip.textContent = "🌊 در حال جریان";
+        stateChip.style.color = "#7bd6ff";
+    }
+
+    waterText.textContent = Math.round(discharge*100) + "%";
+    slopeText.textContent = Math.round(slope*30) + " در هزار";
+
+}
+
+waterRange.addEventListener("input", function(){
+
+    discharge = Number(this.value) / 100;
+    updateReadouts();
+
+});
+
+slopeRange.addEventListener("input", function(){
+
+    slope = Number(this.value) / 30;
+    buildGrid();
+    updateReadouts();
+
+});
+
+speedSelect.addEventListener("change", function(){
+
+    timeScale = Number(this.value);
+
+});
+
+runBtn.addEventListener("click", function(){
+
+    running = !running;
+
+    runBtn.textContent = running ? "⏸ توقف" : "▶ شروع";
+
+    hintEl.textContent = running
+        ? "برای چرخاندن صحنه بکشید • با چرخ ماوس یا دو انگشت بزرگ‌نمایی کنید"
+        : "شبیه‌سازی متوقف است • برای ادامه، شروع را بزنید";
+
+});
+
+resetBtn.addEventListener("click", function(){
+
+    initRiver();
+    initParticles();
+
+    running = true;
+    runBtn.textContent = "⏸ توقف";
+    stateTimer = 0;
+
+    updateReadouts();
+
+    hintEl.textContent = "برای چرخاندن صحنه بکشید • با چرخ ماوس یا دو انگشت بزرگ‌نمایی کنید";
+
+});
+
+/* =====================================
+   حلقهٔ انیمیشن
+   ===================================== */
+
+var lastT = 0;
+var hudTick = 0;
+
+function frame(ts){
+
+    requestAnimationFrame(frame);
+
+    if(!lastT) lastT = ts;
+    var dt = Math.min((ts - lastT) / 1000, 0.05);
+    lastT = ts;
+
+    if(running){
+
+        var sub = Math.min(8, Math.max(1, Math.round(timeScale)));
+        var sdt = dt * timeScale / sub;
+
+        for(var k=0;k<sub;k++) simulate(sdt);
+
+        updateParticles(dt * timeScale);
+
+        if(stateTimer > 0) stateTimer -= dt;
+
+    }
+
+    for(var o=0;o<oxbows.length;o++){
+        oxbows[o].life = Math.max(0.35, oxbows[o].life - dt*0.02);
+    }
+
+    applyProjection();
+
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+
+    drawSky();
+
+    projectGrid();
+    drawTerrain();
+
+    drawOxbows();
+
+    var curv = curvatureOf();
+    drawBanks(curv);
+
+    drawWater();
+    drawParticles();
+
+    drawTrees();
+
+    hudTick++;
+    if(hudTick % 6 === 0) updateReadouts();
+
+}
+
+/* =====================================
+   شروع
+   ===================================== */
+
+if(!ctx){
+
+    hintEl.textContent = "مرورگر شما از canvas پشتیبانی نمی‌کند.";
+
+    return;
+
+}
+
+initRiver();
+initParticles();
+initStars();
+buildGrid();
+buildTrees();
+updateReadouts();
+
+if(window.ResizeObserver){
+    new ResizeObserver(function(){ resize(); }).observe(stage);
+}
+else{
+    window.addEventListener("resize", resize);
+}
+
+resize();
+requestAnimationFrame(frame);
+
+window.addEventListener("orientationchange", function(){
+    setTimeout(resize, 250);
+});
+
+})();
+
+</script>
+
+<script src="MusicPlayer.js"></script>
+
+</body>
+
+</html>
