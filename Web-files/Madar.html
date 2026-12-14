@@ -1,1592 +1,1108 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-
 <head>
-
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>ZalVerse | زال‌ورس</title>
-    <link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
-
-
+<link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
 <style>
-
-*{
-    box-sizing:border-box;
-    font-family:tahoma;
+/* ============ Base ============ */
+:root {
+  --comp: 72px;
+  --pin: 22px;
+  --blue: #00c6ff;
+  --bg: #0e141c;
+  --panel: #1a2230;
+  --panel-2: #151b24;
+  --line: #2c3648;
+}
+@media (min-width: 700px) {
+  :root { --comp: 88px; --pin: 20px; }
 }
 
-
-body{
-
-    margin:0;
-    background:#101820;
-    color:white;
-
+* { box-sizing: border-box; font-family: Tahoma, sans-serif; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  overflow: hidden;
+  background: var(--bg); color: #fff;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none; -webkit-user-select: none;
+  touch-action: manipulation;
 }
 
+.app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
 
-.lab{
+/* ============ Header ============ */
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+  flex-shrink: 0;
+}
+header h1 {
+  margin: 0; font-size: 13px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+@media (min-width: 700px) { header h1 { font-size: 17px; } }
+.header-btns { display: flex; gap: 6px; }
+.header-btn {
+  background: rgba(255,255,255,0.18);
+  color: #fff; border: none;
+  padding: 7px 10px; border-radius: 8px;
+  font-size: 14px; cursor: pointer;
+  text-decoration: none;
+}
+.header-btn:hover { background: rgba(255,255,255,0.3); }
 
-    width:100%;
-    height:100vh;
-    overflow:hidden;
-    background:
-    linear-gradient(135deg,#182848,#4b6cb7);
+/* ============ Palette sections ============ */
+.palette-section {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 10px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+.palette-section.secondary { background: var(--panel-2); }
+.palette-section::-webkit-scrollbar { height: 3px; }
+.palette-section::-webkit-scrollbar-thumb { background: #3b4a60; border-radius: 2px; }
 
-    padding:20px;
-
+.section-title {
+  flex-shrink: 0;
+  font-size: 10px; font-weight: bold;
+  color: #889;
+  padding: 4px 8px;
+  background: rgba(0,0,0,0.35);
+  border-radius: 6px;
+  white-space: nowrap;
 }
 
+.btn-group { display: flex; gap: 6px; flex-shrink: 0; }
 
+.btn-item {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-width: 56px; height: 56px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  gap: 2px;
+  padding: 4px;
+  transition: transform 0.1s, box-shadow 0.15s, border-color 0.15s;
+  color: #fff;
+}
+.btn-item:active { transform: scale(0.93); }
+.btn-item .ic { font-size: 20px; line-height: 1; }
+.btn-item .lb { font-size: 9px; font-weight: bold; }
 
-h1{
+.btn-comp   { background: #1e3a5f; border-color: #3b82f6; }
+.btn-comp:hover   { box-shadow: 0 0 10px rgba(59,130,246,0.5); }
+.btn-preset { background: #14532d; border-color: #22c55e; }
+.btn-preset:hover { box-shadow: 0 0 10px rgba(34,197,94,0.5); }
+.btn-tool   { background: #713f12; border-color: #eab308; }
+.btn-tool:hover   { box-shadow: 0 0 10px rgba(234,179,8,0.5); }
+.btn-danger { background: #7f1d1d; border-color: #ef4444; }
+.btn-danger:hover { box-shadow: 0 0 10px rgba(239,68,68,0.5); }
 
-    text-align:center;
-    margin:5px;
-    color:#fff;
-
+/* ============ Workspace ============ */
+.ws-wrap {
+  flex: 1; padding: 6px; min-height: 0; position: relative;
+}
+#workspace {
+  position: relative;
+  width: 100%; height: 100%;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    #182030;
+  background-size: 30px 30px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  overflow: hidden;
+  touch-action: none;
 }
 
+#wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#wires line { pointer-events: stroke; cursor: pointer; }
+#wires line:hover { stroke: #f66 !important; }
 
-
-/* نوار ابزار */
-
-.toolbar{
-
-    height:70px;
-    display:flex;
-    justify-content:center;
-    gap:15px;
-
+/* ============ Status badge ============ */
+.status-badge {
+  position: absolute;
+  bottom: 10px; right: 10px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px; font-weight: bold;
+  pointer-events: none;
+  z-index: 5;
+  transition: all 0.3s;
+}
+.status-badge.open {
+  background: rgba(239,68,68,0.9);
+  color: #fff;
+}
+.status-badge.closed {
+  background: rgba(34,197,94,0.9);
+  color: #fff;
 }
 
-
-
-button{
-
-    background:#00c6ff;
-    border:none;
-    padding:12px 20px;
-
-    border-radius:12px;
-
-    cursor:pointer;
-
-    font-size:16px;
-
-    color:white;
-
+/* ============ Wire hint ============ */
+.wire-hint {
+  position: absolute;
+  top: 10px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--blue);
+  color: #000;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px; font-weight: bold;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  pointer-events: none;
+  animation: pulse 1.5s infinite;
+  white-space: nowrap;
+}
+@keyframes pulse {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.06); }
 }
 
+/* ============ Component ============ */
+.component {
+  position: absolute;
+  width: var(--comp); height: var(--comp);
+  background: #2a3441;
+  border: 2px solid #4a566a;
+  border-radius: 14px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  font-size: 26px;
+  cursor: grab;
+  touch-action: none;
+  transition: border-color 0.15s, box-shadow 0.25s, background 0.25s;
+  z-index: 2;
+}
+.component.selected {
+  border-color: var(--blue);
+  box-shadow: 0 0 12px rgba(0,198,255,0.5);
+}
+.component .lb { font-size: 10px; margin-top: 1px; color: #cce; }
+.component .val { font-size: 10px; color: #7ce; font-weight: bold; }
 
-
-button:hover{
-
-    background:#0099cc;
-
+.pin {
+  position: absolute;
+  width: var(--pin); height: var(--pin);
+  background: #ffc107;
+  border: 2px solid #000;
+  border-radius: 50%;
+  top: 50%; transform: translateY(-50%);
+  z-index: 3;
+  touch-action: none;
+  transition: background 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.pin.left { left: calc(var(--pin) / -2 - 1px); }
+.pin.right { right: calc(var(--pin) / -2 - 1px); }
+.pin::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  pointer-events: auto;
+}
+.pin:hover, .pin.hot {
+  background: #fff;
+  box-shadow: 0 0 14px #ffc107, 0 0 4px #fff;
+}
+.pin.hot { animation: pinPulse 0.8s infinite; }
+@keyframes pinPulse {
+  0%, 100% { box-shadow: 0 0 14px #ffc107, 0 0 4px #fff; }
+  50% { box-shadow: 0 0 24px #ffc107, 0 0 8px #fff; }
 }
 
+/* ============ Info bar ============ */
+.info {
+  display: flex; gap: 6px;
+  padding: 8px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  overflow-x: auto;
+  font-size: 12px;
+  flex-shrink: 0;
+  min-height: 52px;
+  align-items: center;
+}
+.info::-webkit-scrollbar { height: 3px; }
+.info::-webkit-scrollbar-thumb { background: #3b4a60; border-radius: 2px; }
 
-
-/* میز آزمایشگاه */
-
-#workspace{
-
-    position:relative;
-
-    width:100%;
-    height:70%;
-
-    background:
-
-    linear-gradient(
-    90deg,
-    rgba(255,255,255,.05) 1px,
-    transparent 1px),
-
-    linear-gradient(
-    rgba(255,255,255,.05) 1px,
-    transparent 1px),
-
-    #252525;
-
-
-    background-size:40px 40px;
-
-
-    border-radius:20px;
-
-    border:4px solid #555;
-
-    overflow:hidden;
-
+.chip {
+  background: #26303f;
+  padding: 6px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px;
+}
+.chip .k { color: #889; }
+.chip .v { color: #0ff; font-weight: bold; font-family: 'Courier New', monospace; }
+.chip.selected { background: #1a3050; border: 1px solid var(--blue); }
+.chip button {
+  background: #3b82f6; color: #fff; border: none;
+  padding: 3px 8px; border-radius: 5px;
+  font-size: 11px; cursor: pointer;
+}
+.chip button.red { background: #c33; }
+.chip input {
+  width: 50px; padding: 3px 5px;
+  background: #0e141c; color: #0ff;
+  border: 1px solid var(--line); border-radius: 4px;
+  font-size: 11px; font-family: 'Courier New', monospace;
+  text-align: center;
 }
 
-
-
-/* سیم ها */
-
-#wires{
-
-    position:absolute;
-
-    width:100%;
-    height:100%;
-
-    pointer-events:none;
-
+/* ============ Modal ============ */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; z-index: 100;
+  animation: fadeIn 0.2s;
 }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-
-
-/* قطعات */
-
-.component{
-
-    position:absolute;
-
-    width:90px;
-    height:90px;
-
-    border-radius:20px;
-
-    background:#333;
-
-    display:flex;
-
-    flex-direction:column;
-
-    justify-content:center;
-
-    align-items:center;
-
-
-    cursor:grab;
-
-    user-select:none;
-
-    border:3px solid #777;
-
-    font-size:35px;
-
-
+.modal {
+  background: #1a2230;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  width: 100%; max-width: 400px;
+  max-height: 85vh; overflow-y: auto;
 }
-
-
-
-.component span{
-
-    font-size:13px;
-
-    margin-top:5px;
-
+.modal h2 {
+  margin: 0 0 14px;
+  font-size: 16px; color: var(--blue);
+  display: flex; justify-content: space-between; align-items: center;
 }
-
-
-
-/* نقطه اتصال */
-
-.pin{
-
-    width:14px;
-    height:14px;
-
-    background:#ffcc00;
-
-    border-radius:50%;
-
-    position:absolute;
-
-    border:2px solid black;
-
+.modal h2 .x {
+  background: none; border: none;
+  color: #889; font-size: 22px; cursor: pointer; padding: 0;
 }
-
-
-
-.pin.left{
-
-    left:-8px;
-
-    top:38px;
-
+.modal p.help { margin: 0 0 14px; font-size: 12px; color: #889; line-height: 1.7; }
+.modal ol { padding-right: 20px; margin: 0 0 14px; line-height: 1.9; font-size: 13px; }
+.modal label { display: block; margin: 10px 0 5px; font-size: 12px; color: #9ab; }
+.modal input {
+  width: 100%; padding: 11px;
+  background: #0e141c; color: #fff;
+  border: 2px solid var(--line); border-radius: 8px;
+  font-size: 15px; font-family: Tahoma;
 }
-
-
-
-.pin.right{
-
-    right:-8px;
-
-    top:38px;
-
+.modal input:focus { outline: none; border-color: var(--blue); }
+.modal .result {
+  margin-top: 14px; padding: 12px;
+  background: #0e141c; border: 2px solid var(--line);
+  border-radius: 8px; text-align: center;
+  font-size: 15px; color: #0ff;
+  font-family: 'Courier New', monospace; font-weight: bold;
+  min-height: 46px;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 4px;
 }
-
-
-
-/* قطعات */
-
-.battery{
-
-    left:120px;
-    top:280px;
-
+.modal .result small {
+  color: #889; font-size: 11px;
+  font-family: Tahoma; font-weight: normal;
 }
-
-
-.lamp{
-
-    left:720px;
-    top:280px;
-
+.modal .big-btn {
+  width: 100%; margin-top: 14px;
+  padding: 12px; border: none;
+  background: var(--blue); color: #000;
+  border-radius: 10px; font-weight: bold;
+  font-size: 14px; cursor: pointer;
 }
+.modal .big-btn:active { transform: scale(0.97); }
 
-
-.switch{
-
-    left:350px;
-    top:280px;
-
-}
-
-
-.resistor{
-
-    left:520px;
-    top:280px;
-
-}
-
-
-
-
-/* اطلاعات */
-
-.panel{
-
-    margin-top:15px;
-
-    display:flex;
-
-    justify-content:center;
-
-    gap:30px;
-
-
-}
-
-
-.box{
-
-    background:#111;
-
-    padding:15px 25px;
-
-    border-radius:15px;
-
-}
-.guide{
-
-position:absolute;
-
-right:20px;
-
-top:100px;
-
-
-width:250px;
-
-
-background:#111;
-
-border:2px solid #00c6ff;
-
-
-border-radius:15px;
-
-
-padding:15px;
-
-
-font-size:14px;
-
-
-line-height:1.8;
-
-
-}
-
-
-.guide h3{
-
-text-align:center;
-
-color:#00c6ff;
-
-}
-        .home-btn{
-    position:fixed;
-    top:15px;
-    left:0;
-    z-index:9999;
-
-    padding:12px 25px;
-    background:linear-gradient(135deg,#00d2ff,#0066ff);
-    color:white;
-    text-decoration:none;
-    font-weight:bold;
-    border-radius:0 15px 15px 0;
-
-    box-shadow:0 0 15px rgba(0,210,255,.5);
-    transition:.3s;
-}
-
-.home-btn:hover{
-    padding-right:35px;
-    box-shadow:0 0 25px rgba(0,210,255,.9);
-}
-
+/* Flow dots */
+.flow-dot { pointer-events: none; }
 </style>
-
-
 </head>
-
-
 <body>
 
+<div class="app">
 
-<div class="lab">
+  <header>
+    <h1>⚡ آزمایشگاه مدار الکتریکی</h1>
+    <div class="header-btns">
+      <button class="header-btn" id="helpBtn">❓</button>
+      <a href="../index.html" class="header-btn">🏠</a>
+    </div>
+  </header>
 
+  <!-- قطعات -->
+  <div class="palette-section">
+    <div class="section-title">قطعات</div>
+    <div class="btn-group" id="compPalette"></div>
+  </div>
 
-<h1>
-⚡ آزمایشگاه مدار الکتریکی دیجیتال
-</h1>
+  <!-- اقدامات -->
+  <div class="palette-section secondary">
+    <div class="section-title">اقدامات</div>
+    <div class="btn-group">
+      <button class="btn-item btn-preset" id="btnSeries">
+        <span class="ic">📏</span><span class="lb">مدار سری</span>
+      </button>
+      <button class="btn-item btn-preset" id="btnParallel">
+        <span class="ic">📐</span><span class="lb">مدار موازی</span>
+      </button>
+      <button class="btn-item btn-tool" id="btnOhm">
+        <span class="ic">🧮</span><span class="lb">قانون اهم</span>
+      </button>
+      <button class="btn-item btn-danger" id="btnClear">
+        <span class="ic">🧹</span><span class="lb">پاک کردن</span>
+      </button>
+    </div>
+  </div>
 
+  <!-- بوم -->
+  <div class="ws-wrap">
+    <div id="workspace">
+      <div class="status-badge open" id="statusBadge">مدار باز است</div>
+      <div class="wire-hint" id="wireHint" style="display:none">
+        🎯 حالا پین دوم را انتخاب کن
+      </div>
+      <svg id="wires" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </div>
 
-<div class="toolbar">
-
-<button onclick="selectTool('wire')">
-🔌 سیم
-</button>
-
-
-<button onclick="toggleSwitch()">
-🔘 کلید
-</button>
-
-
-</div>
-
-
-
-<div id="workspace">
-
-
-<svg id="wires">
-
-</svg>
-
-
-
-<div class="component battery" id="battery">
-
-🔋
-
-<span>باتری</span>
-
-
-<div class="pin left"></div>
-<div class="pin right"></div>
-
-
-</div>
-
-
-
-<div class="component lamp" id="lamp">
-
-💡
-
-<span>لامپ</span>
-
-
-<div class="pin left"></div>
-<div class="pin right"></div>
-
+  <!-- اطلاعات -->
+  <div class="info" id="info"></div>
 
 </div>
-
-
-
-
-<div class="component switch" id="switch">
-
-🔘
-
-<span>کلید</span>
-
-
-<div class="pin left"></div>
-<div class="pin right"></div>
-
-
-</div>
-
-
-
-
-
-<div class="component resistor" id="resistor">
-
-〰️
-
-<span>مقاومت</span>
-
-
-<div class="pin left"></div>
-<div class="pin right"></div>
-
-
-</div>
-
-
-
-
-</div>
-
-<div class="guide">
-
-<h3>📘 راهنما</h3>
-
-<p>
-1- قطعات را با موس جابه‌جا کنید.
-</p>
-
-<p>
-2- روی دکمه 🔌 سیم کلیک کنید.
-</p>
-
-<p>
-3- از نقطه زرد یک قطعه کلیک کنید و به نقطه زرد قطعه دیگر بکشید.
-</p>
-
-<p>
-4- برای روشن شدن لامپ باید مدار بسته باشد.
-</p>
-
-<p>
-5- با دکمه 🔘 کلید را باز و بسته کنید.
-</p>
-
-
-</div>
-
-<div class="panel">
-
-
-<div class="box">
-
-ولتاژ:
-<span id="voltage">
-0
-</span>
-V
-
-</div>
-
-
-<div class="box">
-
-جریان:
-<span id="current">
-0
-</span>
-A
-
-</div>
-
-
-
-<div class="box">
-
-مقاومت:
-<span id="resistance">
-0
-</span>
-Ω
-
-</div>
-
-
-
-</div>
-
-
-
-</div>
-<div style="text-align:center;margin-top:15px;">
-    <a href="../index.html" class="home-btn">
-        بازگشت به صفحه اصلی
-    </a>
-</div>
-
 
 <script>
-
-
-let workspace = document.getElementById("workspace");
-let svg = document.getElementById("wires");
-
-let selectedTool = null;
-
-let connections = [];
-
-let dragging = null;
-let offsetX = 0;
-let offsetY = 0;
-
-
-// انتخاب ابزار سیم
-
-function selectTool(tool){
-
-    selectedTool = tool;
-
-    workspace.style.cursor="crosshair";
-
-}
-
-
-
-// حرکت دادن قطعات
-document.querySelectorAll(".component").forEach(part=>{
-
-part.addEventListener("mousedown",e=>{
-
-
-if(selectedTool==="wire")
-return;
-
-
-let rect = part.getBoundingClientRect();
-
-
-dragging = part;
-
-
-offsetX = e.clientX - rect.left;
-offsetY = e.clientY - rect.top;
-
-
-part.style.cursor="grabbing";
-
-
-});
-
-
-});
-
-
-
-document.addEventListener("mousemove",e=>{
-
-
-if(dragging){
-
-
-let rect =
-workspace.getBoundingClientRect();
-
-
-let area =
-workspace.getBoundingClientRect();
-
-
-let x =
-e.clientX - area.left - offsetX;
-
-
-let y =
-e.clientY - area.top - offsetY;
-
-
-dragging.style.left=x+"px";
-
-dragging.style.top=y+"px";
-
-
-
-}
-
-
-
-});
-
-
-
-
-document.addEventListener("mouseup",()=>{
-
-
-if(dragging){
-
-dragging.style.cursor="grab";
-
-}
-
-
-dragging=null;
-
-
-});
-
-
-
-// ---- نسخه لمسی (گوشی) جابجایی قطعات ----
-
-document.querySelectorAll(".component").forEach(part=>{
-
-part.addEventListener("touchstart",e=>{
-
-if(selectedTool==="wire")
-return;
-
-if(e.touches.length!==1)
-return;
-
-let touch=e.touches[0];
-let rect=part.getBoundingClientRect();
-
-dragging=part;
-
-offsetX=touch.clientX-rect.left;
-offsetY=touch.clientY-rect.top;
-
-part.style.cursor="grabbing";
-
-},{passive:true});
-
-});
-
-
-
-document.addEventListener("touchmove",e=>{
-
-if(dragging && e.touches.length===1){
-
-e.preventDefault();
-
-let touch=e.touches[0];
-
-let area=
-workspace.getBoundingClientRect();
-
-let x=
-touch.clientX-area.left-offsetX;
-
-let y=
-touch.clientY-area.top-offsetY;
-
-dragging.style.left=x+"px";
-dragging.style.top=y+"px";
-
-}
-
-},{passive:false});
-
-
-
-document.addEventListener("touchend",()=>{
-
-if(dragging){
-
-dragging.style.cursor="grab";
-
-}
-
-dragging=null;
-
-});
-
-
-
-
-
-// -------------------------
-// سیستم کشیدن سیم
-// -------------------------
-
-
-let startPin=null;
-
-let drawingWire=false;
-let tempLine=null;
-
-
-
-workspace.addEventListener("mousedown",e=>{
-
-
-if(selectedTool!=="wire")
-return;
-
-
-if(e.target.classList.contains("pin")){
-
-
-startPin=e.target;
-
-drawingWire=true;
-
-
-tempLine=document.createElementNS(
-"http://www.w3.org/2000/svg",
-"line"
-);
-
-
-let p=getPinPosition(startPin);
-
-
-tempLine.setAttribute("x1",p.x);
-tempLine.setAttribute("y1",p.y);
-
-tempLine.setAttribute("x2",p.x);
-tempLine.setAttribute("y2",p.y);
-
-
-tempLine.setAttribute(
-"stroke",
-"#aaa"
-);
-
-
-tempLine.setAttribute(
-"stroke-width",
-"5"
-);
-
-
-svg.appendChild(tempLine);
-
-
-}
-
-});
-
-
-
-workspace.addEventListener("mousemove",e=>{
-
-
-if(!drawingWire)
-return;
-
-
-let rect =
-workspace.getBoundingClientRect();
-
-
-tempLine.setAttribute(
-"x2",
-e.clientX-rect.left
-);
-
-
-tempLine.setAttribute(
-"y2",
-e.clientY-rect.top
-);
-
-
-});
-
-
-
-workspace.addEventListener("mouseup",e=>{
-
-
-if(!drawingWire)
-return;
-
-
-
-if(
-e.target.classList.contains("pin") &&
-e.target!==startPin
-){
-
-
-tempLine.remove();
-
-
-createWire(
-startPin,
-e.target
-);
-
-
-}
-else{
-
-
-tempLine.remove();
-
-}
-
-
-drawingWire=false;
-startPin=null;
-
-
-});
-
-
-
-// ---- نسخه لمسی (گوشی) کشیدن سیم ----
-
-workspace.addEventListener("touchstart",e=>{
-
-if(selectedTool!=="wire")
-return;
-
-if(e.touches.length!==1)
-return;
-
-let touch=e.touches[0];
-
-let target=
-document.elementFromPoint(touch.clientX,touch.clientY);
-
-if(target && target.classList.contains("pin")){
-
-startPin=target;
-
-drawingWire=true;
-
-tempLine=document.createElementNS(
-"http://www.w3.org/2000/svg",
-"line"
-);
-
-let p=getPinPosition(startPin);
-
-tempLine.setAttribute("x1",p.x);
-tempLine.setAttribute("y1",p.y);
-
-tempLine.setAttribute("x2",p.x);
-tempLine.setAttribute("y2",p.y);
-
-tempLine.setAttribute("stroke","#aaa");
-tempLine.setAttribute("stroke-width","5");
-
-svg.appendChild(tempLine);
-
-}
-
-},{passive:true});
-
-
-
-workspace.addEventListener("touchmove",e=>{
-
-if(!drawingWire)
-return;
-
-e.preventDefault();
-
-let touch=e.touches[0];
-
-let rect=
-workspace.getBoundingClientRect();
-
-tempLine.setAttribute(
-"x2",
-touch.clientX-rect.left
-);
-
-tempLine.setAttribute(
-"y2",
-touch.clientY-rect.top
-);
-
-},{passive:false});
-
-
-
-workspace.addEventListener("touchend",e=>{
-
-if(!drawingWire)
-return;
-
-let touch=e.changedTouches[0];
-
-let target=
-document.elementFromPoint(touch.clientX,touch.clientY);
-
-if(
-target &&
-target.classList.contains("pin") &&
-target!==startPin
-){
-
-tempLine.remove();
-
-createWire(
-startPin,
-target
-);
-
-}
-else{
-
-tempLine.remove();
-
-}
-
-
-drawingWire=false;
-startPin=null;
-
-});
-
-
-
-
-
-
-
-function createWire(a,b){
-
-
-
-let line =
-document.createElementNS(
-"http://www.w3.org/2000/svg",
-"line"
-);
-
-
-
-let p1 =
-getPinPosition(a);
-
-
-let p2 =
-getPinPosition(b);
-
-
-
-line.setAttribute("x1",p1.x);
-line.setAttribute("y1",p1.y);
-
-
-line.setAttribute("x2",p2.x);
-line.setAttribute("y2",p2.y);
-
-
-
-line.setAttribute(
-"stroke",
-"#ddd"
-);
-
-
-line.setAttribute(
-"stroke-width",
-"5"
-);
-
-
-
-line.dataset.a =
-a.parentElement.id;
-
-
-line.dataset.b =
-b.parentElement.id;
-
-
-
-svg.appendChild(line);
-
-
-
-connections.push({
-
-a:a.parentElement.id,
-
-b:b.parentElement.id,
-
-line:line
-
-});
-
-
-
-checkCircuit();
-
-
-}
-
-
-
-
-function getPinPosition(pin){
-
-
-let r =
-pin.getBoundingClientRect();
-
-
-let w =
-workspace.getBoundingClientRect();
-
-
-
-return {
-
-x:r.left-w.left+r.width/2,
-
-y:r.top-w.top+r.height/2
-
+// ============================================================
+// DATA
+// ============================================================
+const TYPES = {
+  battery:  { icon:'🔋', name:'باتری',  unit:'V', val:9,  min:1, max:24,  step:1 },
+  lamp:     { icon:'💡', name:'لامپ',   unit:'Ω', val:10, min:1, max:100, step:1 },
+  switch:   { icon:'🔘', name:'کلید' },
+  resistor: { icon:'〰️', name:'مقاومت', unit:'Ω', val:10, min:1, max:100, step:1 },
 };
 
+// ============================================================
+// STATE
+// ============================================================
+const state = {
+  comps: [], wires: [], selectedId: null,
+  wirePin: null, tempLine: null, drag: null,
+  flowRaf: null, flowDots: [], result: null,
+};
+let compSeq = 0, wireSeq = 0;
 
-}
+// ============================================================
+// DOM
+// ============================================================
+const ws = document.getElementById('workspace');
+const svg = document.getElementById('wires');
+const infoEl = document.getElementById('info');
+const statusBadge = document.getElementById('statusBadge');
+const wireHint = document.getElementById('wireHint');
+const NS = 'http://www.w3.org/2000/svg';
 
+const compSize = () => {
+  const v = getComputedStyle(document.documentElement).getPropertyValue('--comp').trim();
+  return parseFloat(v) || 72;
+};
 
-
-
-// حذف سیم با کلیک روی آن
-
-svg.addEventListener("click",e=>{
-
-
-if(e.target.tagName==="line"){
-
-
-
-let index =
-connections.findIndex(
-x=>x.line===e.target
-);
-
-
-
-if(index!=-1){
-
-connections.splice(index,1);
-
-}
-
-
-
-e.target.remove();
-
-
-
-checkCircuit();
-
-
-}
-
-
+// ============================================================
+// PALETTE
+// ============================================================
+const COMPONENTS = [
+  { type:'battery', icon:'🔋', name:'باتری' },
+  { type:'lamp', icon:'💡', name:'لامپ' },
+  { type:'switch', icon:'🔘', name:'کلید' },
+  { type:'resistor', icon:'〰️', name:'مقاومت' },
+];
+const compPalette = document.getElementById('compPalette');
+COMPONENTS.forEach(c => {
+  const btn = document.createElement('button');
+  btn.className = 'btn-item btn-comp';
+  btn.innerHTML = `<span class="ic">${c.icon}</span><span class="lb">${c.name}</span>`;
+  btn.onclick = () => addComponent(c.type);
+  compPalette.appendChild(btn);
 });
 
-
-
-
-// بررسی وجود مسیر مدار
-
-
-function checkCircuit(){
-
-
-
-let graph={};
-
-
-
-connections.forEach(c=>{
-
-
-if(!graph[c.a])
-graph[c.a]=[];
-
-
-if(!graph[c.b])
-graph[c.b]=[];
-
-
-
-graph[c.a].push(c.b);
-
-graph[c.b].push(c.a);
-
-
-
-});
-
-
-
-let visited={};
-
-
-
-function search(node){
-
-
-
-if(node==="battery")
-return true;
-
-
-
-visited[node]=true;
-
-
-
-if(graph[node]){
-
-
-for(let next of graph[node]){
-
-
-if(!visited[next]){
-
-
-if(search(next))
-return true;
-
-
-}
-
-
-}
-
-
-
-}
-
-
-
-return false;
-
-
-
-}
-
-
-
-let result =
-search("battery");
-
-
-
-if(result){
-
-console.log("مدار بسته پیدا شد");
-
-
-}
-
-
-}
-
-// وضعیت کلید
-
-let switchOn = false;
-
-
-// روشن و خاموش کردن کلید
-
-function toggleSwitch(){
-
-    switchOn = !switchOn;
-
-
-    let sw =
-    document.getElementById("switch");
-
-
-    if(switchOn){
-
-        sw.style.background="#00aa55";
-        sw.innerHTML=
-        "🟢<span>کلید روشن</span>"+
-        '<div class="pin left"></div>'+
-        '<div class="pin right"></div>';
-
+// ============================================================
+// COMPONENTS
+// ============================================================
+function findSpot() {
+  const size = compSize();
+  const w = ws.clientWidth || 300;
+  const h = ws.clientHeight || 300;
+  if (state.comps.length === 0) {
+    return { x: (w - size) / 2, y: (h - size) / 2 };
+  }
+  for (let y = 15; y < h - size - 15; y += 25) {
+    for (let x = 15; x < w - size - 15; x += 25) {
+      const overlap = state.comps.some(c =>
+        !(x + size < c.x || c.x + size < x ||
+          y + size < c.y || c.y + size < y));
+      if (!overlap) return { x, y };
     }
-    else{
+  }
+  return { x: 15, y: 15 };
+}
 
-        sw.style.background="#333";
+function addComponent(type) {
+  const def = TYPES[type];
+  const id = 'c' + (++compSeq);
+  const spot = findSpot();
+  const comp = {
+    id, type,
+    x: spot.x, y: spot.y,
+    val: def.val ?? 0,
+    on: type === 'switch' ? true : undefined,
+    pins: [id + '-a', id + '-b'],
+  };
+  state.comps.push(comp);
+  buildEl(comp);
+  update();
+  return comp;
+}
 
-        sw.innerHTML=
-        "🔘<span>کلید خاموش</span>"+
-        '<div class="pin left"></div>'+
-        '<div class="pin right"></div>';
+function buildEl(comp) {
+  const def = TYPES[comp.type];
+  const el = document.createElement('div');
+  el.className = 'component';
+  el.dataset.id = comp.id;
+  el.style.left = comp.x + 'px';
+  el.style.top = comp.y + 'px';
+  el.innerHTML = `
+    <div class="ic">${def.icon}</div>
+    <div class="lb">${def.name}</div>
+    <div class="val"></div>
+    <div class="pin left" data-pin="${comp.pins[0]}"></div>
+    <div class="pin right" data-pin="${comp.pins[1]}"></div>
+  `;
+  ws.appendChild(el);
+  comp._el = el;
+  refreshComp(comp);
+}
 
+function refreshComp(comp) {
+  const el = comp._el;
+  if (!el) return;
+  const def = TYPES[comp.type];
+  const valEl = el.querySelector('.val');
+  const icEl = el.querySelector('.ic');
+  if (comp.type === 'switch') {
+    valEl.textContent = comp.on ? 'روشن' : 'خاموش';
+    valEl.style.color = comp.on ? '#4f4' : '#889';
+    icEl.textContent = comp.on ? '🟢' : '🔘';
+    el.style.borderColor = comp.on ? '#2a5' : '#4a566a';
+  } else if (def.unit) {
+    valEl.textContent = comp.val + ' ' + def.unit;
+  }
+}
+
+function removeComp(id) {
+  const idx = state.comps.findIndex(c => c.id === id);
+  if (idx < 0) return;
+  const comp = state.comps[idx];
+  state.wires = state.wires.filter(w => {
+    if (comp.pins.includes(w.a) || comp.pins.includes(w.b)) {
+      w._el?.remove();
+      return false;
     }
-
-
-    checkCircuit();
-
+    return true;
+  });
+  comp._el?.remove();
+  state.comps.splice(idx, 1);
+  if (state.selectedId === id) state.selectedId = null;
+  update();
 }
 
+// ============================================================
+// PINS & WIRES
+// ============================================================
+function pinPos(pinId) {
+  for (const c of state.comps) {
+    const i = c.pins.indexOf(pinId);
+    if (i < 0) continue;
+    const el = c._el;
+    return { x: c.x + (i === 0 ? 0 : el.offsetWidth), y: c.y + el.offsetHeight / 2 };
+  }
+  return null;
+}
 
+function drawWire(w) {
+  if (!w._el) return;
+  const p1 = pinPos(w.a), p2 = pinPos(w.b);
+  if (!p1 || !p2) return;
+  w._el.setAttribute('x1', p1.x); w._el.setAttribute('y1', p1.y);
+  w._el.setAttribute('x2', p2.x); w._el.setAttribute('y2', p2.y);
+}
 
+function redrawWires() { state.wires.forEach(drawWire); }
 
+function connectPins(a, b) {
+  if (a === b) return;
+  if (state.wires.some(w => (w.a === a && w.b === b) || (w.a === b && w.b === a))) return;
+  const w = { id: 'w' + (++wireSeq), a, b };
+  state.wires.push(w);
+  const line = document.createElementNS(NS, 'line');
+  line.setAttribute('stroke', '#7af');
+  line.setAttribute('stroke-width', '3.5');
+  line.setAttribute('stroke-linecap', 'round');
+  line.dataset.wireId = w.id;
+  svg.appendChild(line);
+  w._el = line;
+  drawWire(w);
+  update();
+}
 
-// بررسی کامل مدار
+function removeWire(id) {
+  const idx = state.wires.findIndex(w => w.id === id);
+  if (idx < 0) return;
+  state.wires[idx]._el?.remove();
+  state.wires.splice(idx, 1);
+  update();
+}
 
-function checkCircuit(){
+// ============================================================
+// INTERACTION
+// ============================================================
+ws.addEventListener('pointerdown', e => {
+  const tgt = e.target;
 
+  // Wire delete
+  if (tgt.tagName === 'line' && tgt.dataset.wireId) {
+    removeWire(tgt.dataset.wireId);
+    return;
+  }
 
-let graph={};
+  // Pin
+  if (tgt.classList?.contains('pin')) {
+    e.preventDefault();
+    const pinId = tgt.dataset.pin;
+    const compEl = tgt.closest('.component');
+    const comp = state.comps.find(c => c.id === compEl.dataset.id);
+    const rect = compEl.getBoundingClientRect();
+    state.drag = {
+      comp, el: compEl, pinId,
+      startX: e.clientX, startY: e.clientY,
+      offsetX: e.clientX - rect.left,
+      offsetY: e.clientY - rect.top,
+      moved: false,
+    };
+    return;
+  }
 
+  // Component body
+  const compEl = tgt.closest?.('.component');
+  if (compEl) {
+    const comp = state.comps.find(c => c.id === compEl.dataset.id);
+    if (!comp) return;
+    state.selectedId = comp.id;
+    refreshSelection();
+    if (state.wirePin) cancelWire();
+    e.preventDefault();
+    const rect = compEl.getBoundingClientRect();
+    state.drag = {
+      comp, el: compEl,
+      startX: e.clientX, startY: e.clientY,
+      offsetX: e.clientX - rect.left,
+      offsetY: e.clientY - rect.top,
+      moved: false,
+    };
+    return;
+  }
 
-
-connections.forEach(c=>{
-
-
-if(!graph[c.a])
-graph[c.a]=[];
-
-
-if(!graph[c.b])
-graph[c.b]=[];
-
-
-graph[c.a].push(c.b);
-
-graph[c.b].push(c.a);
-
-
-
+  // Empty
+  if (state.wirePin) cancelWire();
+  else { state.selectedId = null; refreshSelection(); }
 });
 
-
-
-// اگر کلید خاموش باشد مدار قطع است
-
-if(!switchOn){
-
-turnOffLamp();
-
-return;
-
-}
-
-
-
-let visited={};
-
-
-
-function find(node){
-
-
-if(node==="lamp")
-return true;
-
-
-visited[node]=true;
-
-
-
-if(graph[node]){
-
-
-for(let n of graph[node]){
-
-
-if(!visited[n]){
-
-
-if(find(n))
-return true;
-
-
-}
-
-
-}
-
-
-}
-
-
-
-return false;
-
-
-}
-
-
-
-let circuit =
-find("battery");
-
-
-
-if(circuit){
-
-
-turnOnLamp();
-
-
-}
-
-else{
-
-
-turnOffLamp();
-
-
-}
-
-
-
-}
-
-
-
-
-
-// روشن کردن لامپ
-
-
-function turnOnLamp(){
-
-
-let lamp =
-document.getElementById("lamp");
-
-
-lamp.style.background=
-"#ffcc00";
-
-
-lamp.style.boxShadow=
-"0 0 40px yellow";
-
-
-
-document.getElementById("voltage")
-.innerHTML="12";
-
-
-document.getElementById("resistance")
-.innerHTML="6";
-
-
-document.getElementById("current")
-.innerHTML="2";
-
-
-
-startElectricFlow();
-
-
-}
-
-
-
-
-// خاموش کردن لامپ
-
-
-function turnOffLamp(){
-
-
-let lamp =
-document.getElementById("lamp");
-
-
-lamp.style.background="#333";
-
-
-lamp.style.boxShadow="none";
-
-
-
-document.getElementById("voltage")
-.innerHTML="0";
-
-
-document.getElementById("current")
-.innerHTML="0";
-
-
-stopElectricFlow();
-
-
-
-}
-
-
-
-
-
-// ------------------------
-// حرکت ذرات برق
-// ------------------------
-
-
-let particles=[];
-
-let flowTimer;
-
-
-
-function startElectricFlow(){
-
-
-
-stopElectricFlow();
-
-
-
-connections.forEach(c=>{
-
-
-let circle =
-document.createElementNS(
-"http://www.w3.org/2000/svg",
-"circle"
-);
-
-
-
-circle.setAttribute("r","6");
-
-
-circle.setAttribute(
-"fill",
-"#00ffff"
-);
-
-
-
-svg.appendChild(circle);
-
-
-
-particles.push({
-
-obj:circle,
-
-line:c.line,
-
-pos:0
-
+window.addEventListener('pointermove', e => {
+  const d = state.drag;
+  if (!d) return;
+  const dx = e.clientX - d.startX;
+  const dy = e.clientY - d.startY;
+  if (!d.moved && Math.hypot(dx, dy) > 8) {
+    d.moved = true;
+    if (d.pinId && state.wirePin === d.pinId) cancelWire();
+  }
+  if (d.moved) {
+    e.preventDefault();
+    const wsRect = ws.getBoundingClientRect();
+    const size = d.el.offsetWidth;
+    let x = e.clientX - wsRect.left - d.offsetX;
+    let y = e.clientY - wsRect.top - d.offsetY;
+    x = Math.max(0, Math.min(wsRect.width - size, x));
+    y = Math.max(0, Math.min(wsRect.height - size, y));
+    d.comp.x = x; d.comp.y = y;
+    d.el.style.left = x + 'px'; d.el.style.top = y + 'px';
+    redrawWires();
+  }
 });
 
-
+window.addEventListener('pointerup', e => {
+  const d = state.drag;
+  if (!d) return;
+  state.drag = null;
+  if (d.pinId && !d.moved) {
+    handlePinTap(d.pinId);
+  }
 });
 
-
-
-
-flowTimer =
-setInterval(()=>{
-
-
-particles.forEach(p=>{
-
-
-let line=p.line;
-
-
-
-let x1=
-Number(line.getAttribute("x1"));
-
-let y1=
-Number(line.getAttribute("y1"));
-
-
-let x2=
-Number(line.getAttribute("x2"));
-
-let y2=
-Number(line.getAttribute("y2"));
-
-
-
-p.pos+=0.02;
-
-
-if(p.pos>1)
-p.pos=0;
-
-
-
-let x=
-x1+(x2-x1)*p.pos;
-
-
-let y=
-y1+(y2-y1)*p.pos;
-
-
-
-p.obj.setAttribute("cx",x);
-
-p.obj.setAttribute("cy",y);
-
-
-
+window.addEventListener('pointercancel', () => {
+  state.drag = null;
+  cancelWire();
 });
 
-
-
-},30);
-
-
-
+function handlePinTap(pinId) {
+  if (!state.wirePin) {
+    state.wirePin = pinId;
+    document.querySelector(`.pin[data-pin="${pinId}"]`)?.classList.add('hot');
+    wireHint.style.display = 'block';
+  } else if (state.wirePin === pinId) {
+    cancelWire();
+  } else {
+    const a = state.wirePin;
+    cancelWire();
+    connectPins(a, pinId);
+  }
 }
 
-
-
-
-function stopElectricFlow(){
-
-
-clearInterval(flowTimer);
-
-
-particles.forEach(p=>{
-
-
-p.obj.remove();
-
-
-});
-
-
-particles=[];
-
-
+function cancelWire() {
+  state.wirePin = null;
+  document.querySelectorAll('.pin.hot').forEach(p => p.classList.remove('hot'));
+  wireHint.style.display = 'none';
 }
 
+function refreshSelection() {
+  document.querySelectorAll('.component').forEach(el => {
+    el.classList.toggle('selected', el.dataset.id === state.selectedId);
+  });
+  renderInfo();
+}
 
+// ============================================================
+// ANALYSIS (MNA)
+// ============================================================
+function analyze() {
+  const comps = state.comps;
+  const bats = comps.filter(c => c.type === 'battery');
+  if (bats.length === 0) return null;
 
+  const par = {};
+  const mk = id => { if (!(id in par)) par[id] = id; };
+  const fd = id => { if (par[id] !== id) par[id] = fd(par[id]); return par[id]; };
+  const un = (a, b) => { par[fd(a)] = fd(b); };
 
-// وقتی صفحه باز شد
+  comps.forEach(c => c.pins.forEach(mk));
+  state.wires.forEach(w => un(w.a, w.b));
+  comps.forEach(c => {
+    if (c.type === 'switch' && c.on) un(c.pins[0], c.pins[1]);
+  });
 
-console.log(
-"آزمایشگاه مدار آماده است"
-);
+  const rootNet = {};
+  const netPins = [];
+  comps.forEach(c => c.pins.forEach(p => {
+    const r = fd(p);
+    if (!(r in rootNet)) { rootNet[r] = netPins.length; netPins.push([]); }
+    netPins[rootNet[r]].push(p);
+  }));
 
+  const pinNet = {};
+  comps.forEach(c => c.pins.forEach(p => { pinNet[p] = rootNet[fd(p)]; }));
 
+  const ground = pinNet[bats[0].pins[1]];
+  if (pinNet[bats[0].pins[0]] === ground) return null;
+
+  const nodeIdx = {};
+  let n = 0;
+  netPins.forEach((_, i) => { if (i !== ground) nodeIdx[i] = n++; });
+
+  const vSources = bats.filter(b => pinNet[b.pins[0]] !== pinNet[b.pins[1]]);
+  const m = vSources.length;
+  const sz = n + m;
+  const A = Array.from({ length: sz }, () => new Array(sz).fill(0));
+  const b = new Array(sz).fill(0);
+
+  comps.forEach(c => {
+    const nA = pinNet[c.pins[0]], nB = pinNet[c.pins[1]];
+    if (nA === nB) return;
+    let R = null;
+    if (c.type === 'resistor' || c.type === 'lamp') R = c.val;
+    if (!(R > 0)) return;
+    const G = 1 / R;
+    const a = nodeIdx[nA], bb = nodeIdx[nB];
+    if (a !== undefined) A[a][a] += G;
+    if (bb !== undefined) A[bb][bb] += G;
+    if (a !== undefined && bb !== undefined) { A[a][bb] -= G; A[bb][a] -= G; }
+  });
+
+  vSources.forEach((v, k) => {
+    const nP = pinNet[v.pins[0]], nN = pinNet[v.pins[1]];
+    const row = n + k;
+    const aP = nodeIdx[nP], aN = nodeIdx[nN];
+    if (aP !== undefined) A[aP][row] = -1;
+    if (aN !== undefined) A[aN][row] = 1;
+    if (aP !== undefined) A[row][aP] = 1;
+    if (aN !== undefined) A[row][aN] = -1;
+    b[row] = v.val;
+  });
+
+  const x = gauss(A, b);
+  if (!x) return null;
+
+  const nodeV = {};
+  netPins.forEach((_, i) => {
+    nodeV[i] = (i === ground) ? 0 : (x[nodeIdx[i]] || 0);
+  });
+
+  const current = {};
+  comps.forEach(c => {
+    const vA = nodeV[pinNet[c.pins[0]]] || 0;
+    const vB = nodeV[pinNet[c.pins[1]]] || 0;
+    if (c.type === 'battery') {
+      const k = vSources.indexOf(c);
+      current[c.id] = k >= 0 ? Math.abs(x[n + k] || 0) : 0;
+    } else if (c.type === 'resistor' || c.type === 'lamp') {
+      current[c.id] = c.val > 0 ? (vA - vB) / c.val : 0;
+    } else current[c.id] = 0;
+  });
+
+  return { nodeV, current, pinNet, ground };
+}
+
+function gauss(A, b) {
+  const n = A.length;
+  if (n === 0) return [];
+  const M = A.map((row, i) => [...row, b[i]]);
+  for (let c = 0; c < n; c++) {
+    let p = c;
+    for (let r = c + 1; r < n; r++)
+      if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    if (Math.abs(M[p][c]) < 1e-12) return null;
+    if (p !== c) [M[c], M[p]] = [M[p], M[c]];
+    const pv = M[c][c];
+    for (let j = c; j <= n; j++) M[c][j] /= pv;
+    for (let r = 0; r < n; r++) {
+      if (r === c) continue;
+      const f = M[r][c];
+      if (f === 0) continue;
+      for (let j = c; j <= n; j++) M[r][j] -= f * M[c][j];
+    }
+  }
+  return M.map(r => r[n]);
+}
+
+// ============================================================
+// UPDATE
+// ============================================================
+function update() {
+  state.result = analyze();
+  updateLamps();
+  animateFlow();
+  updateStatus();
+  renderInfo();
+}
+
+function updateStatus() {
+  if (state.result) {
+    statusBadge.textContent = '✅ مدار بسته';
+    statusBadge.className = 'status-badge closed';
+  } else {
+    statusBadge.textContent = '❌ مدار باز است';
+    statusBadge.className = 'status-badge open';
+  }
+}
+
+function updateLamps() {
+  state.comps.forEach(c => {
+    if (c.type !== 'lamp') return;
+    const I = Math.abs(state.result?.current[c.id] || 0);
+    const el = c._el;
+    if (!el) return;
+    if (I > 0.02) {
+      const b = Math.min(1, I / 0.8);
+      el.style.background = `rgb(255, ${Math.round(190 + 55 * b)}, ${Math.round(30 * b)})`;
+      el.style.boxShadow = `0 0 ${Math.round(25 * b)}px rgba(255,220,0,${0.9 * b})`;
+    } else {
+      el.style.background = '#2a3441';
+      el.style.boxShadow = 'none';
+    }
+  });
+}
+
+function animateFlow() {
+  stopFlow();
+  if (!state.result) return;
+  const { pinNet, nodeV } = state.result;
+  state.wires.forEach(w => {
+    const nA = pinNet[w.a], nB = pinNet[w.b];
+    if (nA === nB) return;
+    const vA = nodeV[nA] || 0, vB = nodeV[nB] || 0;
+    if (Math.abs(vA - vB) < 0.05) return;
+    const fwd = vA > vB;
+    const from = fwd ? pinPos(w.a) : pinPos(w.b);
+    const to = fwd ? pinPos(w.b) : pinPos(w.a);
+    if (!from || !to) return;
+    const dot = document.createElementNS(NS, 'circle');
+    dot.setAttribute('r', '3.5');
+    dot.setAttribute('fill', '#0ff');
+    dot.setAttribute('class', 'flow-dot');
+    svg.appendChild(dot);
+    state.flowDots.push({ el: dot, from, to, t: Math.random(), speed: 0.015 });
+  });
+  if (state.flowDots.length === 0) return;
+  const tick = () => {
+    state.flowDots.forEach(d => {
+      d.t += d.speed;
+      if (d.t > 1) d.t -= 1;
+      d.el.setAttribute('cx', d.from.x + (d.to.x - d.from.x) * d.t);
+      d.el.setAttribute('cy', d.from.y + (d.to.y - d.from.y) * d.t);
+    });
+    state.flowRaf = requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+function stopFlow() {
+  if (state.flowRaf) { cancelAnimationFrame(state.flowRaf); state.flowRaf = null; }
+  state.flowDots.forEach(d => d.el.remove());
+  state.flowDots = [];
+}
+
+// ============================================================
+// INFO BAR
+// ============================================================
+function renderInfo() {
+  const sel = state.comps.find(c => c.id === state.selectedId);
+  let html = '';
+
+  // Circuit values (if closed)
+  if (state.result) {
+    const bat = state.comps.find(c => c.type === 'battery');
+    const V = bat.val;
+    const I = Math.abs(state.result.current[bat.id] || 0);
+    const Req = I > 1e-6 ? V / I : Infinity;
+    html += `<div class="chip"><span class="k">V:</span><span class="v">${V}</span>V</div>`;
+    html += `<div class="chip"><span class="k">I:</span><span class="v">${fmt(I)}</span>A</div>`;
+    if (isFinite(Req)) html += `<div class="chip"><span class="k">R:</span><span class="v">${fmt(Req)}</span>Ω</div>`;
+  }
+
+  // Selected component
+  if (sel) {
+    const def = TYPES[sel.type];
+    html += `<div class="chip selected">`;
+    html += `<span class="k">${def.icon} ${def.name}:</span>`;
+    if (sel.type === 'switch') {
+      html += `<button onclick="toggleSw('${sel.id}')">${sel.on ? 'خاموش' : 'روشن'}</button>`;
+    } else if (def.unit) {
+      html += `<input type="number" min="${def.min}" max="${def.max}" step="${def.step}"
+               value="${sel.val}" onchange="setVal('${sel.id}', this.value)"> ${def.unit}`;
+    }
+    html += `<button class="red" onclick="delComp('${sel.id}')">حذف</button>`;
+    html += `</div>`;
+  }
+
+  if (!html) {
+    html = `<div class="chip" style="color:#889">
+      💡 روی پین زرد یک قطعه بزن، بعد پین زرد قطعه‌ی دیگر را بزن تا سیم بکشی
+    </div>`;
+  }
+
+  infoEl.innerHTML = html;
+}
+
+function fmt(v) {
+  if (!isFinite(v)) return '∞';
+  if (v === 0) return '0';
+  if (v < 0.01) return (v * 1000).toFixed(2) + 'm';
+  if (v >= 1000) return (v / 1000).toFixed(2) + 'k';
+  return v.toFixed(2);
+}
+
+window.toggleSw = id => {
+  const c = state.comps.find(x => x.id === id);
+  if (!c || c.type !== 'switch') return;
+  c.on = !c.on;
+  refreshComp(c);
+  update();
+};
+
+window.setVal = (id, v) => {
+  const c = state.comps.find(x => x.id === id);
+  if (!c) return;
+  const n = parseFloat(v);
+  if (!isFinite(n) || n <= 0) return;
+  c.val = n;
+  refreshComp(c);
+  update();
+};
+
+window.delComp = removeComp;
+
+// ============================================================
+// PRESETS
+// ============================================================
+function clearAll() {
+  state.comps.forEach(c => c._el?.remove());
+  state.wires.forEach(w => w._el?.remove());
+  state.comps = []; state.wires = [];
+  state.selectedId = null;
+  cancelWire();
+  stopFlow();
+  update();
+}
+
+function buildSeries() {
+  clearAll();
+  const w = ws.clientWidth || 360;
+  const h = ws.clientHeight || 400;
+  const size = compSize();
+  const y = Math.max(20, h / 2 - size / 2);
+
+  const bat = addComponent('battery'); bat.x = 10; bat.y = y;
+  const res = addComponent('resistor'); res.x = Math.max(10, w * 0.30); res.y = y;
+  const lamp = addComponent('lamp'); lamp.x = Math.max(10, w * 0.55); lamp.y = y;
+  const sw = addComponent('switch'); sw.x = Math.max(10, w * 0.80); sw.y = y;
+
+  [bat, res, lamp, sw].forEach(c => {
+    c._el.style.left = c.x + 'px';
+    c._el.style.top = c.y + 'px';
+  });
+
+  direct(bat.pins[0], res.pins[0]);
+  direct(res.pins[1], lamp.pins[0]);
+  direct(lamp.pins[1], sw.pins[0]);
+  direct(sw.pins[1], bat.pins[1]);
+  sw.on = true;
+  refreshComp(sw);
+  update();
+}
+
+function buildParallel() {
+  clearAll();
+  const w = ws.clientWidth || 360;
+  const h = ws.clientHeight || 400;
+  const size = compSize();
+  const yMid = Math.max(20, h / 2 - size / 2);
+  const gap = size + 25;
+
+  const bat = addComponent('battery'); bat.x = 10; bat.y = yMid;
+  const lamp1 = addComponent('lamp'); lamp1.x = Math.max(10, w * 0.42); lamp1.y = Math.max(10, yMid - gap);
+  const lamp2 = addComponent('lamp'); lamp2.x = Math.max(10, w * 0.42); lamp2.y = Math.min(h - size - 10, yMid + gap);
+  const res = addComponent('resistor'); res.x = Math.max(10, w * 0.72); res.y = yMid;
+
+  [bat, lamp1, lamp2, res].forEach(c => {
+    c._el.style.left = c.x + 'px';
+    c._el.style.top = c.y + 'px';
+  });
+
+  direct(bat.pins[0], lamp1.pins[0]);
+  direct(lamp1.pins[1], res.pins[0]);
+  direct(bat.pins[0], lamp2.pins[0]);
+  direct(lamp2.pins[1], res.pins[0]);
+  direct(res.pins[1], bat.pins[1]);
+  update();
+}
+
+function direct(a, b) {
+  state.wirePin = a;
+  state.tempLine = null;
+  connectPins(a, b);
+  state.wirePin = null;
+}
+
+// ============================================================
+// BUTTON HANDLERS
+// ============================================================
+document.getElementById('btnSeries').onclick = buildSeries;
+document.getElementById('btnParallel').onclick = buildParallel;
+document.getElementById('btnOhm').onclick = openOhm;
+document.getElementById('btnClear').onclick = () => {
+  if (confirm('همه چیز پاک شود؟')) clearAll();
+};
+document.getElementById('helpBtn').onclick = openHelp;
+
+// ============================================================
+// OHM CALCULATOR
+// ============================================================
+function openOhm() {
+  const ov = document.createElement('div');
+  ov.className = 'overlay';
+  ov.innerHTML = `
+    <div class="modal">
+      <h2>🧮 قانون اهم <button class="x">×</button></h2>
+      <p class="help">
+        دو کادر را پر کن، کادر سوم خودش حساب می‌شود.<br>
+        فرمول: <b>V = I × R</b>
+      </p>
+      <label>ولتاژ (ولت)</label>
+      <input type="number" id="oV" placeholder="مثلاً 9" inputmode="decimal">
+      <label>جریان (آمپر)</label>
+      <input type="number" id="oI" placeholder="مثلاً 0.9" inputmode="decimal" step="any">
+      <label>مقاومت (اهم)</label>
+      <input type="number" id="oR" placeholder="مثلاً 10" inputmode="decimal" step="any">
+      <button class="big-btn" id="oCalc">محاسبه</button>
+      <div class="result" id="oResult">دو کادر را پر کن</div>
+    </div>
+  `;
+  document.body.appendChild(ov);
+  ov.querySelector('.x').onclick = () => ov.remove();
+  ov.addEventListener('click', e => { if (e.target === ov) ov.remove(); });
+  const V = ov.querySelector('#oV'), I = ov.querySelector('#oI'), R = ov.querySelector('#oR');
+  const out = ov.querySelector('#oResult');
+  ov.querySelector('#oCalc').onclick = () => {
+    let v = parseFloat(V.value), i = parseFloat(I.value), r = parseFloat(R.value);
+    const hasV = isFinite(v) && v > 0, hasI = isFinite(i) && i > 0, hasR = isFinite(r) && r > 0;
+    if ([hasV, hasI, hasR].filter(Boolean).length < 2) {
+      out.innerHTML = 'حداقل دو مقدار را وارد کن'; return;
+    }
+    if (!hasV) v = i * r;
+    else if (!hasI) i = v / r;
+    else if (!hasR) r = v / i;
+    out.innerHTML = `V = ${v.toFixed(2)} V &nbsp;|&nbsp; I = ${i.toFixed(3)} A &nbsp;|&nbsp; R = ${r.toFixed(2)} Ω
+      <small>توان مصرفی: ${(v * i).toFixed(2)} وات</small>`;
+  };
+}
+
+// ============================================================
+// HELP
+// ============================================================
+function openHelp() {
+  const ov = document.createElement('div');
+  ov.className = 'overlay';
+  ov.innerHTML = `
+    <div class="modal">
+      <h2>❓ راهنما <button class="x">×</button></h2>
+      <ol>
+        <li>از نوار «قطعات» هر قطعه را که می‌خواهی انتخاب کن تا روی بوم بیاید.</li>
+        <li>برای جابه‌جایی، قطعه را با انگشت بکش.</li>
+        <li>برای کشیدن سیم: روی پین زرد یکی بزن، بعد روی پین زرد دیگری بزن.</li>
+        <li>برای حذف سیم، روی خودش بزن.</li>
+        <li>برای روشن/خاموش کردن کلید، روی آن بزن و از نوار پایین استفاده کن.</li>
+        <li>مدار بسته = لامپ روشن. مدار باز = لامپ خاموش.</li>
+      </ol>
+      <p class="help">💡 دکمه‌های «مدار سری» و «مدار موازی» یک مدار آماده می‌سازند.</p>
+    </div>
+  `;
+  document.body.appendChild(ov);
+  ov.querySelector('.x').onclick = () => ov.remove();
+  ov.addEventListener('click', e => { if (e.target === ov) ov.remove(); });
+}
+
+// ============================================================
+// INIT
+// ============================================================
+window.addEventListener('load', () => setTimeout(buildSeries, 60));
+window.addEventListener('resize', redrawWires);
 </script>
-
 
 <script src="MusicPlayer.js"></script>
 </body>
-
 </html>
