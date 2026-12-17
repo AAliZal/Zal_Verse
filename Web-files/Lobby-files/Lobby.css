@@ -907,3 +907,8 @@ button:focus, input:focus { outline: 2px solid var(--accent); outline-offset: 2p
     object-fit: contain;
     pointer-events: none; /* جلوگیری از اختلال در چرخش */
 }
+
+
+.card[href*="Badan.html"] {
+    border-bottom: 5px solid #e0c67d !important;
+}
