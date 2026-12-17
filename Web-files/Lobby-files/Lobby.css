@@ -423,43 +423,45 @@ body[data-theme="dark"] .category-btn.active,
 .card h3 { margin: 10px 0; font-size: 22px; }
 .card p { margin: 0; font-size: 14px; line-height: 1.6; color: #86868b; }
 
-/* رنگ‌های پایین کارت‌ها */
-.card:nth-child(1) { border-bottom: 5px solid #7fade2; }
-.card:nth-child(2) { border-bottom: 5px solid #804996; }
-.card:nth-child(3) { border-bottom: 5px solid #c587c2; }
-.card:nth-child(4) { border-bottom: 5px solid #acab85; }
-.card:nth-child(5) { border-bottom: 5px solid #3498DB; }
-.card:nth-child(6) { border-bottom: 5px solid #d12d2d; }
-.card:nth-child(7) { border-bottom: 5px solid #6dc739; }
-.card:nth-child(8) { border-bottom: 5px solid #bd1010; }
-.card:nth-child(9) { border-bottom: 5px solid #43c584; }
-.card:nth-child(10) { border-bottom: 5px solid #acacac; }
-.card:nth-child(11) { border-bottom: 5px solid #db7e32; }
-.card:nth-child(12) { border-bottom: 5px solid #8b8b8b; }
-.card:nth-child(13) { border-bottom: 5px solid #dfb648; }
-.card:nth-child(14) { border-bottom: 5px solid #00bad3; }
-.card:nth-child(15) { border-bottom: 5px solid #4899cf; }
-.card:nth-child(16) { border-bottom: 5px solid #d8cb11; }
-.card:nth-child(17) { border-bottom: 5px solid #d8aace; }
-.card:nth-child(18) { border-bottom: 5px solid #6dcfe7; }
-.card:nth-child(19) { border-bottom: 5px solid #709ad8; }
-.card:nth-child(20) { border-bottom: 5px solid #c55845; }
-.card:nth-child(21) { border-bottom: 5px solid #c04040; }
-.card:nth-child(22) { border-bottom: 5px solid #2d81cf; }
-.card:nth-child(23) { border-bottom: 5px solid #e26565; }
-.card:nth-child(24) { border-bottom: 5px solid #4d8fbb; }
-.card:nth-child(25) { border-bottom: 5px solid #d1b352; }
-.card:nth-child(26) { border-bottom: 5px solid #ceccad; }
-.card:nth-child(27) { border-bottom: 5px solid #1d165e; }
-.card:nth-child(28) { border-bottom: 5px solid #183063; }
-.card:nth-child(28) { border-bottom: 5px solid #e9c26c; }
-.card:nth-child(29) { border-bottom: 5px solid #e9af6c; }
-.card:nth-child(30) { border-bottom: 5px solid #d37186; }
-.card:nth-child(31) { border-bottom: 5px solid #e9d2a6; }
-.card:nth-child(32) { border-bottom: 5px solid #4e4e4e; }
-.card:nth-child(33) { border-bottom: 5px solid #62d8ce; }
-.card:nth-child(34) { border-bottom: 5px solid #7a7a7a; }
-.card:nth-child(35) { border-bottom: 5px solid #e0c67d; }
+/* =========================================
+   رنگ اختصاصی کارت‌ها بر اساس نام فایل
+   ========================================= */
+
+.card[href$="Microskop.html"] { border-bottom: 5px solid #7fade2; }
+.card[href$="Jadval.html"] { border-bottom: 5px solid #804996; }
+.card[href$="Maghz.html"] { border-bottom: 5px solid #c587c2; }
+.card[href$="Atom.html"] { border-bottom: 5px solid #acab85; }
+.card[href$="CharkheAb.html"] { border-bottom: 5px solid #3498DB; }
+.card[href$="DamaSanj.html"] { border-bottom: 5px solid #d12d2d; }
+.card[href$="Enerji.html"] { border-bottom: 5px solid #6dc739; }
+.card[href$="Ghalb.html"] { border-bottom: 5px solid #bd1010; }
+.card[href$="Molkool.html"] { border-bottom: 5px solid #43c584; }
+.card[href$="NirooSanj.html"] { border-bottom: 5px solid #acacac; }
+.card[href$="Garma.html"] { border-bottom: 5px solid #db7e32; }
+.card[href$="Yakhte.html"] { border-bottom: 5px solid #8b8b8b; }
+.card[href$="Govaresh.html"] { border-bottom: 5px solid #dfb648; }
+.card[href$="Kashti.html"] { border-bottom: 5px solid #00bad3; }
+.card[href$="Cheshm.html"] { border-bottom: 5px solid #4899cf; }
+.card[href$="Madar.html"] { border-bottom: 5px solid #d8cb11; }
+.card[href$="Shosh.html"] { border-bottom: 5px solid #d8aace; }
+.card[href$="Faza.html"] { border-bottom: 5px solid #6dcfe7; }
+.card[href$="MizAzmayesh.html"] { border-bottom: 5px solid #709ad8; }
+.card[href$="Atashfeshan.html"] { border-bottom: 5px solid #c55845; }
+.card[href$="Khoon.html"] { border-bottom: 5px solid #c04040; }
+.card[href$="Makhloot.html"] { border-bottom: 5px solid #2d81cf; }
+.card[href$="Meghnatis.html"] { border-bottom: 5px solid #e26565; }
+.card[href$="Kani.html"] { border-bottom: 5px solid #4d8fbb; }
+.card[href$="Noor.html"] { border-bottom: 5px solid #d1b352; }
+.card[href$="Maghalat.html"] { border-bottom: 5px solid #ceccad; }
+.card[href$="Mooshak.html"] { border-bottom: 5px solid #1d165e; }
+.card[href$="Bini.html"] { border-bottom: 5px solid #e9c26c; }
+.card[href$="Goosh.html"] { border-bottom: 5px solid #e9af6c; }
+.card[href$="Zaban.html"] { border-bottom: 5px solid #d37186; }
+.card[href$="Ostokhan.html"] { border-bottom: 5px solid #e9d2a6; }
+.card[href$="FibrNoori.html"] { border-bottom: 5px solid #4e4e4e; }
+.card[href$="Rudkhane.html"] { border-bottom: 5px solid #62d8ce; }
+.card[href$="Ghar.html"] { border-bottom: 5px solid #7a7a7a; }
+.card[href$="Badan.html"] { border-bottom: 5px solid #e0c67d; }
 
 
 
