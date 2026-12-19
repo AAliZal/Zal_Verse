@@ -1,112 +1,113 @@
-
-<!DOCTYPE html><html lang="fa" dir="rtl"><head>
-    <title>ZalVerse | زال‌ورس</title>
-    <link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<meta charset="UTF-8"><style>
-    :root { --n: #00f2ff; --bg: #020617; --card: rgba(15, 23, 42, 0.95); }
-    body { background: var(--bg); color: #fff; font-family: 'Segoe UI', Tahoma; margin: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; overflow-x: hidden; }
-
-    h2 { color: var(--n); text-shadow: 0 0 15px var(--n); font-size: 22px; margin: 15px 0; }
-
-    #t { display: grid; grid-template-columns: repeat(18, 1fr); gap: 4px; padding: 12px; background: rgba(255,255,255,0.03); border-radius: 15px; width: 96vw; max-width: 1200px; }
-
-    .e { aspect-ratio: 1; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); }
-    .e:hover { transform: scale(1.6); z-index: 100; border-color: #fff; box-shadow: 0 0 25px var(--n); background: #000; }
-    .e b { font-size: 14px; letter-spacing: 1px; }
-    .n { position: absolute; top: 2px; left: 3px; font-size: 8px; color: var(--n); opacity: 0.8; }
-
-    .c0{background:#1e4d3b}.c1{background:#4c1d95}.c2{background:#7f1d1d}.c3{background:#7c2d12}.c4{background:#1e3a8a}.c5{background:#334155}.c6{background:#134e4a}.c7{background:#831843}.c8{background:#4c1d95}
-
-    #box { width: 92%; max-width: 850px; margin: 20px 0; padding: 25px; background: var(--card); border: 2px solid var(--n); border-radius: 24px; display: grid; grid-template-columns: 120px 1fr 1fr; gap: 20px; backdrop-filter: blur(15px); box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
-
-    .sym-box { width: 110px; height: 110px; border: 3px solid var(--n); border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #000; box-shadow: 0 0 20px rgba(0,242,255,0.3); }
-    .sym-box span { font-size: 40px; font-weight: bold; color: var(--n); }
-    .sym-box small { font-size: 12px; color: #94a3b8; }
-
-    .main-info h3 { margin: 0; font-size: 28px; color: var(--n); border-bottom: 1px solid rgba(0,242,255,0.2); padding-bottom: 5px; }
-    .main-info p { margin: 10px 0; font-size: 15px; line-height: 1.6; }
-    .stats { display: flex; flex-direction: column; justify-content: center; gap: 8px; border-right: 1px solid rgba(255,255,255,0.1); padding-right: 20px; }
-    .stat-item { font-size: 13px; color: #cbd5e1; }
-    .stat-item b { color: #fff; font-size: 15px; }
-
-    .fact-tag { background: #0ea5e9; color: #000; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; display: inline-block; margin-top: 10px; }
-
-    .dim { opacity: 0.15; filter: grayscale(1); transform: scale(0.9); }
-    .active { filter: brightness(1.3); border-color: #fff; box-shadow: 0 0 15px #fff; z-index: 10; }
-.home-btn{
-    position:fixed;
-    top:15px;
-    left:0;
-    z-index:9999;
-
-    padding:12px 25px;
-    background:linear-gradient(135deg,#00d2ff,#0066ff);
-    color:white;
-    text-decoration:none;
-    font-weight:bold;
-    border-radius:0 15px 15px 0;
-
-    box-shadow:0 0 15px rgba(0,210,255,.5);
-    transition:.3s;
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>ZalVerse | زال‌ورس</title>
+<link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
+<style>
+:root{--bg:#07111f;--panel:#101d30;--panel2:#14243a;--text:#e8f1fb;--muted:#9fb0c5;--accent:#55d9e8;--line:rgba(148,180,210,.17)}
+*{box-sizing:border-box}
+html{direction:rtl;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#16344c 0%,var(--bg) 58%);color:var(--text);font-family:Tahoma,"Segoe UI",sans-serif;overflow-x:hidden}
+header{width:min(1440px,100%);padding:28px 22px 14px;text-align:center;margin:auto}
+h1{font-size:clamp(22px,3vw,34px);margin:0;color:#eafcff;letter-spacing:-.5px}
+.subtitle{color:var(--muted);font-size:14px;line-height:1.9;margin:9px auto 0;max-width:760px}
+.pill{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:7px 12px;border:1px solid #2b6676;border-radius:999px;color:#a8edf4;background:#0d2937;font-size:12px}
+main{width:min(1440px,100%);margin:auto;padding:0 16px 36px}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 16px}
+.legend span{font-size:11px;color:#dce8f4;border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:#102035}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:5px}
+.table-shell{width:100%;overflow-x:auto;overscroll-behavior-x:contain;border:1px solid var(--line);border-radius:16px;background:rgba(8,19,33,.72);padding:12px;scrollbar-color:#45677d #0b1726;direction:ltr}
+#t{display:grid;grid-template-columns:repeat(18,minmax(38px,1fr));grid-template-rows:repeat(10,minmax(48px,auto));gap:5px;min-width:790px;direction:ltr}
+.e{min-width:0;min-height:48px;aspect-ratio:1/1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;border:1px solid rgba(255,255,255,.14);color:#fff;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;user-select:none;outline:none}
+.e:hover,.e:focus-visible{transform:translateY(-3px);z-index:3;box-shadow:0 6px 18px #0008;filter:brightness(1.2)}
+.e b{font-size:clamp(12px,1.15vw,16px);line-height:1.2;direction:ltr}
+.e .n{position:absolute;top:3px;right:5px;font-size:9px;color:#fff;opacity:.85}
+.e .fa-name{font-size:9px;max-width:100%;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+.c0{background:#17604f}.c1{background:#4254a0}.c2{background:#9a4935}.c3{background:#9b702e}.c4{background:#315c83}.c5{background:#536477}.c6{background:#287b83}.c7{background:#76508f}.c8{background:#934c70}
+.e.category-dim{opacity:.17;filter:grayscale(.9) saturate(.35);transform:scale(.97)}
+.e.category-highlight{opacity:1;filter:brightness(1.12) saturate(1.2);box-shadow:0 0 0 1px #ffffff30,0 0 12px #ffffff18}
+.e.active{outline:2px solid #fff;outline-offset:1px;box-shadow:0 0 0 4px #55d9e855,0 0 18px #ffffff55;z-index:4}
+.topbar{width:100%;display:flex;justify-content:flex-start;margin:0 0 10px}
+.series-label{grid-column:1/-1;align-self:end;color:#a9c1d5;font-size:12px;padding:5px 4px 0}
+#box{width:min(900px,100%);margin:20px auto 0;padding:20px;display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:center;background:linear-gradient(145deg,#14263c,#0d192a);border:1px solid #2b6676;border-radius:18px;box-shadow:0 16px 40px #0005}
+.sym-box{width:112px;height:112px;border:2px solid var(--accent);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#081421;box-shadow:inset 0 0 24px #55d9e81c}
+.sym-box span{font-size:38px;font-weight:bold;color:var(--accent);direction:ltr}
+.sym-box small{font-size:11px;color:var(--muted)}
+.main-info h2{font-size:22px;color:var(--accent);margin:0 0 8px;text-shadow:none}
+.main-info p{font-size:14px;line-height:1.9;color:#d4e0ed;margin:0}
+.stats{display:flex;flex-direction:column;gap:10px;border-right:1px solid var(--line);padding-right:18px}
+.stat-item{font-size:13px;color:var(--muted);line-height:1.7}
+.stat-item b{color:#fff;font-size:14px;overflow-wrap:anywhere}
+.fact-tag{display:inline-block;background:#17495a;color:#a9f3f5;border:1px solid #287184;padding:5px 9px;border-radius:7px;font-size:11px;margin-bottom:9px}
+.home-btn{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:10px 16px;border:1px solid #2c8ca0;border-radius:10px;background:linear-gradient(135deg,#087e9a,#1555a5);color:white;text-decoration:none;font-weight:bold;font-size:13px;transition:transform .18s ease,filter .18s ease}
+.home-btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+@media(max-width:650px){
+ header{padding:18px 12px 10px}
+ .topbar{margin-bottom:10px}
+ .home-btn{font-size:12px;padding:9px 13px}
+ main{padding:0 10px 26px}
+ .subtitle{font-size:12px}
+ .table-shell{padding:8px;border-radius:12px}
+ #t{min-width:760px;grid-template-rows:repeat(10,minmax(46px,auto));gap:4px;direction:ltr}
+ .e{min-height:46px;border-radius:7px}
+ .e .fa-name{font-size:8px}
+ #box{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:14px;margin-top:14px;border-radius:14px}
+ .sym-box{width:76px;height:84px;grid-row:1/3;border-radius:12px}
+ .sym-box span{font-size:29px}
+ .main-info h2{font-size:18px}
+ .main-info p{font-size:12px;line-height:1.8}
+ .stats{grid-column:2;border:0;border-top:1px solid var(--line);padding:9px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ .stat-item{font-size:11px}
+ .stat-item b{font-size:12px}
 }
-
-.home-btn:hover{
-    padding-right:35px;
-    box-shadow:0 0 25px rgba(0,210,255,.9);
-}
-</style></head><body>
-
-
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="topbar"><a href="../index.html" class="home-btn">بازگشت به زال‌ورس</a></div>
+<h1>جدول تناوبی عناصر</h1>
+<p class="subtitle">نمایش تعاملی ۱۱۸ عنصر شیمیایی؛ برای مشاهده مشخصات هر عنصر، خانه آن را انتخاب کنید.</p>
+</header>
+<main>
+<div class="legend" aria-label="راهنمای دسته‌بندی عناصر">
+<span><i class="dot" style="background:#17604f"></i>نافلز</span>
+<span><i class="dot" style="background:#4254a0"></i>گاز نجیب</span>
+<span><i class="dot" style="background:#9a4935"></i>فلز قلیایی</span>
+<span><i class="dot" style="background:#9b702e"></i>قلیایی خاکی</span>
+<span><i class="dot" style="background:#315c83"></i>فلز واسطه</span>
+<span><i class="dot" style="background:#536477"></i>پس‌واسطه</span>
+<span><i class="dot" style="background:#287b83"></i>شبه‌فلز</span>
+<span><i class="dot" style="background:#76508f"></i>لانتانید</span>
+<span><i class="dot" style="background:#934c70"></i>اکتینید</span>
+</div>
+<div class="table-shell" aria-label="جدول تناوبی؛ برای دیدن همه ستون‌ها در گوشی به طرفین پیمایش کنید">
 <div id="t"></div>
-
-<div id="box">
-    <div class="sym-box">
-        <small id="det-num">0</small>
-
-        <span id="det-sym">?</span>
-        <small id="det-mass">0.00</small>
-    </div>
-    <div class="stats">
-        <div class="stat-item">نام: <b id="det-name">-</b></div>
-        <div class="stat-item">جرم اتمی: <b id="det-mass2">-</b></div>
-        <div class="stat-item">دسته: <b id="det-group">-</b></div>
-    </div>
-    <div class="main-info">
-        <h3 id="det-name-fa">انتخاب عنصر</h3>
-        <div class="fact-tag">آیا می‌دانستید؟</div>
-        <p id="det-fact">برای مشاهده اطلاعات کامل، جرم اتمی و دانستنی‌های علمی، روی یکی از خانه‌های جدول کلیک کنید.</p>
-    </div>
 </div>
-<div style="text-align:center;margin-top:15px;">
-    <a href="../index.html" class="home-btn">
-        بازگشت به صفحه اصلی
-    </a>
+<section id="box" aria-live="polite">
+<div class="sym-box"><small id="det-num">—</small><span id="det-sym">?</span><small id="det-mass">—</small></div>
+<div class="main-info">
+<h2 id="det-name-fa">انتخاب عنصر</h2>
+<div class="fact-tag">دانستنی علمی</div>
+<p id="det-fact">برای مشاهده اطلاعات، یکی از خانه‌های جدول را انتخاب کنید.</p>
 </div>
+<div class="stats">
+<div class="stat-item">نام فارسی: <b id="det-name">—</b></div>
+<div class="stat-item">جرم اتمی / عدد جرمی: <b id="det-mass2">—</b></div>
+<div class="stat-item">دسته: <b id="det-group">—</b></div>
+<div class="stat-item">گروه / دوره: <b id="det-position">—</b></div>
+</div>
+</section>
+
+</main>
 <script>
-const G=["نافلز","گاز نجیب","فلز قلیایی","قلیایی خاکی","فلز واسطه","پس واسطه","شبه فلز","لانتانید","اکتینید"];
-function show(e,idx,color){
-    document.querySelectorAll('.e').forEach(el=>{
-        el.classList.add('dim'); el.classList.remove('active');
-    });
-    document.querySelectorAll('.c'+idx).forEach(el=>{
-        el.classList.remove('dim'); el.classList.add('active');
-    });
-    document.getElementById('det-num').innerText = e[0];
-    document.getElementById('det-sym').innerText = e[1];
-    document.getElementById('det-mass').innerText = e[6]; // Mass
-    document.getElementById('det-mass2').innerText = e[6] + ' u';
-    document.getElementById('det-name').innerText = e[2];
-    document.getElementById('det-name-fa').innerText = e[2];
-    document.getElementById('det-group').innerText = G[idx];
-    document.getElementById('det-fact').innerText = e[7]; // Fact
-    document.getElementById('box').style.borderColor = color;
-}
-
-// ===== لیست عناصر =====
-// بعداً اطلاعات هر 118 عنصر را اینجا قرار می‌دهیم.
+const G=["نافلز","گاز نجیب","فلز قلیایی","فلز قلیایی خاکی","فلز واسطه","فلز پس‌واسطه","شبه‌فلز","لانتانید","اکتینید"];
 const D = [
-    [1,"H","هیدروژن",1,1,0,1.008,"سبک‌ترین و فراوان‌ترین عنصر جهان."],
+
+    [1,"H","هیدروژن",1,1,0,1.0080,"سبک‌ترین و فراوان‌ترین عنصر جهان."],
 [2,"He","هلیوم",18,1,1,4.0026,"گازی نجیب که در بادکنک‌ها و تجهیزات برودتی استفاده می‌شود."],
 [3,"Li","لیتیوم",1,2,2,6.94,"در باتری‌های لیتیوم-یونی کاربرد گسترده دارد."],
 [4,"Be","بریلیم",2,2,3,9.0122,"فلزی سبک و سخت که در صنایع هوافضا استفاده می‌شود."],
@@ -114,7 +115,7 @@ const D = [
 [6,"C","کربن",14,2,0,12.011,"عنصر اصلی ترکیبات آلی و موجودات زنده است."],
 [7,"N","نیتروژن",15,2,0,14.007,"حدود ۷۸٪ جو زمین را تشکیل می‌دهد."],
 [8,"O","اکسیژن",16,2,0,15.999,"برای تنفس بیشتر جانداران ضروری است."],
-[9,"F","فلوئور",17,2,0,18.998,"واکنش‌پذیرترین عنصر جدول تناوبی است."],
+[9,"F","فلوئور",17,2,0,18.998,"واکنش‌پذیرترین نافلز شناخته‌شده است و در ترکیب‌های گوناگون کاربرد دارد."],
 [10,"Ne","نئون",18,2,1,20.180,"در تابلوهای نئونی و لامپ‌های تخلیه الکتریکی استفاده می‌شود."],
 [11,"Na","سدیم",1,3,2,22.990,"فلزی نرم که با آب به شدت واکنش می‌دهد."],
 [12,"Mg","منیزیم",2,3,3,24.305,"در آلیاژهای سبک و بدن انسان اهمیت دارد."],
@@ -123,7 +124,7 @@ const D = [
 [15,"P","فسفر",15,3,0,30.974,"در کودهای شیمیایی و DNA وجود دارد."],
 [16,"S","گوگرد",16,3,0,32.06,"در تولید اسید سولفوریک و کودها استفاده می‌شود."],
 [17,"Cl","کلر",17,3,0,35.45,"برای ضدعفونی آب و تولید مواد شیمیایی کاربرد دارد."],
-[18,"Ar","آرگون",18,3,1,39.948,"گازی نجیب که در جوشکاری و لامپ‌ها استفاده می‌شود."],
+[18,"Ar","آرگون",18,3,1,39.95,"گازی نجیب که در جوشکاری و لامپ‌ها استفاده می‌شود."],
 [19,"K","پتاسیم",1,4,2,39.098,"عنصری ضروری برای عملکرد سلول‌های بدن است."],
 [20,"Ca","کلسیم",2,4,3,40.078,"در استخوان‌ها و دندان‌ها فراوان است."],
 [21,"Sc","اسکاندیم",3,4,4,44.956,"در برخی آلیاژهای سبک و مقاوم کاربرد دارد."],
@@ -145,100 +146,120 @@ const D = [
 [37,"Rb","روبیدیم",1,5,2,85.468,"فلزی بسیار واکنش‌پذیر از گروه فلزهای قلیایی است."],
 [38,"Sr","استرانسیم",2,5,3,87.62,"در آتش‌بازی رنگ قرمز ایجاد می‌کند."],
 [39,"Y","ایتریم",3,5,4,88.906,"در لیزرها و مواد سرامیکی کاربرد دارد."],
-[40,"Zr","زیرکونیوم",4,5,4,91.224,"در راکتورهای هسته‌ای و آلیاژهای مقاوم استفاده می‌شود."],
+[40,"Zr","زیرکونیوم",4,5,4,91.222,"در راکتورهای هسته‌ای و آلیاژهای مقاوم استفاده می‌شود."],
 [41,"Nb","نیوبیوم",5,5,4,92.906,"در آلیاژهای مقاوم و ابررساناها کاربرد دارد."],
 [42,"Mo","مولیبدن",6,5,4,95.95,"استحکام فولاد را در دماهای بالا افزایش می‌دهد."],
-[43,"Tc","تکنسیم",7,5,4,98,"اولین عنصر مصنوعی تولیدشده است."],
+[43,"Tc","تکنسیم",7,5,4,"[97]","عنصری پرتوزا است و همه ایزوتوپ‌های شناخته‌شده آن ناپایدارند."],
 [44,"Ru","روتنیم",8,5,4,101.07,"در آلیاژها و کاتالیزگرها استفاده می‌شود."],
 [45,"Rh","رودیوم",9,5,4,102.91,"در مبدل‌های کاتالیزوری خودروها کاربرد دارد."],
 [46,"Pd","پالادیم",10,5,4,106.42,"در صنایع الکترونیک و کاتالیزگرها استفاده می‌شود."],
-[47,"Ag","نقره",11,5,4,107.868,"بیشترین رسانایی الکتریکی را میان فلزها دارد."],
-[48,"Cd","کادمیم",12,5,4,112.414,"فلزی سمی که در برخی باتری‌ها استفاده می‌شود."],
-[49,"In","ایندیوم",13,5,5,114.818,"در نمایشگرهای لمسی و LCD کاربرد دارد."],
-[50,"Sn","قلع",14,5,5,118.710,"در لحیم‌کاری و پوشش فلزها استفاده می‌شود."],
-[51,"Sb","آنتیموان",15,5,6,121.760,"در آلیاژها و مواد مقاوم در برابر آتش کاربرد دارد."],
+[47,"Ag","نقره",11,5,4,107.87,"در میان فلزها بیشترین رسانایی الکتریکی را دارد."],
+[48,"Cd","کادمیم",12,5,4,112.41,"فلزی سمی که در برخی باتری‌ها استفاده می‌شود."],
+[49,"In","ایندیوم",13,5,5,114.82,"در نمایشگرهای لمسی و LCD کاربرد دارد."],
+[50,"Sn","قلع",14,5,5,118.71,"در لحیم‌کاری و پوشش فلزها استفاده می‌شود."],
+[51,"Sb","آنتیموان",15,5,6,121.76,"در آلیاژها و مواد مقاوم در برابر آتش کاربرد دارد."],
 [52,"Te","تلوریم",16,5,6,127.60,"در نیمه‌رساناها و سلول‌های خورشیدی استفاده می‌شود."],
-[53,"I","ید",17,5,0,126.904,"برای عملکرد طبیعی غده تیروئید ضروری است."],
-[54,"Xe","گزنون",18,5,1,131.293,"در لامپ‌های پرقدرت و برخی لیزرها استفاده می‌شود."],
-[55,"Cs","سزیم",1,6,2,132.905,"در ساعت‌های اتمی بسیار دقیق کاربرد دارد."],
-[56,"Ba","باریم",2,6,3,137.327,"در تصویربرداری پزشکی و آتش‌بازی استفاده می‌شود."],
-[57,"La","لانتان",3,9,7,138.905,"آغازگر سری لانتانیدها است."],
-[58,"Ce","سریم",4,9,7,140.116,"در مبدل‌های کاتالیزوری و پولیش شیشه کاربرد دارد."],
-[59,"Pr","پرازئودیمیم",5,9,7,140.908,"در آهنرباها و شیشه‌های ویژه استفاده می‌شود."],
-[60,"Nd","نئودیمیم",6,9,7,144.242,"در ساخت آهنرباهای بسیار قوی کاربرد دارد."],
-[61,"Pm","پرومتیم",7,9,7,145,"عنصری رادیواکتیو و بدون ایزوتوپ پایدار است."],
+[53,"I","ید",17,5,0,126.90,"برای عملکرد طبیعی غده تیروئید ضروری است."],
+[54,"Xe","گزنون",18,5,1,131.29,"در لامپ‌های پرقدرت و برخی لیزرها استفاده می‌شود."],
+[55,"Cs","سزیم",1,6,2,132.91,"در ساعت‌های اتمی بسیار دقیق کاربرد دارد."],
+[56,"Ba","باریم",2,6,3,137.33,"در تصویربرداری پزشکی و آتش‌بازی استفاده می‌شود."],
+[57,"La","لانتان",3,9,7,138.91,"در گروه ۳ و دورهٔ ششم قرار دارد و آغازگر سری لانتانیدهاست."],
+[58,"Ce","سریم",4,9,7,140.12,"در مبدل‌های کاتالیزوری و پولیش شیشه کاربرد دارد."],
+[59,"Pr","پرازئودیمیم",5,9,7,140.91,"در آهنرباها و شیشه‌های ویژه استفاده می‌شود."],
+[60,"Nd","نئودیمیم",6,9,7,144.24,"در ساخت آهنرباهای بسیار قوی کاربرد دارد."],
+[61,"Pm","پرومتیم",7,9,7,"[145]","عنصری پرتوزا است و ایزوتوپ پایدار ندارد."],
 [62,"Sm","ساماریم",8,9,7,150.36,"در آهنرباهای دائمی و راکتورهای هسته‌ای کاربرد دارد."],
-[63,"Eu","اروپیم",9,9,7,151.964,"در فسفرهای قرمز و آبی نمایشگرها استفاده می‌شود."],
-[64,"Gd","گادولینیم",10,9,7,157.25,"در تصویربرداری MRI به عنوان ماده حاجب کاربرد دارد."],
-[65,"Tb","تربیم",11,9,7,158.925,"در فسفرهای سبز و مواد مغناطیسی استفاده می‌شود."],
-[66,"Dy","دیسپروزیم",12,9,7,162.500,"در آهنرباهای مقاوم به دمای بالا کاربرد دارد."],
-[67,"Ho","هولمیم",13,9,7,164.930,"گشتاور مغناطیسی بسیار بالایی دارد."],
-[68,"Er","اربیم",14,9,7,167.259,"در تقویت‌کننده‌های فیبر نوری استفاده می‌شود."],
-[69,"Tm","تولیم",15,9,7,168.934,"یکی از کمیاب‌ترین لانتانیدها است."],
-[70,"Yb","ایتربیوم",16,9,7,173.045,"در برخی لیزرها و ساعت‌های اتمی کاربرد دارد."],
-[71,"Lu","لوتتیم",17,9,7,174.967,"سنگین‌ترین عنصر گروه لانتانیدها است."],
+[63,"Eu","اروپیم",9,9,7,151.96,"در فسفرهای قرمز و آبی نمایشگرها استفاده می‌شود."],
+[64,"Gd","گادولینیم",10,9,7,157.25,"ترکیب‌های آن در برخی مواد حاجب تصویربرداری MRI به کار می‌روند."],
+[65,"Tb","تربیم",11,9,7,158.93,"در فسفرهای سبز و مواد مغناطیسی استفاده می‌شود."],
+[66,"Dy","دیسپروزیم",12,9,7,162.50,"در آهنرباهای مقاوم به دمای بالا کاربرد دارد."],
+[67,"Ho","هولمیم",13,9,7,164.93,"گشتاور مغناطیسی بسیار بالایی دارد."],
+[68,"Er","اربیم",14,9,7,167.26,"در تقویت‌کننده‌های فیبر نوری استفاده می‌شود."],
+[69,"Tm","تولیم",15,9,7,168.93,"ترکیب‌های آن در لیزرهای ویژه و منابع پرتو ایکس کاربرد دارند."],
+[70,"Yb","ایتربیوم",16,9,7,173.05,"در برخی لیزرها و ساعت‌های اتمی کاربرد دارد."],
+[71,"Lu","لوتتیم",3,6,7,174.97,"آخرین عنصر سری لانتانیدهاست."],
 [72,"Hf","هافنیم",4,6,4,178.49,"در میله‌های کنترل راکتور هسته‌ای استفاده می‌شود."],
-[73,"Ta","تانتال",5,6,4,180.948,"در خازن‌های الکترونیکی و تجهیزات پزشکی کاربرد دارد."],
-[74,"W","تنگستن",6,6,4,183.84,"بالاترین نقطه ذوب را در میان فلزها دارد."],
-[75,"Re","رنیوم",7,6,4,186.207,"در موتورهای جت و توربین‌ها استفاده می‌شود."],
-[76,"Os","اسمیوم",8,6,4,190.23,"چگال‌ترین عنصر طبیعی شناخته‌شده است."],
-[77,"Ir","ایریدیم",9,6,4,192.217,"در برابر خوردگی بسیار مقاوم است."],
-[78,"Pt","پلاتین",10,6,4,195.084,"فلزی گران‌بها با کاربرد فراوان در کاتالیزگرها است."],
-[79,"Au","طلا",11,6,4,196.967,"فلزی گران‌بها با مقاومت زیاد در برابر خوردگی است."],
-[80,"Hg","جیوه",12,6,4,200.592,"تنها فلز مایع در دمای اتاق است."],
+[73,"Ta","تانتال",5,6,4,180.95,"در خازن‌های الکترونیکی و تجهیزات پزشکی کاربرد دارد."],
+[74,"W","تنگستن",6,6,4,183.84,"در میان فلزها بالاترین نقطهٔ ذوب را دارد."],
+[75,"Re","رنیوم",7,6,4,186.21,"در موتورهای جت و توربین‌ها استفاده می‌شود."],
+[76,"Os","اسمیوم",8,6,4,190.23,"از چگال‌ترین عناصر شناخته‌شده است؛ چگالی آن بسیار نزدیک به ایریدیم است."],
+[77,"Ir","ایریدیم",9,6,4,192.22,"در برابر خوردگی بسیار مقاوم است."],
+[78,"Pt","پلاتین",10,6,4,195.08,"فلزی گران‌بها با کاربرد فراوان در کاتالیزگرها است."],
+[79,"Au","طلا",11,6,4,196.97,"فلزی گران‌بها با مقاومت زیاد در برابر خوردگی است."],
+[80,"Hg","جیوه",12,6,4,200.59,"در دمای معمول اتاق مایعی فلزی است."],
 [81,"Tl","تالیم",13,6,5,204.38,"فلزی سمی که در گذشته در برخی تجهیزات الکترونیکی استفاده می‌شد."],
 [82,"Pb","سرب",14,6,5,207.2,"فلزی سنگین که در باتری‌های سرب-اسیدی کاربرد دارد."],
-[83,"Bi","بیسموت",15,6,5,208.98,"فلزی نسبتاً کم‌سم با کاربرد در داروسازی و آلیاژها."],
-[84,"Po","پولونیم",16,6,5,209,"عنصری بسیار پرتوزا که توسط ماری و پیر کوری کشف شد."],
-[85,"At","استاتین",17,6,6,210,"کمیاب‌ترین هالوژن طبیعی شناخته‌شده است."],
-[86,"Rn","رادون",18,6,1,222,"گاز نجیب پرتوزا که از تجزیه اورانیوم به وجود می‌آید."],
-[87,"Fr","فرانسیم",1,7,2,223,"یکی از ناپایدارترین و کمیاب‌ترین فلزهای قلیایی است."],
-[88,"Ra","رادیوم",2,7,3,226,"عنصری پرتوزا که توسط ماری و پیر کوری کشف شد."],
-[89,"Ac","اکتینیم",3,10,8,227,"نخستین عنصر گروه اکتینیدها است."],
-[90,"Th","توریم",4,10,8,232.038,"به عنوان سوخت احتمالی برخی راکتورهای هسته‌ای بررسی می‌شود."],
-[91,"Pa","پروتاکتینیم",5,10,8,231.036,"عنصری پرتوزا و بسیار کمیاب است."],
-[92,"U","اورانیوم",6,10,8,238.029,"سوخت اصلی بسیاری از نیروگاه‌های هسته‌ای است."],
-[93,"Np","نپتونیم",7,10,8,237,"اولین عنصر مصنوعی پس از اورانیوم است."],
-[94,"Pu","پلوتونیم",8,10,8,244,"در سوخت هسته‌ای و برخی راکتورها کاربرد دارد."],
-[95,"Am","آمریسیم",9,10,8,243,"در برخی آشکارسازهای دود استفاده می‌شود."],
-[96,"Cm","کوریم",10,10,8,247,"به افتخار ماری و پیر کوری نام‌گذاری شده است."],
-[97,"Bk","برکلیم",11,10,8,247,"به نام دانشگاه و شهر برکلی نام‌گذاری شده است."],
-[98,"Cf","کالیفرنیم",12,10,8,251,"منبع قوی نوترون در برخی کاربردهای صنعتی است."],
-[99,"Es","اینشتینیم",13,10,8,252,"به افتخار آلبرت اینشتین نام‌گذاری شده است."],
-[100,"Fm","فرمیم",14,10,8,257,"به افتخار انریکو فرمی نام‌گذاری شده است."],
-[101,"Md","مندلیفیم",15,10,8,258,"به افتخار دیمیتری مندلیف نام‌گذاری شده است."],
-[102,"No","نوبلیم",16,10,8,259,"به افتخار آلفرد نوبل نام‌گذاری شده است."],
-[103,"Lr","لورنسیم",17,10,8,262,"به افتخار ارنست لارنس نام‌گذاری شده است."],
-[104,"Rf","رادرفوردیم",4,7,4,267,"به افتخار ارنست رادرفورد نام‌گذاری شده است."],
-[105,"Db","دوبنیم",5,7,4,270,"نام آن از شهر دوبنا در روسیه گرفته شده است."],
-[106,"Sg","سیبورگیم",6,7,4,271,"به افتخار گلن سیبورگ نام‌گذاری شده است."],
-[107,"Bh","بوهریم",7,7,4,270,"به افتخار نیلز بور نام‌گذاری شده است."],
-[108,"Hs","هاسیم",8,7,4,277,"نام آن از ایالت هسن آلمان گرفته شده است."],
-[109,"Mt","مایتنریم",9,7,4,278,"به افتخار لیزه مایتنر نام‌گذاری شده است."],
-[110,"Ds","دارمشتاتیم",10,7,4,281,"در شهر دارمشتات آلمان کشف شد."],
-[111,"Rg","رونتگنیم",11,7,4,282,"به افتخار ویلهلم رونتگن نام‌گذاری شده است."],
-[112,"Cn","کوپرنیسیم",12,7,4,285,"به افتخار نیکلاس کوپرنیک نام‌گذاری شده است."],
-[113,"Nh","نیهونیم",13,7,5,286,"اولین عنصر کشف‌شده در ژاپن است."],
-[114,"Fl","فلروویم",14,7,5,289,"به افتخار آزمایشگاه فلروف نام‌گذاری شده است."],
-[115,"Mc","مسکوویم",15,7,5,290,"نام آن از استان مسکو گرفته شده است."],
-[116,"Lv","لیورموریم",16,7,5,293,"به افتخار آزمایشگاه ملی لیورمور نام‌گذاری شده است."],
-[117,"Ts","تنسین",17,7,5,294,"به افتخار ایالت تنسی آمریکا نام‌گذاری شده است."],
-[118,"Og","اوگانسون",18,7,1,294,"سنگین‌ترین عنصر شناخته‌شده جدول تناوبی است."]
+[83,"Bi","بیسموت",15,6,5,208.98,"در برخی آلیاژهای کم‌ذوب و ترکیب‌های دارویی کاربرد دارد."],
+[84,"Po","پولونیم",16,6,5,"[209]","عنصری بسیار پرتوزا که توسط ماری و پیر کوری کشف شد."],
+[85,"At","استاتین",17,6,0,"[210]","عنصری بسیار کمیاب و پرتوزا از خانوادهٔ هالوژن‌هاست."],
+[86,"Rn","رادون",18,6,1,"[222]","گازی پرتوزاست که در زنجیره‌های واپاشی اورانیوم و توریم پدید می‌آید."],
+[87,"Fr","فرانسیم",1,7,2,"[223]","یکی از ناپایدارترین و کمیاب‌ترین فلزهای قلیایی است."],
+[88,"Ra","رادیوم",2,7,3,"[226]","عنصری پرتوزا که توسط ماری و پیر کوری کشف شد."],
+[89,"Ac","اکتینیم",3,10,8,"[227]","در گروه ۳ و دورهٔ هفتم قرار دارد و آغازگر سری اکتینیدهاست."],
+[90,"Th","توریم",4,10,8,232.04,"به عنوان سوخت احتمالی برخی راکتورهای هسته‌ای بررسی می‌شود."],
+[91,"Pa","پروتاکتینیم",5,10,8,231.04,"عنصری پرتوزا و بسیار کمیاب است."],
+[92,"U","اورانیوم",6,10,8,238.03,"سوخت اصلی بسیاری از نیروگاه‌های هسته‌ای است."],
+[93,"Np","نپتونیم",7,10,8,"[237]","نخستین عنصر فراتر از اورانیوم است که شناسایی شد."],
+[94,"Pu","پلوتونیم",8,10,8,"[244]","در سوخت هسته‌ای و برخی راکتورها کاربرد دارد."],
+[95,"Am","آمریسیم",9,10,8,"[243]","در برخی آشکارسازهای دود از مقدار بسیار کمی از آن استفاده می‌شود."],
+[96,"Cm","کوریم",10,10,8,"[247]","به افتخار ماری و پیر کوری نام‌گذاری شده است."],
+[97,"Bk","برکلیم",11,10,8,"[247]","نام آن از شهر برکلی در کالیفرنیا گرفته شده است."],
+[98,"Cf","کالیفرنیم",12,10,8,"[251]","منبع قوی نوترون در برخی کاربردهای صنعتی است."],
+[99,"Es","اینشتینیم",13,10,8,"[252]","به افتخار آلبرت اینشتین نام‌گذاری شده است."],
+[100,"Fm","فرمیم",14,10,8,"[257]","به افتخار انریکو فرمی نام‌گذاری شده است."],
+[101,"Md","مندلیفیم",15,10,8,"[258]","به افتخار دیمیتری مندلیف نام‌گذاری شده است."],
+[102,"No","نوبلیم",16,10,8,"[259]","به افتخار آلفرد نوبل نام‌گذاری شده است."],
+[103,"Lr","لورنسیم",3,7,8,"[262]","به افتخار ارنست لارنس نام‌گذاری شده است."],
+[104,"Rf","رادرفوردیم",4,7,4,"[267]","به افتخار ارنست رادرفورد نام‌گذاری شده است."],
+[105,"Db","دوبنیم",5,7,4,"[268]","نام آن از شهر دوبنا در روسیه گرفته شده است."],
+[106,"Sg","سیبورگیم",6,7,4,"[269]","به افتخار گلن سیبورگ نام‌گذاری شده است."],
+[107,"Bh","بوهریم",7,7,4,"[270]","به افتخار فیزیک‌دان دانمارکی، نیلز بور، نام‌گذاری شده است."],
+[108,"Hs","هاسیم",8,7,4,"[269]","نام آن از ایالت هسن در آلمان گرفته شده است."],
+[109,"Mt","مایتنریم",9,7,4,"[276]","به افتخار دانشمند هسته‌ای، لیزه مایتنر، نام‌گذاری شده است."],
+[110,"Ds","دارمشتاتیم",10,7,4,"[281]","در شهر دارمشتات آلمان کشف شد."],
+[111,"Rg","رونتگنیم",11,7,4,"[282]","به افتخار فیزیک‌دان آلمانی، ویلهلم رونتگن، نام‌گذاری شده است."],
+[112,"Cn","کوپرنیسیم",12,7,4,"[286]","به افتخار اخترشناس لهستانی، نیکلاس کوپرنیک، نام‌گذاری شده است."],
+[113,"Nh","نیهونیم",13,7,5,"[286]","نام آن از «نیهون»، واژهٔ ژاپنیِ ژاپن، گرفته شده است."],
+[114,"Fl","فلروویم",14,7,5,"[291]","به افتخار فیزیک‌دان روسی، گئورگی فلروف، نام‌گذاری شده است."],
+[115,"Mc","مسکوویم",15,7,5,"[286]","نام آن از منطقهٔ مسکو در روسیه گرفته شده است."],
+[116,"Lv","لیورموریم",16,7,5,"[293]","به افتخار آزمایشگاه ملی لارنس لیورمور در آمریکا نام‌گذاری شده است."],
+[117,"Ts","تنسین",17,7,0,"[294]","نام آن از ایالت تنسی در آمریکا گرفته شده است."],
+[118,"Og","اوگانسون",18,7,1,"[295]","به افتخار فیزیک‌دان هسته‌ای، یوری اوگانسیان، نام‌گذاری شده است."]
 ];
-
-// =======================
-
-const allData = D;
-const table = document.getElementById('t');
-
-allData.forEach(e => {
-    let div = document.createElement('div');
-    div.className = `e c${e[5]}`;
-    div.style.gridColumn = e[3];
-    div.style.gridRow = e[4];
-    div.innerHTML = `<span class="n">${e[0]}</span><b>${e[1]}</b>`;
-    div.onclick = () => show(e, e[5], getComputedStyle(div).backgroundColor);
-    table.appendChild(div);
+const table=document.getElementById('t');
+function show(e,el){
+ const selectedCategory=Number(e[5]);
+ document.querySelectorAll('.e').forEach(cell=>{
+  const sameCategory=Number(cell.dataset.category)===selectedCategory;
+  cell.classList.toggle('category-highlight',sameCategory);
+  cell.classList.toggle('category-dim',!sameCategory);
+  cell.classList.remove('active');
+  cell.setAttribute('aria-pressed','false');
+ });
+ el.classList.add('active');
+ el.setAttribute('aria-pressed','true');
+ document.getElementById('det-num').textContent=e[0];
+ document.getElementById('det-sym').textContent=e[1];
+ document.getElementById('det-mass').textContent=e[6];
+ document.getElementById('det-mass2').textContent=String(e[6]).startsWith('[')?e[6]+' (عدد جرمی)':e[6]+' u';
+ document.getElementById('det-name').textContent=e[2];
+ document.getElementById('det-name-fa').textContent=e[2];
+ document.getElementById('det-group').textContent=G[selectedCategory];
+ let position='گروه '+e[3]+' / دوره '+e[4];
+ if(e[0]>=58 && e[0]<=70) position='سری لانتانیدها / دوره ۶';
+ else if(e[0]>=90 && e[0]<=102) position='سری اکتینیدها / دوره ۷';
+ document.getElementById('det-position').textContent=position;
+ document.getElementById('det-fact').textContent=e[7];
+}
+D.forEach(e=>{
+ const div=document.createElement('button');
+ div.type='button';div.className='e c'+e[5];div.dataset.category=String(e[5]);div.setAttribute('aria-pressed','false');
+ div.style.gridColumn=String(e[3]);div.style.gridRow=String(e[4]);
+ div.setAttribute('aria-label',e[0]+' '+e[2]+' ('+e[1]+')');
+ div.innerHTML='<span class="n">'+e[0]+'</span><b>'+e[1]+'</b><span class="fa-name">'+e[2]+'</span>';
+ div.addEventListener('click',()=>show(e,div));
+ table.appendChild(div);
 });
-</script><script src="MusicPlayer.js"></script>
+</script>
+<script src="MusicPlayer.js"></script>
 </body></html>
