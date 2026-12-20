@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ZalVerse | زال‌ورس</title>
+<link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,"Segoe UI",sans-serif}
+html,body{height:100%}
+body{background:#07111f;color:#fff;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#app{position:fixed;inset:0;display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"tabs tabs" "panel stage";gap:10px 14px;padding:14px;padding-top:54px}
+
+/* ---------- تب‌ها ---------- */
+#tabs{grid-area:tabs;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:1px}
+#tabs::-webkit-scrollbar{display:none}
+.tab-btn{flex:1 1 0;white-space:nowrap;border:2px solid #334155;background:rgba(15,23,42,.9);color:#cbd5e1;border-radius:11px;padding:8px 10px;font-weight:bold;font-size:13.5px;font-family:inherit;cursor:pointer;touch-action:manipulation;transition:background .15s,color .15s,border-color .15s}
+.tab-btn:hover{border-color:#7dd3fc}
+.tab-btn.active{background:linear-gradient(135deg,#0369a1,#075985);border-color:#38bdf8;color:#fff;box-shadow:0 0 14px rgba(56,189,248,.35)}
+
+/* ---------- صحنه ---------- */
+#stage{grid-area:stage;min-width:0;min-height:0;position:relative;display:flex;flex-direction:column;justify-content:center}
+.view{display:none}
+.view.active{display:flex;flex:1;min-height:0;width:100%;align-items:center;justify-content:center;padding:4px;border-radius:18px;border:2px solid #075985;overflow:hidden;
+  background:radial-gradient(circle at 50% 28%,#10243d,#071322 75%);box-shadow:inset 0 0 40px rgba(0,0,0,.45)}
+.view svg{width:100%;height:100%;display:block;max-height:100%}
+.view svg text{user-select:none;-webkit-user-select:none}
+.halo{paint-order:stroke;stroke:#071322;stroke-width:4px;stroke-linejoin:round}
+.hl{fill:rgba(253,224,71,.10);stroke:#fde047;stroke-width:3;stroke-dasharray:7 5;opacity:0;pointer-events:none;transition:opacity .25s}
+.hl.on{opacity:1}
+line.hl{fill:none}
+
+/* ---------- پنل ---------- */
+#panel{grid-area:panel;min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  background:rgba(15,23,42,.94);border:2px solid #0ea5e9;border-radius:16px;padding:14px;display:flex;flex-direction:column}
+.panel{display:none;flex-direction:column;min-height:0}
+
+.panel.active{display:flex}
+.panel > *{flex-shrink:0}
+#panel h2{font-size:18px;color:#38bdf8;text-align:center;margin-bottom:9px}
+.fact{font-size:12.5px;line-height:1.9;color:#e2e8f0;text-align:justify}
+.chipRow{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.chip{border:2px solid #475569;background:rgba(2,6,23,.5);color:#cbd5e1;border-radius:9px;padding:8px 4px;font-family:inherit;font-weight:bold;font-size:12.5px;cursor:pointer;touch-action:manipulation;transition:background .15s,border-color .15s,color .15s}
+.chip.active{background:#075985;border-color:#38bdf8;color:#fff}
+.descBox{margin-top:9px;background:rgba(2,6,23,.55);border:1px solid #334155;border-radius:11px;padding:9px 11px;font-size:12.5px;line-height:1.9;color:#e2e8f0;text-align:justify;min-height:122px}
+.descBox b{color:#7dd3fc}
+.sliderRow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:11px 0 2px;font-size:12.5px;color:#cbd5e1;font-weight:bold}
+.sliderRow .val{color:#38bdf8;font-weight:bold;font-size:12px}
+input[type=range]{width:100%;accent-color:#38bdf8;cursor:pointer;height:24px;direction:ltr;touch-action:manipulation}
+.actions2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.actions2 button{border:none;border-radius:9px;padding:11px 4px;font-weight:bold;font-size:13px;color:#fff;cursor:pointer;font-family:inherit;transition:transform .12s,filter .12s;touch-action:manipulation}
+.actions2 button:hover{filter:brightness(1.12)}
+.actions2 button:active{transform:scale(.95)}
+#digWell{background:#0284c7}#resetFree{background:#64748b}
+.statusBox{margin-top:9px;font-size:12.5px;line-height:1.85;border-radius:10px;padding:8px 11px;background:rgba(2,6,23,.55);border-right:4px solid #64748b;color:#e2e8f0;min-height:66px}
+.statusBox.ok{border-right-color:#22c55e;color:#bbf7d0}
+.statusBox.warn{border-right-color:#f59e0b;color:#fde68a}
+.statusBox.bad{border-right-color:#ef4444;color:#fecaca}
+
+.home-btn{position:fixed;top:10px;left:0;z-index:50;padding:10px 20px;background:linear-gradient(135deg,#00d2ff,#0066ff);
+  color:#fff;text-decoration:none;font-weight:bold;font-size:13px;border-radius:0 14px 14px 0;box-shadow:0 0 14px rgba(0,210,255,.45);
+  transition:padding .25s,box-shadow .25s;white-space:nowrap}
+.home-btn:hover{padding-right:30px;box-shadow:0 0 22px rgba(0,210,255,.85)}
+
+/* ---------- گوشی و تبلت ---------- */
+@media (max-width:820px){
+  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"tabs" "stage" "panel";padding:8px;padding-top:46px;gap:7px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  #tabs{gap:6px}
+  .tab-btn{padding:7px 6px;font-size:12.5px;border-radius:9px}
+  #panel{width:100%;max-height:46vh;padding:10px 12px}
+  .fact{display:none}
+  .descBox{min-height:86px}
+  #panel h2{font-size:16px;margin-bottom:7px}
+  .fact,#confDesc,.statusBox{font-size:12px}
+  .descBox{font-size:12px}
+  .chip{padding:7px 4px;font-size:12px}
+  .home-btn{top:8px;padding:7px 12px;font-size:11.5px;border-radius:0 10px 10px 0}
+}
+/* ---------- گوشی به‌صورت افقی ---------- */
+@media (max-height:540px) and (orientation:landscape){
+  #app{grid-template-columns:250px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"tabs tabs" "panel stage";padding:6px;padding-top:40px;gap:6px 8px}
+  #tabs{gap:6px}
+  .tab-btn{flex:0 0 auto;padding:5px 16px;font-size:11.5px}
+  #panel{width:auto;max-height:none;padding:8px 10px}
+  #panel h2{font-size:13px;margin-bottom:5px}
+  .fact{font-size:11.5px;line-height:1.75}
+  .descBox{min-height:70px;font-size:11.5px;padding:6px 8px;margin-top:6px}
+  .chip{padding:5px 4px;font-size:11.5px}
+  .sliderRow{margin:6px 0 1px;font-size:11.5px}
+  .statusBox{min-height:48px;font-size:11.5px;padding:5px 8px;margin-top:6px}
+  .actions2{margin-top:6px}.actions2 button{padding:7px 4px;font-size:11.5px}
+  .home-btn{padding:6px 12px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <nav id="tabs">
+    <button class="tab-btn active" data-tab="free">🟦 سفره آزاد و چاه معمولی</button>
+    <button class="tab-btn" data-tab="confined">🔒 سفره تحت فشار و چاه آرتزین</button>
+  </nav>
+
+  <section id="stage">
+    <!-- ==================== سفره آزاد ==================== -->
+    <div id="freeView" class="view active" data-view="free">
+      <svg id="freeSvg" viewBox="0 0 480 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="طرح سفره آزاد و چاه معمولی">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2540"/><stop offset="1" stop-color="#16456b"/></linearGradient>
+          <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cda774"/><stop offset="1" stop-color="#a67c4c"/></linearGradient>
+          <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+          <linearGradient id="waterWell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+          <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7160"/><stop offset="1" stop-color="#57443a"/></linearGradient>
+          <linearGradient id="rock2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7160"/><stop offset="1" stop-color="#4a382f"/></linearGradient>
+          <linearGradient id="aqua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#075985"/></linearGradient>
+          <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(255,255,255,.17)" stroke-width="2.4"/>
+          </pattern>
+          <clipPath id="wellClip"><rect id="wellClipRect" x="155" y="46" width="30" height="0"/></clipPath>
+        </defs>
+
+        <!-- آسمان، خورشید، ابر و باران -->
+        <rect x="0" y="0" width="480" height="46" fill="url(#sky)"/>
+        <circle cx="440" cy="18" r="10" fill="#fde047" opacity=".9"/>
+        <g fill="#e2e8f0">
+          <ellipse cx="50" cy="22" rx="22" ry="9"/><ellipse cx="72" cy="16" rx="19" ry="10"/><ellipse cx="92" cy="22" rx="17" ry="8"/>
+        </g>
+        <g id="freeRain" fill="#7dd3fc"></g>
+
+        <!-- زمین: منطقه تهویه، منطقه اشباع، لایه نفوذناپذیر -->
+        <rect x="0" y="46" width="480" height="244" fill="url(#sand)"/>
+        <rect id="satRect" x="0" y="177" width="480" height="113" fill="url(#water)" opacity=".86"/>
+        <g id="pores"></g>
+        <line id="wtLine" x1="0" y1="177" x2="480" y2="177" stroke="#e0f2fe" stroke-width="2.6" stroke-dasharray="9 6"/>
+        <line x1="0" y1="46" x2="480" y2="46" stroke="#65a30d" stroke-width="4"/>
+        <rect x="0" y="290" width="480" height="50" fill="url(#rock)"/>
+        <rect x="0" y="290" width="480" height="50" fill="url(#hatch)"/>
+        <line x1="0" y1="290" x2="480" y2="290" stroke="#3b2a20" stroke-width="2.5"/>
+
+        <!-- هایلایت بخش‌ها -->
+        <rect id="hlAer" class="hl" x="0" y="48" width="480" height="129"/>
+        <rect id="hlSat" class="hl" x="0" y="177" width="480" height="113"/>
+        <rect id="hlImp" class="hl" x="0" y="290" width="480" height="50"/>
+        <line id="hlWt" class="hl" x1="0" y1="177" x2="480" y2="177"/>
+
+        <!-- چاه -->
+        <g id="wellG" style="display:none">
+          <rect id="wellOuter" x="155" y="46" width="30" height="0" fill="#0b1a2e" stroke="#f1f5f9" stroke-width="3"/>
+          <rect id="wellWater" x="155" y="250" width="30" height="0" fill="url(#waterWell)" clip-path="url(#wellClip)"/>
+          <path d="M 151 46 L 157 33 L 183 33 L 189 46 Z" fill="#cbd5e1"/>
+          <g id="drillG" style="display:none"><polygon points="162,-16 178,-16 170,0" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/></g>
+        </g>
+        <g id="wellTag" style="display:none">
+          <rect x="126" y="4" width="88" height="24" rx="12" fill="rgba(7,17,34,.88)" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="170" y="21" text-anchor="middle" font-size="13" font-weight="bold" fill="#7dd3fc">چاه معمولی</text>
+        </g>
+
+        <!-- برچسب‌ها -->
+        <g pointer-events="none" class="halo">
+          <text id="lbAer" x="338" y="88" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#fff">منطقه تهویه</text>
+          <text id="lbAerSub" x="338" y="105" text-anchor="middle" font-size="11" fill="#fef3c7">منافذ پر از هوا</text>
+          <text id="lbWt" x="338" y="168" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#e0f2fe">سطح ایستابی</text>
+          <text id="lbSat" x="338" y="204" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">منطقه اشباع (سفره آزاد)</text>
+          <text id="lbSatSub" x="338" y="221" text-anchor="middle" font-size="11" fill="#e0f2fe">همه منافذ پر از آب</text>
+          <text x="240" y="322" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">لایه نفوذناپذیر</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- ==================== سفره تحت فشار ==================== -->
+    <div id="confView" class="view" data-view="confined">
+      <svg id="confSvg" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="طرح سفره تحت فشار و چاه آرتزین">
+        <defs>
+          <pattern id="hatch2" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(255,255,255,.17)" stroke-width="2.4"/>
+          </pattern>
+          <linearGradient id="sandB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cda774"/><stop offset="1" stop-color="#a67c4c"/></linearGradient>
+          <linearGradient id="rockB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a8070"/><stop offset="1" stop-color="#4a382f"/></linearGradient>
+          <linearGradient id="aquaB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0b6ea8"/></linearGradient>
+        </defs>
+
+        <path id="cGround" fill="url(#sandB)"/>
+        <path id="cLower" fill="url(#rockB)"/>
+        <path id="cLowerHatch" fill="url(#hatch2)"/>
+        <path id="cAq" fill="url(#aquaB)"/>
+        <path id="cAqDots" fill="none"/>
+        <g id="cDots" fill="#e0f2fe"></g>
+        <path id="cUpper" fill="url(#rockB)"/>
+        <path id="cUpperHatch" fill="url(#hatch2)"/>
+        <path id="cSurf" fill="none" stroke="#65a30d" stroke-width="3.5" stroke-linejoin="round"/>
+        <path id="cAqEdge" fill="none" stroke="rgba(224,242,254,.45)" stroke-width="1.2"/>
+
+        <!-- سطح پیزومتریک -->
+        <line id="cPz" x1="26" y1="33.4" x2="480" y2="106" stroke="#fde047" stroke-width="2.4" stroke-dasharray="8 6"/>
+        <circle cx="26" cy="33.4" r="4" fill="#fde047"/>
+        <text x="212" y="41" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#fde047" class="halo" pointer-events="none">سطح پیزومتریک</text>
+
+        <!-- ابر و بارش روی محل ورود آب -->
+        <g fill="#e2e8f0"><ellipse cx="28" cy="15" rx="18" ry="7"/><ellipse cx="46" cy="11" rx="14" ry="8"/></g>
+        <g id="confRain" fill="#7dd3fc"></g>
+        <text x="152" y="17" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#93c5fd" class="halo" pointer-events="none">محل ورود آب (بارش)</text>
+
+        <!-- برچسب لایه‌ها -->
+        <g pointer-events="none" class="halo">
+          <text x="345" y="125" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">سفره تحت فشار</text>
+          <text x="436" y="24" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#f5e9e2">لایه نفوذناپذیر</text>
+          <line x1="436" y1="30" x2="436" y2="110" stroke="#f5e9e2" stroke-width="1.4" stroke-dasharray="3 3"/>
+          <text x="400" y="300" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">لایه نفوذناپذیر</text>
+        </g>
+
+        <!-- هایلایت بخش‌ها -->
+        <path id="hlAq" class="hl" fill="none"/>
+        <path id="hlImp" class="hl" fill="none"/>
+        <path id="hlPz" class="hl" fill="none" stroke-width="7" stroke-dasharray="0"/>
+        <rect id="hlWell" class="hl" x="0" y="0" width="60" height="60"/>
+
+        <!-- چاه آرتزین -->
+        <g id="cWell">
+          <line id="cwCase" x1="173" y1="98" x2="173" y2="168" stroke="#f1f5f9" stroke-width="13"/>
+          <line id="cwHole" x1="173" y1="98" x2="173" y2="168" stroke="#0b1a2e" stroke-width="8.5"/>
+          <line id="cwWater" x1="173" y1="168" x2="173" y2="130" stroke="#38bdf8" stroke-width="8.5"/>
+          <rect id="cwCap" x="162" y="94" width="22" height="6" rx="2" fill="#cbd5e1"/>
+        </g>
+        <g id="cFlow"></g>
+        <g id="cTag">
+          <rect id="cTagBg" x="86" y="56" width="160" height="24" rx="12" fill="rgba(7,17,34,.9)" stroke="#38bdf8" stroke-width="1.5"/>
+          <text id="cTagTxt" x="166" y="73" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#7dd3fc"></text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <aside id="panel">
+    <!-- ==================== پنل سفره آزاد ==================== -->
+    <div class="panel active" data-panel="free">
+      <h2>🟦 سفره آزاد (آبخوان آزاد)</h2>
+      <p class="fact">بیشتر سفره‌های آب زیرزمینی «آزاد» هستند؛ از پایین به لایه نفوذناپذیر و از بالا به سطح ایستابی محدود می‌شوند. بالاتر از سطح ایستابی، منطقه تهویه است که به سطح زمین راه دارد. اگر چاه را تا زیر سطح ایستابی حفر کنیم، آب در چاه جمع می‌شود.</p>
+      <div class="chipRow">
+        <button class="chip" data-zone="aer">منطقه تهویه</button>
+        <button class="chip active" data-zone="wt">سطح ایستابی</button>
+        <button class="chip" data-zone="sat">منطقه اشباع</button>
+        <button class="chip" data-zone="imp">لایه نفوذناپذیر</button>
+      </div>
+      <div id="freeDesc" class="descBox"></div>
+      <div class="sliderRow"><span>💧 جای سطح ایستابی</span><span class="val" id="wtTxt">متوسط</span></div>
+      <input type="range" id="wtSlider" min="0" max="100" step="1" value="62">
+      <div class="actions2">
+        <button id="digWell">🛠 حفر چاه</button>
+        <button id="resetFree">🔄 بازنشانی</button>
+      </div>
+      <div id="wellStatus" class="statusBox"></div>
+    </div>
+
+    <!-- ==================== پنل سفره تحت فشار ==================== -->
+    <div class="panel" data-panel="confined">
+      <h2>🔒 سفره تحت فشار (آرتزین)</h2>
+      <p class="fact">در برخی نقاط، یک منطقه آبدار بین دو لایه نفوذناپذیر گیر می‌افتد. آب از جایی در بالادست و در ارتفاعات (که لایه نفوذپذیر بوده) وارد شده و با شیب ملایم زیر زمین حرکت کرده است. اگر در این نقاط چاه حفر کنیم، آب خودبه‌خود و بدون پمپ بالا می‌آید؛ به آن چاه تحت فشار یا آرتزین می‌گویند.</p>
+      <div class="chipRow">
+        <button class="chip active" data-czone="aq">سفره تحت فشار</button>
+        <button class="chip" data-czone="imp">لایه نفوذناپذیر</button>
+        <button class="chip" data-czone="pz">سطح پیزومتریک</button>
+        <button class="chip" data-czone="well">چاه آرتزین</button>
+      </div>
+      <div id="confDesc" class="descBox"></div>
+      <div class="sliderRow"><span>📍 جای چاه</span><span class="val" id="wellPosTxt">دره (کم‌ارتفاع)</span></div>
+      <input type="range" id="wellSlider" min="0" max="100" step="1" value="14">
+      <div id="confStatus" class="statusBox"></div>
+    </div>
+  </aside>
+</div>
+
+<a href="../index.html" class="home-btn">بازگشت به صفحه اصلی</a>
+
+<script>
+(() => {
+'use strict';
+
+const $ = id => document.getElementById(id);
+const SVGNS = 'http://www.w3.org/2000/svg';
+const rand = (a, b) => a + Math.random() * (b - a);
+const clamp = (v, a, b) => v < a ? a : (v > b ? b : v);
+const svgEl = (tag, attrs) => {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  return e;
+};
+function setLine(id, x1, y1, x2, y2){
+  const e = $(id);
+  e.setAttribute('x1', x1.toFixed(1)); e.setAttribute('y1', y1.toFixed(1));
+  e.setAttribute('x2', x2.toFixed(1)); e.setAttribute('y2', y2.toFixed(1));
+}
+function setStatus(el, cls, html){
+  const key = cls + '|' + html;
+  if (el._k === key) return;
+  el._k = key;
+  el.className = 'statusBox ' + cls;
+  el.innerHTML = html;
+}
+
+// ==================== تب‌ها ====================
+let currentTab = 'free';
+const tabBtns = document.querySelectorAll('.tab-btn');
+function setTab(name){
+  if (name === currentTab) return;
+  currentTab = name;
+  tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('[data-view]').forEach(v => v.classList.toggle('active', v.dataset.view === name));
+  document.querySelectorAll('[data-panel]').forEach(p => p.classList.toggle('active', p.dataset.panel === name));
+}
+tabBtns.forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+// ==================== ۱) سفره آزاد و چاه معمولی ====================
+const F = { top: 46, satBottom: 290, wellBottom: 250, digSpeed: 115 };
+const free = { wtY: 177.4, wtTarget: 177.4, dug: false, digging: false, digY: F.top, waterTop: F.wellBottom, zone: 'wt' };
+
+// بافت منافذ خاک و سنگ
+(function buildPores(){
+  const g = $('pores');
+  let seed = 7;
+  const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  for (let i = 0; i < 115; i++){
+    const x = 8 + rnd() * 464, y = 58 + rnd() * 224, r = 1.8 + rnd() * 1.8;
+    g.appendChild(svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: r.toFixed(1), fill: 'rgba(255,255,255,.20)', stroke: 'rgba(50,32,14,.28)', 'stroke-width': '.8' }));
+  }
+})();
+
+// قطره‌های باران روی سفره آزاد
+const freeRain = [];
+(function initFreeRain(){
+  const g = $('freeRain');
+  for (let i = 0; i < 9; i++){
+    const x = rand(28, 98);
+    const e = svgEl('line', { x1: x, y1: 20, x2: x - 1.5, y2: 26, stroke: '#7dd3fc', 'stroke-width': 1.8, 'stroke-linecap': 'round' });
+    g.appendChild(e);
+    freeRain.push({ el: e, x: x, y: rand(20, 46), sp: rand(58, 92), len: rand(5, 8) });
+  }
+})();
+
+const freeEl = {
+  satRect: $('satRect'), wtLine: $('wtLine'), hlAer: $('hlAer'), hlSat: $('hlSat'), hlImp: $('hlImp'), hlWt: $('hlWt'),
+  lbWt: $('lbWt'), lbSat: $('lbSat'), lbSatSub: $('lbSatSub'),
+  wellG: $('wellG'), wellOuter: $('wellOuter'), wellWater: $('wellWater'), wellClipRect: $('wellClipRect'),
+  drillG: $('drillG'), wellTag: $('wellTag')
+};
+
+const FREE_TEXT = {
+  aer: { t: 'منطقه تهویه (منطقه هوادار)', d: 'بالاتر از سطح ایستابی قرار دارد. همه منافذ خاک از آب پر نیست و منافذ هوای بیشتری دارد. این لایه به سطح زمین راه دارد.' },
+  wt: { t: 'سطح ایستابی', d: 'بالاترین سطح منطقه اشباع است. ضخامت لایه تهویه (فاصله سطح زمین تا سطح ایستابی) را عمق سطح ایستابی می‌گویند. سطح ایستابی ممکن است بالا و پایین برود و سطحی افقی نباشد. چاه را باید تا زیر سطح ایستابی حفر کرد تا به آب برسد.' },
+  sat: { t: 'منطقه اشباع (سفره آزاد)', d: 'لایه‌ای از خاک و سنگ که از آب اشباع شده است؛ یعنی همه منافذ و فضاهای آن از آب پر است. آب روی لایه نفوذناپذیر می‌ماند، تمام فضاهای خالی آنجا را پر می‌کند و در آنجا جمع می‌شود. این منطقه همان لایه آبدار یا آبخوان است.' },
+  imp: { t: 'لایه نفوذناپذیر', d: 'آب آن‌قدر در فضاهای خالی زمین پایین می‌رود تا به یک لایه نفوذناپذیر برسد؛ سپس روی آن می‌ماند و جمع می‌شود. آبخوان همیشه بر روی لایه نفوذناپذیر تشکیل می‌شود.' }
+};
+
+function wtFromSlider(v){ free.wtTarget = 128 + (100 - v) * 1.30; }
+function freeTextUpdate(){
+  const v = +$('wtSlider').value;
+  $('wtTxt').textContent = v >= 76 ? 'بالا (عمق کم)' : v >= 38 ? 'متوسط' : 'پایین (عمق زیاد)';
+}
+function selectZone(z){
+  free.zone = z;
+  document.querySelectorAll('[data-zone]').forEach(c => c.classList.toggle('active', c.dataset.zone === z));
+  const info = FREE_TEXT[z];
+  $('freeDesc').innerHTML = '<b>' + info.t + ':</b> ' + info.d;
+  freeEl.hlAer.classList.toggle('on', z === 'aer');
+  freeEl.hlSat.classList.toggle('on', z === 'sat');
+  freeEl.hlImp.classList.toggle('on', z === 'imp');
+  freeEl.hlWt.classList.toggle('on', z === 'wt');
+}
+
+let freeUiKey = '';
+function updateFreeStatus(){
+  const st = $('wellStatus');
+  const digBtn = $('digWell');
+  const wet = free.wtY <= F.wellBottom - 4;
+  // دکمه حفر
+  const btnTxt = free.digging ? '⛏ در حال حفر…' : free.dug ? '✅ چاه حفر شد' : '🛠 حفر چاه';
+  if (digBtn.textContent !== btnTxt){
+    digBtn.textContent = btnTxt;
+    digBtn.disabled = free.digging || free.dug;
+    digBtn.style.opacity = (free.digging || free.dug) ? '.7' : '1';
+  }
+  if (free.digging){ setStatus(st, '', '⛏ چاه در حال حفر است…'); return; }
+  if (!free.dug){ setStatus(st, '', 'هنوز چاهی حفر نشده است. با دکمه «حفر چاه» چاه را تا زیر سطح ایستابی ببرید.'); return; }
+  if (wet) setStatus(st, 'ok', '✅ آب در چاه جمع شده است. سطح آب در چاه با سطح ایستابی برابر است.');
+  else setStatus(st, 'bad', '⚠️ سطح ایستابی پایین‌تر از کف چاه است؛ پس چاه خشک شده است. باید چاه را عمیق‌تر حفر کرد.');
+}
+
+function freeUpdate(dt){
+  // باران
+  for (const d of freeRain){
+    d.y += d.sp * dt;
+    if (d.y > 47){ d.y = rand(12, 26); d.x = rand(28, 98); }
+    d.el.setAttribute('x1', d.x.toFixed(1)); d.el.setAttribute('x2', (d.x - 1.5).toFixed(1));
+    d.el.setAttribute('y1', d.y.toFixed(1)); d.el.setAttribute('y2', (d.y + d.len).toFixed(1));
+  }
+  // جابه‌جایی نرم سطح ایستابی
+  free.wtY += (free.wtTarget - free.wtY) * Math.min(1, 7 * dt);
+  if (Math.abs(free.wtTarget - free.wtY) < 0.05) free.wtY = free.wtTarget;
+  const wy = free.wtY;
+  freeEl.satRect.setAttribute('y', wy.toFixed(1));
+  freeEl.satRect.setAttribute('height', Math.max(0, F.satBottom - wy).toFixed(1));
+  freeEl.wtLine.setAttribute('y1', wy.toFixed(1)); freeEl.wtLine.setAttribute('y2', wy.toFixed(1));
+  freeEl.hlAer.setAttribute('y', '48'); freeEl.hlAer.setAttribute('height', Math.max(0, wy - 50).toFixed(1));
+  freeEl.hlSat.setAttribute('y', (wy + 2).toFixed(1)); freeEl.hlSat.setAttribute('height', Math.max(0, F.satBottom - wy - 4).toFixed(1));
+  freeEl.hlWt.setAttribute('y1', wy.toFixed(1)); freeEl.hlWt.setAttribute('y2', wy.toFixed(1));
+  freeEl.lbWt.setAttribute('y', (wy - 9).toFixed(1));
+  freeEl.lbSat.setAttribute('y', Math.min(wy + 27, 280).toFixed(1));
+  freeEl.lbSatSub.setAttribute('y', (wy + 44).toFixed(1));
+  freeEl.lbSatSub.setAttribute('opacity', (F.satBottom - wy >= 62) ? '1' : '0');
+
+  // حفر چاه
+  if (free.digging){
+    free.digY += F.digSpeed * dt;
+    if (free.digY >= F.wellBottom){ free.digY = F.wellBottom; free.digging = false; free.dug = true; }
+  }
+  const visible = free.dug || free.digging;
+  if ((freeEl.wellG.style.display === 'none') === visible){ freeEl.wellG.style.display = visible ? '' : 'none'; freeEl.wellTag.style.display = visible ? '' : 'none'; }
+  const depth = Math.max(0, free.digY - F.top);
+  freeEl.wellOuter.setAttribute('height', depth.toFixed(1));
+  freeEl.wellClipRect.setAttribute('height', depth.toFixed(1));
+  freeEl.drillG.style.display = free.digging ? '' : 'none';
+  freeEl.drillG.setAttribute('transform', 'translate(0 ' + free.digY.toFixed(1) + ')');
+
+  // آب داخل چاه
+  const wetTarget = (free.dug && wy <= F.wellBottom - 4) ? wy : F.wellBottom;
+  free.waterTop += (wetTarget - free.waterTop) * Math.min(1, 6 * dt);
+  freeEl.wellWater.setAttribute('y', free.waterTop.toFixed(1));
+  freeEl.wellWater.setAttribute('height', Math.max(0, F.wellBottom - free.waterTop).toFixed(1));
+
+  updateFreeStatus();
+  const key = [Math.round(wy), free.dug, free.digging, Math.round(free.waterTop)].join(',');
+  if (key !== freeUiKey) freeUiKey = key;
+}
+
+$('wtSlider').addEventListener('input', () => { wtFromSlider(+$('wtSlider').value); freeTextUpdate(); });
+$('digWell').addEventListener('click', () => {
+  if (free.digging || free.dug) return;
+  free.digging = true;
+  free.digY = F.top;
+  free.waterTop = F.wellBottom;
+});
+$('resetFree').addEventListener('click', () => {
+  $('wtSlider').value = 62;
+  wtFromSlider(62);
+  freeTextUpdate();
+  free.wtY = free.wtTarget;
+  free.dug = false; free.digging = false; free.digY = F.top; free.waterTop = F.wellBottom;
+});
+
+// ==================== ۲) سفره تحت فشار و چاه آرتزین ====================
+const CX = [0, 8, 40, 80, 118, 150, 185, 220, 255, 295, 335, 375, 415, 450, 480];
+const CS = [18, 20, 28, 52, 79, 96, 104, 97, 82, 70, 68, 72, 81, 90, 96];   // سطح زمین
+const CB = [18, 20, 28, 52, 79, 110, 126, 124, 116, 106, 102, 108, 118, 128, 138]; // سقف سفره تحت فشار
+const CC = [52, 54, 62, 86, 113, 144, 160, 158, 150, 140, 136, 142, 152, 162, 172]; // کف سفره تحت فشار
+const CAX = [118, 150, 185, 220, 255, 295, 335, 375, 415, 450, 480];
+const CA = [79, 94, 110, 108, 100, 90, 86, 92, 102, 112, 122];                    // سقف لایه نفوذناپذیر بالایی
+
+function interp(xs, ys, x){
+  if (x <= xs[0]) return ys[0];
+  for (let i = 1; i < xs.length; i++){
+    if (x <= xs[i]){ const k = (x - xs[i - 1]) / (xs[i] - xs[i - 1]); return ys[i - 1] + (ys[i] - ys[i - 1]) * k; }
+  }
+  return ys[ys.length - 1];
+}
+const groundY = x => interp(CX, CS, x);
+const bTopY = x => interp(CX, CB, x);
+const cBotY = x => interp(CX, CC, x);
+const pzY = x => 34 + Math.max(0, x - 30) * 0.16;
+
+function poly(pts){ return 'M ' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L ') + ' Z'; }
+
+(function buildGeology(){
+  const groundPts = CX.map((x, i) => [x, CS[i]]).concat([[480, 360], [0, 360]]);
+  $('cGround').setAttribute('d', poly(groundPts));
+  const lowerPts = CX.map((x, i) => [x, CC[i]]).concat([[480, 360], [0, 360]]);
+  $('cLower').setAttribute('d', poly(lowerPts));
+  $('cLowerHatch').setAttribute('d', poly(lowerPts));
+
+  const aqTop = CX.filter(x => x <= 118).map(x => [x, groundY(x)]).concat(CX.filter(x => x > 118).map(x => [x, bTopY(x)]));
+  const aqBot = CX.map(x => [x, cBotY(x)]).reverse();
+  const aqPts = aqTop.concat(aqBot);
+  $('cAq').setAttribute('d', poly(aqPts));
+  $('cAqEdge').setAttribute('d', poly(aqPts));
+
+  const upPts = CAX.map((x, i) => [x, CA[i]]).concat(CAX.slice().reverse().map(x => [x, bTopY(x)]));
+  $('cUpper').setAttribute('d', poly(upPts));
+  $('cUpperHatch').setAttribute('d', poly(upPts));
+
+  $('cSurf').setAttribute('d', 'M ' + CX.map((x, i) => x.toFixed(1) + ' ' + CS[i].toFixed(1)).join(' L '));
+
+  $('hlAq').setAttribute('d', poly(aqPts));
+  const lowerBand = CX.map((x, i) => [x, CC[i]]).concat(CX.slice().reverse().map(x => [x, Math.min(360, cBotY(x) + 28)]));
+  $('hlImp').setAttribute('d', poly(upPts) + ' ' + poly(lowerBand));
+  $('hlPz').setAttribute('d', 'M 26 33.4 L 480 106');
+})();
+
+// مسیر حرکت آرام آب در سفره تحت فشار
+const aqPath = svgEl('path', { d: 'M ' + CX.map((x, i) => x.toFixed(1) + ' ' + ((CB[i] + CC[i]) / 2).toFixed(1)).join(' L '), fill: 'none', stroke: 'none' });
+const aqLen = aqPath.getTotalLength();
+const aqDots = [];
+(function initAqDots(){
+  const g = $('cDots');
+  for (let i = 0; i < 13; i++){
+    const c = svgEl('circle', { r: 2.6, fill: '#e0f2fe', opacity: .85 });
+    g.appendChild(c);
+    aqDots.push({ el: c, s: aqLen * i / 13 });
+  }
+})();
+
+// قطره‌های بارش روی محل ورود آب
+const confRain = [];
+(function initConfRain(){
+  const g = $('confRain');
+  for (let i = 0; i < 8; i++){
+    const x = rand(16, 62);
+    const e = svgEl('line', { x1: x, y1: 12, x2: x - 1.5, y2: 18, stroke: '#7dd3fc', 'stroke-width': 1.8, 'stroke-linecap': 'round' });
+    g.appendChild(e);
+    confRain.push({ el: e, x: x, y: rand(8, 40), sp: rand(55, 90), len: rand(4, 7) });
+  }
+})();
+
+// چاه آرتزین و فواره
+const flowDrops = [];
+(function initFlow(){
+  const g = $('cFlow');
+  const pud = svgEl('ellipse', { id: 'cPuddle', cx: 170, cy: 100, rx: 24, ry: 5, fill: 'rgba(56,189,248,.55)' });
+  g.appendChild(pud);
+  for (let i = 0; i < 7; i++){
+    const c = svgEl('circle', { r: 2.7, fill: '#7dd3fc' });
+    g.appendChild(c);
+    flowDrops.push({ el: c, t: Math.random(), sp: rand(0.9, 1.25), vx: rand(-34, 34), vy: rand(-95, -62) });
+  }
+})();
+
+const conf = { x: 180, S: 100, B: 112, C: 146, L: 58, flowing: true };
+
+const CONF_TEXT = {
+  aq: { t: 'سفره تحت فشار (آبخوان محصور)', d: 'در برخی نقاط، یک منطقه آبدار بین دو لایه نفوذناپذیر گیر می‌افتد. آب‌هایی که به این منطقه وارد شده‌اند از جایی در بالادست در ارتفاعات که دارای لایه نفوذپذیر بوده وارد شده‌اند و با شیب ملایم زیر زمین حرکت کرده و به این منطقه رسیده‌اند.' },
+  imp: { t: 'لایه نفوذناپذیر', d: 'آب نمی‌تواند از این لایه عبور کند. دو لایه نفوذناپذیر، منطقه آبدار را از بالا و پایین محصور می‌کنند تا آب در آن گیر بیفتد.' },
+  pz: { t: 'سطح پیزومتریک', d: 'تراز (ارتفاع) آب در سفره تحت فشار را نشان می‌دهد. این خط از محل ورود آب در ارتفاعات شروع می‌شود و با شیب ملایم به سمت پایین ادامه دارد. در چاه آرتزین، آب خودبه‌خود تا این تراز بالا می‌آید.' },
+  well: { t: 'چاه تحت فشار (آرتزین)', d: 'اگر در این نقاط چاه حفر کنیم، آب خودبه‌خود و بدون استفاده از پمپ بالا می‌آید. اگر سطح پیزومتریک بالاتر از سطح زمین باشد، آب خودبه‌خود بیرون می‌ریزد (چاه آرتزین جریانی)؛ چون محل ورودی آب به زیر زمین ارتفاع بیشتری دارد.' }
+};
+
+function confSetX(){
+  const v = +$('wellSlider').value;
+  const x = 135 + v * 3.2;
+  const S = groundY(x), B = bTopY(x), C = cBotY(x), L = pzY(x);
+  const bot = C + 12;
+  const flowing = L < S;
+  const topY = Math.max(L, S);
+  conf.x = x; conf.S = S; conf.B = B; conf.C = C; conf.L = L; conf.flowing = flowing;
+  setLine('cwCase', x, S, x, bot);
+  setLine('cwHole', x, S, x, bot);
+  setLine('cwWater', x, topY, x, bot);
+  $('cwCap').setAttribute('x', (x - 11).toFixed(1));
+  $('cwCap').setAttribute('y', (S - 5).toFixed(1));
+
+  const hlt = $('hlWell');
+  hlt.setAttribute('x', (x - 32).toFixed(1));
+  hlt.setAttribute('y', Math.max(4, S - 40).toFixed(1));
+  hlt.setAttribute('width', '64');
+  hlt.setAttribute('height', (bot - Math.max(4, S - 40) + 10).toFixed(1));
+
+  const txt = flowing ? 'چاه آرتزین جریانی' : 'چاه آرتزین غیرجریانی';
+  const w = txt.length * 6.6 + 24;
+  const cx = clamp(x, w / 2 + 4, 476 - w / 2);
+  const ty = Math.max(6, S - 36);
+  $('cTagTxt').textContent = txt;
+  $('cTagTxt').setAttribute('x', cx.toFixed(1));
+  $('cTagTxt').setAttribute('y', (ty + 17).toFixed(1));
+  $('cTagBg').setAttribute('x', (cx - w / 2).toFixed(1));
+  $('cTagBg').setAttribute('y', ty.toFixed(1));
+  $('cTagBg').setAttribute('width', w.toFixed(1));
+  $('cTagBg').setAttribute('stroke', flowing ? '#22c55e' : '#f59e0b');
+  $('cTagTxt').setAttribute('fill', flowing ? '#86efac' : '#fcd34d');
+
+  $('cFlow').style.display = flowing ? '' : 'none';
+  $('cPuddle').setAttribute('cx', x.toFixed(1));
+  $('cPuddle').setAttribute('cy', (S + 2.5).toFixed(1));
+
+  $('wellPosTxt').textContent = flowing ? 'دره (کم‌ارتفاع)' : 'بلندی (مرتفع)';
+  if (flowing) setStatus($('confStatus'), 'ok', '✅ چاه آرتزین جریانی: سطح پیزومتریک بالاتر از سطح زمین است؛ پس آب خودبه‌خود و بدون پمپ از چاه بیرون می‌ریزد.');
+  else setStatus($('confStatus'), 'warn', '💧 چاه تحت فشار (آرتزین) غیرجریانی: آب خودبه‌خود در چاه بالا می‌آید و تا خط سطح پیزومتریک می‌رسد، ولی به سطح زمین نمی‌رسد و بیرون نمی‌ریزد.');
+}
+
+function selectCzone(z){
+  document.querySelectorAll('[data-czone]').forEach(c => c.classList.toggle('active', c.dataset.czone === z));
+  const info = CONF_TEXT[z];
+  $('confDesc').innerHTML = '<b>' + info.t + ':</b> ' + info.d;
+  $('hlAq').classList.toggle('on', z === 'aq');
+  $('hlImp').classList.toggle('on', z === 'imp');
+  $('hlPz').classList.toggle('on', z === 'pz');
+  $('hlWell').classList.toggle('on', z === 'well');
+}
+
+const confT = { aq: 0, flow: 0 };
+function confUpdate(dt){
+  confT.aq += dt;
+  // حرکت آرام آب در سفره
+  const sp = aqLen / 16;
+  for (const d of aqDots){
+    d.s = (d.s + sp * dt) % aqLen;
+    const pt = aqPath.getPointAtLength(d.s);
+    d.el.setAttribute('cx', pt.x.toFixed(1));
+    d.el.setAttribute('cy', pt.y.toFixed(1));
+  }
+  // بارش روی محل ورود آب
+  for (const d of confRain){
+    const end = groundY(d.x) - 1;
+    d.y += d.sp * dt;
+    if (d.y > end){ d.y = rand(4, 14); d.x = rand(16, 62); }
+    d.el.setAttribute('x1', d.x.toFixed(1)); d.el.setAttribute('x2', (d.x - 1.5).toFixed(1));
+    d.el.setAttribute('y1', d.y.toFixed(1)); d.el.setAttribute('y2', (d.y + d.len).toFixed(1));
+  }
+  // فواره چاه جریانی
+  if (conf.flowing){
+    confT.flow += dt;
+    for (const d of flowDrops){
+      d.t += dt * d.sp;
+      if (d.t >= 1){
+        d.t -= 1;
+        d.vx = rand(-34, 34); d.vy = rand(-98, -64);
+      }
+      const tt = d.t * 0.92;
+      const px = conf.x + d.vx * tt;
+      const py = Math.min(conf.S + 2, conf.S - 2 + d.vy * tt + 120 * tt * tt);
+      d.el.setAttribute('cx', px.toFixed(1));
+      d.el.setAttribute('cy', py.toFixed(1));
+    }
+  }
+}
+
+$('wellSlider').addEventListener('input', confSetX);
+document.querySelectorAll('[data-zone]').forEach(c => c.addEventListener('click', () => selectZone(c.dataset.zone)));
+document.querySelectorAll('[data-czone]').forEach(c => c.addEventListener('click', () => selectCzone(c.dataset.czone)));
+
+// ==================== شروع ====================
+wtFromSlider(+$('wtSlider').value);
+freeTextUpdate();
+selectZone('wt');
+confSetX();
+selectCzone('aq');
+
+let lastT = performance.now();
+function frame(now){
+  let dt = (now - lastT) / 1000;
+  lastT = now;
+  if (!(dt > 0)) dt = 0.016;
+  dt = Math.min(dt, 0.05);
+  if (currentTab === 'free') freeUpdate(dt);
+  else confUpdate(dt);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+})();
+</script>
+<script src="MusicPlayer.js"></script>
+</body>
+</html>

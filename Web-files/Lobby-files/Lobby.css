@@ -462,6 +462,8 @@ body[data-theme="dark"] .category-btn.active,
 .card[href$="Rudkhane.html"] { border-bottom: 5px solid #62d8ce; }
 .card[href$="Ghar.html"] { border-bottom: 5px solid #7a7a7a; }
 .card[href$="Badan.html"] { border-bottom: 5px solid #e0c67d ; }
+.card[href$="AbZamin.html"] { border-bottom: 5px solid #6290c5 ; }
+
 
 
 .favorite-star { position: absolute; top: 10px; left: 10px; font-size: 28px; cursor: pointer; color: #999; transition: .3s; z-index: 5; }

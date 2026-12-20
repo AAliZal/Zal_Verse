@@ -1,461 +1,1782 @@
-<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZalVerse | زال‌ورس</title>
-    <link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png"><style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:tahoma}
-body{background:#080b16;color:#fff;overflow:hidden}
-#lab{position:relative;width:100vw;height:100vh;background:radial-gradient(circle at center,#111827,#030712)}
-#toolbar{position:absolute;top:15px;right:15px;width:270px;background:#111827e8;border:2px solid #dc2626;border-radius:15px;padding:15px;z-index:100}
-#toolbar h2{font-size:20px;color:#ef4444;text-align:center;margin-bottom:10px}
-#toolbar button{width:100%;margin:5px 0;padding:10px;border:none;border-radius:8px;font-weight:bold;font-size:14px;cursor:pointer;color:#fff;transition:.3s}
-#addBacteria{background:#16a34a}
-#cutVein{background:#dc2626}
-#vaccine{background:#2563eb}
-#reset{background:#6b7280}
-#toolbar button:hover{transform:scale(1.03)}
-#stats{margin-top:12px;border-top:1px solid #374151;padding-top:10px;font-size:13px;line-height:2}
-#stats div{display:flex;justify-content:space-between}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ZalVerse | زال‌ورس</title>
+<link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,"Segoe UI",sans-serif}
+html,body{height:100%}
+body{background:#080b16;color:#fff;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#app{position:fixed;inset:0;display:grid;grid-template-columns:292px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"tabs tabs" "panel stage";gap:10px 14px;padding:14px;padding-top:54px}
+
+/* ---------- تب‌ها ---------- */
+#tabs{grid-area:tabs;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:1px}
+#tabs::-webkit-scrollbar{display:none}
+.tab-btn{flex:1 1 0;white-space:nowrap;border:2px solid #3f3f46;background:rgba(17,24,39,.9);color:#cbd5e1;border-radius:11px;padding:8px 10px;font-weight:bold;font-size:13px;font-family:inherit;cursor:pointer;touch-action:manipulation;transition:background .15s,color .15s,border-color .15s}
+.tab-btn:hover{border-color:#a1a1aa}
+.tab-btn.active{background:linear-gradient(135deg,#991b1b,#7f1d1d);border-color:#ef4444;color:#fff;box-shadow:0 0 14px rgba(239,68,68,.35)}
+
+/* ---------- صحنه ---------- */
+#stage{grid-area:stage;min-width:0;min-height:0;position:relative;display:flex;flex-direction:column;justify-content:center}
+.view{display:none}
+.view.active{display:flex;flex:1;min-height:0;width:100%}
+#stage:not(.lab) #message,#stage:not(.lab) #info{display:none!important}
+
+/* رگ (آزمایشگاه) */
+#veinBox{position:relative;flex:1;width:100%;min-height:130px;max-height:min(64vh,480px);border-radius:999px;overflow:hidden;
+  border:6px solid #a11d1d;
+  background:linear-gradient(180deg,#560000,#980d0d 42%,#860909 58%,#520000);
+  box-shadow:0 0 44px rgba(255,0,0,.26) inset,0 0 34px rgba(255,0,0,.22),inset 0 16px 34px rgba(0,0,0,.38);
+  touch-action:manipulation}
+#veinBox.active{display:block}
+#veinBox::before{content:"";position:absolute;top:0;bottom:0;left:0;width:36%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);
+  animation:flow 3.2s linear infinite;will-change:transform}
+@keyframes flow{from{transform:translateX(-110%)}to{transform:translateX(300%)}}
+#vein{position:absolute;inset:0;display:block;width:100%;height:100%}
+
+#info{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:min(380px,94%);display:none;z-index:6;
+  background:rgba(15,23,42,.95);border:2px solid #38bdf8;border-radius:12px;padding:9px 13px;pointer-events:none;
+  box-shadow:0 6px 22px rgba(0,0,0,.45)}
+#info h3{font-size:13.5px;color:#38bdf8;margin-bottom:3px}
+#info p{font-size:12px;line-height:1.9;color:#e2e8f0}
+
+#message{position:absolute;top:6px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;
+  z-index:7;pointer-events:none;max-width:92%}
+.msg{background:rgba(15,23,42,.93);border-right:4px solid #38bdf8;padding:6px 12px;border-radius:9px;font-size:12px;font-weight:bold;
+  color:#f1f5f9;box-shadow:0 4px 14px rgba(0,0,0,.4);animation:msgIn .25s ease;transition:opacity .3s,transform .3s;text-align:right}
+.msg.out{opacity:0;transform:translateY(-6px)}
+@keyframes msgIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+/* رگ‌ها، گروه خونی */
+#vesselView,#bloodView{border-radius:18px;border:2px solid #7f1d1d;overflow:hidden;
+  background:radial-gradient(circle at 50% 35%,#1b2338,#0b1020 72%);box-shadow:inset 0 0 40px rgba(0,0,0,.45)}
+#vesselView.active{align-items:center;justify-content:center;padding:4px}
+#vesselView svg{width:100%;height:100%;display:block;max-height:100%}
+#vesselView svg text{user-select:none;-webkit-user-select:none}
+.vHit{pointer-events:stroke;cursor:pointer}
+.vPill{transition:opacity .2s}
+#bloodView.active{display:block;overflow-y:auto;overflow-x:hidden;padding:8px}
+
+/* ---------- پنل ---------- */
+#panel{grid-area:panel;min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  background:rgba(17,24,39,.94);border:2px solid #dc2626;border-radius:16px;padding:14px;display:flex;flex-direction:column}
+.panel{display:none;flex-direction:column;min-height:0}
+.panel.active{display:flex}
+#panel h2{font-size:19px;color:#ef4444;text-align:center;margin-bottom:10px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.actions button{border:none;border-radius:9px;padding:11px 4px;font-weight:bold;font-size:13px;color:#fff;cursor:pointer;
+  font-family:inherit;transition:transform .12s,filter .12s;touch-action:manipulation}
+.actions button:hover{filter:brightness(1.12)}
+.actions button:active{transform:scale(.95)}
+#addBacteria{background:#16a34a}#cutVein{background:#dc2626}#antibody{background:#2563eb}#reset{background:#6b7280}
+
+#stats{margin-top:12px;border-top:1px solid #374151;padding-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:12.5px}
+#stats .stat{display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
+#stats .full{grid-column:1/-1}
 .val{color:#38bdf8;font-weight:bold}
-.speed-row{display:flex;justify-content:space-between;margin-bottom:5px;font-size:12px;color:#cbd5e1}
-#speedSlider{width:100%;accent-color:#38bdf8;cursor:pointer}
-#info{position:absolute;left:20px;top:20px;width:300px;background:#111827ee;border:2px solid #38bdf8;border-radius:15px;padding:15px;display:none;z-index:120}
-#info h3{text-align:center;color:#38bdf8;margin-bottom:10px}
-#info p{font-size:13px;line-height:2}
-#message{position:absolute;left:50%;top:20px;transform:translateX(-50%);background:#111827;border:2px solid #38bdf8;padding:12px 25px;border-radius:12px;font-weight:bold;display:none;z-index:200}
-#veinBox{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;justify-content:center;align-items:center}
-#vein{position:relative;width:92%;height:320px;border-radius:180px;overflow:hidden;background:linear-gradient(180deg,#6b0000,#980d0d,#6b0000);border:8px solid #a11d1d;box-shadow:0 0 40px rgba(255,0,0,.35) inset,0 0 30px rgba(255,0,0,.25)}
-#flow{position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);animation:flow 2.5s linear infinite}
-@keyframes flow{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
-.cell{position:absolute;border-radius:50%;cursor:pointer;transition:.2s;will-change:left,top}
-.rbc{width:20px;height:20px;background:radial-gradient(circle,#ff7b7b,#b00000);box-shadow:0 0 8px #ff0000}
-.wbc{width:28px;height:28px;background:#f8fafc;border:3px solid #d1d5db;box-shadow:0 0 12px #fff}
-.plt{width:10px;height:10px;background:#facc15;box-shadow:0 0 8px #fde047}
-.bac{width:22px;height:22px;background:#22c55e;border-radius:45% 55% 60% 40%;box-shadow:0 0 10px #22c55e}
-.oxygen{position:absolute;width:6px;height:6px;background:#38bdf8;border-radius:50%;opacity:.8;will-change:left}
-.co2{position:absolute;width:6px;height:6px;background:#6b7280;border-radius:50%;opacity:.8;will-change:left}
-.clot{position:absolute;width:18px;height:18px;background:#facc15;border-radius:50%;box-shadow:0 0 10px gold}
-.hit{animation:hit .4s}
-@keyframes hit{0%{transform:scale(1)}50%{transform:scale(1.4)}100%{transform:scale(1)}}
-.dead{animation:dead .6s forwards}
-@keyframes dead{to{opacity:0;transform:scale(0)}}
-.selected{outline:3px solid #38bdf8;transform:scale(1.2)}
-.antibody{width:14px;height:14px;border:2px solid #60a5fa;border-radius:50%;box-shadow:0 0 10px #38bdf8}
-.home-btn{position:fixed;top:15px;left:0;z-index:9999;padding:12px 25px;background:linear-gradient(135deg,#00d2ff,#0066ff);color:white;text-decoration:none;font-weight:bold;border-radius:0 15px 15px 0;box-shadow:0 0 15px rgba(0,210,255,.5);transition:.3s;}
-.home-btn:hover{padding-right:35px;box-shadow:0 0 25px rgba(0,210,255,.9);}
-</style></head><body>
 
-<div id="lab">
+.speed-row{display:flex;justify-content:space-between;margin:12px 0 4px;font-size:12px;color:#cbd5e1}
+#speedSlider{width:100%;accent-color:#38bdf8;cursor:pointer;height:22px;direction:ltr}
+.hint{margin-top:8px;font-size:11.5px;color:#94a3b8;text-align:center;line-height:1.7}
 
-<div id="toolbar">
-<h2>🩸 آزمایشگاه خون</h2>
+.fact{font-size:12.5px;line-height:1.9;color:#e2e8f0;text-align:justify}
+.legend{display:flex;justify-content:center;gap:14px;margin:7px 0 2px;font-size:11.5px;color:#cbd5e1;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:5px;vertical-align:middle}
+.stepBox{margin-top:8px;background:rgba(2,6,23,.6);border:1px solid #334155;border-radius:11px;padding:9px 11px;min-height:116px}
+.stepHead{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:#38bdf8;font-weight:bold;margin-bottom:5px}
+#stepTitle{color:#fde047}
+#stepText{font-size:12.5px;line-height:1.9;color:#f1f5f9}
+.btnRow{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:6px;margin-top:9px}
+.btnRow button{border:none;border-radius:9px;padding:9px 4px;font-family:inherit;font-weight:bold;font-size:12px;color:#fff;cursor:pointer;background:#334155;touch-action:manipulation;transition:transform .1s,filter .1s}
+.btnRow button:hover{filter:brightness(1.15)}
+.btnRow button:active{transform:scale(.96)}
+#stepPlay{background:#0e7490}
+#stepPlay.on{background:#b45309}
+.chipRow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.chip{border:2px solid #475569;background:rgba(2,6,23,.5);color:#cbd5e1;border-radius:9px;padding:8px 4px;font-family:inherit;font-weight:bold;font-size:12.5px;cursor:pointer;touch-action:manipulation;transition:background .15s,border-color .15s,color .15s}
+.chip.active{background:#7f1d1d;border-color:#ef4444;color:#fff}
+.descBox{margin-top:9px;background:rgba(2,6,23,.55);border:1px solid #334155;border-radius:11px;padding:9px 11px;font-size:12.5px;line-height:1.9;color:#e2e8f0;text-align:justify}
+.descBox h3{font-size:13.5px;margin-bottom:3px}
+.facts{margin-top:10px;padding-right:16px;font-size:12px;line-height:1.85;color:#cbd5e1}
+.facts li{margin-bottom:4px}
 
-<button id="addBacteria">🦠 ورود باکتری</button>
-<button id="cutVein">🩹 ایجاد زخم</button>
-<button id="vaccine">💉 تزریق واکسن</button>
-<button id="reset">🔄 بازنشانی</button>
+.selRow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.selRow label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1}
+.selRow select{font-family:inherit;font-size:13.5px;font-weight:bold;color:#fff;background:#0f172a;border:2px solid #475569;border-radius:9px;padding:7px 6px;cursor:pointer;direction:ltr;text-align:center}
+.selRow select:focus{outline:none;border-color:#38bdf8}
+#compatTable{width:100%;border-collapse:collapse;margin-top:9px;font-size:12px}
+#compatTable th{background:#7f1d1d;color:#fff;padding:5px 4px;border:1px solid #450a0a;font-size:11.5px}
+#compatTable td{padding:4px 5px;border:1px solid #334155;color:#e2e8f0;background:rgba(2,6,23,.4);line-height:1.9}
+#compatTable td:first-child{font-weight:bold;color:#fde047;text-align:center;white-space:nowrap;direction:ltr}
+#compatTable tr.recRow td{background:rgba(56,189,248,.16)}
+#compatTable tr.recRow td:first-child{color:#38bdf8}
+#compatTable .okd{display:inline-block;padding:0 5px;border-radius:6px;margin:1px 1px;background:#1e293b;color:#cbd5e1;font-size:11.5px;direction:ltr}
+#compatTable .okd.hit{background:#15803d;color:#fff;font-weight:bold}
+.note{margin-top:8px;font-size:11.5px;line-height:1.8;color:#cbd5e1;background:rgba(2,6,23,.45);border-right:3px solid #38bdf8;border-radius:8px;padding:6px 9px}
 
-<div id="stats">
-<div>گلبول قرمز <span class="val" id="rbcCount">0</span></div>
-<div>گلبول سفید <span class="val" id="wbcCount">0</span></div>
-<div>پلاکت <span class="val" id="pltCount">0</span></div>
-<div>باکتری <span class="val" id="bacCount">0</span></div>
-<div>اکسیژن خون <span class="val" id="oxyVal">98%</span></div>
-<div>وضعیت ایمنی <span class="val" id="immuneState">عادی</span></div>
-</div>
+/* گروه خونی - صحنه */
+.bloodWrap{width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px;padding:4px 4px 8px}
+.transfuse{display:flex;align-items:center;justify-content:center;gap:10px}
+.cellCard{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;max-width:200px;background:rgba(2,6,23,.45);border:1px solid #334155;border-radius:14px;padding:10px 8px 14px}
+.cellName{font-size:12.5px;color:#cbd5e1}
+.cellName b{color:#38bdf8;font-size:15px;direction:ltr;display:inline-block}
+.rbc{position:relative;width:92px;height:92px;border-radius:50%;
+  background:radial-gradient(circle at 42% 38%,#ff9a9a 0%,#ef4444 36%,#b91c1c 66%,#7f1d1d 100%);
+  box-shadow:inset 0 0 0 3px #fca5a5,inset 0 0 20px rgba(0,0,0,.35),0 0 18px rgba(239,68,68,.45)}
+.rbc::before{content:"";position:absolute;inset:27%;border-radius:50%;background:radial-gradient(circle,#7f1d1d,#b91c1c);opacity:.8}
+.ag{position:absolute;z-index:2;min-width:24px;height:24px;padding:0 5px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:11px;font-weight:bold;color:#fff;direction:ltr;box-shadow:0 0 8px rgba(0,0,0,.5);border:1.5px solid rgba(255,255,255,.75)}
+.agA{background:#2563eb;top:-9px;right:50%;transform:translateX(50%)}
+.agB{background:#d97706;bottom:2px;right:-8px}
+.agRh{background:#7c3aed;bottom:2px;left:-8px}
+.agNone{background:#475569;top:-9px;right:50%;transform:translateX(50%);font-size:9.5px}
+.cellAnti{font-size:11px;color:#94a3b8;text-align:center;min-height:16px}
+.transfuseArrow{font-size:30px;font-weight:bold;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%;flex:none;background:#0f172a;border:2px solid #334155}
+.transfuseArrow.ok{color:#4ade80;border-color:#15803d;box-shadow:0 0 14px rgba(74,222,128,.35)}
+.transfuseArrow.bad{color:#f87171;border-color:#b91c1c;box-shadow:0 0 14px rgba(248,113,113,.35)}
+.bgResult{font-size:12.5px;line-height:1.9;border-radius:11px;padding:7px 11px;text-align:center;font-weight:bold}
+.bgResult.ok{background:rgba(21,128,61,.22);border:1px solid #15803d;color:#bbf7d0}
+.bgResult.bad{background:rgba(185,28,28,.22);border:1px solid #b91c1c;color:#fecaca}
+.bgResult small{display:block;font-weight:normal;color:#cbd5e1;font-size:11.5px;margin-top:2px}
+.comp{display:flex;align-items:center;gap:14px;background:rgba(2,6,23,.45);border:1px solid #334155;border-radius:14px;padding:10px 12px}
+.tube{width:58px;height:178px;flex:none;display:flex;flex-direction:column;border:3px solid #cbd5e1;border-top:none;border-radius:0 0 26px 26px;overflow:hidden;background:#0f172a}
+.tube .layer{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold}
+.tube .plasma{flex:55;background:linear-gradient(90deg,#fde047,#facc15,#eab308);color:#713f12}
+.tube .buffy{flex:4;background:linear-gradient(90deg,#f8fafc,#cbd5e1);min-height:6px}
+.tube .rbcLayer{flex:41;background:linear-gradient(90deg,#ef4444,#dc2626,#991b1b);color:#fff}
+.compFacts{list-style:none;font-size:12px;line-height:1.85;color:#e2e8f0;flex:1}
+.compFacts li{margin-bottom:3px}
+.compFacts b{color:#38bdf8}
+.compFacts .cRed{color:#f87171}
+.compFacts .cYel{color:#fde047}
 
-<div style="margin-top:12px;border-top:1px solid #374151;padding-top:10px;">
-    <div class="speed-row">
-        <span>⚡ سرعت شبیه‌سازی</span>
-        <span class="val" id="speedVal">×1</span>
+.home-btn{position:fixed;top:10px;left:0;z-index:50;padding:10px 20px;background:linear-gradient(135deg,#00d2ff,#0066ff);
+  color:#fff;text-decoration:none;font-weight:bold;font-size:13px;border-radius:0 14px 14px 0;box-shadow:0 0 14px rgba(0,210,255,.45);
+  transition:padding .25s,box-shadow .25s;white-space:nowrap}
+.home-btn:hover{padding-right:30px;box-shadow:0 0 22px rgba(0,210,255,.85)}
+
+/* ---------- گوشی و تبلت ---------- */
+@media (max-width:820px){
+  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"tabs" "stage" "panel";padding:8px;padding-top:46px;gap:7px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  #tabs{gap:5px}
+  .tab-btn{padding:7px 6px;font-size:12px;border-radius:9px}
+  #stage{min-height:0}
+  #veinBox{flex:none;height:clamp(170px,58vw,360px);max-height:100%;margin:0 auto}
+  #panel{width:100%;max-height:52vh;padding:10px 12px}
+  #panel h2{font-size:16px;margin-bottom:8px}
+  .actions{gap:7px}
+  .actions button{padding:10px 4px;font-size:12.5px}
+  #stats{margin-top:8px;padding-top:8px;font-size:12px;gap:2px 12px}
+  .speed-row{margin:8px 0 2px}
+  .hint{display:none}
+  .home-btn{top:8px;padding:7px 12px;font-size:11.5px;border-radius:0 10px 10px 0}
+  #info{padding:7px 11px;bottom:4px}
+  #info p{font-size:11.5px;line-height:1.8}
+  .msg{font-size:11.5px;padding:5px 10px}
+  .fact,#stepText,.descBox{font-size:12px}
+  .stepBox{min-height:104px}
+  .rbc{width:78px;height:78px}
+  .cellCard{padding:8px 6px 12px}
+  .tube{width:52px;height:150px}
+  .compFacts{font-size:11.5px}
+  #vesselView.active{overflow-y:auto}
+  #vesselView svg{max-height:100%}
+  #compatTable{font-size:11.5px}
+  #compatTable td{padding:3px 4px}
+  #compatTable .okd{font-size:10.5px;padding:0 4px;margin:1px 0}
+}
+/* ---------- گوشی به‌صورت افقی ---------- */
+@media (max-height:540px) and (orientation:landscape){
+  #app{grid-template-columns:244px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"tabs tabs" "panel stage";padding:6px;padding-top:40px;gap:6px 8px}
+  #tabs{gap:5px}
+  .tab-btn{flex:0 0 auto;padding:5px 14px;font-size:11.5px}
+  #panel{width:auto;max-height:none;padding:8px 10px}
+  #panel h2{display:none}
+  .actions{gap:5px}
+  .actions button{padding:7px 3px;font-size:11.5px}
+  #stats{margin-top:6px;padding-top:6px;font-size:11px;gap:1px 10px}
+  .speed-row{margin:6px 0 2px}
+  .hint{display:none}
+  .home-btn{padding:6px 12px;font-size:11px}
+  #veinBox{flex:1;height:auto;min-height:0;max-height:none;margin:0}
+  .stepBox{min-height:84px;padding:6px 8px}
+  .fact,.descBox{font-size:11.5px}
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <nav id="tabs">
+    <button class="tab-btn active" data-tab="lab">🔬 آزمایشگاه</button>
+    <button class="tab-btn" data-tab="vessels">🩸 رگ‌ها</button>
+    <button class="tab-btn" data-tab="blood">🧪 گروه خونی</button>
+  </nav>
+
+  <section id="stage" class="lab">
+    <div id="veinBox" class="view active" data-view="lab"><canvas id="vein"></canvas></div>
+
+    <!-- ==================== رگ‌ها ==================== -->
+    <div id="vesselView" class="view" data-view="vessels">
+      <svg id="vesselSvg" viewBox="0 0 500 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="طرح سرخرگ، مویرگ و سیاهرگ">
+        <defs>
+          <linearGradient id="gCap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ef4444"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+          <linearGradient id="gArt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#dc2626"/></linearGradient>
+          <linearGradient id="gVein" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+        </defs>
+
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path id="vArt" d="M 34 58 Q 92 84 92 130 Q 92 162 122 162" stroke="url(#gArt)" stroke-width="26"/>
+          <path id="vVein" d="M 372 152 Q 402 152 410 188 Q 420 232 474 246" stroke="url(#gVein)" stroke-width="22"/>
+          <path class="vCap" id="vCap1" d="M 120 156 C 160 108 200 100 250 118 C 300 136 345 128 372 150" stroke="url(#gCap)" stroke-width="5.5"/>
+          <path class="vCap" id="vCap2" d="M 120 160 C 160 148 195 168 245 162 C 300 156 340 176 372 151" stroke="url(#gCap)" stroke-width="5.5"/>
+          <path class="vCap" id="vCap3" d="M 120 164 C 158 196 202 206 250 186 C 300 166 345 176 372 152" stroke="url(#gCap)" stroke-width="5.5"/>
+          <path class="vCap" id="vCap4" d="M 120 168 C 162 214 176 232 232 218 C 292 204 346 196 373 153" stroke="url(#gCap)" stroke-width="5.5"/>
+          <!-- نواحی قابل لمس -->
+          <path class="vHit" data-vessel="artery" d="M 34 58 Q 92 84 92 130 Q 92 162 122 162" stroke="transparent" stroke-width="38"/>
+          <path class="vHit" data-vessel="vein" d="M 372 152 Q 402 152 410 188 Q 420 232 474 246" stroke="transparent" stroke-width="36"/>
+          <path class="vHit" data-vessel="capillary" d="M 140 140 L 360 140 L 360 180 L 140 180 Z" stroke="transparent" stroke-width="46"/>
+        </g>
+
+        <g id="vDots" pointer-events="none"></g>
+        <circle id="pulseDot" r="13" fill="rgba(255,220,220,.55)" pointer-events="none"/>
+
+        <g class="vPill" data-vessel="artery" style="cursor:pointer">
+          <rect x="10" y="8" width="92" height="30" rx="15" fill="#7f1d1d" stroke="#fca5a5" stroke-width="2"/>
+          <text x="56" y="29" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">سرخرگ</text>
+        </g>
+        <g class="vPill" data-vessel="capillary" style="cursor:pointer">
+          <rect x="200" y="8" width="100" height="30" rx="15" fill="#4c1d95" stroke="#c4b5fd" stroke-width="2"/>
+          <text x="250" y="29" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">مویرگ</text>
+          <line x1="250" y1="38" x2="250" y2="104" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="4 4"/>
+        </g>
+        <g class="vPill" data-vessel="vein" style="cursor:pointer">
+          <rect x="398" y="8" width="94" height="30" rx="15" fill="#1e3a8a" stroke="#93c5fd" stroke-width="2"/>
+          <text x="445" y="29" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">سیاهرگ</text>
+          <line x1="445" y1="38" x2="418" y2="150" stroke="#93c5fd" stroke-width="2" stroke-dasharray="4 4"/>
+        </g>
+        <text x="200" y="288" text-anchor="middle" font-size="12.5" fill="#94a3b8" pointer-events="none">خون در مویرگ‌ها از روشن به تیره تبدیل می‌شود</text>
+      </svg>
     </div>
-    <input type="range" id="speedSlider" min="0.2" max="3" step="0.2" value="1">
-</div>
+
+    <!-- ==================== گروه خونی ==================== -->
+    <div id="bloodView" class="view" data-view="blood">
+      <div class="bloodWrap">
+        <div class="transfuse">
+          <div class="cellCard">
+            <div class="cellName">خون‌دهنده: <b id="donorName">O−</b></div>
+            <div class="rbc" id="donorCell"></div>
+            <div class="cellAnti" id="donorAnti"></div>
+          </div>
+          <div class="transfuseArrow ok" id="transfuseArrow">✔</div>
+          <div class="cellCard">
+            <div class="cellName">خون‌گیرنده: <b id="recipName">A+</b></div>
+            <div class="rbc" id="recipCell"></div>
+            <div class="cellAnti" id="recipAnti"></div>
+          </div>
+        </div>
+        <div class="bgResult ok" id="bgResult"></div>
+        <div class="comp">
+          <div class="tube" aria-hidden="true">
+            <div class="layer plasma"><span>۵۵٪</span></div>
+            <div class="layer buffy"></div>
+            <div class="layer rbcLayer"><span>۴۱٪</span></div>
+          </div>
+          <ul class="compFacts">
+            <li><b>خون</b> در فرد بالغ حدود <b>۵ لیتر</b> است و دو بخش دارد: مایع خون و سلول‌های خونی.</li>
+            <li><span class="cYel">پلاسما:</span> زرد رنگ، حدود <b>۵۵٪</b> خون و حدود <b>۹۰٪</b> آن آب است؛ بقیه پروتئین‌ها، نمک‌ها و مواد غذایی.</li>
+            <li><b>گلبول سفید و پلاکت:</b> حدود <b>۴٪</b> خون.</li>
+            <li><span class="cRed">گلبول قرمز:</span> حدود <b>۴۱٪</b> خون.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="message"></div>
+    <div id="info"><h3 id="infoTitle"></h3><p id="infoText"></p></div>
+  </section>
+
+  <aside id="panel">
+    <!-- ==================== پنل آزمایشگاه ==================== -->
+    <div class="panel active" data-panel="lab">
+      <h2>🩸 آزمایشگاه خون</h2>
+      <div class="actions">
+        <button id="addBacteria">🦠 ورود باکتری</button>
+        <button id="cutVein">🩹 ایجاد زخم</button>
+        <button id="antibody">🧪 پادتن</button>
+        <button id="reset">🔄 بازنشانی</button>
+      </div>
+
+      <div id="stats">
+        <div class="stat"><span>گلبول قرمز</span><span class="val" id="rbcCount">0</span></div>
+        <div class="stat"><span>گلبول سفید</span><span class="val" id="wbcCount">0</span></div>
+        <div class="stat"><span>پلاکت</span><span class="val" id="pltCount">0</span></div>
+        <div class="stat"><span>باکتری</span><span class="val" id="bacCount">0</span></div>
+        <div class="stat"><span>نابودشده</span><span class="val" id="destroyedCount">0</span></div>
+        <div class="stat"><span>اکسیژن خون</span><span class="val" id="oxyVal">98%</span></div>
+        <div class="stat full"><span>شمارش سفید (هر میلی‌متر مکعب)</span><span class="val" id="wbcCbc">۷٬۰۰۰</span></div>
+        <div class="stat full"><span>وضعیت ایمنی</span><span class="val" id="immuneState">عادی</span></div>
+        <div class="stat full"><span>وضعیت زخم</span><span class="val" id="woundState">سالم</span></div>
+      </div>
+
+      <div class="speed-row"><span>⚡ سرعت شبیه‌سازی</span><span class="val" id="speedVal">×1</span></div>
+      <input type="range" id="speedSlider" min="0.2" max="3" step="0.2" value="1">
+      <div class="hint">روی هر سلول ضربه بزنید تا اطلاعات آن را ببینید</div>
+    </div>
+
+    <!-- ==================== پنل رگ‌ها ==================== -->
+    <div class="panel" data-panel="vessels">
+      <h2>🩸 رگ‌ها</h2>
+      <div class="chipRow">
+        <button class="chip active" data-vessel="artery">سرخرگ</button>
+        <button class="chip" data-vessel="capillary">مویرگ</button>
+        <button class="chip" data-vessel="vein">سیاهرگ</button>
+      </div>
+      <div id="vesselDesc" class="descBox"></div>
+      <ul class="facts">
+        <li>رگ‌ها لوله‌های باریک و بلندی هستند که مجرای عبور خون‌اند.</li>
+        <li>سر و ته همه رگ‌های بدن به هم وصل است و در هیچ کجا خون از آن‌ها خارج نمی‌شود.</li>
+        <li>طول همه رگ‌ها و مویرگ‌های بدن ما حدود ۹۶٬۰۰۰ کیلومتر است.</li>
+        <li>در بدن ما سه نوع رگ وجود دارد: سرخرگ، سیاهرگ و مویرگ.</li>
+      </ul>
+    </div>
+
+    <!-- ==================== پنل گروه خونی ==================== -->
+    <div class="panel" data-panel="blood">
+      <h2>🧪 گروه خونی</h2>
+      <div class="selRow">
+        <label>خون‌دهنده<select id="donorSel"></select></label>
+        <label>خون‌گیرنده<select id="recipSel"></select></label>
+      </div>
+      <table id="compatTable"></table>
+      <p class="note">💡 هر کس می‌تواند به گروه خودش خون بدهد. <b>O−</b> فقط از O− خون می‌گیرد، اما به همه گروه‌ها می‌تواند خون بدهد. <b>AB+</b> از همه گروه‌ها خون می‌گیرد.</p>
+      <p class="note">🧬 بیش از ۳۰۰ نوع گروه خونی در جهان شناخته شده است؛ از جمله بمبئی، چالنو، لوترن بی و ار هاش نول. در ایران تا حدود ۳ سال پیش حدود ۵۰ نفر گروه خونی بمبئی داشتند.</p>
+    </div>
+  </aside>
 </div>
 
-<div id="message"></div>
+<a href="../index.html" class="home-btn">بازگشت به صفحه اصلی</a>
 
-<div id="info">
-<h3 id="infoTitle">سلول</h3>
-<p id="infoText"></p>
-</div>
-
-<div id="veinBox">
-<div id="vein">
-<div id="flow"></div>
-</div>
-</div>
-
-</div>
-<div style="text-align:center;margin-top:15px;">
-    <a href="../index.html" class="home-btn">بازگشت به صفحه اصلی</a>
-</div>
 <script>
-const vaccineBtn=document.getElementById("vaccine");
-const woundBtn=document.getElementById("cutVein");
-const bacteriaBtn=document.getElementById("addBacteria");
-const resetBtn=document.getElementById("reset");
-const vein=document.getElementById("vein");
-const msg=document.getElementById("message");
-const info=document.getElementById("info");
-const title=document.getElementById("infoTitle");
-const text=document.getElementById("infoText");
+(() => {
+'use strict';
 
-let R=[],W=[],P=[],B=[],AB=[],OX=[];
-let vaccine=false,wound=false;
-let messages=[];
-let woundX=vein.clientWidth*.45;
-let woundY=vein.clientHeight/2;
-let healing=false;
+// ==================== تنظیمات ====================
+const $ = id => document.getElementById(id);
+const veinBox = $('veinBox');
+const canvas = $('vein');
+const ctx = canvas.getContext('2d');
 
-// ---------- بهینه‌سازی: کش ابعاد ----------
-let veinW=vein.clientWidth;
-let veinH=vein.clientHeight;
-window.addEventListener("resize",()=>{
-    veinW=vein.clientWidth;
-    veinH=vein.clientHeight;
-});
+const faDigits = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const faNum = n => faDigits(Math.round(n).toLocaleString('en-US')).replace(/,/g, '٬');
 
-// اندازه‌های ثابت هر نوع سلول (به جای offsetHeight)
-const SIZES={rbc:20,wbc:28,plt:10,bac:22,antibody:14};
+const IS_MOBILE = (window.matchMedia && matchMedia('(pointer:coarse)').matches) || Math.min(screen.width, screen.height) < 600;
 
-// ---------- ضریب سرعت ----------
-let speedMultiplier=1;
-const speedSlider=document.getElementById("speedSlider");
-const speedVal=document.getElementById("speedVal");
-speedSlider.addEventListener("input",()=>{
-    speedMultiplier=parseFloat(speedSlider.value);
-    speedVal.innerText="×"+speedMultiplier.toFixed(1).replace(".0","");
-});
+// انواع گلبول سفید (طبق جزوه: نوتروفیل، لنفوسیت، مونوسیت، ائوزینوفیل، بازوفیل)
+const WBC_KINDS = {
+  neutro: { r: 14,   name: 'نوتروفیل', role: 'attack' },
+  eosino: { r: 13,   name: 'ائوزینوفیل', role: 'attack' },
+  baso:   { r: 13,   name: 'بازوفیل', role: 'attack' },
+  lympho: { r: 12.5, name: 'لنفوسیت', role: 'antibody' },
+  mono:   { r: 15,   name: 'مونوسیت (ماکروفاژ)', role: 'engulf' }
+};
+const BASE_BAG = ['neutro','lympho','mono','neutro','eosino','neutro','lympho','mono','neutro','baso','neutro','neutro'];
+const RECRUIT_BAG = ['neutro','neutro','lympho','neutro','eosino','neutro','neutro','mono'];
 
+const CFG = {
+  pad: 14,
+  dpr: Math.min(window.devicePixelRatio || 1, 2),
+  rbc: IS_MOBILE ? 72 : 130,
+  wbc: IS_MOBILE ? 10 : 12,
+  plt: IS_MOBILE ? 26 : 38,
+  oxy: IS_MOBILE ? 16 : 24,
+  maxBac: 18,
+  maxAbs: 24,
+  maxSlots: 5,          // حداکثر گلبول سفید دور یک باکتری
+  maxAbsOnBac: 6,       // حداکثر پادتن روی یک باکتری
+  need: 3,              // حداقل گلبول سفید برای حمله به باکتری عادی
+  wbcPower: 12,
+  wbcChase: 190,
+  monoChase: 170,
+  wbcPatrolMin: 42,
+  wbcPatrolMax: 62,
+  bacSpeedMin: 40,
+  bacSpeedMax: 54,
+  bacFreeTime: 16,      // ثانیه بدون مزاحمت تا تقسیم باکتری
+  bacDivideMax: 12,
+  woundNeed: 12,        // پلاکت لازم برای لخته
+  absResistDrop: 4,     // کاهش مقاومت باکتری با هر پادتن
+  absSpeed: 105,
+  absEvery: 1.5,        // هر لنفوسیت هر چند ثانیه پادتن می‌سازد
+  recruitEvery: 2.4,    // هر چند ثانیه یک گلبول سفید تازه ساخته می‌شود
+  wbcMaxExtra: 6,       // حداکثر گلبول سفید اضافه هنگام عفونت
+  phagHpRatio: 0.5,     // ماکروفاژ فقط باکتری ضعیف‌شده را می‌بلعد
+  engulfTime: 0.8
+};
 
-function rnd(a,b){
-    return Math.random()*(b-a)+a;
+const TAU = Math.PI * 2;
+const rand = (a, b) => a + Math.random() * (b - a);
+const clamp = (v, a, b) => v < a ? a : (v > b ? b : v);
+
+// ==================== وضعیت ====================
+let W = 0, H = 0, t = 0;
+let rbc = [], wbc = [], plt = [], bac = [], abs = [], oxy = [], fx = [];
+let wound = null, destroyed = 0, o2 = 98, o2Shown = 98;
+let speedMul = 1, selected = null, selectedTimer = 0;
+let lastKillMsg = -99, lastWarnMsg = -99, lastDivMsg = -99, lastAssaultMsg = -99, lastPhagMsg = -99, lastRecruitMsg = -99;
+let uiT = 0, wbcBase = 10, recruitT = 0, drainT = 0;
+
+// ==================== ساخت تصاویر سلول‌ها (یک بار) ====================
+let sprites = {};
+function makeSprite(size, draw){
+  const dpr = CFG.dpr;
+  const c = document.createElement('canvas');
+  const px = Math.ceil(size * dpr);
+  c.width = c.height = px;
+  const g = c.getContext('2d');
+  g.scale(px / size, px / size);
+  g.translate(size / 2, size / 2);
+  draw(g);
+  return { img: c, size };
 }
 
+function drawWBCShape(g, kind){
+  const R = kind === 'mono' ? 15.2 : kind === 'lympho' ? 12.6 : kind === 'neutro' ? 14.2 : 13.4;
+  g.shadowColor = 'rgba(255,255,255,.8)';
+  g.shadowBlur = 6;
+  const gr = g.createRadialGradient(-3, -4, 2, 0, 0, R + 1);
+  gr.addColorStop(0, '#ffffff');
+  if (kind === 'eosino'){ gr.addColorStop(.6, '#fde8e8'); gr.addColorStop(1, '#f3b7b7'); }
+  else if (kind === 'baso'){ gr.addColorStop(.6, '#e0e7ff'); gr.addColorStop(1, '#a5b4fc'); }
+  else if (kind === 'mono'){ gr.addColorStop(.6, '#eef2f7'); gr.addColorStop(1, '#c7d2e0'); }
+  else { gr.addColorStop(.55, '#eef4ff'); gr.addColorStop(.85, '#d6e4ff'); gr.addColorStop(1, '#a9c4f5'); }
+  g.fillStyle = gr;
+  g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill();
+  g.shadowBlur = 0;
+  g.lineWidth = 1.3;
+  g.strokeStyle = kind === 'eosino' ? '#f47272' : kind === 'baso' ? '#818cf8' : kind === 'lympho' ? '#60a5fa' : '#9db9ea';
+  g.stroke();
 
-function message(t,c="#38bdf8"){
-    messages.push({t,c});
-    if(messages.length>2)
-        messages.shift();
-
-    msg.innerHTML=messages.map(x=>`
-<div style="border-right:4px solid ${x.c};padding:4px;margin:3px">
-${x.t}
-</div>`).join("");
-    msg.style.display="block";
+  if (kind === 'lympho'){
+    g.fillStyle = '#4c1d95';
+    g.beginPath(); g.arc(0.5, 0, 8, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.28)';
+    g.beginPath(); g.ellipse(-2.5, -3, 2.6, 1.8, .5, 0, TAU); g.fill();
+  } else if (kind === 'mono'){
+    g.fillStyle = '#7c3aed';
+    g.beginPath();
+    g.moveTo(-7, -2); g.bezierCurveTo(-6, -8, 3, -8, 4, -2); g.bezierCurveTo(5, 2, 8, 4, 5, 7);
+    g.bezierCurveTo(1, 9, -3, 5, -2, 2); g.bezierCurveTo(-3, 2, -8, 2, -7, -2); g.closePath(); g.fill();
+  } else if (kind === 'eosino'){
+    g.fillStyle = '#7c3aed';
+    g.beginPath(); g.arc(-3.5, -1, 3.4, 0, TAU); g.fill();
+    g.beginPath(); g.arc(3.5, 1, 3.4, 0, TAU); g.fill();
+    g.fillStyle = '#f97316';
+    const gr2 = [[-6, 6], [0, -6], [6, -4], [5, 6], [-1, 5], [-7, 1], [1, -2]];
+    for (const d of gr2){ g.beginPath(); g.arc(d[0], d[1], 1.5, 0, TAU); g.fill(); }
+  } else if (kind === 'baso'){
+    g.fillStyle = '#312e81';
+    g.beginPath(); g.ellipse(-3, -1, 5, 3.6, .4, 0, TAU); g.fill();
+    g.beginPath(); g.ellipse(3.5, 2.5, 4, 3, -.4, 0, TAU); g.fill();
+    g.fillStyle = '#1d4ed8';
+    const gr3 = [[-6, 5], [0, -6], [6, -3], [5, 6], [-2, 3], [1, 6]];
+    for (const d of gr3){ g.beginPath(); g.arc(d[0], d[1], 1.6, 0, TAU); g.fill(); }
+  } else {
+    g.fillStyle = '#8b5cf6';
+    g.beginPath(); g.ellipse(-4, -2.5, 4.6, 4.0, .5, 0, TAU); g.fill();
+    g.beginPath(); g.ellipse(3.2, 3.4, 4.2, 3.6, -.4, 0, TAU); g.fill();
+    g.beginPath(); g.ellipse(3.6, -4.2, 3.1, 2.8, 0, 0, TAU); g.fill();
+    g.beginPath(); g.ellipse(-1.5, 1.5, 2.8, 2.4, 0, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.3)';
+    g.beginPath(); g.ellipse(-5, -3.5, 2.2, 1.6, .5, 0, TAU); g.fill();
+    g.beginPath(); g.ellipse(2.5, 3, 2, 1.5, -.4, 0, TAU); g.fill();
+  }
 }
 
-
-function showInfo(t,d){
-    title.innerText=t;
-    text.innerHTML=d;
-    info.style.display="block";
+function drawBacShape(g, strong){
+  const c1 = strong ? '#f5b8ff' : '#86efac';
+  const c2 = strong ? '#c026d3' : '#22c55e';
+  const c3 = strong ? '#701a75' : '#15803d';
+  g.lineCap = 'round';
+  g.strokeStyle = strong ? 'rgba(240,171,252,.75)' : 'rgba(134,239,172,.75)';
+  g.lineWidth = 1.4;
+  for (let k = -1; k <= 1; k++){
+    g.beginPath();
+    g.moveTo(-13, k * 3.2);
+    g.bezierCurveTo(-17, k * 3.2 + 3, -20, k * 3.2 - 3, -24, k * 3.2 + 1.5);
+    g.stroke();
+  }
+  g.shadowColor = strong ? 'rgba(217,70,239,.9)' : 'rgba(34,197,94,.9)';
+  g.shadowBlur = 6;
+  const gr = g.createLinearGradient(0, -8, 0, 8);
+  gr.addColorStop(0, c1); gr.addColorStop(.5, c2); gr.addColorStop(1, c3);
+  g.fillStyle = gr;
+  g.beginPath(); g.ellipse(0, 0, 13.5, 7.2, 0, 0, TAU); g.fill();
+  g.shadowBlur = 0;
+  g.lineWidth = 1.3;
+  g.strokeStyle = strong ? '#86198f' : '#166534';
+  g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.35)';
+  const dots = [[-7, -2], [0, 2.2], [5, -2.5], [8, 2]];
+  for (const d of dots){ g.beginPath(); g.arc(d[0], d[1], 1.5, 0, TAU); g.fill(); }
+  if (strong){
+    g.strokeStyle = 'rgba(255,255,255,.55)';
+    g.lineWidth = 1.1;
+    g.beginPath(); g.moveTo(-4, -3); g.lineTo(4, -3); g.moveTo(-4, 3); g.lineTo(4, 3); g.stroke();
+  }
 }
 
+function buildSprites(){
+  sprites = { wbc: {} };
 
-function createCell(type,x,y){
-    let e=document.createElement("div");
-    e.className="cell "+type;
-    e.style.left=x+"px";
-    e.style.top=y+"px";
+  sprites.rbc = makeSprite(24, g => {
+    g.shadowColor = 'rgba(255,70,70,.75)'; g.shadowBlur = 4;
+    const gr = g.createRadialGradient(0, 0, 1.5, 0, 0, 10);
+    gr.addColorStop(0, '#8f0c0c');
+    gr.addColorStop(.42, '#c81616');
+    gr.addColorStop(.75, '#f04545');
+    gr.addColorStop(.92, '#ff7a7a');
+    gr.addColorStop(1, '#a80f0f');
+    g.fillStyle = gr;
+    g.beginPath(); g.arc(0, 0, 10, 0, TAU); g.fill();
+    g.shadowBlur = 0;
+    g.fillStyle = 'rgba(95,0,0,.42)';
+    g.beginPath(); g.ellipse(0, 0, 5.4, 4.1, 0, 0, TAU); g.fill();
+  });
 
-    // ذخیره مقادیر روی آبجکت (بدون خواندن از DOM)
-    e.x=x;
-    e.y=y;
-    e.vx=rnd(.7,2);
-    e.vy=rnd(-.5,.5);
-    e.sz=SIZES[type]||20;
+  for (const k in WBC_KINDS) sprites.wbc[k] = makeSprite(38, g => drawWBCShape(g, k));
 
-    e.onclick=()=>{
-        document.querySelectorAll(".selected")
-        .forEach(a=>a.classList.remove("selected"));
-        e.classList.add("selected");
+  sprites.plt = makeSprite(16, g => {
+    g.shadowColor = 'rgba(253,224,71,.9)'; g.shadowBlur = 4;
+    const gr = g.createRadialGradient(-1, -1, .5, 0, 0, 5.5);
+    gr.addColorStop(0, '#fff7c2');
+    gr.addColorStop(.5, '#fde047');
+    gr.addColorStop(1, '#d19a0a');
+    g.fillStyle = gr;
+    g.beginPath(); g.ellipse(-1.2, 0, 4.4, 3.1, .3, 0, TAU); g.fill();
+    g.beginPath(); g.ellipse(1.8, .4, 3.4, 2.6, -.5, 0, TAU); g.fill();
+  });
 
-        if(type=="rbc")
-            showInfo("🔴 گلبول قرمز","حمل اکسیژن توسط هموگلوبین<br>انتقال دی اکسید کربن به ریه");
-        if(type=="wbc")
-            showInfo("⚪ گلبول سفید","دفاع بدن در برابر باکتری‌ها و ویروس‌ها");
-        if(type=="plt")
-            showInfo("🟡 پلاکت","کمک به ایجاد لخته خون و جلوگیری از خونریزی");
-        if(type=="bac")
-            showInfo("🦠 باکتری","عامل بیگانه که توسط سیستم ایمنی نابود می‌شود");
+  sprites.bac = makeSprite(54, g => drawBacShape(g, false));
+  sprites.bacStrong = makeSprite(54, g => drawBacShape(g, true));
+
+  sprites.ab = makeSprite(22, g => {
+    g.shadowColor = 'rgba(56,189,248,.9)'; g.shadowBlur = 5;
+    g.strokeStyle = '#60a5fa'; g.lineWidth = 2.8; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(0, 8); g.lineTo(0, 0); g.lineTo(-6.5, -7); g.moveTo(0, 0); g.lineTo(6.5, -7); g.stroke();
+    g.shadowBlur = 0;
+    g.strokeStyle = 'rgba(219,234,254,.8)'; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(0, 8); g.lineTo(0, 0); g.lineTo(-6.5, -7); g.moveTo(0, 0); g.lineTo(6.5, -7); g.stroke();
+  });
+
+  sprites.oxy = makeSprite(10, g => {
+    g.shadowColor = 'rgba(56,189,248,.95)'; g.shadowBlur = 4;
+    g.fillStyle = '#38bdf8';
+    g.beginPath(); g.arc(0, 0, 3, 0, TAU); g.fill();
+    g.shadowBlur = 0;
+    g.fillStyle = '#bae6fd';
+    g.beginPath(); g.arc(-.8, -.8, 1.2, 0, TAU); g.fill();
+  });
+
+  sprites.co2 = makeSprite(10, g => {
+    g.fillStyle = '#64748b';
+    g.beginPath(); g.arc(0, 0, 3, 0, TAU); g.fill();
+    g.fillStyle = '#94a3b8';
+    g.beginPath(); g.arc(-.8, -.8, 1.2, 0, TAU); g.fill();
+  });
+}
+
+function drawSprite(sp, x, y, rot, scale){
+  const s = sp.size * (scale || 1);
+  if (rot){
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.drawImage(sp.img, -s / 2, -s / 2, s, s);
+    ctx.restore();
+  } else {
+    ctx.drawImage(sp.img, x - s / 2, y - s / 2, s, s);
+  }
+}
+
+// ==================== اندازه و تغییر اندازه صفحه ====================
+let resizeQueued = false;
+function applyResize(){
+  resizeQueued = false;
+  const nw = Math.max(140, veinBox.clientWidth);
+  const nh = Math.max(120, veinBox.clientHeight);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (dpr !== CFG.dpr){ CFG.dpr = dpr; buildSprites(); }
+  W = nw; H = nh;
+  canvas.width = Math.round(W * CFG.dpr);
+  canvas.height = Math.round(H * CFG.dpr);
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  ctx.setTransform(CFG.dpr, 0, 0, CFG.dpr, 0, 0);
+  const lists = [rbc, wbc, plt, bac, abs, oxy];
+  for (const list of lists){
+    for (const p of list){
+      p.x = clamp(p.x, -p.r - 4, W + p.r + 4);
+      p.y = clamp(p.y, CFG.pad + p.r, Math.max(CFG.pad + p.r, H - CFG.pad - p.r));
+    }
+  }
+  if (wound){
+    wound.x = W * 0.45;
+    wound.y = H / 2;
+    wound.half = Math.min(38, H * 0.3);
+  }
+}
+function queueResize(){
+  if (resizeQueued) return;
+  resizeQueued = true;
+  requestAnimationFrame(applyResize);
+}
+if (window.ResizeObserver) new ResizeObserver(queueResize).observe(veinBox);
+window.addEventListener('resize', queueResize);
+window.addEventListener('orientationchange', queueResize);
+
+// ==================== توابع کمکی حرکت ====================
+function randY(r){
+  const lo = CFG.pad + r, hi = H - CFG.pad - r;
+  if (hi <= lo) return H / 2;
+  return rand(lo, hi);
+}
+function bounceY(p){
+  const lo = CFG.pad + p.r, hi = H - CFG.pad - p.r;
+  if (hi <= lo){ p.y = H / 2; return; }
+  if (p.y < lo){ p.y = lo; p.vy = Math.abs(p.vy); }
+  else if (p.y > hi){ p.y = hi; p.vy = -Math.abs(p.vy); }
+}
+function flowStep(p, dt){
+  p.x += p.vx * dt;
+  p.y += p.vy * dt;
+  bounceY(p);
+  if (p.x > W + p.r + 4){ p.x = -p.r - 4; p.y = randY(p.r); }
+  if (p.rot !== undefined) p.rot += (p.rotSp || 0) * dt;
+}
+
+// ==================== ساخت سلول‌ها ====================
+function spawnRBC(x, y){
+  const p = {
+    type: 'rbc', r: 10,
+    x: x === undefined ? rand(-20, W) : x,
+    y: y === undefined ? randY(10) : y,
+    vx: rand(46, 82), vy: rand(-9, 9),
+    rot: rand(0, TAU), rotSp: rand(-0.7, 0.7), ph: rand(0, TAU)
+  };
+  rbc.push(p);
+  return p;
+}
+function spawnPLT(x, y){
+  const p = {
+    type: 'plt', r: 5,
+    x: x === undefined ? rand(0, W) : x,
+    y: y === undefined ? randY(5) : y,
+    vx: rand(58, 96), vy: rand(-14, 14),
+    rot: rand(0, TAU), rotSp: rand(-1.8, 1.8),
+    state: 'flow', tx: 0, ty: 0
+  };
+  plt.push(p);
+  return p;
+}
+function spawnWBC(x, y, kind){
+  kind = kind || 'neutro';
+  const k = WBC_KINDS[kind];
+  const p = {
+    type: 'wbc', kind, r: k.r,
+    x: x === undefined ? rand(0, W) : x,
+    y: y === undefined ? randY(k.r) : y,
+    vx: rand(CFG.wbcPatrolMin, CFG.wbcPatrolMax), vy: rand(-12, 12),
+    rot: rand(0, TAU), rotSp: rand(-0.6, 0.6),
+    state: 'patrol', target: null, restT: 0, abT: rand(0.4, 1.4)
+  };
+  wbc.push(p);
+  return p;
+}
+function spawnBac(x, y, strain){
+  const strong = strain === 'strong' ? true : strain === 'normal' ? false : Math.random() < 0.25;
+  const hp = strong ? 110 : 80;
+  const res = strong ? 40 : 20;
+  const b = {
+    type: 'bac', r: 15, x, y,
+    vx: rand(CFG.bacSpeedMin, CFG.bacSpeedMax), vy: rand(-13, 13),
+    rot: rand(-.35, .35), slotRot: rand(0, TAU),
+    hp, maxHp: hp, resBase: res, resistance: res, strong,
+    attackers: [], absList: [], claims: 0, dmg: 0,
+    freeT: 0, hit: 0, blockT: 0, warned: false, assault: false,
+    wob: rand(0, TAU), alive: true,
+    engulfBy: null, engulfT: 0, engulfed: false
+  };
+  bac.push(b);
+  return b;
+}
+function spawnAbs(n, sx, sy){
+  let made = 0;
+  for (let i = 0; i < n; i++){
+    if (abs.length >= CFG.maxAbs) break;
+    const a = {
+      type: 'ab', r: 8,
+      x: sx !== undefined ? sx + rand(-10, 10) : rand(0, W),
+      y: sy !== undefined ? clamp(sy + rand(-10, 10), CFG.pad + 8, H - CFG.pad - 8) : randY(8),
+      vx: rand(40, 70), vy: rand(-10, 10),
+      rot: rand(0, TAU), owner: null
     };
-
-    vein.appendChild(e);
-    return e;
+    abs.push(a); made++;
+  }
+  return made;
+}
+function buildOxyPool(){
+  oxy.length = 0;
+  for (let i = 0; i < CFG.oxy; i++){
+    oxy.push({
+      x: rand(0, W), y: randY(4),
+      speed: rand(48, 125),
+      co2: Math.random() < 0.3
+    });
+  }
 }
 
+// ==================== پیام‌ها و اطلاعات ====================
+const msgBox = $('message');
+function message(text, color){
+  const box = document.createElement('div');
+  box.className = 'msg';
+  box.style.borderRightColor = color || '#38bdf8';
+  box.textContent = text;
+  while (msgBox.children.length >= 2) msgBox.firstChild.remove();
+  msgBox.appendChild(box);
+  setTimeout(() => {
+    box.classList.add('out');
+    setTimeout(() => box.remove(), 320);
+  }, 3200);
+}
 
+const infoBox = $('info');
+const infoTitle = $('infoTitle');
+const infoText = $('infoText');
+function showInfo(title, body){
+  infoTitle.textContent = title;
+  infoText.innerHTML = body;
+  infoBox.style.display = 'block';
+  selectedTimer = 7;
+}
+function hideInfo(){
+  infoBox.style.display = 'none';
+  selected = null;
+}
 
+// ==================== باکتری و سیستم ایمنی ====================
+// باکتری تازه فقط وقتی وارد بخش قابل‌دیدن رگ شده باشد هدف حمله است
+function entryX(b){
+  const R = H / 2;
+  const dy = Math.min(R, Math.abs(b.y - R));
+  return R - Math.sqrt(Math.max(0, R * R - dy * dy)) + 26;
+}
+
+function spawnWave(n){
+  if (bac.length >= CFG.maxBac){
+    message('⚠️ ظرفیت باکتری‌ها پر است؛ اول چند باکتری را نابود کنید', '#f97316');
+    return;
+  }
+  let added = 0, strongAdded = false;
+  for (let i = 0; i < n && bac.length < CFG.maxBac; i++){
+    const wantStrong = (i === n - 1);
+    const x = -14 - added * 36 - rand(0, 10);
+    const b = spawnBac(x, randY(16), wantStrong ? 'strong' : 'normal');
+    if (b.strong) strongAdded = true;
+    added++;
+  }
+  message('🦠 باکتری وارد خون شد؛ گلبول‌های سفید به سمت آن رفتند', '#22c55e');
+  if (strongAdded){
+    setTimeout(() => {
+      if (bac.some(b => b.strong)) message('🛡️ سویه مقاوم وارد شد؛ برای شکست آن گلبول سفید بیشتری لازم است', '#e879f9');
+    }, 900);
+  }
+}
+
+function updateImmune(dt){
+  const power = CFG.wbcPower;
+
+  // ۱) شمارش مهاجمان و پادتن‌های چسبیده به هر باکتری
+  for (const b of bac){ b.attackers.length = 0; b.absList.length = 0; b.claims = 0; }
+  for (const a of abs){ if (a.owner && a.owner.alive) a.owner.absList.push(a); }
+  for (const w of wbc){
+    if (w.state === 'attack' && w.target && w.target.alive) w.target.attackers.push(w);
+    if (w.state === 'chase' && w.target && w.target.alive && w.kind !== 'mono') w.target.claims++;
+  }
+
+  // ۲) محاسبه مقاومت و آسیب هر باکتری
+  for (const b of bac){
+    b.resistance = Math.max(0, b.resBase - CFG.absResistDrop * Math.min(CFG.maxAbsOnBac, b.absList.length));
+    const n = b.attackers.length;
+    b.dmg = 0;
+    if (n > 0 && !b.engulfBy){
+      b.dmg = n * power - b.resistance;
+      if (b.dmg > 0){
+        b.hp -= b.dmg * dt;
+        b.hit = 0.18;
+        b.blockT = 0;
+        b.warned = false;
+        if (!b.assault && n >= CFG.need){
+          b.assault = true;
+          if (t - lastAssaultMsg > 2){
+            lastAssaultMsg = t;
+            message('⚔️ گلبول‌های سفید دور باکتری حلقه زدند و به آن حمله می‌کنند', '#f87171');
+          }
+        }
+      } else {
+        b.blockT += dt;
+        if (b.blockT > 1.1 && !b.warned && (b.claims >= CFG.need || b.blockT > 2.5)){
+          b.warned = true;
+          if (t - lastWarnMsg > 3){
+            lastWarnMsg = t;
+            message('🛡️ زور گلبول‌های سفید به این باکتری نمی‌رسد؛ گلبول بیشتری جمع می‌شود…', '#fb923c');
+          }
+        }
+      }
+    } else {
+      b.blockT = 0;
+    }
+  }
+
+  // ۳) بلعیدن باکتری ضعیف‌شده توسط ماکروفاژ (مونوسیت)
+  for (const b of bac){
+    if (!b.engulfBy) continue;
+    b.engulfT += dt;
+    if (b.engulfT >= CFG.engulfTime && b.hp > 0){ b.hp = 0; b.engulfed = true; }
+  }
+
+  // ۴) نابودی باکتری‌هایی که جانشان تمام شده
+  let killed = 0, killedByEngulf = 0;
+  for (let i = bac.length - 1; i >= 0; i--){
+    const b = bac[i];
+    if (b.hp > 0) continue;
+    b.alive = false;
+    destroyed++;
+    killed++;
+    if (b.engulfed) killedByEngulf++;
+    addBurst(b.x, b.y, b.strong);
+    for (const w of b.attackers){
+      w.state = 'rest';
+      w.restT = rand(0.6, 1.1);
+      w.target = null;
+      w.vx = rand(CFG.wbcPatrolMin, CFG.wbcPatrolMax);
+      w.vy = rand(-12, 12);
+    }
+    if (b.engulfBy){
+      const w = b.engulfBy;
+      w.state = 'rest';
+      w.restT = 1.5;
+      w.target = null;
+      w.vx = rand(CFG.wbcPatrolMin, CFG.wbcPatrolMax);
+      w.vy = rand(-12, 12);
+    }
+    for (const a of b.absList){
+      a.owner = null;
+      a.vx = rand(40, 70);
+      a.vy = rand(-10, 10);
+    }
+    if (selected === b) hideInfo();
+    bac.splice(i, 1);
+  }
+  if (killed > 0){
+    const byAtk = killed - killedByEngulf;
+    if (killedByEngulf > 0 && t - lastPhagMsg > 1.2){
+      lastPhagMsg = t;
+      message('🧹 ماکروفاژ باکتری ضعیف‌شده را به درون خود کشید و بلعید', '#38bdf8');
+    }
+    if (byAtk > 0 && t - lastKillMsg > 1.0){
+      lastKillMsg = t;
+      const fa = byAtk === 1 ? 'یک' : byAtk === 2 ? 'دو' : byAtk === 3 ? 'سه' : String(byAtk);
+      message('⚪ گلبول‌های سفید ' + fa + ' باکتری را نابود کردند', '#10b981');
+    }
+  }
+
+  // ۵) حرکت گلبول‌های سفید
+  const monoBusy = new Set();
+  for (const w of wbc){
+    if (w.kind === 'mono' && (w.state === 'chase' || w.state === 'engulf') && w.target && w.target.alive) monoBusy.add(w.target);
+  }
+
+  for (const w of wbc){
+    if (w.state === 'engulf') continue;
+    if (w.state === 'attack'){
+      if (!w.target || !w.target.alive){ w.state = 'patrol'; w.target = null; }
+      continue;
+    }
+    if (w.state === 'rest'){
+      w.restT -= dt;
+      flowStep(w, dt);
+      if (w.restT <= 0){ w.state = 'patrol'; w.vx = rand(CFG.wbcPatrolMin, CFG.wbcPatrolMax); }
+      continue;
+    }
+    if (w.kind === 'lympho'){
+      if (w.state !== 'patrol'){ w.state = 'patrol'; w.target = null; }
+      flowStep(w, dt);
+      continue;
+    }
+
+    // مونوسیت: فقط باکتری ضعیف‌شده را تعقیب و بلع می‌کند
+    if (w.kind === 'mono'){
+      let best = null, bd = Infinity;
+      for (const b of bac){
+        if (!b.alive || b.engulfBy || b.x < entryX(b) || monoBusy.has(b)) continue;
+        if (b.hp / b.maxHp > CFG.phagHpRatio) continue;
+        const d = Math.hypot(b.x - w.x, b.y - w.y);
+        if (d < bd){ bd = d; best = b; }
+      }
+      if (best){
+        w.state = 'chase';
+        w.target = best;
+        const dx = best.x - w.x, dy = best.y - w.y;
+        const d = Math.hypot(dx, dy) || 1;
+        const step = CFG.monoChase * dt;
+        if (d - (best.r + w.r + 1) <= step){
+          w.state = 'engulf';
+          best.engulfBy = w;
+          best.engulfT = 0;
+          monoBusy.add(best);
+        } else {
+          w.x += dx / d * step;
+          w.y += dy / d * step;
+        }
+      } else {
+        if (w.state !== 'patrol'){ w.state = 'patrol'; w.target = null; }
+        flowStep(w, dt);
+      }
+      continue;
+    }
+
+    // نوتروفیل، ائوزینوفیل، بازوفیل: حمله به باکتری
+    let best = null, bestScore = Infinity;
+    for (const b of bac){
+      if (!b.alive || b.engulfBy || b.claims >= CFG.maxSlots || b.x < entryX(b)) continue;
+      const d = Math.hypot(b.x - w.x, b.y - w.y);
+      const effective = b.claims * power > b.resistance;
+      let score = d + b.claims * 25;
+      if (b.claims >= CFG.need && effective) score += 900;
+      if (score < bestScore){ bestScore = score; best = b; }
+    }
+    if (best){
+      w.state = 'chase';
+      w.target = best;
+      const dx = best.x - w.x, dy = best.y - w.y;
+      const d = Math.hypot(dx, dy) || 1;
+      const step = CFG.wbcChase * dt;
+      const ring = best.r + 13;
+      if (d - ring <= step){
+        w.state = 'attack';
+      } else {
+        w.x += dx / d * step;
+        w.y += dy / d * step;
+      }
+    } else {
+      if (w.state !== 'patrol'){ w.state = 'patrol'; w.target = null; }
+      flowStep(w, dt);
+    }
+  }
+
+  // ۶) چیدن گلبول‌ها به‌صورت حلقه‌ای دور باکتری
+  for (const b of bac){
+    const list = b.attackers;
+    if (!list.length) continue;
+    b.slotRot += 0.55 * dt;
+    const ring = b.r + 13;
+    const n = list.length;
+    const k = 1 - Math.exp(-12 * dt);
+    for (let i = 0; i < n; i++){
+      const w = list[i];
+      const ang = b.slotRot + i * TAU / n;
+      const tx = clamp(b.x + Math.cos(ang) * ring, 10, W - 10);
+      const ty = clamp(b.y + Math.sin(ang) * ring, CFG.pad + 12, H - CFG.pad - 12);
+      w.x += (tx - w.x) * k;
+      w.y += (ty - w.y) * k;
+      w.rot += w.rotSp * dt;
+    }
+  }
+
+  // ۷) حرکت باکتری‌ها و تقسیم آن‌ها
+  let divided = 0;
+  for (let i = 0; i < bac.length; i++){
+    const b = bac[i];
+    if (b.engulfBy){ if (b.hit > 0) b.hit -= dt; continue; }
+    const n = b.attackers.length;
+    const factor = Math.max(0.12, 1 - 0.24 * n);
+    b.x += b.vx * factor * dt;
+    b.y += (b.vy + Math.sin(t * 2.1 + b.wob) * 15) * factor * dt;
+    bounceY(b);
+    if (b.x > W + b.r + 8){ b.x = -b.r - 8; b.y = randY(b.r); }
+    b.rot = Math.sin(t * 2.4 + b.wob) * 0.32 + b.vy * 0.02;
+    if (b.hit > 0) b.hit -= dt;
+
+    if (n === 0){
+      b.freeT += dt;
+      if (b.freeT > CFG.bacFreeTime){
+        b.freeT = 0;
+        if (bac.length < CFG.bacDivideMax && divided === 0){
+          divided++;
+          const child = spawnBac(b.x + rand(-8, 8), clamp(b.y + rand(-26, 26), CFG.pad + 20, H - CFG.pad - 20), b.strong ? 'strong' : 'normal');
+          child.freeT = 0;
+          if (t - lastDivMsg > 2.5){
+            lastDivMsg = t;
+            message('🦠 باکتری بدون مزاحمت تقسیم شد!', '#22c55e');
+          }
+        }
+      }
+    } else {
+      b.freeT = 0;
+    }
+  }
+
+  // ۸) لنفوسیت‌ها پادتن می‌سازند
+  if (bac.length > 0 && abs.length < CFG.maxAbs){
+    const needAb = bac.some(b => b.alive && !b.engulfBy && b.x >= entryX(b) && b.absList.length < CFG.maxAbsOnBac);
+    if (needAb){
+      for (const w of wbc){
+        if (w.kind !== 'lympho') continue;
+        w.abT -= dt;
+        if (w.abT <= 0){
+          w.abT = CFG.absEvery * rand(0.8, 1.25);
+          if (abs.length < CFG.maxAbs){
+            spawnAbs(1, w.x, w.y);
+            fx.push({ type: 'ring', x: w.x, y: w.y, age: 0, life: 0.4, col: '#60a5fa', r0: 8, r1: 22 });
+          }
+        }
+      }
+    }
+  }
+
+  // ۹) حرکت پادتن‌ها
+  for (const a of abs){
+    if (a.owner){
+      if (!a.owner.alive){ a.owner = null; continue; }
+      const b = a.owner;
+      const idx = b.absList.indexOf(a);
+      const count = Math.max(1, b.absList.length);
+      const ang = b.slotRot * 1.4 + (idx < 0 ? 0 : idx) * TAU / count;
+      const ring = b.r + 7 + ((idx < 0 ? 0 : idx) % 2) * 4;
+      const tx = clamp(b.x + Math.cos(ang) * ring, 6, W - 6);
+      const ty = clamp(b.y + Math.sin(ang) * ring, CFG.pad + 6, H - CFG.pad - 6);
+      const k = 1 - Math.exp(-10 * dt);
+      a.x += (tx - a.x) * k;
+      a.y += (ty - a.y) * k;
+      a.rot = ang + Math.PI / 2;
+      continue;
+    }
+
+    let best = null, bd = Infinity;
+    for (const b of bac){
+      if (!b.alive || b.engulfBy || b.absList.length >= CFG.maxAbsOnBac) continue;
+      const d = Math.hypot(b.x - a.x, b.y - a.y);
+      if (d < bd){ bd = d; best = b; }
+    }
+    if (best){
+      const dx = best.x - a.x, dy = best.y - a.y;
+      const d = Math.hypot(dx, dy) || 1;
+      const step = CFG.absSpeed * dt;
+      if (d - (best.r + 12) <= step){
+        a.owner = best;
+      } else {
+        a.x += dx / d * step;
+        a.y += dy / d * step;
+        a.rot = Math.atan2(dy, dx) - Math.PI / 2;
+      }
+    } else {
+      flowStep(a, dt);
+    }
+  }
+}
+
+// ==================== زخم و پلاکت‌ها ====================
+function createWound(){
+  if (wound) return;
+  const half = Math.min(38, H * 0.3);
+  wound = { x: W * 0.45, y: H / 2, half, stage: 'bleeding', timer: 0, prog: 0, attached: 0 };
+
+  let k = 0;
+  for (const p of plt){
+    if (p.state !== 'flow') continue;
+    if (k >= CFG.woundNeed) break;
+    const row = k % 6;
+    const col = (k / 6) | 0;
+    p.tx = clamp(wound.x + (col === 0 ? -3 : 3) + rand(-1.5, 1.5), 8, W - 8);
+    p.ty = clamp(wound.y + (row - 2.5) * (half * 2 / 6.3), CFG.pad + 8, H - CFG.pad - 8);
+    p.state = 'toWound';
+    k++;
+  }
+  message('🩹 رگ آسیب دید؛ پلاکت‌ها به سمت زخم حرکت کردند', '#f59e0b');
+}
+
+function updateWound(dt){
+  if (!wound) return;
+  let attached = 0;
+  for (const p of plt) if (p.state === 'attached') attached++;
+  wound.attached = attached;
+
+  if (wound.stage === 'bleeding'){
+    if (attached >= CFG.woundNeed){
+      wound.stage = 'clotting';
+      wound.timer = 0;
+      wound.prog = 0;
+      message('🟡 پلاکت‌ها لخته ساختند؛ زخم در حال بسته شدن است', '#eab308');
+    }
+  } else if (wound.stage === 'clotting'){
+    wound.timer += dt;
+    wound.prog = Math.min(1, wound.timer / 1.6);
+    if (wound.timer >= 1.6){ wound.stage = 'healing'; wound.timer = 0; }
+  } else {
+    wound.timer += dt;
+    if (wound.timer >= 0.8){
+      for (const p of plt){
+        if (p.state === 'attached'){
+          p.state = 'flow';
+          p.vx = rand(58, 96);
+          p.vy = rand(-14, 14);
+          p.rotSp = rand(-1.8, 1.8);
+        }
+      }
+      wound = null;
+      message('✅ زخم کاملاً ترمیم شد', '#22c55e');
+    }
+  }
+}
+
+// ==================== جلوه‌های ویژه ====================
+function addBurst(x, y, strong){
+  const parts = [];
+  for (let i = 0; i < 9; i++){
+    parts.push({ ang: rand(0, TAU), sp: rand(45, 150), col: strong ? '#e879f9' : '#4ade80' });
+  }
+  fx.push({ type: 'burst', x, y, age: 0, life: 0.55, parts, col: strong ? '#e879f9' : '#4ade80' });
+  fx.push({ type: 'ring', x, y, age: 0, life: 0.5, col: strong ? '#e879f9' : '#4ade80', r0: 12, r1: 46 });
+}
+
+function updateFx(dt){
+  for (let i = fx.length - 1; i >= 0; i--){
+    const f = fx[i];
+    f.age += dt;
+    if (f.age >= f.life) fx.splice(i, 1);
+  }
+}
+
+// ==================== به‌روزرسانی کل شبیه‌سازی ====================
+function update(dt){
+  t += dt;
+
+  // گلبول‌های قرمز
+  for (const p of rbc){
+    p.x += p.vx * dt;
+    p.y += (p.vy + Math.sin(t * 1.3 + p.ph) * 9) * dt;
+    bounceY(p);
+    if (p.x > W + p.r + 4){ p.x = -p.r - 4; p.y = randY(p.r); }
+    p.rot += p.rotSp * dt;
+  }
+
+  // پلاکت‌ها
+  for (const p of plt){
+    if (p.state === 'attached'){
+      p.x += (p.tx - p.x) * Math.min(1, 10 * dt);
+      p.y += (p.ty - p.y) * Math.min(1, 10 * dt);
+      continue;
+    }
+    if (p.state === 'toWound' && wound){
+      const dx = p.tx - p.x, dy = p.ty - p.y;
+      const d = Math.hypot(dx, dy);
+      const step = 160 * dt;
+      if (d <= step + 1){
+        p.x = p.tx; p.y = p.ty;
+        p.state = 'attached';
+      } else {
+        p.x += dx / d * step;
+        p.y += dy / d * step;
+      }
+      p.rot += p.rotSp * dt;
+      continue;
+    }
+    if (p.state === 'toWound') p.state = 'flow';
+    flowStep(p, dt);
+  }
+
+  // ذرات پلاسما (اکسیژن و دی‌اکسید کربن)
+  for (const o of oxy){
+    o.x += o.speed * dt;
+    if (o.x > W + 10){ o.x = -10; o.y = randY(4); }
+  }
+
+  // زیاد شدن گلبول‌های سفید هنگام ورود میکروب (طبق جزوه)
+  if (bac.length > 0){
+    drainT = 0;
+    if (wbc.length < wbcBase + CFG.wbcMaxExtra){
+      recruitT += dt;
+      if (recruitT >= CFG.recruitEvery){
+        recruitT = 0;
+        const kind = RECRUIT_BAG[(wbc.length - wbcBase) % RECRUIT_BAG.length];
+        spawnWBC(-16, randY(WBC_KINDS[kind].r), kind);
+        if (t - lastRecruitMsg > 6){
+          lastRecruitMsg = t;
+          message('⚪ با ورود میکروب، تعداد گلبول‌های سفید به سرعت زیاد می‌شود', '#38bdf8');
+        }
+      }
+    }
+  } else {
+    recruitT = 0;
+    if (wbc.length > wbcBase){
+      drainT += dt;
+      if (drainT > 1.4){
+        drainT = 0;
+        for (let i = wbc.length - 1; i >= 0; i--){
+          if (wbc[i].state === 'patrol'){ wbc.splice(i, 1); break; }
+        }
+      }
+    }
+  }
+
+  // سیستم ایمنی
+  updateImmune(dt);
+
+  // زخم
+  updateWound(dt);
+
+  // جلوه‌ها
+  updateFx(dt);
+
+  // اکسیژن خون بر اساس تعداد باکتری و زخم
+  const targetO2 = clamp(98 - bac.length * 1.6 - (wound ? 3 : 0), 72, 99);
+  o2 += (targetO2 - o2) * Math.min(1, 0.8 * dt);
+  if (selectedTimer > 0){
+    selectedTimer -= dt / Math.max(0.3, speedMul);
+    if (selectedTimer <= 0) hideInfo();
+  }
+
+  uiT -= dt;
+  if (uiT <= 0){ uiT = 0.12; updateUI(); }
+}
+
+// ==================== رسم ====================
+function render(){
+  ctx.clearRect(0, 0, W, H);
+
+  // پلاسما
+  for (const o of oxy) drawSprite(o.co2 ? sprites.co2 : sprites.oxy, o.x, o.y, 0);
+
+  // گلبول‌های قرمز
+  for (const p of rbc) drawSprite(sprites.rbc, p.x, p.y, p.rot);
+
+  // پلاکت‌ها
+  for (const p of plt) drawSprite(sprites.plt, p.x, p.y, p.rot, p.state === 'attached' ? 1.3 : 1);
+
+  // باکتری‌ها
+  for (const b of bac){
+    const sp = b.strong ? sprites.bacStrong : sprites.bac;
+    if (b.engulfBy){
+      const w = b.engulfBy;
+      const k = Math.min(1, b.engulfT / CFG.engulfTime);
+      const px = b.x + (w.x - b.x) * k;
+      const py = b.y + (w.y - b.y) * k;
+      const sc = 1 - k * 0.8;
+      ctx.globalAlpha = 1 - k * 0.55;
+      drawSprite(sp, px, py, b.rot, sc);
+      ctx.globalAlpha = 1;
+      continue;
+    }
+    drawSprite(sp, b.x, b.y, b.rot);
+    if (b.hit > 0){
+      ctx.globalAlpha = Math.min(0.55, b.hit * 2.6);
+      drawSprite(sp, b.x, b.y, b.rot);
+      ctx.globalAlpha = 1;
+    }
+    // حلقه هشدار برای باکتری‌ای که گلبول‌ها نمی‌توانند آسیبش بزنند
+    if (b.attackers.length > 0 && b.dmg <= 0){
+      ctx.strokeStyle = 'rgba(251,146,60,.85)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r + 21, 0, TAU);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  }
+
+  // پادتن‌ها
+  for (const a of abs) drawSprite(sprites.ab, a.x, a.y, a.rot);
+
+  // گلبول‌های سفید (هر نوع با شکل خودش)
+  for (const w of wbc) drawSprite(sprites.wbc[w.kind] || sprites.wbc.neutro, w.x, w.y, w.rot);
+
+  // زخم و لخته
+  if (wound){
+    const alpha = wound.stage === 'healing' ? Math.max(0, 1 - wound.timer / 0.8) : 1;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#0b0b12';
+    ctx.lineWidth = 11;
+    ctx.shadowColor = 'rgba(255,60,60,.85)';
+    ctx.shadowBlur = 10;
+    ctx.beginPath();
+    ctx.moveTo(wound.x, wound.y - wound.half);
+    ctx.lineTo(wound.x, wound.y + wound.half);
+    ctx.stroke();
+    if (wound.stage !== 'bleeding'){
+      const len = wound.half * 2 * (wound.stage === 'clotting' ? wound.prog : 1);
+      ctx.strokeStyle = '#facc15';
+      ctx.lineWidth = 9;
+      ctx.shadowColor = 'rgba(250,204,21,.9)';
+      ctx.beginPath();
+      ctx.moveTo(wound.x, wound.y - len / 2);
+      ctx.lineTo(wound.x, wound.y + len / 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // جلوه‌های نابودی
+  for (const f of fx){
+    const k = f.age / f.life;
+    const a = 1 - k;
+    if (f.type === 'ring'){
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = f.col;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, (f.r0 || 12) + k * ((f.r1 || 46) - (f.r0 || 12)), 0, TAU);
+      ctx.stroke();
+    } else {
+      for (const p of f.parts){
+        ctx.globalAlpha = a;
+        ctx.fillStyle = p.col;
+        ctx.beginPath();
+        ctx.arc(f.x + Math.cos(p.ang) * p.sp * f.age, f.y + Math.sin(p.ang) * p.sp * f.age, 2.6, 0, TAU);
+        ctx.fill();
+      }
+    }
+  }
+  ctx.globalAlpha = 1;
+
+  // نوار جان باکتری‌ها
+  for (const b of bac){
+    if (b.engulfBy) continue;
+    const attacking = b.attackers.length > 0;
+    if (!attacking && b.hp >= b.maxHp) continue;
+    const bw = 36, bh = 4.5;
+    const bx = b.x - bw / 2, by = b.y - 28;
+    ctx.fillStyle = 'rgba(3,7,18,.75)';
+    ctx.fillRect(bx - 1, by - 1, bw + 2, bh + 2);
+    const ratio = Math.max(0, Math.min(1, b.hp / b.maxHp));
+    if (b.dmg > 0) ctx.fillStyle = ratio > 0.5 ? '#4ade80' : ratio > 0.25 ? '#facc15' : '#f87171';
+    else ctx.fillStyle = '#fb923c';
+    ctx.fillRect(bx, by, bw * ratio, bh);
+  }
+
+  // حلقه انتخاب
+  if (selected){
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(selected.x, selected.y, (selected.r || 10) + 7, 0, TAU);
+    ctx.stroke();
+  }
+}
+
+// ==================== حلقه اصلی ====================
+let lastT = performance.now();
+function frame(now){
+  let raw = (now - lastT) / 1000;
+  lastT = now;
+  if (!(raw > 0)) raw = 0.016;
+  if (currentTab === 'lab'){
+    const dt = Math.min(0.05, raw) * speedMul;
+    update(dt);
+    render();
+  }
+  requestAnimationFrame(frame);
+}
+
+// ==================== پنل و آمار ====================
+const ui = {
+  rbc: $('rbcCount'), wbc: $('wbcCount'), plt: $('pltCount'), bac: $('bacCount'),
+  destroyed: $('destroyedCount'), oxy: $('oxyVal'), wbcCbc: $('wbcCbc'),
+  immune: $('immuneState'), wound: $('woundState')
+};
+const uiCache = {};
+function setText(key, val){
+  if (uiCache[key] === val) return;
+  uiCache[key] = val;
+  ui[key].textContent = val;
+}
+function setColor(key, val){
+  if (uiCache[key + '_c'] === val) return;
+  uiCache[key + '_c'] = val;
+  ui[key].style.color = val;
+}
+
+function updateUI(){
+  setText('rbc', String(rbc.length));
+  setText('wbc', String(wbc.length));
+  setText('plt', String(plt.length));
+  setText('bac', String(bac.length));
+  setText('destroyed', String(destroyed));
+  setText('wbcCbc', faNum(7000 * wbc.length / Math.max(1, wbcBase)));
+
+  const shown = Math.round(o2);
+  if (shown !== o2Shown){ o2Shown = shown; ui.oxy.textContent = shown + '%'; }
+
+  let st, col;
+  if (bac.length > 0){ st = 'در حال مبارزه'; col = '#fb923c'; }
+  else if (wound){ st = 'ترمیم زخم'; col = '#facc15'; }
+  else { st = 'عادی'; col = '#4ade80'; }
+  setText('immune', st);
+  setColor('immune', col);
+
+  let ws = 'سالم', wc = '#4ade80';
+  if (wound){
+    if (wound.stage === 'bleeding'){
+      ws = 'در حال ترمیم ' + Math.round(Math.min(1, wound.attached / CFG.woundNeed) * 100) + '%';
+      wc = '#facc15';
+    } else if (wound.stage === 'clotting'){
+      ws = 'لخته تشکیل شد'; wc = '#facc15';
+    } else {
+      ws = 'در حال بسته شدن'; wc = '#4ade80';
+    }
+  }
+  setText('wound', ws);
+  setColor('wound', wc);
+}
+
+// ==================== انتخاب سلول با کلیک یا لمس ====================
+function pickCell(x, y){
+  let best = null, bestD = Infinity;
+  const tol = 12;
+  const lists = [rbc, plt, abs, bac, wbc];
+  for (const list of lists){
+    for (const p of list){
+      const d = Math.hypot(p.x - x, p.y - y) - p.r;
+      if (d < tol && d < bestD){ bestD = d; best = p; }
+    }
+  }
+  return best;
+}
+
+const WBC_ROLES = {
+  neutro: 'نوتروفیل یکی از انواع گلبول سفید است که میکروب‌ها را می‌بلعد و از بین می‌برد.',
+  eosino: 'ائوزینوفیل یکی از انواع گلبول سفید است که در دفاع از بدن نقش دارد.',
+  baso: 'بازوفیل یکی از انواع گلبول سفید است که در دفاع از بدن نقش دارد.',
+  lympho: 'لنفوسیت پادتن می‌سازد. پادتن به میکروب می‌چسبد و مقاومتش را کم می‌کند تا گلبول‌های سفید راحت‌تر آن را از بین ببرند.',
+  mono: 'مونوسیت (ماکروفاژ) میکروب ضعیف‌شده را به درون خود می‌کشد و می‌بلعد.'
+};
+
+function selectCell(p){
+  selected = p;
+  if (p.type === 'rbc'){
+    showInfo('🔴 گلبول قرمز',
+      'گرد و قرصی‌شکل با وسط فرورفته است و به خاطر ترکیبات آهن‌دار قرمز رنگ است. در مغز استخوان ساخته می‌شود و حدود ۱۲۰ روز عمر می‌کند.<br>' +
+      'در هر میلی‌متر مکعب خون حدود ۵ میلیون گلبول قرمز وجود دارد. اکسیژن را از شش‌ها به سلول‌ها و کربن دی‌اکسید را از سلول‌ها به شش‌ها می‌برد.');
+  } else if (p.type === 'wbc'){
+    const k = WBC_KINDS[p.kind] || WBC_KINDS.neutro;
+    showInfo('⚪ گلبول سفید: ' + k.name,
+      (WBC_ROLES[p.kind] || '') +
+      '<br>گلبول‌های سفید کروی‌شکل‌اند و انواع گوناگونی دارند. در هر میلی‌متر مکعب حدود ۷۰۰۰ عدد هستند و با ورود میکروب به سرعت زیاد می‌شوند.');
+  } else if (p.type === 'plt'){
+    showInfo('🟡 پلاکت (گِرده)',
+      'یاخته‌ای بسیار کوچک با شکل‌های متنوع است. در هر میلی‌متر مکعب خون حدود ۲۵۰٬۰۰۰ پلاکت وجود دارد. هنگام خونریزی در محل زخم جمع می‌شود و جلوی خونریزی را می‌گیرد. برای بستن این زخم ' + CFG.woundNeed + ' پلاکت لازم است.');
+  } else if (p.type === 'ab'){
+    showInfo('🔵 پادتن',
+      'پادتن را لنفوسیت‌ها می‌سازند. پادتن به میکروب می‌چسبد و مقاومتش را کم می‌کند تا گلبول‌های سفید راحت‌تر آن را از بین ببرند.');
+  } else if (p.type === 'bac'){
+    const hpPct = Math.max(0, Math.round(p.hp / p.maxHp * 100));
+    let st = 'جان: ' + hpPct + '% &nbsp;•&nbsp; مقاومت: ' + p.resistance +
+      '<br>گلبول‌های سفید حاضر: ' + p.attackers.length +
+      ' &nbsp;•&nbsp; پادتن‌های چسبیده: ' + p.absList.length;
+    if (p.engulfBy) st += '<br>🧹 ماکروفاژ در حال بلعیدن این باکتری است.';
+    else if (p.strong) st += '<br>این سویه مقاوم‌تر است؛ گلبول سفید بیشتر و پادتن لازم دارد.';
+    showInfo(p.strong ? '🟣 باکتری سویه مقاوم' : '🟢 باکتری', st);
+  }
+}
+
+canvas.addEventListener('pointerdown', e => {
+  const r = canvas.getBoundingClientRect();
+  const x = (e.clientX - r.left) * (W / r.width);
+  const y = (e.clientY - r.top) * (H / r.height);
+  const p = pickCell(x, y);
+  if (p) selectCell(p);
+  else hideInfo();
+});
+canvas.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  const r = canvas.getBoundingClientRect();
+  const x = (e.clientX - r.left) * (W / r.width);
+  const y = (e.clientY - r.top) * (H / r.height);
+  canvas.style.cursor = pickCell(x, y) ? 'pointer' : 'default';
+});
+
+// ==================== دکمه‌ها ====================
+$('addBacteria').addEventListener('click', () => spawnWave(5));
+
+$('cutVein').addEventListener('click', () => {
+  if (wound) return;
+  createWound();
+});
+
+$('antibody').addEventListener('click', () => {
+  const lymphs = wbc.filter(w => w.kind === 'lympho');
+  let made = 0;
+  if (lymphs.length){
+    for (let i = 0; i < 12; i++){
+      const w = lymphs[i % lymphs.length];
+      if (spawnAbs(1, w.x, w.y) === 0) break;
+      made++;
+    }
+  } else {
+    made = spawnAbs(12);
+  }
+  if (made === 0) message('🔵 پادتن‌ها به حداکثر تعداد رسیدند', '#60a5fa');
+  else message('🧪 لنفوسیت‌ها پادتن ساختند؛ پادتن به باکتری می‌چسبد و مقاومتش را کم می‌کند', '#60a5fa');
+});
+
+$('reset').addEventListener('click', resetAll);
+
+const speedSlider = $('speedSlider');
+const speedVal = $('speedVal');
+speedSlider.addEventListener('input', () => {
+  speedMul = parseFloat(speedSlider.value);
+  speedVal.textContent = '×' + speedMul.toFixed(1).replace('.0', '');
+});
+
+// ==================== ساخت و بازنشانی آزمایشگاه ====================
 function createBlood(){
-    for(let i=0;i<120;i++){
-        R.push(createCell("rbc",rnd(0,veinW-25),rnd(20,veinH-25)));
-    }
-    for(let i=0;i<12;i++){
-        W.push(createCell("wbc",rnd(0,veinW-30),rnd(20,veinH-30)));
-    }
-    for(let i=0;i<35;i++){
-        P.push(createCell("plt",rnd(0,veinW-15),rnd(20,veinH-15)));
-    }
-
-    rbcCount.innerText=R.length;
-    wbcCount.innerText=W.length;
-    pltCount.innerText=P.length;
+  for (let i = 0; i < CFG.rbc; i++) spawnRBC(rand(-20, W));
+  wbcBase = CFG.wbc;
+  for (let i = 0; i < wbcBase; i++) spawnWBC(rand(0, W), undefined, BASE_BAG[i % BASE_BAG.length]);
+  for (let i = 0; i < CFG.plt; i++) spawnPLT(rand(0, W));
+  recruitT = 0; drainT = 0;
 }
 
+function resetAll(){
+  rbc.length = 0; wbc.length = 0; plt.length = 0; bac.length = 0; abs.length = 0; fx.length = 0;
+  wound = null;
+  destroyed = 0;
+  o2 = 98; o2Shown = 98;
+  lastKillMsg = lastWarnMsg = lastDivMsg = lastAssaultMsg = lastPhagMsg = lastRecruitMsg = -99;
+  for (const k in uiCache) delete uiCache[k];
+  hideInfo();
+  msgBox.innerHTML = '';
+  ui.oxy.textContent = '98%';
+  createBlood();
+  buildOxyPool();
+  updateUI();
+  message('🔄 آزمایشگاه بازنشانی شد', '#94a3b8');
+}
 
+// ==================== تب‌ها ====================
+let currentTab = 'lab';
+const tabBtns = document.querySelectorAll('.tab-btn');
+const stage = $('stage');
+
+function setTab(name){
+  if (currentTab === name) return;
+  currentTab = name;
+  tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('[data-view]').forEach(v => v.classList.toggle('active', v.dataset.view === name));
+  document.querySelectorAll('[data-panel]').forEach(p => p.classList.toggle('active', p.dataset.panel === name));
+  stage.classList.toggle('lab', name === 'lab');
+  if (name === 'lab'){ queueResize(); }
+  if (name === 'vessels') vesselKick();
+}
+tabBtns.forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+const SVGNS = 'http://www.w3.org/2000/svg';
+function mixRgb(a, b, k){
+  return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * k) + ',' + Math.round(a[1] + (b[1] - a[1]) * k) + ',' + Math.round(a[2] + (b[2] - a[2]) * k) + ')';
+}
+
+// ==================== رگ‌ها ====================
+const VESSEL_INFO = {
+  artery: { title: '🔴 سرخرگ',
+    text: 'همه رگ‌هایی که خون را از قلب به اندام‌ها می‌برند سرخرگ نام دارند. در همه سرخرگ‌های بدن خون روشن و پراکسیژن است، به‌جز سرخرگ ششی که خون تیره را به شش‌ها می‌برد. دیواره ضخیم و کلفت دارد و از بافت عضلانی و بافت پیوندی درست شده است. با هر ضربه قلب گشاد می‌شود و فشار خون را تا آخر رگ‌ها حفظ می‌کند. باز و بسته شدن دیواره سرخرگ «نبض» نام دارد و هر جا سرخرگ نزدیک پوست باشد حس می‌شود.' },
+  capillary: { title: '🟣 مویرگ',
+    text: 'مویرگ‌ها بسیار باریک و ظریف‌اند و بین سرخرگ‌ها و سیاهرگ‌ها قرار دارند. خون را در اندام‌ها و بین سلول‌ها می‌برند و در آن‌ها توزیع می‌کنند. دیواره مویرگ‌ها فقط از یک ردیف سلول درست شده است؛ هر جا که لازم باشد مواد مورد نیاز از دیواره نازک مویرگ خارج شده و به سلول مورد نظر وارد می‌شود.' },
+  vein: { title: '🔵 سیاهرگ',
+    text: 'سیاهرگ‌ها رگ‌هایی هستند که خون را به قلب برمی‌گردانند. در همه سیاهرگ‌ها خون تیره جریان دارد، به‌جز سیاهرگ ششی که خون روشن را از شش‌ها به دهلیز چپ می‌آورد. دیواره سیاهرگ‌ها نسبت به سرخرگ‌ها نازک‌تر است و کمتر باز و بسته می‌شود. باقیمانده فشار سرخرگی در سیاهرگ‌ها موجب برگشت خون به قلب می‌شود.' }
+};
+let vesselSel = 'artery', vessInited = false, vessRunning = false, vessT = 0, vessLast = 0, vArtLen = 0;
+let vArtPath = null, vVeinPath = null, vRoutes = [], vDots = [];
+const VSTART = [248, 113, 113], VEND = [147, 197, 253];
+
+function vesselInit(){
+  vessInited = true;
+  vArtPath = $('vArt');
+  vVeinPath = $('vVein');
+  const caps = [$('vCap1'), $('vCap2'), $('vCap3'), $('vCap4')];
+  vArtLen = vArtPath.getTotalLength();
+  const veinLen = vVeinPath.getTotalLength();
+  vRoutes = caps.map(c => {
+    const capLen = c.getTotalLength();
+    return { cap: c, capLen: capLen, total: vArtLen + capLen + veinLen };
+  });
+  const g = $('vDots');
+  for (let i = 0; i < 14; i++){
+    const c = document.createElementNS(SVGNS, 'circle');
+    c.setAttribute('r', '4.6');
+    g.appendChild(c);
+    const r = i % vRoutes.length;
+    vDots.push({ el: c, route: r, s: Math.random() * vRoutes[r].total });
+  }
+}
+
+function vesselDraw(dt){
+  vessT += dt;
+  const speed = 62;
+  for (const d of vDots){
+    const r = vRoutes[d.route];
+    d.s += speed * dt;
+    if (d.s >= r.total) d.s -= r.total;
+    let pt, col;
+    if (d.s < vArtLen){
+      pt = vArtPath.getPointAtLength(d.s);
+      col = mixRgb(VSTART, VSTART, 0);
+    } else if (d.s < vArtLen + r.capLen){
+      const k = (d.s - vArtLen) / r.capLen;
+      pt = r.cap.getPointAtLength(d.s - vArtLen);
+      col = mixRgb(VSTART, VEND, k);
+    } else {
+      pt = vVeinPath.getPointAtLength(d.s - vArtLen - r.capLen);
+      col = mixRgb(VEND, VEND, 0);
+    }
+    d.el.setAttribute('cx', pt.x.toFixed(1));
+    d.el.setAttribute('cy', pt.y.toFixed(1));
+    d.el.setAttribute('fill', col);
+  }
+  // نبض: موج ضربان در سرخرگ، حدود ۷۰ بار در دقیقه
+  const phase = (vessT * 70 / 60) % 1;
+  const pt = vArtPath.getPointAtLength(phase * vArtLen);
+  const pd = $('pulseDot');
+  pd.setAttribute('cx', pt.x.toFixed(1));
+  pd.setAttribute('cy', pt.y.toFixed(1));
+  pd.setAttribute('r', (12 - 3 * phase).toFixed(1));
+  pd.setAttribute('opacity', (0.8 - 0.45 * phase).toFixed(2));
+}
+
+function selectVessel(name){
+  if (!VESSEL_INFO[name]) return;
+  vesselSel = name;
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.vessel === name));
+  document.querySelectorAll('.vPill').forEach(c => {
+    const on = c.dataset.vessel === name;
+    const rect = c.querySelector('rect');
+    if (rect) rect.setAttribute('stroke-width', on ? '4' : '2');
+    c.setAttribute('opacity', on ? '1' : '0.72');
+  });
+  const info = VESSEL_INFO[name];
+  $('vesselDesc').innerHTML = '<h3>' + info.title + '</h3>' + info.text;
+}
+
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => selectVessel(c.dataset.vessel)));
+document.querySelectorAll('.vPill').forEach(c => c.addEventListener('click', e => { e.stopPropagation(); selectVessel(c.dataset.vessel); }));
+document.querySelectorAll('.vHit').forEach(c => c.addEventListener('click', () => selectVessel(c.dataset.vessel)));
+
+function vesselKick(){
+  if (!vessInited) vesselInit();
+  selectVessel(vesselSel);
+  if (!vessRunning){
+    vessRunning = true;
+    vessLast = performance.now();
+    requestAnimationFrame(vesselFrame);
+  }
+}
+function vesselFrame(now){
+  if (currentTab !== 'vessels'){ vessRunning = false; return; }
+  const dt = Math.min(0.05, Math.max(0.001, (now - vessLast) / 1000));
+  vessLast = now;
+  vesselDraw(dt);
+  requestAnimationFrame(vesselFrame);
+}
+
+// ==================== گروه خونی ====================
+const GROUPS = ['O-', 'O+', 'A-', 'A+', 'B-', 'B+', 'AB-', 'AB+'];
+const COMPAT = {
+  'AB+': ['O-', 'O+', 'A-', 'A+', 'B-', 'B+', 'AB-', 'AB+'],
+  'AB-': ['O-', 'A-', 'B-', 'AB-'],
+  'A+': ['O-', 'O+', 'A-', 'A+'],
+  'A-': ['O-', 'A-'],
+  'B+': ['O-', 'O+', 'B-', 'B+'],
+  'B-': ['O-', 'B-'],
+  'O+': ['O-', 'O+'],
+  'O-': ['O-']
+};
+const niceG = g => g.replace('-', '−');
+const donorSel = $('donorSel'), recipSel = $('recipSel');
+GROUPS.forEach(g => {
+  donorSel.add(new Option(niceG(g), g));
+  recipSel.add(new Option(niceG(g), g));
+});
+donorSel.value = 'O-';
+recipSel.value = 'A+';
+
+function antigensHtml(g){
+  let html = '';
+  const base = g.replace('+', '').replace('-', '');
+  if (base.indexOf('A') >= 0) html += '<span class="ag agA">A</span>';
+  if (base.indexOf('B') >= 0) html += '<span class="ag agB">B</span>';
+  if (g.charAt(g.length - 1) === '+') html += '<span class="ag agRh">Rh</span>';
+  if (!html) html = '<span class="ag agNone">بدون آنتی‌ژن</span>';
+  return html;
+}
+function antiText(g){
+  const base = g.replace('+', '').replace('-', '');
+  const parts = [];
+  if (base.indexOf('A') >= 0) parts.push('آنتی‌ژن A');
+  if (base.indexOf('B') >= 0) parts.push('آنتی‌ژن B');
+  if (g.charAt(g.length - 1) === '+') parts.push('عامل Rh');
+  return parts.length ? 'روی گلبول قرمز: ' + parts.join('، ') : 'روی گلبول قرمز: بدون آنتی‌ژن A، B و Rh';
+}
+
+function updateBlood(){
+  const d = donorSel.value, r = recipSel.value;
+  $('donorName').textContent = niceG(d);
+  $('recipName').textContent = niceG(r);
+  $('donorCell').innerHTML = antigensHtml(d);
+  $('recipCell').innerHTML = antigensHtml(r);
+  $('donorAnti').textContent = antiText(d);
+  $('recipAnti').textContent = antiText(r);
+  const ok = COMPAT[r].indexOf(d) >= 0;
+  const arrow = $('transfuseArrow');
+  arrow.textContent = ok ? '✔' : '✖';
+  arrow.className = 'transfuseArrow ' + (ok ? 'ok' : 'bad');
+  const res = $('bgResult');
+  res.className = 'bgResult ' + (ok ? 'ok' : 'bad');
+  if (ok){
+    res.innerHTML = '✅ سازگار است: خون‌دهنده ' + niceG(d) + ' می‌تواند به خون‌گیرنده ' + niceG(r) + ' خون بدهد.' +
+      (d === 'O-' ? '<small>گروه O− به همه گروه‌ها می‌تواند خون بدهد.</small>' : '');
+  } else {
+    res.innerHTML = '❌ سازگار نیست: خون‌دهنده ' + niceG(d) + ' نمی‌تواند به خون‌گیرنده ' + niceG(r) + ' خون بدهد.' +
+      '<small>طبق جدول، گیرنده ' + niceG(r) + ' فقط از این گروه‌ها می‌تواند خون بگیرد: ' + COMPAT[r].map(niceG).join('، ') + '</small>';
+  }
+  let html = '<tr><th>خون‌گیرنده</th><th>می‌تواند خون بگیرد از</th></tr>';
+  for (const rec of ['AB+', 'AB-', 'A+', 'A-', 'B+', 'B-', 'O+', 'O-']){
+    const chips = COMPAT[rec].map(x => '<span class="okd' + (x === d ? ' hit' : '') + '">' + niceG(x) + '</span>').join(' ');
+    html += '<tr class="' + (rec === r ? 'recRow' : '') + '"><td>' + niceG(rec) + '</td><td>' + chips + '</td></tr>';
+  }
+  $('compatTable').innerHTML = html;
+}
+donorSel.addEventListener('change', updateBlood);
+recipSel.addEventListener('change', updateBlood);
+updateBlood();
+
+// ==================== شروع ====================
+buildSprites();
+applyResize();
+if (W < 140 || H < 120) requestAnimationFrame(applyResize);
 createBlood();
+buildOxyPool();
+updateUI();
+requestAnimationFrame(frame);
 
+message('🩸 جریان خون شروع شد');
+setTimeout(() => message('💡 روی هر سلول ضربه بزنید تا اطلاعات آن را ببینید'), 1500);
 
-
-// ---------- اکسیژن‌ها: یکپارچه در حلقه اصلی ----------
-function spawnOxygen(){
-    let o=document.createElement("div");
-    o.className=Math.random()>.3?"oxygen":"co2";
-    o.x=-10;
-    o.y=rnd(30,veinH-30);
-    o.speed=2+rnd(0,2);
-    o.style.left=o.x+"px";
-    o.style.top=o.y+"px";
-    vein.appendChild(o);
-    OX.push(o);
-}
-
-setInterval(spawnOxygen,200);
-
-
-
-// ---------- حلقه اصلی ----------
-let lastT=performance.now();
-
-function stepCell(c,dt,sm){
-    if(c.state==="attached")return;
-
-    c.x+=c.vx*dt*sm;
-    c.y+=c.vy*dt*sm;
-
-    if(c.y<10||c.y>veinH-c.sz-10)c.vy*=-1;
-    if(c.x>veinW+30)c.x=-30;
-
-    c.style.left=c.x+"px";
-    c.style.top=c.y+"px";
-}
-
-
-function moveBlood(now){
-    // delta time نرمال‌شده روی 60fps
-    let dt=Math.min(48,now-lastT)/16.67;
-    if(dt<=0)dt=1;
-    lastT=now;
-
-    const sm=speedMultiplier;
-
-    // همه سلول‌ها در یک حلقه
-    for(let i=0;i<R.length;i++)stepCell(R[i],dt,sm);
-    for(let i=0;i<W.length;i++)stepCell(W[i],dt,sm);
-    for(let i=0;i<P.length;i++)stepCell(P[i],dt,sm);
-    for(let i=0;i<B.length;i++)stepCell(B[i],dt,sm);
-    for(let i=0;i<AB.length;i++)stepCell(AB[i],dt,sm);
-
-    // اکسیژن‌ها
-    for(let i=OX.length-1;i>=0;i--){
-        const o=OX[i];
-        o.x+=o.speed*dt*sm;
-        if(o.x>veinW+20){
-            o.remove();
-            OX.splice(i,1);
-        }else{
-            o.style.left=o.x+"px";
-        }
-    }
-
-    requestAnimationFrame(moveBlood);
-}
-
-requestAnimationFrame(moveBlood);
-
-message("🩸 جریان خون شروع شد");
-setTimeout(()=>{
-    message("💡 برای اطلاعات روی هر سلول کلیک کنید");
-},1500);
-
-
-// ---------- باکتری ----------
-bacteriaBtn.onclick=()=>{
-    for(let i=0;i<5;i++){
-        let b=createCell("bac",rnd(-100,-20),rnd(40,veinH-40));
-        b.vx=1.5;
-        b.vy=rnd(-.4,.4);
-        B.push(b);
-    }
-    immuneState.innerText="در حال مبارزه";
-    immuneState.style.color="#f97316";
-    bacCount.innerText=B.length;
-    message("🟠 وضعیت ایمنی: در حال مبارزه؛ گلبول‌های سفید وارد عمل شدند","#f97316");
-    message("🦠 باکتری وارد خون شد؛ سیستم ایمنی فعال شد","#22c55e");
-};
-
-
-// ---------- واکسن ----------
-vaccineBtn.onclick=()=>{
-    if(vaccine){
-        message("💉 واکسن قبلاً فعال شده است","#2563eb");
-        return;
-    }
-    vaccine=true;
-    immuneState.innerText="واکسینه شده";
-    message("💉 واکسن فعال شد! بدن آماده مقابله با عوامل بیماری‌زا است","#2563eb");
-
-    for(let i=0;i<20;i++){
-        let a=createCell("antibody",rnd(0,veinW),rnd(20,veinH-20));
-        a.vx=rnd(.5,1.5);
-        a.vy=rnd(-.5,.5);
-        AB.push(a);
-    }
-};
-
-
-// ---------- زخم ----------
-woundBtn.onclick=()=>{
-    if(wound)return;
-    wound=true;
-
-    woundX=veinW*.40;
-    woundY=veinH/2;
-
-    let cut=document.createElement("div");
-    cut.id="cut";
-    cut.style.left=woundX+"px";
-    cut.style.top=(woundY-35)+"px";
-    cut.style.position="absolute";
-    cut.style.width="12px";
-    cut.style.height="70px";
-    cut.style.background="#111";
-    cut.style.borderRadius="10px";
-    cut.style.zIndex="50";
-    vein.appendChild(cut);
-
-    message("🩹 رگ آسیب دید؛ پلاکت‌ها به سمت زخم حرکت کردند","#f59e0b");
-};
-
-
-
-// ---------- سیستم ایمنی ----------
-function immuneSystem(){
-    // باکتری‌ها به نزدیک‌ترین WBC
-    for(let bi=B.length-1;bi>=0;bi--){
-        const b=B[bi];
-        let target=null,dist=9999;
-
-        for(let wi=0;wi<W.length;wi++){
-            const w=W[wi];
-            const dx=w.x-b.x,dy=w.y-b.y;
-            const d=Math.sqrt(dx*dx+dy*dy);
-            if(d<dist){dist=d;target=w;}
-        }
-
-        if(target){
-            const speed=vaccine?7:2;
-            if(dist>0){
-                b.x+=(target.x-b.x)/dist*speed;
-                b.y+=(target.y-b.y)/dist*speed;
-                b.style.left=b.x+"px";
-                b.style.top=b.y+"px";
-            }
-            if(dist<25){
-                b.classList.add("dead");
-                setTimeout(()=>b.remove(),500);
-                B.splice(bi,1);
-                bacCount.innerText=B.length;
-                message("⚪ گلبول سفید باکتری را نابود کرد","#10b981");
-            }
-        }
-    }
-
-    // آنتی‌بادی‌ها
-    for(let ai=0;ai<AB.length;ai++){
-        const a=AB[ai];
-        for(let bi=0;bi<B.length;bi++){
-            const b=B[bi];
-            const dx=a.x-b.x,dy=a.y-b.y;
-            const d=Math.sqrt(dx*dx+dy*dy);
-            if(d<30){
-                a.x=b.x;
-                a.y=b.y;
-                a.style.left=a.x+"px";
-                a.style.top=a.y+"px";
-                b.classList.add("hit");
-            }
-        }
-    }
-}
-
-
-// ---------- ترمیم زخم ----------
-function healWound(){
-    if(!wound||healing)return;
-
-    let near=0;
-
-    for(let i=0;i<P.length;i++){
-        const p=P[i];
-        const dx=woundX-p.x,dy=woundY-p.y;
-        const d=Math.sqrt(dx*dx+dy*dy);
-
-        if(d>20){
-            p.x+=dx/d*2;
-            p.y+=dy/d*2;
-            p.style.left=p.x+"px";
-            p.style.top=p.y+"px";
-        }else{
-            near++;
-            p.state="attached";
-            p.vx=0;
-            p.vy=0;
-            p.style.transform="scale(1.5)";
-        }
-    }
-
-    if(near>8){
-        healing=true;
-        message("🟡 پلاکت‌ها لخته ساختند؛ زخم در حال بسته شدن است","#eab308");
-
-        let cut=document.getElementById("cut");
-        if(cut){
-            cut.style.background="#facc15";
-            cut.style.boxShadow="0 0 20px gold";
-
-            setTimeout(()=>{
-                cut.style.opacity=0;
-                setTimeout(()=>{
-                    cut.remove();
-                    wound=false;
-
-                    P.forEach(p=>{
-                        if(p.state=="attached"){
-                            p.state="free";
-                            p.vx=rnd(.7,2);
-                            p.vy=rnd(-.5,.5);
-                            p.style.transform="scale(1)";
-                        }
-                    });
-
-                    message("✅ زخم کاملاً ترمیم شد","#22c55e");
-                },1000);
-            },2000);
-        }
-    }
-}
-
-
-setInterval(()=>{
-    immuneSystem();
-    healWound();
-},40);
-
-
-
-resetBtn.onclick=()=>{
-    location.reload();
-};
+})();
 </script>
 <script src="MusicPlayer.js"></script>
 </body>
