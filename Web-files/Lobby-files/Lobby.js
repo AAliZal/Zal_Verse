@@ -1053,24 +1053,7 @@ localStorage.setItem(
 
 
 
-// ذخیره حالت قبلی
 
-if(localStorage.getItem("skyMode")==="off"){
-
-document.body.classList.add("simple-sky");
-
-
-let btn =
-document.getElementById("skyBtn");
-
-
-if(btn){
-
-btn.innerHTML="🌄";
-
-}
-
-}
 
 
 
@@ -2217,63 +2200,47 @@ if(saved.messageDuration !== undefined){
 }
 }
 
-let savedSky =
-localStorage.getItem("skyMode");
 
-
-if(savedSky==="true"){
-
-skyEnabled=true;
-
-toggleSky();
-
-}
 window.addEventListener("load",()=>{
 
     loadRobotSettings();
 
+    const background =
+        document.getElementById("robotBackground");
 
-    let savedSky =
-    localStorage.getItem("skyMode");
+    const savedSky =
+        localStorage.getItem("skyMode");
 
+    const robotSettingsSaved =
+        JSON.parse(localStorage.getItem("zalbotSettings") || "{}");
 
-    let background =
-    document.getElementById("robotBackground");
+    // اولویت با تنظیم ذخیره‌شده پس‌زمینه است
+    const mode =
+        savedSky ||
+        robotSettingsSaved.background ||
+        "dynamic";
 
-
-
-    if(savedSky === "simple"){
-
+    if(mode === "simple"){
 
         document.body.classList.add("simple-sky");
-
-
-        if(background){
-
-            background.value="simple";
-
-        }
-
 
     }
     else{
 
-
         document.body.classList.remove("simple-sky");
-
-
-        if(background){
-
-            background.value="dynamic";
-
-        }
-
 
     }
 
+    if(background){
 
+        background.value = mode;
+
+    }
+
+    localStorage.setItem("skyMode", mode);
 
 });
+
 document.querySelectorAll(".card")
 .forEach(card=>{
 

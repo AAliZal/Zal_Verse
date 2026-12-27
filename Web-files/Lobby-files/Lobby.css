@@ -911,3 +911,32 @@ button:focus, input:focus { outline: 2px solid var(--accent); outline-offset: 2p
     pointer-events: none; /* جلوگیری از اختلال در چرخش */
 }
 
+/* ============================
+   پس‌زمینه ساده
+============================ */
+
+body.simple-sky {
+    background: #F7F5EF !important;
+}
+
+body.simple-sky #sky {
+    background: #F7F5EF !important;
+    transition: background 0.4s ease;
+}
+
+/* حالت تاریک */
+body[data-theme="dark"].simple-sky {
+    background: #303238 !important;
+}
+
+body[data-theme="dark"].simple-sky #sky {
+    background: #303238 !important;
+}
+
+/* مخفی کردن اجزای آسمان پویا */
+body.simple-sky #sky > *,
+body.simple-sky #clouds,
+body.simple-sky #stars,
+body.simple-sky #meteor {
+    display: none !important;
+}

@@ -80,6 +80,12 @@ Its intelligent assistant uses an online service to generate AI-powered response
 
 The platform combines modern web technologies with interactive educational design.
 
+## 🎨 Visual Gallery
+
+Explore the visual experience of ZalVerse.
+
+[🖼️ View Full Gallery](GALLERY.md)
+
 ## 🌟 Our Mission
 
 Our mission is to make science more accessible, interactive, and enjoyable.

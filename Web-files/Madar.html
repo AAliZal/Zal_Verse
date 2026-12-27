@@ -6,460 +6,529 @@
 <title>ZalVerse | زال‌ورس</title>
 <link rel="icon" type="image/png" href="../Web-files/More-photos/Farhang.png">
 <style>
-/* ============ Base ============ */
-:root {
-  --comp: 72px;
-  --pin: 22px;
-  --blue: #00c6ff;
-  --bg: #0e141c;
-  --panel: #1a2230;
-  --panel-2: #151b24;
-  --line: #2c3648;
+:root{
+  --comp:72px; --pin:20px; --gap:26px;
+  --bg:#0a1120; --panel:#111a2c; --panel-2:#0d1524; --line:#22324d;
+  --accent:#38bdf8; --amber:#fbbf24; --text:#e2e8f0; --muted:#8ea2c0;
 }
-@media (min-width: 700px) {
-  :root { --comp: 88px; --pin: 20px; }
+@media (min-width:700px){ :root{ --comp:88px; } }
+
+*{ box-sizing:border-box; font-family:Tahoma,"Segoe UI",sans-serif; }
+html,body{
+  margin:0; padding:0; height:100%; overflow:hidden;
+  background:var(--bg); color:var(--text);
+  -webkit-tap-highlight-color:transparent;
+  user-select:none; -webkit-user-select:none;
+  touch-action:manipulation;
+}
+.app{ display:flex; flex-direction:column; height:100vh; height:100dvh; }
+
+/* ===== Header ===== */
+header{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:8px 12px;
+  background:linear-gradient(120deg,#0e2a4a,#123b63 55%,#0d2744);
+  border-bottom:1px solid rgba(56,189,248,.28);
+  flex-shrink:0;
+}
+.brand{ display:flex; align-items:center; gap:8px; min-width:0; }
+.brand-logo{
+  width:28px; height:28px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+  border-radius:9px; color:#06121f;
+  background:linear-gradient(135deg,#7dd3fc,#38bdf8);
+  box-shadow:0 0 14px rgba(56,189,248,.5);
+}
+.brand-logo svg{ width:17px; height:17px; }
+header h1{
+  margin:0; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  color:#e8f4ff; letter-spacing:.1px;
+}
+@media (min-width:700px){ header h1{ font-size:16px; } }
+.header-btns{ display:flex; gap:6px; flex-shrink:0; }
+.header-btn{
+  width:34px; height:34px; padding:0;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(56,189,248,.12); color:#cfeaff;
+  border:1px solid rgba(56,189,248,.35); border-radius:10px;
+  cursor:pointer; text-decoration:none;
+  transition:background .15s, box-shadow .15s;
+}
+.header-btn svg{ width:18px; height:18px; }
+.header-btn:hover{ background:rgba(56,189,248,.26); box-shadow:0 0 12px rgba(56,189,248,.35); }
+
+/* ===== Palette ===== */
+.palette-section{
+  display:flex; align-items:center; gap:8px;
+  padding:6px 10px; background:var(--panel);
+  border-bottom:1px solid var(--line);
+  overflow-x:auto; flex-shrink:0;
+}
+.palette-section.secondary{ background:var(--panel-2); }
+.palette-section::-webkit-scrollbar{ height:3px; }
+.palette-section::-webkit-scrollbar-thumb{ background:#2c4266; border-radius:2px; }
+.section-title{
+  flex-shrink:0; font-size:10px; font-weight:bold; color:#7f95b6;
+  padding:4px 8px; background:rgba(0,0,0,.32); border-radius:7px;
+  white-space:nowrap; border:1px solid rgba(255,255,255,.04);
+}
+.btn-group{ display:flex; gap:6px; flex-shrink:0; }
+.btn-item{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-width:54px; height:54px; gap:3px; padding:4px 6px;
+  border:1px solid var(--line); border-radius:12px;
+  cursor:pointer; color:#e2ecf9;
+  background:linear-gradient(160deg,#1b2a44,#131e33);
+  transition:transform .1s, box-shadow .18s, border-color .18s, background .18s;
+}
+.btn-item:active{ transform:scale(.94); }
+.btn-item .ic{ width:22px; height:22px; display:flex; align-items:center; justify-content:center; color:#7dd3fc; }
+.btn-item .ic svg{ width:22px; height:22px; display:block; }
+.btn-item .lb{ font-size:9px; font-weight:bold; white-space:nowrap; }
+.btn-comp{ border-color:rgba(56,189,248,.32); }
+.btn-comp:hover{ box-shadow:0 0 12px rgba(56,189,248,.3); border-color:rgba(56,189,248,.7); }
+.btn-preset{ border-color:rgba(52,211,153,.32); }
+.btn-preset .ic{ color:#6ee7b7; }
+.btn-preset:hover{ box-shadow:0 0 12px rgba(52,211,153,.3); border-color:rgba(52,211,153,.7); }
+.btn-tool{ border-color:rgba(251,191,36,.32); }
+.btn-tool .ic{ color:#fcd34d; }
+.btn-tool:hover{ box-shadow:0 0 12px rgba(251,191,36,.3); border-color:rgba(251,191,36,.7); }
+.btn-danger{ border-color:rgba(248,113,113,.32); }
+.btn-danger .ic{ color:#fca5a5; }
+.btn-danger:hover{ box-shadow:0 0 12px rgba(248,113,113,.3); border-color:rgba(248,113,113,.7); }
+
+/* ===== Workspace ===== */
+.ws-wrap{ flex:1; padding:6px; min-height:0; position:relative; }
+#workspace{
+  position:relative; width:100%; height:100%;
+  background-color:#0b1526;
+  background-image:
+    radial-gradient(rgba(125,211,252,.13) 1.2px, transparent 1.4px),
+    radial-gradient(ellipse at 50% 0%, rgba(56,189,248,.08), transparent 62%);
+  background-size:24px 24px, 100% 100%;
+  border-radius:14px;
+  border:1px solid #24385a;
+  box-shadow:inset 0 0 42px rgba(0,0,0,.55);
+  overflow:hidden;
+  touch-action:none;
 }
 
-* { box-sizing: border-box; font-family: Tahoma, sans-serif; }
-html, body {
-  margin: 0; padding: 0; height: 100%;
-  overflow: hidden;
-  background: var(--bg); color: #fff;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none; -webkit-user-select: none;
-  touch-action: manipulation;
+#wires{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+#wires .wire{
+  fill:none; stroke:#38bdf8; stroke-width:3.6; stroke-linecap:round;
+  pointer-events:stroke; cursor:pointer;
+  filter:drop-shadow(0 0 3px rgba(56,189,248,.55));
+  transition:stroke .15s;
 }
+#wires .wire:hover{ stroke:#f87171; }
+#wires .wire-hit{ fill:none; stroke:transparent; stroke-width:16; pointer-events:stroke; cursor:pointer; }
+.flow-dot{ pointer-events:none; fill:#e0f2fe; }
 
-.app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
-
-/* ============ Header ============ */
-header {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 8px 12px;
-  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
-  flex-shrink: 0;
+/* ===== Status badge ===== */
+.status-badge{
+  position:absolute; bottom:10px; right:10px;
+  display:flex; align-items:center; gap:6px;
+  padding:6px 12px; border-radius:20px;
+  font-size:11px; font-weight:bold; pointer-events:none; z-index:5;
+  transition:background .25s, color .25s, border-color .25s;
 }
-header h1 {
-  margin: 0; font-size: 13px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+.status-badge::before{
+  content:""; width:8px; height:8px; border-radius:50%; background:currentColor;
+  box-shadow:0 0 8px currentColor;
 }
-@media (min-width: 700px) { header h1 { font-size: 17px; } }
-.header-btns { display: flex; gap: 6px; }
-.header-btn {
-  background: rgba(255,255,255,0.18);
-  color: #fff; border: none;
-  padding: 7px 10px; border-radius: 8px;
-  font-size: 14px; cursor: pointer;
-  text-decoration: none;
+.status-badge.open{ background:rgba(248,113,113,.12); color:#f87171; border:1px solid rgba(248,113,113,.45); }
+.status-badge.closed{ background:rgba(52,211,153,.12); color:#34d399; border:1px solid rgba(52,211,153,.45); }
+
+/* ===== Wire hint / toast ===== */
+.wire-hint{
+  position:absolute; top:10px; left:50%; transform:translateX(-50%);
+  background:rgba(8,20,38,.94); color:#7dd3fc;
+  border:1px solid rgba(56,189,248,.55);
+  padding:7px 14px; border-radius:11px;
+  font-size:11.5px; font-weight:bold; z-index:10; white-space:nowrap;
+  box-shadow:0 8px 20px rgba(0,0,0,.45), 0 0 14px rgba(56,189,248,.15);
+  pointer-events:none;
+  animation:hintGlow 1.8s ease-in-out infinite;
 }
-.header-btn:hover { background: rgba(255,255,255,0.3); }
-
-/* ============ Palette sections ============ */
-.palette-section {
-  display: flex; align-items: center; gap: 8px;
-  padding: 6px 10px;
-  background: var(--panel);
-  border-bottom: 1px solid var(--line);
-  overflow-x: auto;
-  flex-shrink: 0;
+@keyframes hintGlow{
+  0%,100%{ box-shadow:0 8px 20px rgba(0,0,0,.45), 0 0 10px rgba(56,189,248,.12); }
+  50%{ box-shadow:0 8px 20px rgba(0,0,0,.45), 0 0 20px rgba(56,189,248,.38); }
 }
-.palette-section.secondary { background: var(--panel-2); }
-.palette-section::-webkit-scrollbar { height: 3px; }
-.palette-section::-webkit-scrollbar-thumb { background: #3b4a60; border-radius: 2px; }
-
-.section-title {
-  flex-shrink: 0;
-  font-size: 10px; font-weight: bold;
-  color: #889;
-  padding: 4px 8px;
-  background: rgba(0,0,0,0.35);
-  border-radius: 6px;
-  white-space: nowrap;
+.toast{
+  position:absolute; bottom:14px; left:50%;
+  transform:translateX(-50%) translateY(8px);
+  background:rgba(10,16,28,.95); color:#fde68a;
+  border:1px solid #3a4d70; padding:7px 14px; border-radius:11px;
+  font-size:11.5px; font-weight:bold; white-space:nowrap;
+  opacity:0; pointer-events:none; z-index:12;
+  transition:opacity .2s, transform .2s;
 }
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
 
-.btn-group { display: flex; gap: 6px; flex-shrink: 0; }
-
-.btn-item {
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  min-width: 56px; height: 56px;
-  border: 2px solid var(--line);
-  border-radius: 10px;
-  cursor: pointer;
-  gap: 2px;
-  padding: 4px;
-  transition: transform 0.1s, box-shadow 0.15s, border-color 0.15s;
-  color: #fff;
+/* ===== Component ===== */
+.component{
+  position:absolute; width:var(--comp); height:var(--comp);
+  background:linear-gradient(160deg,#243450,#17233a);
+  border:1.5px solid #3b5174; border-radius:16px;
+  box-shadow:0 6px 14px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.07);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  cursor:grab; touch-action:none; z-index:2; color:#dbeafe;
+  transition:border-color .15s, box-shadow .2s, background .2s;
 }
-.btn-item:active { transform: scale(0.93); }
-.btn-item .ic { font-size: 20px; line-height: 1; }
-.btn-item .lb { font-size: 9px; font-weight: bold; }
-
-.btn-comp   { background: #1e3a5f; border-color: #3b82f6; }
-.btn-comp:hover   { box-shadow: 0 0 10px rgba(59,130,246,0.5); }
-.btn-preset { background: #14532d; border-color: #22c55e; }
-.btn-preset:hover { box-shadow: 0 0 10px rgba(34,197,94,0.5); }
-.btn-tool   { background: #713f12; border-color: #eab308; }
-.btn-tool:hover   { box-shadow: 0 0 10px rgba(234,179,8,0.5); }
-.btn-danger { background: #7f1d1d; border-color: #ef4444; }
-.btn-danger:hover { box-shadow: 0 0 10px rgba(239,68,68,0.5); }
-
-/* ============ Workspace ============ */
-.ws-wrap {
-  flex: 1; padding: 6px; min-height: 0; position: relative;
+.component.selected{
+  border-color:var(--accent);
+  box-shadow:0 0 0 2px rgba(56,189,248,.3), 0 0 18px rgba(56,189,248,.4);
 }
-#workspace {
-  position: relative;
-  width: 100%; height: 100%;
+.comp-icon{
+  width:46%; height:46%; display:flex; align-items:center; justify-content:center;
+  color:#7dd3fc; pointer-events:none;
+}
+.comp-icon svg{ width:100%; height:100%; display:block; overflow:visible; }
+.comp-name{ font-size:10px; font-weight:bold; color:#cbd5e1; line-height:1.1; pointer-events:none; }
+.comp-val{ font-size:9px; color:#7dd3fc; font-weight:bold; line-height:1.1; pointer-events:none; }
+.type-battery .comp-icon{ color:#fbbf24; }
+.type-resistor .comp-icon{ color:#a5b4fc; }
+.type-switch .comp-icon{ color:#93c5fd; }
+.type-lamp .comp-icon{ color:#ffd166; }
+
+/* ===== Lamp light ===== */
+.lamp-halo,.lamp-flare{ display:none; pointer-events:none; }
+.type-lamp .lamp-halo{
+  display:block; position:absolute; left:50%; top:50%;
+  width:130px; height:130px; margin:-65px 0 0 -65px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,244,190,.95) 0%, rgba(255,214,80,.6) 36%, rgba(255,190,40,0) 70%);
+  opacity:0; z-index:-1; transition:opacity .18s;
+}
+.type-lamp .lamp-flare{
+  display:block; position:absolute; left:50%; top:50%;
+  width:280px; height:280px; margin:-140px 0 0 -140px;
   background:
-    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px),
-    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-    #182030;
-  background-size: 30px 30px;
-  border-radius: 12px;
-  border: 2px solid var(--line);
-  overflow: hidden;
-  touch-action: none;
+    linear-gradient(90deg, transparent 46.5%, rgba(255,252,230,.95) 50%, transparent 53.5%),
+    linear-gradient(0deg, transparent 46.5%, rgba(255,252,230,.95) 50%, transparent 53.5%),
+    linear-gradient(45deg, transparent 48%, rgba(255,248,200,.7) 50%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgba(255,248,200,.7) 50%, transparent 52%);
+  -webkit-mask-image:radial-gradient(circle, #000 0%, rgba(0,0,0,.75) 26%, transparent 66%);
+  mask-image:radial-gradient(circle, #000 0%, rgba(0,0,0,.75) 26%, transparent 66%);
+  opacity:0; z-index:-1; transition:opacity .18s;
+}
+.type-lamp.lit-normal{ background:linear-gradient(160deg,#3d3522,#221e14); border-color:#b8933f; }
+.type-lamp.lit-normal .comp-name{ color:#ffe9a8; }
+.type-lamp.lit-normal .comp-val{ color:#fcd34d; }
+.type-lamp.lit-normal .comp-icon{
+  color:#ffe066;
+  filter:drop-shadow(0 0 5px rgba(255,214,80,.85));
+}
+.type-lamp.lit-normal .bulb{ fill:rgba(255,224,102,.5); }
+.type-lamp.lit-normal .lamp-halo{
+  opacity:calc(.75 * var(--flick,1));
+  transform:scale(calc(.9 + .18 * var(--flick,1)));
+}
+.type-lamp.lit-bright{
+  background:radial-gradient(circle at 50% 42%, #fffdf0 0%, #ffe57a 42%, #f7a600 94%);
+  border-color:#fff7cc;
+  box-shadow:0 0 0 2px rgba(255,247,204,.8), 0 0 22px 5px rgba(255,224,90,.92), 0 0 70px 22px rgba(255,196,40,.6);
+}
+.type-lamp.lit-bright .comp-name{ color:#5b3b00; }
+.type-lamp.lit-bright .comp-val{ color:#6b4300; }
+.type-lamp.lit-bright .comp-icon{
+  color:#fffdf2;
+  filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 20px #ffe066);
+}
+.type-lamp.lit-bright .bulb{ fill:#fffef6; }
+.type-lamp.lit-bright .lamp-halo{
+  opacity:1; width:340px; height:340px; margin:-170px 0 0 -170px;
+  background:radial-gradient(circle, #ffffff 0%, rgba(255,252,226,.98) 11%, rgba(255,236,130,.88) 27%, rgba(255,204,64,.48) 47%, rgba(255,180,0,0) 70%);
+  animation:haloBreath 1.5s ease-in-out infinite;
+}
+.type-lamp.lit-bright .lamp-flare{ opacity:.95; }
+@keyframes haloBreath{
+  0%,100%{ transform:scale(1); }
+  50%{ transform:scale(1.08); }
 }
 
-#wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-#wires line { pointer-events: stroke; cursor: pointer; }
-#wires line:hover { stroke: #f66 !important; }
-
-/* ============ Status badge ============ */
-.status-badge {
-  position: absolute;
-  bottom: 10px; right: 10px;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 11px; font-weight: bold;
-  pointer-events: none;
-  z-index: 5;
-  transition: all 0.3s;
+/* ===== Pins ===== */
+.pin{
+  position:absolute; width:var(--pin); height:var(--pin);
+  top:50%; transform:translateY(-50%); border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #fff6cf, #f0b429 48%, #8a5a00);
+  border:2px solid #3a2a08; z-index:3; touch-action:none;
+  box-shadow:0 0 0 1px rgba(0,0,0,.35), 0 2px 4px rgba(0,0,0,.4);
+  transition:background .15s, box-shadow .15s;
 }
-.status-badge.open {
-  background: rgba(239,68,68,0.9);
-  color: #fff;
+.pin.left{ left:calc(var(--pin) / -2 - 1px); }
+.pin.right{ right:calc(var(--pin) / -2 - 1px); }
+.pin::before{
+  content:""; position:absolute; left:50%; top:50%;
+  transform:translate(-50%,-50%); width:42px; height:42px; border-radius:50%;
 }
-.status-badge.closed {
-  background: rgba(34,197,94,0.9);
-  color: #fff;
+.pin:hover, .pin.hot{
+  background:radial-gradient(circle at 35% 30%, #fff, #7dd3fc 50%, #0369a1);
+  box-shadow:0 0 0 3px rgba(56,189,248,.35), 0 0 16px #38bdf8;
 }
-
-/* ============ Wire hint ============ */
-.wire-hint {
-  position: absolute;
-  top: 10px; left: 50%;
-  transform: translateX(-50%);
-  background: var(--blue);
-  color: #000;
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 12px; font-weight: bold;
-  z-index: 10;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-  pointer-events: none;
-  animation: pulse 1.5s infinite;
-  white-space: nowrap;
-}
-@keyframes pulse {
-  0%, 100% { transform: translateX(-50%) scale(1); }
-  50% { transform: translateX(-50%) scale(1.06); }
+.pin.hot{ animation:pinPulse .9s infinite; }
+@keyframes pinPulse{
+  0%,100%{ box-shadow:0 0 0 3px rgba(56,189,248,.3), 0 0 12px #38bdf8; }
+  50%{ box-shadow:0 0 0 5px rgba(56,189,248,.45), 0 0 22px #38bdf8; }
 }
 
-/* ============ Component ============ */
-.component {
-  position: absolute;
-  width: var(--comp); height: var(--comp);
-  background: #2a3441;
-  border: 2px solid #4a566a;
-  border-radius: 14px;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  font-size: 26px;
-  cursor: grab;
-  touch-action: none;
-  transition: border-color 0.15s, box-shadow 0.25s, background 0.25s;
-  z-index: 2;
+/* ===== Info bar ===== */
+.info{
+  display:flex; gap:6px; padding:8px 10px;
+  background:var(--panel); border-top:1px solid var(--line);
+  overflow-x:auto; font-size:12px; flex-shrink:0; min-height:50px;
+  align-items:center;
 }
-.component.selected {
-  border-color: var(--blue);
-  box-shadow: 0 0 12px rgba(0,198,255,0.5);
+.info::-webkit-scrollbar{ height:3px; }
+.info::-webkit-scrollbar-thumb{ background:#2c4266; border-radius:2px; }
+.chip{
+  background:#17243c; border:1px solid #263a5c;
+  padding:6px 10px; border-radius:9px; white-space:nowrap;
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:12px; color:#cbd5e1;
 }
-.component .lb { font-size: 10px; margin-top: 1px; color: #cce; }
-.component .val { font-size: 10px; color: #7ce; font-weight: bold; }
-
-.pin {
-  position: absolute;
-  width: var(--pin); height: var(--pin);
-  background: #ffc107;
-  border: 2px solid #000;
-  border-radius: 50%;
-  top: 50%; transform: translateY(-50%);
-  z-index: 3;
-  touch-action: none;
-  transition: background 0.15s, box-shadow 0.15s, transform 0.15s;
+.chip .k{ color:#8ea2c0; }
+.chip .v{ color:#7dd3fc; font-weight:bold; font-family:ui-monospace,"Courier New",monospace; }
+.chip.selected{ background:#12283f; border-color:rgba(56,189,248,.55); }
+.chip.hint{ color:#93a6c4; }
+.chip button{
+  background:#2563eb; color:#fff; border:none;
+  padding:4px 9px; border-radius:6px; font-size:11px;
+  cursor:pointer; font-family:inherit;
 }
-.pin.left { left: calc(var(--pin) / -2 - 1px); }
-.pin.right { right: calc(var(--pin) / -2 - 1px); }
-.pin::before {
-  content: '';
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 40px; height: 40px;
-  border-radius: 50%;
-  pointer-events: auto;
-}
-.pin:hover, .pin.hot {
-  background: #fff;
-  box-shadow: 0 0 14px #ffc107, 0 0 4px #fff;
-}
-.pin.hot { animation: pinPulse 0.8s infinite; }
-@keyframes pinPulse {
-  0%, 100% { box-shadow: 0 0 14px #ffc107, 0 0 4px #fff; }
-  50% { box-shadow: 0 0 24px #ffc107, 0 0 8px #fff; }
+.chip button.red{ background:#b91c1c; }
+.chip input{
+  width:52px; padding:3px 5px;
+  background:#081120; color:#7dd3fc;
+  border:1px solid #2d4166; border-radius:6px;
+  font-size:11px; font-family:ui-monospace,"Courier New",monospace;
+  text-align:center;
 }
 
-/* ============ Info bar ============ */
-.info {
-  display: flex; gap: 6px;
-  padding: 8px;
-  background: var(--panel);
-  border-top: 1px solid var(--line);
-  overflow-x: auto;
-  font-size: 12px;
-  flex-shrink: 0;
-  min-height: 52px;
-  align-items: center;
+/* ===== Modal ===== */
+.overlay{
+  position:fixed; inset:0; background:rgba(3,8,16,.78);
+  display:flex; align-items:center; justify-content:center;
+  padding:16px; z-index:100; animation:fadeIn .2s;
 }
-.info::-webkit-scrollbar { height: 3px; }
-.info::-webkit-scrollbar-thumb { background: #3b4a60; border-radius: 2px; }
+@keyframes fadeIn{ from{ opacity:0; } to{ opacity:1; } }
+.modal{
+  background:linear-gradient(160deg,#14213a,#0e1829);
+  border:1px solid #2a4269; border-radius:16px;
+  padding:18px; width:100%; max-width:400px; max-height:85vh; overflow-y:auto;
+  box-shadow:0 20px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.modal h2{
+  margin:0 0 14px; font-size:16px; color:#7dd3fc;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.modal h2 .x{
+  background:none; border:none; color:#8ea2c0;
+  font-size:24px; line-height:1; cursor:pointer; padding:0 4px;
+}
+.modal p.help{ margin:0 0 14px; font-size:12px; color:#8ea2c0; line-height:1.8; }
+.modal ol{ padding-right:20px; margin:0 0 14px; line-height:1.95; font-size:13px; color:#dbe7f5; }
+.modal label{ display:block; margin:10px 0 5px; font-size:12px; color:#9ab; }
+.modal input{
+  width:100%; padding:11px; background:#081120; color:#fff;
+  border:1.5px solid #2a4269; border-radius:9px;
+  font-size:15px; font-family:Tahoma;
+}
+.modal input:focus{ outline:none; border-color:var(--accent); }
+.modal .result{
+  margin-top:14px; padding:12px;
+  background:#081120; border:1.5px solid #2a4269; border-radius:9px;
+  text-align:center; font-size:14px; color:#7dd3fc;
+  font-family:ui-monospace,"Courier New",monospace; font-weight:bold;
+  min-height:46px; display:flex; align-items:center; justify-content:center;
+  flex-direction:column; gap:4px;
+}
+.modal .result small{
+  color:#8ea2c0; font-size:11px; font-family:Tahoma; font-weight:normal;
+}
+.modal .big-btn{
+  width:100%; margin-top:14px; padding:12px; border:none;
+  background:linear-gradient(135deg,#38bdf8,#0ea5e9); color:#04121f;
+  border-radius:10px; font-weight:bold; font-size:14px; cursor:pointer; font-family:inherit;
+}
+.modal .big-btn:active{ transform:scale(.97); }
 
-.chip {
-  background: #26303f;
-  padding: 6px 10px;
-  border-radius: 8px;
-  white-space: nowrap;
-  display: inline-flex; align-items: center; gap: 5px;
-  font-size: 12px;
+/* ===== Screens ===== */
+@media (max-width:380px){
+  .btn-item{ min-width:50px; height:50px; padding:4px; }
+  .btn-item .lb{ font-size:8.5px; }
+  .section-title{ font-size:9px; padding:3px 6px; }
+  .chip{ font-size:11.5px; padding:5px 8px; }
 }
-.chip .k { color: #889; }
-.chip .v { color: #0ff; font-weight: bold; font-family: 'Courier New', monospace; }
-.chip.selected { background: #1a3050; border: 1px solid var(--blue); }
-.chip button {
-  background: #3b82f6; color: #fff; border: none;
-  padding: 3px 8px; border-radius: 5px;
-  font-size: 11px; cursor: pointer;
+@media (max-height:480px){
+  :root{ --comp:56px; }
+  header{ padding:5px 10px; }
+  .header-btn{ width:30px; height:30px; }
+  .palette-section{ padding:4px 8px; }
+  .btn-item{ height:44px; min-width:46px; padding:3px 5px; gap:2px; }
+  .btn-item .ic, .btn-item .ic svg{ width:17px; height:17px; }
+  .btn-item .lb{ font-size:8.5px; }
+  .info{ min-height:42px; padding:5px 8px; }
+  .status-badge{ bottom:6px; right:6px; padding:4px 9px; font-size:10px; }
 }
-.chip button.red { background: #c33; }
-.chip input {
-  width: 50px; padding: 3px 5px;
-  background: #0e141c; color: #0ff;
-  border: 1px solid var(--line); border-radius: 4px;
-  font-size: 11px; font-family: 'Courier New', monospace;
-  text-align: center;
-}
-
-/* ============ Modal ============ */
-.overlay {
-  position: fixed; inset: 0;
-  background: rgba(0,0,0,0.75);
-  display: flex; align-items: center; justify-content: center;
-  padding: 16px; z-index: 100;
-  animation: fadeIn 0.2s;
-}
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-.modal {
-  background: #1a2230;
-  border: 2px solid var(--line);
-  border-radius: 14px;
-  padding: 18px;
-  width: 100%; max-width: 400px;
-  max-height: 85vh; overflow-y: auto;
-}
-.modal h2 {
-  margin: 0 0 14px;
-  font-size: 16px; color: var(--blue);
-  display: flex; justify-content: space-between; align-items: center;
-}
-.modal h2 .x {
-  background: none; border: none;
-  color: #889; font-size: 22px; cursor: pointer; padding: 0;
-}
-.modal p.help { margin: 0 0 14px; font-size: 12px; color: #889; line-height: 1.7; }
-.modal ol { padding-right: 20px; margin: 0 0 14px; line-height: 1.9; font-size: 13px; }
-.modal label { display: block; margin: 10px 0 5px; font-size: 12px; color: #9ab; }
-.modal input {
-  width: 100%; padding: 11px;
-  background: #0e141c; color: #fff;
-  border: 2px solid var(--line); border-radius: 8px;
-  font-size: 15px; font-family: Tahoma;
-}
-.modal input:focus { outline: none; border-color: var(--blue); }
-.modal .result {
-  margin-top: 14px; padding: 12px;
-  background: #0e141c; border: 2px solid var(--line);
-  border-radius: 8px; text-align: center;
-  font-size: 15px; color: #0ff;
-  font-family: 'Courier New', monospace; font-weight: bold;
-  min-height: 46px;
-  display: flex; align-items: center; justify-content: center;
-  flex-direction: column; gap: 4px;
-}
-.modal .result small {
-  color: #889; font-size: 11px;
-  font-family: Tahoma; font-weight: normal;
-}
-.modal .big-btn {
-  width: 100%; margin-top: 14px;
-  padding: 12px; border: none;
-  background: var(--blue); color: #000;
-  border-radius: 10px; font-weight: bold;
-  font-size: 14px; cursor: pointer;
-}
-.modal .big-btn:active { transform: scale(0.97); }
-
-/* Flow dots */
-.flow-dot { pointer-events: none; }
 </style>
 </head>
 <body>
-
 <div class="app">
 
   <header>
-    <h1>⚡ آزمایشگاه مدار الکتریکی</h1>
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M13 2 5 14h6l-1 8 8-12h-6z" fill="currentColor"/></svg>
+      </span>
+      <h1>آزمایشگاه مدار الکتریکی</h1>
+    </div>
     <div class="header-btns">
-      <button class="header-btn" id="helpBtn">❓</button>
-      <a href="../index.html" class="header-btn">🏠</a>
+      <button class="header-btn" id="helpBtn" aria-label="راهنما" title="راهنما">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.7 2.7 0 1 1 3.8 2.4c-.8.4-1.2 1-1.2 1.9"/><circle cx="12" cy="16.9" r="1" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <a href="../index.html" class="header-btn" aria-label="بازگشت به صفحه اصلی" title="بازگشت به صفحه اصلی">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 10v9.5h12V10"/></svg>
+      </a>
     </div>
   </header>
 
-  <!-- قطعات -->
   <div class="palette-section">
     <div class="section-title">قطعات</div>
     <div class="btn-group" id="compPalette"></div>
   </div>
 
-  <!-- اقدامات -->
   <div class="palette-section secondary">
-    <div class="section-title">اقدامات</div>
+    <div class="section-title">ابزارها</div>
     <div class="btn-group">
       <button class="btn-item btn-preset" id="btnSeries">
-        <span class="ic">📏</span><span class="lb">مدار سری</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="7" height="8" rx="2"/><rect x="15" y="8" width="7" height="8" rx="2"/><path d="M9 12h6"/></svg></span>
+        <span class="lb">مدار سری</span>
       </button>
       <button class="btn-item btn-preset" id="btnParallel">
-        <span class="ic">📐</span><span class="lb">مدار موازی</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="6" height="5" rx="1.5"/><rect x="2" y="15" width="6" height="5" rx="1.5"/><rect x="16" y="8" width="6" height="8" rx="1.5"/><path d="M8 6.5h4v11H8M12 12h4"/></svg></span>
+        <span class="lb">مدار موازی</span>
       </button>
       <button class="btn-item btn-tool" id="btnOhm">
-        <span class="ic">🧮</span><span class="lb">قانون اهم</span>
+        <span class="ic"><svg viewBox="0 0 24 24"><text x="12" y="17.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="currentColor">Ω</text></svg></span>
+        <span class="lb">قانون اهم</span>
       </button>
       <button class="btn-item btn-danger" id="btnClear">
-        <span class="ic">🧹</span><span class="lb">پاک کردن</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.9 12.5h9.2L17.5 7M10 11v5.5M14 11v5.5"/></svg></span>
+        <span class="lb">پاک کردن</span>
       </button>
     </div>
   </div>
 
-  <!-- بوم -->
   <div class="ws-wrap">
     <div id="workspace">
       <div class="status-badge open" id="statusBadge">مدار باز است</div>
-      <div class="wire-hint" id="wireHint" style="display:none">
-        🎯 حالا پین دوم را انتخاب کن
-      </div>
+      <div class="wire-hint" id="wireHint" style="display:none">پایه دوم را انتخاب کن</div>
       <svg id="wires" xmlns="http://www.w3.org/2000/svg"></svg>
     </div>
   </div>
 
-  <!-- اطلاعات -->
   <div class="info" id="info"></div>
 
 </div>
-
 <script>
-// ============================================================
-// DATA
-// ============================================================
+(() => {
+'use strict';
+
+// ==================== داده‌ها ====================
 const TYPES = {
-  battery:  { icon:'🔋', name:'باتری',  unit:'V', val:9,  min:1, max:24,  step:1 },
-  lamp:     { icon:'💡', name:'لامپ',   unit:'Ω', val:10, min:1, max:100, step:1 },
-  switch:   { icon:'🔘', name:'کلید' },
-  resistor: { icon:'〰️', name:'مقاومت', unit:'Ω', val:10, min:1, max:100, step:1 },
+  battery:  { name:'باتری',  unit:'V', val:9,  min:1, max:24,  step:1 },
+  lamp:     { name:'لامپ',   unit:'Ω', val:10, min:1, max:100, step:1 },
+  switch:   { name:'کلید' },
+  resistor: { name:'مقاومت', unit:'Ω', val:10, min:1, max:100, step:1 },
 };
 
-// ============================================================
-// STATE
-// ============================================================
+const ICONS = {
+  battery: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="13" width="30" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="38" y="19" width="4.5" height="10" rx="1.6" fill="currentColor"/><path d="M19 17.5 13.5 25.5H19L17 30.8l8-8.2h-5.4z" fill="currentColor"/><path d="M26 24h6M29 21v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  lamp: '<svg viewBox="0 0 48 48" aria-hidden="true"><path class="bulb" d="M24 6.5a13.2 13.2 0 0 0-7.4 24c1.3.9 2.1 2.3 2.1 3.9v1.6h10.6v-1.6c0-1.6.8-3 2.1-3.9A13.2 13.2 0 0 0 24 6.5z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M19 39.5h10M20.8 43.5h6.4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M18.5 25c2.2-4.2 4.2-4.2 5.5 0s3.3 4.2 5.5 0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>',
+  switch: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="10" cy="31" r="3.4" fill="currentColor"/><circle cx="38" cy="31" r="3.4" fill="currentColor"/><line class="lever" x1="10" y1="31" x2="31" y2="15" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>',
+  resistor: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24h7l3-7.5 4.5 15 4.5-15 4.5 15 4.5-15 4.5 15 3-7.5h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+
+// ==================== وضعیت ====================
 const state = {
   comps: [], wires: [], selectedId: null,
-  wirePin: null, tempLine: null, drag: null,
+  wirePin: null, drag: null,
   flowRaf: null, flowDots: [], result: null,
+  flickerRaf: null, lampsNeedFlicker: false,
 };
 let compSeq = 0, wireSeq = 0;
 
-// ============================================================
-// DOM
-// ============================================================
+// ==================== DOM ====================
 const ws = document.getElementById('workspace');
 const svg = document.getElementById('wires');
 const infoEl = document.getElementById('info');
 const statusBadge = document.getElementById('statusBadge');
 const wireHint = document.getElementById('wireHint');
 const NS = 'http://www.w3.org/2000/svg';
+const GAP = 26;   // فاصله لازم بین دو قطعه تا پایه‌ها روی هم نیفتند
+const edge = () => (ws.clientHeight && ws.clientHeight < 230 ? 8 : 14); // حاشیه بوم در صفحه‌های کم‌ارتفاع کمتر
 
 const compSize = () => {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--comp').trim();
   return parseFloat(v) || 72;
 };
 
-// ============================================================
-// PALETTE
-// ============================================================
+// ==================== پالت قطعات ====================
 const COMPONENTS = [
-  { type:'battery', icon:'🔋', name:'باتری' },
-  { type:'lamp', icon:'💡', name:'لامپ' },
-  { type:'switch', icon:'🔘', name:'کلید' },
-  { type:'resistor', icon:'〰️', name:'مقاومت' },
+  { type:'battery', name:'باتری' },
+  { type:'lamp', name:'لامپ' },
+  { type:'switch', name:'کلید' },
+  { type:'resistor', name:'مقاومت' },
 ];
 const compPalette = document.getElementById('compPalette');
 COMPONENTS.forEach(c => {
   const btn = document.createElement('button');
   btn.className = 'btn-item btn-comp';
-  btn.innerHTML = `<span class="ic">${c.icon}</span><span class="lb">${c.name}</span>`;
+  btn.innerHTML = `<span class="ic">${ICONS[c.type]}</span><span class="lb">${c.name}</span>`;
   btn.onclick = () => addComponent(c.type);
   compPalette.appendChild(btn);
 });
 
-// ============================================================
-// COMPONENTS
-// ============================================================
-function findSpot() {
+// ==================== قطعه‌ها و جلوگیری از تداخل ====================
+function overlaps(compId, x, y){
   const size = compSize();
-  const w = ws.clientWidth || 300;
-  const h = ws.clientHeight || 300;
-  if (state.comps.length === 0) {
-    return { x: (w - size) / 2, y: (h - size) / 2 };
-  }
-  for (let y = 15; y < h - size - 15; y += 25) {
-    for (let x = 15; x < w - size - 15; x += 25) {
-      const overlap = state.comps.some(c =>
-        !(x + size < c.x || c.x + size < x ||
-          y + size < c.y || c.y + size < y));
-      if (!overlap) return { x, y };
-    }
-  }
-  return { x: 15, y: 15 };
+  return state.comps.some(c =>
+    c.id !== compId &&
+    x < c.x + size + GAP && x + size + GAP > c.x &&
+    y < c.y + size + GAP && y + size + GAP > c.y);
 }
 
-function addComponent(type) {
+function inBounds(x, y, w, h){
+  const size = compSize();
+  return x >= edge() && y >= edge() && x + size <= w - edge() && y + size <= h - edge();
+}
+
+function findSpot(){
+  const size = compSize();
+  const w = ws.clientWidth || 300, h = ws.clientHeight || 300;
+  if (state.comps.length === 0){
+    const x = Math.max(edge(), (w - size) / 2), y = Math.max(edge(), (h - size) / 2);
+    if (inBounds(x, y, w, h)) return { x, y };
+  }
+  let best = null, bestDist = Infinity;
+  const cx = (w - size) / 2, cy = (h - size) / 2;
+  for (let y = edge(); y <= h - edge() - size; y += 8){
+    for (let x = edge(); x <= w - edge() - size; x += 8){
+      if (overlaps(null, x, y)) continue;
+      const d = Math.hypot(x - cx, y - cy);
+      if (d < bestDist){ bestDist = d; best = { x, y }; }
+    }
+  }
+  return best;
+}
+
+function addComponent(type, pos){
   const def = TYPES[type];
+  const spot = pos || findSpot();
+  if (!spot){ showToast('جای خالی روی بوم نیست'); return null; }
+  if (overlaps(null, spot.x, spot.y)){ showToast('جای خالی روی بوم نیست'); return null; }
   const id = 'c' + (++compSeq);
-  const spot = findSpot();
   const comp = {
-    id, type,
-    x: spot.x, y: spot.y,
+    id, type, x: spot.x, y: spot.y,
     val: def.val ?? 0,
     on: type === 'switch' ? true : undefined,
     pins: [id + '-a', id + '-b'],
@@ -470,17 +539,19 @@ function addComponent(type) {
   return comp;
 }
 
-function buildEl(comp) {
+function buildEl(comp){
   const def = TYPES[comp.type];
   const el = document.createElement('div');
-  el.className = 'component';
+  el.className = 'component type-' + comp.type;
   el.dataset.id = comp.id;
   el.style.left = comp.x + 'px';
   el.style.top = comp.y + 'px';
   el.innerHTML = `
-    <div class="ic">${def.icon}</div>
-    <div class="lb">${def.name}</div>
-    <div class="val"></div>
+    <div class="lamp-halo"></div>
+    <div class="lamp-flare"></div>
+    <div class="comp-icon">${ICONS[comp.type]}</div>
+    <div class="comp-name">${def.name}</div>
+    <div class="comp-val"></div>
     <div class="pin left" data-pin="${comp.pins[0]}"></div>
     <div class="pin right" data-pin="${comp.pins[1]}"></div>
   `;
@@ -489,29 +560,32 @@ function buildEl(comp) {
   refreshComp(comp);
 }
 
-function refreshComp(comp) {
+function refreshComp(comp){
   const el = comp._el;
   if (!el) return;
   const def = TYPES[comp.type];
-  const valEl = el.querySelector('.val');
-  const icEl = el.querySelector('.ic');
-  if (comp.type === 'switch') {
+  const valEl = el.querySelector('.comp-val');
+  if (comp.type === 'switch'){
     valEl.textContent = comp.on ? 'روشن' : 'خاموش';
-    valEl.style.color = comp.on ? '#4f4' : '#889';
-    icEl.textContent = comp.on ? '🟢' : '🔘';
-    el.style.borderColor = comp.on ? '#2a5' : '#4a566a';
-  } else if (def.unit) {
+    valEl.style.color = comp.on ? '#6ee7b7' : '#94a3b8';
+    const lever = el.querySelector('.lever');
+    if (lever){
+      lever.setAttribute('x2', comp.on ? '37' : '31');
+      lever.setAttribute('y2', comp.on ? '31' : '15');
+    }
+  } else if (def.unit){
     valEl.textContent = comp.val + ' ' + def.unit;
   }
 }
 
-function removeComp(id) {
+function removeComp(id){
   const idx = state.comps.findIndex(c => c.id === id);
   if (idx < 0) return;
   const comp = state.comps[idx];
   state.wires = state.wires.filter(w => {
-    if (comp.pins.includes(w.a) || comp.pins.includes(w.b)) {
+    if (comp.pins.includes(w.a) || comp.pins.includes(w.b)){
       w._el?.remove();
+      w._hit?.remove();
       return false;
     }
     return true;
@@ -522,11 +596,9 @@ function removeComp(id) {
   update();
 }
 
-// ============================================================
-// PINS & WIRES
-// ============================================================
-function pinPos(pinId) {
-  for (const c of state.comps) {
+// ==================== پایه‌ها و سیم‌ها ====================
+function pinPos(pinId){
+  for (const c of state.comps){
     const i = c.pins.indexOf(pinId);
     if (i < 0) continue;
     const el = c._el;
@@ -534,73 +606,159 @@ function pinPos(pinId) {
   }
   return null;
 }
-
-function drawWire(w) {
-  if (!w._el) return;
-  const p1 = pinPos(w.a), p2 = pinPos(w.b);
-  if (!p1 || !p2) return;
-  w._el.setAttribute('x1', p1.x); w._el.setAttribute('y1', p1.y);
-  w._el.setAttribute('x2', p2.x); w._el.setAttribute('y2', p2.y);
+function pinOwner(pinId){
+  return state.comps.find(c => c.pins.includes(pinId));
 }
 
-function redrawWires() { state.wires.forEach(drawWire); }
+function quadPoint(p0, c, p1, t){
+  const u = 1 - t;
+  return {
+    x: u * u * p0.x + 2 * u * t * c.x + t * t * p1.x,
+    y: u * u * p0.y + 2 * u * t * c.y + t * t * p1.y,
+  };
+}
+function sampleWire(p0, c, p1){
+  const pts = [];
+  for (let i = 0; i <= 30; i++) pts.push(quadPoint(p0, c, p1, i / 30));
+  return pts;
+}
 
-function connectPins(a, b) {
+// آیا این قوس به سیم‌های قبلی چسبیده یا روی آن‌ها می‌افتد؟
+function wireConflicts(p0, p1, pts, existing){
+  for (const q of pts){
+    if (Math.hypot(q.x - p0.x, q.y - p0.y) < 20 || Math.hypot(q.x - p1.x, q.y - p1.y) < 20) continue;
+    for (const ex of existing){
+      for (const e of ex){
+        if (Math.hypot(q.x - e.x, q.y - e.y) < 12) return true;
+      }
+    }
+  }
+  return false;
+}
+
+// چند نمونه از قوس داخل بدنه قطعه‌ها یا بیرون بوم می‌افتد؟
+function compHitCount(pts, p1, p2){
+  if (!state.comps.length) return 0;
+  const size = compSize();
+  let n = 0;
+  for (let i = 2; i < pts.length - 2; i++){
+    const p = pts[i];
+    if (Math.hypot(p.x - p1.x, p.y - p1.y) < 14 || Math.hypot(p.x - p2.x, p.y - p2.y) < 14) continue;
+    for (const c of state.comps){
+      if (p.x > c.x + 1 && p.x < c.x + size - 1 && p.y > c.y + 1 && p.y < c.y + size - 1){ n++; break; }
+    }
+  }
+  return n;
+}
+function outCount(pts){
+  const w = ws.clientWidth || 0, h = ws.clientHeight || 0;
+  if (!w || !h) return 0;
+  let n = 0;
+  for (const p of pts){
+    if (p.x < 2 || p.y < 2 || p.x > w - 2 || p.y > h - 2) n++;
+  }
+  return n;
+}
+
+const BOWS = [0, 22, -22, 44, -44, 68, -68, 96, -96, 128, -128, 168, -168, 214, -214, 268, -268, 328, -328];
+
+// انتخاب مسیر خمیده برای هر سیم؛ طوری که روی سیم‌های دیگر، قطعه‌ها یا بیرون بوم نیفتد
+function routeWire(p1, p2, existing){
+  const dx = p2.x - p1.x, dy = p2.y - p1.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+  const nx = -dy / len, ny = dx / len;
+  let chosen = null, best = null, bestScore = Infinity;
+  for (const bow of BOWS){
+    const c = { x: mx + nx * bow * 2, y: my + ny * bow * 2 };
+    const pts = sampleWire(p1, c, p2);
+    const badWire = wireConflicts(p1, p2, pts, existing);
+    const score = (badWire ? 1000 : 0) + compHitCount(pts, p1, p2) * 6 + outCount(pts) * 8;
+    if (score < bestScore){ bestScore = score; best = c; }
+    if (score === 0){ chosen = c; break; }
+  }
+  if (!chosen) chosen = best || { x: mx + nx * 328 * 2, y: my + ny * 328 * 2 };
+  const d = `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${chosen.x.toFixed(1)} ${chosen.y.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+  return { d, c: chosen };
+}
+
+function redrawWires(){
+  const existing = [];
+  for (const w of state.wires){
+    const p1 = pinPos(w.a), p2 = pinPos(w.b);
+    if (!p1 || !p2) continue;
+    const r = routeWire(p1, p2, existing);
+    w._el.setAttribute('d', r.d);
+    w._hit.setAttribute('d', r.d);
+    w.p1 = p1; w.p2 = p2; w.c = r.c;
+    existing.push(sampleWire(p1, r.c, p2));
+  }
+}
+
+function connectPins(a, b){
   if (a === b) return;
   if (state.wires.some(w => (w.a === a && w.b === b) || (w.a === b && w.b === a))) return;
   const w = { id: 'w' + (++wireSeq), a, b };
   state.wires.push(w);
-  const line = document.createElementNS(NS, 'line');
-  line.setAttribute('stroke', '#7af');
-  line.setAttribute('stroke-width', '3.5');
-  line.setAttribute('stroke-linecap', 'round');
-  line.dataset.wireId = w.id;
-  svg.appendChild(line);
-  w._el = line;
-  drawWire(w);
+  const hit = document.createElementNS(NS, 'path');
+  hit.setAttribute('class', 'wire-hit');
+  hit.dataset.wireId = w.id;
+  svg.appendChild(hit);
+  const path = document.createElementNS(NS, 'path');
+  path.setAttribute('class', 'wire');
+  path.dataset.wireId = w.id;
+  svg.appendChild(path);
+  w._hit = hit;
+  w._el = path;
   update();
 }
 
-function removeWire(id) {
+function removeWire(id){
   const idx = state.wires.findIndex(w => w.id === id);
   if (idx < 0) return;
   state.wires[idx]._el?.remove();
+  state.wires[idx]._hit?.remove();
   state.wires.splice(idx, 1);
   update();
 }
 
-// ============================================================
-// INTERACTION
-// ============================================================
+function direct(a, b){
+  state.wirePin = a;
+  connectPins(a, b);
+  state.wirePin = null;
+}
+
+// ==================== تعامل ====================
 ws.addEventListener('pointerdown', e => {
   const tgt = e.target;
 
-  // Wire delete
-  if (tgt.tagName === 'line' && tgt.dataset.wireId) {
-    removeWire(tgt.dataset.wireId);
+  // حذف سیم با لمس آن
+  const wireEl = tgt.closest?.('.wire, .wire-hit');
+  if (wireEl && wireEl.dataset.wireId){
+    removeWire(wireEl.dataset.wireId);
     return;
   }
 
-  // Pin
-  if (tgt.classList?.contains('pin')) {
+  // پایه
+  if (tgt.classList?.contains('pin')){
     e.preventDefault();
     const pinId = tgt.dataset.pin;
     const compEl = tgt.closest('.component');
-    const comp = state.comps.find(c => c.id === compEl.dataset.id);
+    const comp = state.comps.find(c => c.id === compEl?.dataset.id);
+    if (!comp) return;
     const rect = compEl.getBoundingClientRect();
     state.drag = {
       comp, el: compEl, pinId,
       startX: e.clientX, startY: e.clientY,
-      offsetX: e.clientX - rect.left,
-      offsetY: e.clientY - rect.top,
+      offsetX: e.clientX - rect.left, offsetY: e.clientY - rect.top,
       moved: false,
     };
     return;
   }
 
-  // Component body
+  // بدنه قطعه
   const compEl = tgt.closest?.('.component');
-  if (compEl) {
+  if (compEl){
     const comp = state.comps.find(c => c.id === compEl.dataset.id);
     if (!comp) return;
     state.selectedId = comp.id;
@@ -611,14 +769,13 @@ ws.addEventListener('pointerdown', e => {
     state.drag = {
       comp, el: compEl,
       startX: e.clientX, startY: e.clientY,
-      offsetX: e.clientX - rect.left,
-      offsetY: e.clientY - rect.top,
+      offsetX: e.clientX - rect.left, offsetY: e.clientY - rect.top,
       moved: false,
     };
     return;
   }
 
-  // Empty
+  // جای خالی
   if (state.wirePin) cancelWire();
   else { state.selectedId = null; refreshSelection(); }
 });
@@ -626,46 +783,48 @@ ws.addEventListener('pointerdown', e => {
 window.addEventListener('pointermove', e => {
   const d = state.drag;
   if (!d) return;
-  const dx = e.clientX - d.startX;
-  const dy = e.clientY - d.startY;
-  if (!d.moved && Math.hypot(dx, dy) > 8) {
+  const dx = e.clientX - d.startX, dy = e.clientY - d.startY;
+  if (!d.moved && Math.hypot(dx, dy) > 8){
     d.moved = true;
     if (d.pinId && state.wirePin === d.pinId) cancelWire();
   }
-  if (d.moved) {
-    e.preventDefault();
-    const wsRect = ws.getBoundingClientRect();
-    const size = d.el.offsetWidth;
-    let x = e.clientX - wsRect.left - d.offsetX;
-    let y = e.clientY - wsRect.top - d.offsetY;
-    x = Math.max(0, Math.min(wsRect.width - size, x));
-    y = Math.max(0, Math.min(wsRect.height - size, y));
-    d.comp.x = x; d.comp.y = y;
-    d.el.style.left = x + 'px'; d.el.style.top = y + 'px';
-    redrawWires();
-  }
+  if (!d.moved) return;
+  e.preventDefault();
+  const wsRect = ws.getBoundingClientRect();
+  const size = d.el.offsetWidth;
+  let x = e.clientX - wsRect.left - d.offsetX;
+  let y = e.clientY - wsRect.top - d.offsetY;
+  x = Math.max(edge(), Math.min(Math.max(edge(), wsRect.width - size - edge()), x));
+  y = Math.max(edge(), Math.min(Math.max(edge(), wsRect.height - size - edge()), y));
+  // اگر جای جدید روی قطعه دیگری بیفتد، جابه‌جا نمی‌شود
+  if (overlaps(d.comp.id, x, y)) return;
+  if (x === d.comp.x && y === d.comp.y) return;
+  d.comp.x = x; d.comp.y = y;
+  d.el.style.left = x + 'px'; d.el.style.top = y + 'px';
+  stopFlow();
+  redrawWires();
 });
 
 window.addEventListener('pointerup', e => {
   const d = state.drag;
   if (!d) return;
   state.drag = null;
-  if (d.pinId && !d.moved) {
-    handlePinTap(d.pinId);
-  }
+  if (d.pinId && !d.moved) handlePinTap(d.pinId);
+  else if (d.moved && state.result) animateFlow();
 });
 
 window.addEventListener('pointercancel', () => {
   state.drag = null;
   cancelWire();
+  if (state.result) animateFlow();
 });
 
-function handlePinTap(pinId) {
-  if (!state.wirePin) {
+function handlePinTap(pinId){
+  if (!state.wirePin){
     state.wirePin = pinId;
     document.querySelector(`.pin[data-pin="${pinId}"]`)?.classList.add('hot');
     wireHint.style.display = 'block';
-  } else if (state.wirePin === pinId) {
+  } else if (state.wirePin === pinId){
     cancelWire();
   } else {
     const a = state.wirePin;
@@ -674,23 +833,21 @@ function handlePinTap(pinId) {
   }
 }
 
-function cancelWire() {
+function cancelWire(){
   state.wirePin = null;
   document.querySelectorAll('.pin.hot').forEach(p => p.classList.remove('hot'));
   wireHint.style.display = 'none';
 }
 
-function refreshSelection() {
+function refreshSelection(){
   document.querySelectorAll('.component').forEach(el => {
     el.classList.toggle('selected', el.dataset.id === state.selectedId);
   });
   renderInfo();
 }
 
-// ============================================================
-// ANALYSIS (MNA)
-// ============================================================
-function analyze() {
+// ==================== تحلیل مدار (MNA) ====================
+function analyze(){
   const comps = state.comps;
   const bats = comps.filter(c => c.type === 'battery');
   if (bats.length === 0) return null;
@@ -730,6 +887,9 @@ function analyze() {
   const A = Array.from({ length: sz }, () => new Array(sz).fill(0));
   const b = new Array(sz).fill(0);
 
+  // اتصال بسیار ضعیف هر گره به زمین تا گره‌های شناور (قطعه‌های وصل‌نشده) محاسبه را خراب نکنند
+  for (let i = 0; i < n; i++) A[i][i] += 1e-9;
+
   comps.forEach(c => {
     const nA = pinNet[c.pins[0]], nB = pinNet[c.pins[1]];
     if (nA === nB) return;
@@ -766,10 +926,10 @@ function analyze() {
   comps.forEach(c => {
     const vA = nodeV[pinNet[c.pins[0]]] || 0;
     const vB = nodeV[pinNet[c.pins[1]]] || 0;
-    if (c.type === 'battery') {
+    if (c.type === 'battery'){
       const k = vSources.indexOf(c);
       current[c.id] = k >= 0 ? Math.abs(x[n + k] || 0) : 0;
-    } else if (c.type === 'resistor' || c.type === 'lamp') {
+    } else if (c.type === 'resistor' || c.type === 'lamp'){
       current[c.id] = c.val > 0 ? (vA - vB) / c.val : 0;
     } else current[c.id] = 0;
   });
@@ -777,11 +937,11 @@ function analyze() {
   return { nodeV, current, pinNet, ground };
 }
 
-function gauss(A, b) {
+function gauss(A, b){
   const n = A.length;
   if (n === 0) return [];
   const M = A.map((row, i) => [...row, b[i]]);
-  for (let c = 0; c < n; c++) {
+  for (let c = 0; c < n; c++){
     let p = c;
     for (let r = c + 1; r < n; r++)
       if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
@@ -789,7 +949,7 @@ function gauss(A, b) {
     if (p !== c) [M[c], M[p]] = [M[p], M[c]];
     const pv = M[c][c];
     for (let j = c; j <= n; j++) M[c][j] /= pv;
-    for (let r = 0; r < n; r++) {
+    for (let r = 0; r < n; r++){
       if (r === c) continue;
       const f = M[r][c];
       if (f === 0) continue;
@@ -799,10 +959,119 @@ function gauss(A, b) {
   return M.map(r => r[n]);
 }
 
-// ============================================================
-// UPDATE
-// ============================================================
-function update() {
+// ==================== نور لامپ ====================
+// آیا در همان مدار این لامپ مقاومتی هست؟
+function hasResistor(lamp, res){
+  const { pinNet } = res;
+  const seen = new Set();
+  const queue = [pinNet[lamp.pins[0]], pinNet[lamp.pins[1]]];
+  while (queue.length){
+    const net = queue.pop();
+    if (seen.has(net)) continue;
+    seen.add(net);
+    for (const c of state.comps){
+      if (c === lamp) continue;
+      if (c.type === 'switch' && !c.on) continue;
+      const a = pinNet[c.pins[0]], b = pinNet[c.pins[1]];
+      if (a === b) continue;
+      if (a !== net && b !== net) continue;
+      if (c.type === 'resistor') return true;
+      queue.push(a === net ? b : a);
+    }
+  }
+  return false;
+}
+
+function lampMode(c){
+  const res = state.result;
+  if (!res) return 'off';
+  const I = Math.abs(res.current[c.id] || 0);
+  if (!(I > 0.02)) return 'off';
+  return hasResistor(c, res) ? 'normal' : 'bright';
+}
+
+function updateLamps(){
+  let needFlicker = false;
+  state.comps.forEach(c => {
+    if (c.type !== 'lamp') return;
+    const el = c._el;
+    if (!el) return;
+    const mode = lampMode(c);
+    el.classList.toggle('lit', mode !== 'off');
+    el.classList.toggle('lit-normal', mode === 'normal');
+    el.classList.toggle('lit-bright', mode === 'bright');
+    if (mode === 'normal') needFlicker = true;
+    else el.style.removeProperty('--flick');
+  });
+  state.lampsNeedFlicker = needFlicker;
+  if (needFlicker && !state.flickerRaf) startFlicker();
+}
+
+// نوسان ضعیف و نامنظم نور عادی
+function startFlicker(){
+  const loop = now => {
+    if (!state.lampsNeedFlicker){ state.flickerRaf = null; return; }
+    const t = now / 1000;
+    for (const c of state.comps){
+      if (c.type !== 'lamp' || !c._el) continue;
+      if (!c._el.classList.contains('lit-normal')) continue;
+      if (c._phase === undefined) c._phase = Math.random() * 10;
+      const ph = c._phase;
+      const f = 1 + 0.04 * Math.sin(t * 13 + ph) + 0.025 * Math.sin(t * 23.7 + ph * 2.3) + 0.015 * Math.sin(t * 41.3 + ph);
+      c._el.style.setProperty('--flick', f.toFixed(3));
+    }
+    state.flickerRaf = requestAnimationFrame(loop);
+  };
+  state.flickerRaf = requestAnimationFrame(loop);
+}
+
+// ==================== جریان روی سیم‌ها ====================
+function animateFlow(){
+  stopFlow();
+  if (!state.result) return;
+  const { pinNet, nodeV } = state.result;
+  state.wires.forEach(w => {
+    if (!w.p1 || !w.p2 || !w.c) return;
+    const nA = pinNet[w.a], nB = pinNet[w.b];
+    if (nA === nB) return;
+    const vA = nodeV[nA] || 0, vB = nodeV[nB] || 0;
+    if (Math.abs(vA - vB) < 0.05) return;
+    const fwd = vA > vB;
+    const from = fwd ? w.p1 : w.p2;
+    const to = fwd ? w.p2 : w.p1;
+    const len = Math.hypot(to.x - from.x, to.y - from.y);
+    const count = Math.max(2, Math.round(len / 64));
+    for (let k = 0; k < count; k++){
+      const dot = document.createElementNS(NS, 'circle');
+      dot.setAttribute('r', '3');
+      dot.setAttribute('class', 'flow-dot');
+      svg.appendChild(dot);
+      state.flowDots.push({ el: dot, from, to, ctrl: w.c, t: k / count, speed: 0.011 });
+    }
+  });
+  if (state.flowDots.length === 0) return;
+  const tick = () => {
+    for (const d of state.flowDots){
+      d.t += d.speed;
+      if (d.t > 1) d.t -= 1;
+      const p = quadPoint(d.from, d.ctrl, d.to, d.t);
+      d.el.setAttribute('cx', p.x.toFixed(1));
+      d.el.setAttribute('cy', p.y.toFixed(1));
+    }
+    state.flowRaf = requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+function stopFlow(){
+  if (state.flowRaf){ cancelAnimationFrame(state.flowRaf); state.flowRaf = null; }
+  state.flowDots.forEach(d => d.el.remove());
+  state.flowDots = [];
+}
+
+// ==================== به‌روزرسانی ====================
+function update(){
+  redrawWires();
   state.result = analyze();
   updateLamps();
   animateFlow();
@@ -810,115 +1079,61 @@ function update() {
   renderInfo();
 }
 
-function updateStatus() {
-  if (state.result) {
-    statusBadge.textContent = '✅ مدار بسته';
+function updateStatus(){
+  const res = state.result;
+  // مدار فقط وقتی بسته است که جریان واقعاً از باتری بگذرد
+  const closed = !!res && state.comps.some(c => c.type === 'battery' && Math.abs(res.current[c.id] || 0) > 0.001);
+  if (closed){
+    statusBadge.textContent = 'مدار بسته است';
     statusBadge.className = 'status-badge closed';
   } else {
-    statusBadge.textContent = '❌ مدار باز است';
+    statusBadge.textContent = 'مدار باز است';
     statusBadge.className = 'status-badge open';
   }
 }
 
-function updateLamps() {
-  state.comps.forEach(c => {
-    if (c.type !== 'lamp') return;
-    const I = Math.abs(state.result?.current[c.id] || 0);
-    const el = c._el;
-    if (!el) return;
-    if (I > 0.02) {
-      const b = Math.min(1, I / 0.8);
-      el.style.background = `rgb(255, ${Math.round(190 + 55 * b)}, ${Math.round(30 * b)})`;
-      el.style.boxShadow = `0 0 ${Math.round(25 * b)}px rgba(255,220,0,${0.9 * b})`;
-    } else {
-      el.style.background = '#2a3441';
-      el.style.boxShadow = 'none';
-    }
-  });
-}
-
-function animateFlow() {
-  stopFlow();
-  if (!state.result) return;
-  const { pinNet, nodeV } = state.result;
-  state.wires.forEach(w => {
-    const nA = pinNet[w.a], nB = pinNet[w.b];
-    if (nA === nB) return;
-    const vA = nodeV[nA] || 0, vB = nodeV[nB] || 0;
-    if (Math.abs(vA - vB) < 0.05) return;
-    const fwd = vA > vB;
-    const from = fwd ? pinPos(w.a) : pinPos(w.b);
-    const to = fwd ? pinPos(w.b) : pinPos(w.a);
-    if (!from || !to) return;
-    const dot = document.createElementNS(NS, 'circle');
-    dot.setAttribute('r', '3.5');
-    dot.setAttribute('fill', '#0ff');
-    dot.setAttribute('class', 'flow-dot');
-    svg.appendChild(dot);
-    state.flowDots.push({ el: dot, from, to, t: Math.random(), speed: 0.015 });
-  });
-  if (state.flowDots.length === 0) return;
-  const tick = () => {
-    state.flowDots.forEach(d => {
-      d.t += d.speed;
-      if (d.t > 1) d.t -= 1;
-      d.el.setAttribute('cx', d.from.x + (d.to.x - d.from.x) * d.t);
-      d.el.setAttribute('cy', d.from.y + (d.to.y - d.from.y) * d.t);
-    });
-    state.flowRaf = requestAnimationFrame(tick);
-  };
-  tick();
-}
-
-function stopFlow() {
-  if (state.flowRaf) { cancelAnimationFrame(state.flowRaf); state.flowRaf = null; }
-  state.flowDots.forEach(d => d.el.remove());
-  state.flowDots = [];
-}
-
-// ============================================================
-// INFO BAR
-// ============================================================
-function renderInfo() {
+// ==================== نوار اطلاعات ====================
+function renderInfo(){
   const sel = state.comps.find(c => c.id === state.selectedId);
   let html = '';
 
-  // Circuit values (if closed)
-  if (state.result) {
+  if (state.result){
     const bat = state.comps.find(c => c.type === 'battery');
-    const V = bat.val;
-    const I = Math.abs(state.result.current[bat.id] || 0);
+    const V = bat ? bat.val : 0;
+    const I = bat ? Math.abs(state.result.current[bat.id] || 0) : 0;
     const Req = I > 1e-6 ? V / I : Infinity;
     html += `<div class="chip"><span class="k">V:</span><span class="v">${V}</span>V</div>`;
     html += `<div class="chip"><span class="k">I:</span><span class="v">${fmt(I)}</span>A</div>`;
     if (isFinite(Req)) html += `<div class="chip"><span class="k">R:</span><span class="v">${fmt(Req)}</span>Ω</div>`;
   }
 
-  // Selected component
-  if (sel) {
+  if (sel){
     const def = TYPES[sel.type];
     html += `<div class="chip selected">`;
-    html += `<span class="k">${def.icon} ${def.name}:</span>`;
-    if (sel.type === 'switch') {
-      html += `<button onclick="toggleSw('${sel.id}')">${sel.on ? 'خاموش' : 'روشن'}</button>`;
-    } else if (def.unit) {
+    html += `<span class="k">${def.name}:</span>`;
+    if (sel.type === 'switch'){
+      html += `<button onclick="toggleSw('${sel.id}')">${sel.on ? 'خاموش کن' : 'روشن کن'}</button>`;
+    } else if (def.unit){
       html += `<input type="number" min="${def.min}" max="${def.max}" step="${def.step}"
                value="${sel.val}" onchange="setVal('${sel.id}', this.value)"> ${def.unit}`;
     }
     html += `<button class="red" onclick="delComp('${sel.id}')">حذف</button>`;
     html += `</div>`;
+    if (sel.type === 'lamp'){
+      const mode = lampMode(sel);
+      const txt = mode === 'bright' ? 'خیلی زیاد (بدون مقاومت)' : mode === 'normal' ? 'عادی (با مقاومت)' : 'خاموش';
+      html += `<div class="chip"><span class="k">نور لامپ:</span><span class="v">${txt}</span></div>`;
+    }
   }
 
-  if (!html) {
-    html = `<div class="chip" style="color:#889">
-      💡 روی پین زرد یک قطعه بزن، بعد پین زرد قطعه‌ی دیگر را بزن تا سیم بکشی
-    </div>`;
+  if (!html){
+    html = `<div class="chip hint">روی پایه یک قطعه بزن، بعد پایه قطعه دیگر را بزن تا سیم کشیده شود</div>`;
   }
 
   infoEl.innerHTML = html;
 }
 
-function fmt(v) {
+function fmt(v){
   if (!isFinite(v)) return '∞';
   if (v === 0) return '0';
   if (v < 0.01) return (v * 1000).toFixed(2) + 'm';
@@ -946,81 +1161,160 @@ window.setVal = (id, v) => {
 
 window.delComp = removeComp;
 
-// ============================================================
-// PRESETS
-// ============================================================
-function clearAll() {
+let toastTimer = null;
+function showToast(text){
+  let el = document.querySelector('.toast');
+  if (!el){ el = document.createElement('div'); el.className = 'toast'; ws.appendChild(el); }
+  el.textContent = text;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+// ==================== مدارهای آماده ====================
+function clearAll(){
   state.comps.forEach(c => c._el?.remove());
-  state.wires.forEach(w => w._el?.remove());
+  state.wires.forEach(w => { w._el?.remove(); w._hit?.remove(); });
   state.comps = []; state.wires = [];
   state.selectedId = null;
   cancelWire();
   stopFlow();
+  state.lampsNeedFlicker = false;
   update();
 }
 
-function buildSeries() {
-  clearAll();
-  const w = ws.clientWidth || 360;
-  const h = ws.clientHeight || 400;
+// چیدن قطعه‌ها در شبکه؛ اگر جا نشوند null برمی‌گرداند
+function layoutGrid(types, cols){
   const size = compSize();
-  const y = Math.max(20, h / 2 - size / 2);
-
-  const bat = addComponent('battery'); bat.x = 10; bat.y = y;
-  const res = addComponent('resistor'); res.x = Math.max(10, w * 0.30); res.y = y;
-  const lamp = addComponent('lamp'); lamp.x = Math.max(10, w * 0.55); lamp.y = y;
-  const sw = addComponent('switch'); sw.x = Math.max(10, w * 0.80); sw.y = y;
-
-  [bat, res, lamp, sw].forEach(c => {
-    c._el.style.left = c.x + 'px';
-    c._el.style.top = c.y + 'px';
-  });
-
-  direct(bat.pins[0], res.pins[0]);
-  direct(res.pins[1], lamp.pins[0]);
-  direct(lamp.pins[1], sw.pins[0]);
-  direct(sw.pins[1], bat.pins[1]);
-  sw.on = true;
-  refreshComp(sw);
-  update();
+  const w = ws.clientWidth || 360, h = ws.clientHeight || 400;
+  const rows = Math.ceil(types.length / cols);
+  const totalW = cols * size + (cols - 1) * GAP;
+  const totalH = rows * size + (rows - 1) * GAP;
+  if (totalW + 2 * edge() > w || totalH + 2 * edge() > h) return null;
+  const x0 = Math.max(edge(), (w - totalW) / 2);
+  const y0 = Math.max(edge(), (h - totalH) / 2);
+  return types.map((type, i) => ({
+    type,
+    x: x0 + (i % cols) * (size + GAP),
+    y: y0 + Math.floor(i / cols) * (size + GAP),
+  }));
 }
 
-function buildParallel() {
+function buildSeries(){
   clearAll();
-  const w = ws.clientWidth || 360;
-  const h = ws.clientHeight || 400;
-  const size = compSize();
-  const yMid = Math.max(20, h / 2 - size / 2);
-  const gap = size + 25;
-
-  const bat = addComponent('battery'); bat.x = 10; bat.y = yMid;
-  const lamp1 = addComponent('lamp'); lamp1.x = Math.max(10, w * 0.42); lamp1.y = Math.max(10, yMid - gap);
-  const lamp2 = addComponent('lamp'); lamp2.x = Math.max(10, w * 0.42); lamp2.y = Math.min(h - size - 10, yMid + gap);
-  const res = addComponent('resistor'); res.x = Math.max(10, w * 0.72); res.y = yMid;
-
-  [bat, lamp1, lamp2, res].forEach(c => {
-    c._el.style.left = c.x + 'px';
-    c._el.style.top = c.y + 'px';
-  });
-
-  direct(bat.pins[0], lamp1.pins[0]);
-  direct(lamp1.pins[1], res.pins[0]);
-  direct(bat.pins[0], lamp2.pins[0]);
-  direct(lamp2.pins[1], res.pins[0]);
-  direct(res.pins[1], bat.pins[1]);
+  const types = ['battery', 'resistor', 'lamp', 'switch'];
+  const rowPlan = layoutGrid(types, 4);
+  const plan = rowPlan || layoutGrid(types, 2);
+  const twoRows = !rowPlan && !!plan;
+  const arr = [];
+  if (plan){
+    plan.forEach(p => { const c = addComponent(p.type, p); if (c) arr.push(c); });
+  } else {
+    types.forEach(t => { const c = addComponent(t); if (c) arr.push(c); });
+  }
+  if (arr.length === 4){
+    const [bat, res, lamp, sw] = arr;
+    sw.on = true;
+    refreshComp(sw);
+    if (twoRows){
+      // چیدمان ۲×۲: هر سیم بین دو پایه روبه‌رو و کنار هم است
+      direct(bat.pins[1], res.pins[0]);
+      direct(res.pins[1], sw.pins[1]);
+      direct(sw.pins[0], lamp.pins[1]);
+      direct(lamp.pins[0], bat.pins[0]);
+    } else {
+      direct(bat.pins[1], res.pins[0]);
+      direct(res.pins[1], lamp.pins[0]);
+      direct(lamp.pins[1], sw.pins[0]);
+      direct(sw.pins[1], bat.pins[0]);
+    }
+  }
   update();
+  if (arr.length < 4) showToast('فضای بوم برای مدار کامل کافی نیست');
 }
 
-function direct(a, b) {
-  state.wirePin = a;
-  state.tempLine = null;
-  connectPins(a, b);
-  state.wirePin = null;
+// چیدمان سه‌ردیفی مدار موازی: باتری ستون چپ؛ دو لامپ و مقاومت ستون راست
+function layoutParallel3Rows(){
+  const size = compSize();
+  const w = ws.clientWidth || 360, h = ws.clientHeight || 400;
+  const e = edge();
+  const totalW = 2 * size + GAP;
+  const totalH = 3 * size + 2 * GAP;
+  if (totalW + 2 * e > w || totalH + 2 * e > h) return null;
+  const x0 = Math.max(e, (w - totalW) / 2);
+  const y0 = Math.max(e, (h - totalH) / 2);
+  const x1 = x0 + size + GAP;
+  const step = size + GAP;
+  return [
+    { type: 'battery', x: x0, y: y0 + step },
+    { type: 'lamp', x: x1, y: y0 },
+    { type: 'resistor', x: x1, y: y0 + step },
+    { type: 'lamp', x: x1, y: y0 + 2 * step },
+  ];
 }
 
-// ============================================================
-// BUTTON HANDLERS
-// ============================================================
+function buildParallel(){
+  clearAll();
+  const plan3 = layoutParallel3Rows();
+  let arr = [];
+  if (plan3){
+    plan3.forEach(p => { const c = addComponent(p.type, p); if (c) arr.push(c); });
+    if (arr.length === 4){
+      const [bat, lamp1, res, lamp2] = arr;
+      direct(bat.pins[1], res.pins[0]);    // سیم کوتاه بین باتری و مقاومت
+      direct(res.pins[1], lamp1.pins[1]);  // مقاومت به لامپ بالا (سمت راست)
+      direct(res.pins[1], lamp2.pins[1]);  // مقاومت به لامپ پایین (سمت راست)
+      direct(bat.pins[0], lamp1.pins[0]);  // قوس از باتری به لامپ بالا
+      direct(bat.pins[0], lamp2.pins[0]);  // قوس از باتری به لامپ پایین
+    }
+  } else {
+    // صفحه‌های کوتاه: دو ردیف و دو ستون
+    const types = ['lamp', 'lamp', 'battery', 'resistor'];
+    const plan = layoutGrid(types, 2);
+    const defs = plan || types.map(t => ({ type: t }));
+    defs.forEach(p => { const c = addComponent(p.type, p.x === undefined ? undefined : p); if (c) arr.push(c); });
+    if (arr.length === 4){
+      const [lamp1, lamp2, bat, res] = arr;
+      direct(bat.pins[0], lamp1.pins[0]);
+      direct(res.pins[1], lamp2.pins[1]);
+      direct(bat.pins[1], res.pins[0]);
+      direct(lamp1.pins[0], lamp2.pins[0]);
+      direct(lamp1.pins[1], lamp2.pins[1]);
+    }
+  }
+  update();
+  if (arr.length < 4) showToast('فضای بوم برای مدار کامل کافی نیست');
+}
+
+// ==================== تغییر اندازه ====================
+function handleResize(){
+  const w = ws.clientWidth || 0, h = ws.clientHeight || 0;
+  if (!w || !h) return;
+  const size = compSize();
+  let needFix = false;
+  for (const c of state.comps){
+    if (c.x < edge() || c.y < edge() || c.x + size > w - edge() || c.y + size > h - edge()){ needFix = true; break; }
+  }
+  if (needFix){
+    for (const c of state.comps){
+      c.x = Math.max(edge(), Math.min(Math.max(edge(), w - edge() - size), c.x));
+      c.y = Math.max(edge(), Math.min(Math.max(edge(), h - edge() - size), c.y));
+    }
+    for (const c of state.comps){
+      if (!overlaps(c.id, c.x, c.y)) continue;
+      const oldX = c.x, oldY = c.y;
+      c.x = -99999;
+      const sp = findSpot();
+      if (sp){ c.x = sp.x; c.y = sp.y; }
+      else { c.x = oldX; c.y = oldY; }
+    }
+  }
+  for (const c of state.comps){
+    if (c._el){ c._el.style.left = c.x + 'px'; c._el.style.top = c.y + 'px'; }
+  }
+}
+
+// ==================== دکمه‌ها ====================
 document.getElementById('btnSeries').onclick = buildSeries;
 document.getElementById('btnParallel').onclick = buildParallel;
 document.getElementById('btnOhm').onclick = openOhm;
@@ -1029,15 +1323,13 @@ document.getElementById('btnClear').onclick = () => {
 };
 document.getElementById('helpBtn').onclick = openHelp;
 
-// ============================================================
-// OHM CALCULATOR
-// ============================================================
-function openOhm() {
+// ==================== ماشین حساب قانون اهم ====================
+function openOhm(){
   const ov = document.createElement('div');
   ov.className = 'overlay';
   ov.innerHTML = `
     <div class="modal">
-      <h2>🧮 قانون اهم <button class="x">×</button></h2>
+      <h2>قانون اهم <button class="x" aria-label="بستن">×</button></h2>
       <p class="help">
         دو کادر را پر کن، کادر سوم خودش حساب می‌شود.<br>
         فرمول: <b>V = I × R</b>
@@ -1060,7 +1352,7 @@ function openOhm() {
   ov.querySelector('#oCalc').onclick = () => {
     let v = parseFloat(V.value), i = parseFloat(I.value), r = parseFloat(R.value);
     const hasV = isFinite(v) && v > 0, hasI = isFinite(i) && i > 0, hasR = isFinite(r) && r > 0;
-    if ([hasV, hasI, hasR].filter(Boolean).length < 2) {
+    if ([hasV, hasI, hasR].filter(Boolean).length < 2){
       out.innerHTML = 'حداقل دو مقدار را وارد کن'; return;
     }
     if (!hasV) v = i * r;
@@ -1071,24 +1363,23 @@ function openOhm() {
   };
 }
 
-// ============================================================
-// HELP
-// ============================================================
-function openHelp() {
+// ==================== راهنما ====================
+function openHelp(){
   const ov = document.createElement('div');
   ov.className = 'overlay';
   ov.innerHTML = `
     <div class="modal">
-      <h2>❓ راهنما <button class="x">×</button></h2>
+      <h2>راهنما <button class="x" aria-label="بستن">×</button></h2>
       <ol>
-        <li>از نوار «قطعات» هر قطعه را که می‌خواهی انتخاب کن تا روی بوم بیاید.</li>
-        <li>برای جابه‌جایی، قطعه را با انگشت بکش.</li>
-        <li>برای کشیدن سیم: روی پین زرد یکی بزن، بعد روی پین زرد دیگری بزن.</li>
+        <li>از نوار «قطعات» هر قطعه را انتخاب کن تا روی بوم بیاید.</li>
+        <li>برای جابه‌جایی، قطعه را بکش. قطعه‌ها از روی هم رد نمی‌شوند.</li>
+        <li>برای کشیدن سیم: روی پایه یکی بزن، بعد روی پایه دیگری بزن.</li>
         <li>برای حذف سیم، روی خودش بزن.</li>
-        <li>برای روشن/خاموش کردن کلید، روی آن بزن و از نوار پایین استفاده کن.</li>
-        <li>مدار بسته = لامپ روشن. مدار باز = لامپ خاموش.</li>
+        <li>برای روشن یا خاموش کردن کلید، آن را انتخاب کن و از نوار پایین استفاده کن.</li>
+        <li>مدار بسته یعنی لامپ روشن می‌شود.</li>
+        <li>اگر مقاومت در مدار نباشد، لامپ با نور خیلی زیاد روشن می‌شود. با بودن مقاومت، نور لامپ عادی است و کمی نوسان دارد.</li>
       </ol>
-      <p class="help">💡 دکمه‌های «مدار سری» و «مدار موازی» یک مدار آماده می‌سازند.</p>
+      <p class="help">دکمه‌های «مدار سری» و «مدار موازی» یک مدار آماده می‌سازند.</p>
     </div>
   `;
   document.body.appendChild(ov);
@@ -1096,13 +1387,19 @@ function openHelp() {
   ov.addEventListener('click', e => { if (e.target === ov) ov.remove(); });
 }
 
-// ============================================================
-// INIT
-// ============================================================
+// ==================== شروع ====================
+let resizeRaf = null;
+window.addEventListener('resize', () => {
+  if (resizeRaf) cancelAnimationFrame(resizeRaf);
+  resizeRaf = requestAnimationFrame(() => {
+    resizeRaf = null;
+    handleResize();
+    update();
+  });
+});
 window.addEventListener('load', () => setTimeout(buildSeries, 60));
-window.addEventListener('resize', redrawWires);
+})();
 </script>
-
 <script src="MusicPlayer.js"></script>
 </body>
 </html>

@@ -37,6 +37,10 @@ body{background:#080b16;color:#fff;overflow:hidden;-webkit-tap-highlight-color:t
 @keyframes flow{from{transform:translateX(-110%)}to{transform:translateX(300%)}}
 #vein{position:absolute;inset:0;display:block;width:100%;height:100%}
 
+/* خون بیرون‌ریخته از زخم (روی کل صفحه کشیده می‌شود تا بیرون رگ کاملاً دیده شود) */
+#bleedFx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45;display:block}
+#stage:not(.lab) #bleedFx{display:none}
+
 #info{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:min(380px,94%);display:none;z-index:6;
   background:rgba(15,23,42,.95);border:2px solid #38bdf8;border-radius:12px;padding:9px 13px;pointer-events:none;
   box-shadow:0 6px 22px rgba(0,0,0,.45)}
@@ -161,10 +165,10 @@ body{background:#080b16;color:#fff;overflow:hidden;-webkit-tap-highlight-color:t
 @media (max-width:820px){
   #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"tabs" "stage" "panel";padding:8px;padding-top:46px;gap:7px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
   #tabs{gap:5px}
-  .tab-btn{padding:7px 6px;font-size:12px;border-radius:9px}
+  .tab-btn{padding:7px 4px;font-size:11.5px;border-radius:9px}
   #stage{min-height:0}
-  #veinBox{flex:none;height:clamp(170px,58vw,360px);max-height:100%;margin:0 auto}
-  #panel{width:100%;max-height:52vh;padding:10px 12px}
+  #veinBox{flex:none;height:clamp(150px,48vw,300px);max-height:100%;margin:0 auto}
+  #panel{width:100%;max-height:44vh;padding:10px 12px}
   #panel h2{font-size:16px;margin-bottom:8px}
   .actions{gap:7px}
   .actions button{padding:10px 4px;font-size:12.5px}
@@ -186,6 +190,15 @@ body{background:#080b16;color:#fff;overflow:hidden;-webkit-tap-highlight-color:t
   #compatTable{font-size:11.5px}
   #compatTable td{padding:3px 4px}
   #compatTable .okd{font-size:10.5px;padding:0 4px;margin:1px 0}
+}
+/* ---------- گوشی‌های باریک ---------- */
+@media (max-width:370px){
+  #panel{padding:8px 10px}
+  #panel h2{font-size:15px;margin-bottom:6px}
+  .actions button{padding:8px 4px;font-size:12px}
+  #stats{font-size:11.5px;margin-top:7px;padding-top:7px}
+  .speed-row{margin:6px 0 2px}
+  #speedSlider{height:18px}
 }
 /* ---------- گوشی به‌صورت افقی ---------- */
 @media (max-height:540px) and (orientation:landscape){
@@ -294,6 +307,7 @@ body{background:#080b16;color:#fff;overflow:hidden;-webkit-tap-highlight-color:t
       </div>
     </div>
 
+    <canvas id="bleedFx" aria-hidden="true"></canvas>
     <div id="message"></div>
     <div id="info"><h3 id="infoTitle"></h3><p id="infoText"></p></div>
   </section>
@@ -368,6 +382,8 @@ const $ = id => document.getElementById(id);
 const veinBox = $('veinBox');
 const canvas = $('vein');
 const ctx = canvas.getContext('2d');
+const bleedCanvas = $('bleedFx');
+const bleedCtx = bleedCanvas.getContext('2d');
 
 const faDigits = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const faNum = n => faDigits(Math.round(n).toLocaleString('en-US')).replace(/,/g, '٬');
@@ -407,6 +423,11 @@ const CFG = {
   bacFreeTime: 16,      // ثانیه بدون مزاحمت تا تقسیم باکتری
   bacDivideMax: 12,
   woundNeed: 12,        // پلاکت لازم برای لخته
+  bleedRate: 26,        // بیشترین قطره خون خارج‌شده در ثانیه (وقتی هیچ پلاکتی نرسیده)
+  bleedMax: 80,         // حداکثر قطره هم‌زمان
+  bleedGrav: 480,       // گرانش قطره‌های خون
+  bleedSplatMax: 36,    // حداکثر لکه خون روی صفحه
+  bleedSplatLife: 2.4,  // ثانیه تا محو شدن لکه خون
   absResistDrop: 4,     // کاهش مقاومت باکتری با هر پادتن
   absSpeed: 105,
   absEvery: 1.5,        // هر لنفوسیت هر چند ثانیه پادتن می‌سازد
@@ -422,11 +443,13 @@ const clamp = (v, a, b) => v < a ? a : (v > b ? b : v);
 
 // ==================== وضعیت ====================
 let W = 0, H = 0, t = 0;
-let rbc = [], wbc = [], plt = [], bac = [], abs = [], oxy = [], fx = [];
+let rbc = [], wbc = [], plt = [], bac = [], abs = [], oxy = [], fx = [], bleed = [], splats = [];
 let wound = null, destroyed = 0, o2 = 98, o2Shown = 98;
 let speedMul = 1, selected = null, selectedTimer = 0;
 let lastKillMsg = -99, lastWarnMsg = -99, lastDivMsg = -99, lastAssaultMsg = -99, lastPhagMsg = -99, lastRecruitMsg = -99;
 let uiT = 0, wbcBase = 10, recruitT = 0, drainT = 0;
+let stageW = 0, stageH = 0;
+const vb = { x: 0, y: 0 };   // موقعیت رگ روی صحنه (برای کشیدن خون بیرون‌ریخته)
 
 // ==================== ساخت تصاویر سلول‌ها (یک بار) ====================
 let sprites = {};
@@ -627,6 +650,18 @@ function applyResize(){
     wound.y = H / 2;
     wound.half = Math.min(38, H * 0.3);
   }
+
+  // اندازه و جای لایه خون بیرون‌ریخته (روی کل صفحه)
+  const vr = veinBox.getBoundingClientRect();
+  vb.x = vr.left;
+  vb.y = vr.top;
+  stageW = window.innerWidth;
+  stageH = window.innerHeight;
+  bleedCanvas.width = Math.round(stageW * CFG.dpr);
+  bleedCanvas.height = Math.round(stageH * CFG.dpr);
+  bleedCtx.setTransform(CFG.dpr, 0, 0, CFG.dpr, 0, 0);
+  bleed.length = 0;
+  splats.length = 0;
 }
 function queueResize(){
   if (resizeQueued) return;
@@ -1089,11 +1124,11 @@ function updateImmune(dt){
   }
 }
 
-// ==================== زخم و پلاکت‌ها ====================
+// ==================== زخم، خونریزی و پلاکت‌ها ====================
 function createWound(){
   if (wound) return;
   const half = Math.min(38, H * 0.3);
-  wound = { x: W * 0.45, y: H / 2, half, stage: 'bleeding', timer: 0, prog: 0, attached: 0 };
+  wound = { x: W * 0.45, y: H / 2, half, stage: 'bleeding', timer: 0, prog: 0, attached: 0, open: 1, bleedAcc: 0 };
 
   let k = 0;
   for (const p of plt){
@@ -1106,7 +1141,22 @@ function createWound(){
     p.state = 'toWound';
     k++;
   }
-  message('🩹 رگ آسیب دید؛ پلاکت‌ها به سمت زخم حرکت کردند', '#f59e0b');
+  message('🩹 رگ آسیب دید؛ خون از زخم بیرون می‌رود و پلاکت‌ها به سمت زخم حرکت کردند', '#ef4444');
+}
+
+// یک قطره خون از دهانه زخم به بیرون پرتاب می‌کند
+function spawnBleedDrop(open){
+  if (!wound) return;
+  const strength = 0.45 + 0.55 * open;
+  bleed.push({
+    x: wound.x + rand(-3, 3),
+    y: wound.y + rand(-wound.half, wound.half),
+    vx: rand(-135, 135) * strength,
+    vy: rand(-50, 190) * strength,
+    r: rand(3.2, 7.2),
+    age: 0,
+    life: rand(1.0, 1.9)
+  });
 }
 
 function updateWound(dt){
@@ -1115,12 +1165,24 @@ function updateWound(dt){
   for (const p of plt) if (p.state === 'attached') attached++;
   wound.attached = attached;
 
+  // خونریزی به پلاکت‌هایی بستگی دارد که به زخم چسبیده‌اند:
+  // هرچه پلاکت بیشتری برسد، دهانه زخم بسته‌تر و قطره‌های خون کمتر می‌شود
+  wound.open = wound.stage === 'bleeding' ? Math.max(0, 1 - attached / CFG.woundNeed)
+             : wound.stage === 'clotting' ? Math.max(0, 1 - wound.prog) * 0.35 : 0;
+  if (wound.open > 0){
+    wound.bleedAcc += CFG.bleedRate * (IS_MOBILE ? 0.85 : 1) * wound.open * dt;
+    while (wound.bleedAcc >= 1){
+      wound.bleedAcc -= 1;
+      if (bleed.length < CFG.bleedMax) spawnBleedDrop(wound.open);
+    }
+  }
+
   if (wound.stage === 'bleeding'){
     if (attached >= CFG.woundNeed){
       wound.stage = 'clotting';
       wound.timer = 0;
       wound.prog = 0;
-      message('🟡 پلاکت‌ها لخته ساختند؛ زخم در حال بسته شدن است', '#eab308');
+      message('🟡 پلاکت‌ها لخته ساختند؛ خونریزی قطع شد', '#eab308');
     }
   } else if (wound.stage === 'clotting'){
     wound.timer += dt;
@@ -1139,6 +1201,37 @@ function updateWound(dt){
       }
       wound = null;
       message('✅ زخم کاملاً ترمیم شد', '#22c55e');
+    }
+  }
+}
+
+// یک لکه خون روی صفحه می‌گذارد (وقتی قطره بیرون رگ به آخر راهش می‌رسد)
+function addSplat(sx, sy, r){
+  if (splats.length >= CFG.bleedSplatMax) return;
+  splats.push({
+    x: clamp(sx, 8, stageW - 8), y: clamp(sy, 8, stageH - 8),
+    r: Math.min(r, 10), age: 0, life: CFG.bleedSplatLife, a: rand(0, TAU)
+  });
+}
+
+// حرکت قطره‌های خون بیرون‌ریخته (مختصات‌شان داخل رگ است و با آفست رگ روی صفحه کشیده می‌شوند)
+function updateBleed(dt){
+  for (let i = splats.length - 1; i >= 0; i--){
+    splats[i].age += dt;
+    if (splats[i].age >= splats[i].life) splats.splice(i, 1);
+  }
+  for (let i = bleed.length - 1; i >= 0; i--){
+    const p = bleed[i];
+    p.age += dt;
+    p.vy += CFG.bleedGrav * dt;
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    const sx = vb.x + p.x, sy = vb.y + p.y;
+    const outsideVessel = p.x < 0 || p.x > W || p.y > H;
+    const gone = p.age >= p.life || sy > stageH + 20 || sx < -30 || sx > stageW + 30;
+    if (gone){
+      if (outsideVessel && sy < stageH + 12 && sx > 0 && sx < stageW) addSplat(sx, sy, p.r);
+      bleed.splice(i, 1);
     }
   }
 }
@@ -1236,8 +1329,9 @@ function update(dt){
   // سیستم ایمنی
   updateImmune(dt);
 
-  // زخم
+  // زخم و خونریزی
   updateWound(dt);
+  updateBleed(dt);
 
   // جلوه‌ها
   updateFx(dt);
@@ -1255,6 +1349,62 @@ function update(dt){
 }
 
 // ==================== رسم ====================
+// خون بیرون‌ریخته از زخم، روی لایه‌ای جدا و روی کل صفحه کشیده می‌شود تا بیرون رگ کاملاً دیده شود
+function renderBleed(){
+  bleedCtx.clearRect(0, 0, stageW, stageH);
+  if (!bleed.length && !splats.length) return;
+
+  // لکه‌های خون که بیرون رگ روی صفحه مانده‌اند
+  for (const s of splats){
+    const k = s.age / s.life;
+    const a = k < 0.6 ? 0.8 : Math.max(0, 0.8 * (1 - (k - 0.6) / 0.4));
+    bleedCtx.globalAlpha = a;
+    bleedCtx.fillStyle = '#a30f0f';
+    bleedCtx.beginPath();
+    bleedCtx.ellipse(s.x, s.y, s.r * 1.7, s.r * 0.9, s.a, 0, TAU);
+    bleedCtx.fill();
+    bleedCtx.fillStyle = '#e01b1b';
+    bleedCtx.beginPath();
+    bleedCtx.ellipse(s.x - s.r * 0.25, s.y - s.r * 0.2, s.r * 0.75, s.r * 0.45, s.a, 0, TAU);
+    bleedCtx.fill();
+  }
+
+  bleedCtx.lineCap = 'round';
+  for (const p of bleed){
+    const sx = vb.x + p.x, sy = vb.y + p.y;
+    const k = p.age / p.life;
+    const a = k > 0.78 ? Math.max(0, 1 - (k - 0.78) / 0.22) : 1;
+    const sp = Math.hypot(p.vx, p.vy);
+    const ang = Math.atan2(p.vy, p.vx);
+
+    // دنباله قطره
+    bleedCtx.globalAlpha = a * 0.55;
+    bleedCtx.strokeStyle = '#ff2e2e';
+    bleedCtx.lineWidth = p.r * 0.75;
+    bleedCtx.beginPath();
+    bleedCtx.moveTo(sx - p.vx * 0.045, sy - p.vy * 0.045);
+    bleedCtx.lineTo(sx, sy);
+    bleedCtx.stroke();
+
+    // خود قطره: قرمز روشن با دور تیره تا روی رگ هم واضح باشد
+    bleedCtx.globalAlpha = a;
+    bleedCtx.fillStyle = '#ff2020';
+    bleedCtx.strokeStyle = '#560000';
+    bleedCtx.lineWidth = Math.max(1.4, p.r * 0.24);
+    bleedCtx.beginPath();
+    bleedCtx.ellipse(sx, sy, p.r * (1 + Math.min(0.8, sp / 420)), p.r, ang, 0, TAU);
+    bleedCtx.fill();
+    bleedCtx.stroke();
+
+    // برق روی قطره
+    bleedCtx.fillStyle = 'rgba(255,205,205,.85)';
+    bleedCtx.beginPath();
+    bleedCtx.ellipse(sx - p.r * 0.3, sy - p.r * 0.3, p.r * 0.32, p.r * 0.22, -0.6, 0, TAU);
+    bleedCtx.fill();
+  }
+  bleedCtx.globalAlpha = 1;
+}
+
 function render(){
   ctx.clearRect(0, 0, W, H);
 
@@ -1305,20 +1455,44 @@ function render(){
   // گلبول‌های سفید (هر نوع با شکل خودش)
   for (const w of wbc) drawSprite(sprites.wbc[w.kind] || sprites.wbc.neutro, w.x, w.y, w.rot);
 
-  // زخم و لخته
+  // زخم، خونریزی و لخته
   if (wound){
     const alpha = wound.stage === 'healing' ? Math.max(0, 1 - wound.timer / 0.8) : 1;
+    const openK = wound.open || 0;
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.lineCap = 'round';
-    ctx.strokeStyle = '#0b0b12';
-    ctx.lineWidth = 11;
+    if (openK > 0){
+      // خون تازه‌ای که از دهانه زخم بیرون می‌زند (با ضربان)
+      const pulse = 0.85 + 0.15 * Math.sin(t * 14);
+      ctx.strokeStyle = 'rgba(255,28,28,' + ((0.5 + 0.45 * openK) * pulse).toFixed(2) + ')';
+      ctx.lineWidth = 18 + 12 * openK;
+      ctx.shadowColor = 'rgba(255,28,28,1)';
+      ctx.shadowBlur = 20 + 18 * openK;
+      ctx.beginPath();
+      ctx.moveTo(wound.x, wound.y - wound.half - 2);
+      ctx.lineTo(wound.x, wound.y + wound.half + 2);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = '#12060a';
+    ctx.lineWidth = 12;
     ctx.shadowColor = 'rgba(255,60,60,.85)';
     ctx.shadowBlur = 10;
     ctx.beginPath();
     ctx.moveTo(wound.x, wound.y - wound.half);
     ctx.lineTo(wound.x, wound.y + wound.half);
     ctx.stroke();
+    if (openK > 0){
+      // خون روشن روی خود دهانه زخم
+      ctx.strokeStyle = '#ff3b3b';
+      ctx.lineWidth = 4 + 4 * openK;
+      ctx.shadowColor = 'rgba(255,70,70,1)';
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      ctx.moveTo(wound.x, wound.y - wound.half * 0.92);
+      ctx.lineTo(wound.x, wound.y + wound.half * 0.92);
+      ctx.stroke();
+    }
     if (wound.stage !== 'bleeding'){
       const len = wound.half * 2 * (wound.stage === 'clotting' ? wound.prog : 1);
       ctx.strokeStyle = '#facc15';
@@ -1378,6 +1552,8 @@ function render(){
     ctx.arc(selected.x, selected.y, (selected.r || 10) + 7, 0, TAU);
     ctx.stroke();
   }
+
+  renderBleed();
 }
 
 // ==================== حلقه اصلی ====================
@@ -1433,10 +1609,11 @@ function updateUI(){
   let ws = 'سالم', wc = '#4ade80';
   if (wound){
     if (wound.stage === 'bleeding'){
-      ws = 'در حال ترمیم ' + Math.round(Math.min(1, wound.attached / CFG.woundNeed) * 100) + '%';
-      wc = '#facc15';
+      const pct = Math.round((1 - Math.min(1, wound.attached / CFG.woundNeed)) * 100);
+      ws = 'خونریزی: ' + pct + '%';
+      wc = pct > 50 ? '#f87171' : pct > 0 ? '#facc15' : '#4ade80';
     } else if (wound.stage === 'clotting'){
-      ws = 'لخته تشکیل شد'; wc = '#facc15';
+      ws = 'لخته تشکیل شد؛ خونریزی قطع شد'; wc = '#facc15';
     } else {
       ws = 'در حال بسته شدن'; wc = '#4ade80';
     }
@@ -1554,7 +1731,8 @@ function createBlood(){
 }
 
 function resetAll(){
-  rbc.length = 0; wbc.length = 0; plt.length = 0; bac.length = 0; abs.length = 0; fx.length = 0;
+  rbc.length = 0; wbc.length = 0; plt.length = 0; bac.length = 0; abs.length = 0; fx.length = 0; bleed.length = 0; splats.length = 0;
+  if (stageW && stageH) bleedCtx.clearRect(0, 0, stageW, stageH);
   wound = null;
   destroyed = 0;
   o2 = 98; o2Shown = 98;
