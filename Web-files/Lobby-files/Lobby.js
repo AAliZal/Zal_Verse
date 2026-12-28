@@ -667,7 +667,7 @@ ${cardCount} کارت
 و بیش از
 
 <span class="highlight">
-45000 خط کد
+50000 خط کد
 </span>
 
 تشکیل شده است.
